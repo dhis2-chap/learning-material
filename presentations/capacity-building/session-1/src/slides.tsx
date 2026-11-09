@@ -12,7 +12,7 @@ import {
 } from '@learning-material/teaching';
 
 const data = SYNTHETIC_DISTRICT;
-const MODEL_CATALOG = 'https://models.edvinas.no/';
+const BENCHMARKS = 'https://modeling.edvinas.no/#/evaluate/benchmarks';
 /** The hands-on follow-up: the same tools to click through, with questions whose answers are saved. */
 const PRACTICE = '../session-1-practice/';
 
@@ -352,8 +352,8 @@ export const session1: Presentation = {
                             answer a few questions. Your trainer may give you a session code.
                         </p>
                         <p>
-                            <strong>See it in Chap:</strong> the <a href={MODEL_CATALOG} target="_blank" rel="noreferrer">model catalog</a> compares
-                            every model with the baselines.
+                            <strong>See it in Chap:</strong> the <a href={BENCHMARKS} target="_blank" rel="noreferrer">benchmarks</a> in the modeling
+                            workspace compare every model with the baselines.
                         </p>
                     </div>
                 </>
