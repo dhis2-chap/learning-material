@@ -49,7 +49,7 @@ button in the top bar switches source; Chap is reached at `/chap-api`:
 
 ## chap-blocks
 
-`vendor/chap-blocks` is a pinned submodule whose packages are part of this pnpm workspace, so presentations import
+`vendor/chap-blocks` is a pinned submodule tracking chap-blocks `main` ([how it works](https://github.com/edvinstava/chap-blocks#use-the-blocks-in-another-repository)). Its packages are part of this pnpm workspace, so presentations import
 `@chap-blocks/*` from source with no publishing. Updates are explicit:
 
 ```sh
