@@ -1,6 +1,7 @@
 {
   "name": "@learning-material/winkler-score",
   "private": true,
+  "license": "GPL-3.0-only",
   "version": "0.1.0",
   "type": "module",
   "exports": {
