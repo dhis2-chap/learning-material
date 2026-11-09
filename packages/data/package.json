@@ -1,0 +1,16 @@
+{
+  "name": "@learning-material/data",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chap-blocks/api": "workspace:*",
+    "@chap-blocks/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  }
+}

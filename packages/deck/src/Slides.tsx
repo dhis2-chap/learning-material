@@ -1,0 +1,62 @@
+import type { ReactNode } from 'react';
+
+/** The common slide building blocks. Prefer these over one-off markup so every presentation looks the same. */
+
+export const TitleSlide = ({ eyebrow, title, lede, parts }: { eyebrow: string; title: string; lede?: string; parts?: string[] }) => (
+    <div className="title-slide">
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        {lede && <p className="title-lede">{lede}</p>}
+        {parts && (
+            <ol className="title-parts">
+                {parts.map((part, index) => (
+                    <li key={part}><span>{index + 1}</span>{part}</li>
+                ))}
+            </ol>
+        )}
+    </div>
+);
+
+export const SectionSlide = ({ part, of, title, question }: { part: number; of: number; title: string; question?: string }) => (
+    <div className="section-slide">
+        <p className="section-number">Part {part + 1} of {of}</p>
+        <h1>{title}</h1>
+        {question && <p className="section-question">{question}</p>}
+    </div>
+);
+
+export const Heading = ({ kicker, title, lede }: { kicker?: string; title: string; lede?: string }) => (
+    <header className="slide-heading">
+        {kicker && <p className="eyebrow">{kicker}</p>}
+        <h2>{title}</h2>
+        {lede && <p className="lede">{lede}</p>}
+    </header>
+);
+
+export const Note = ({ children }: { children: ReactNode }) => <p className="note">{children}</p>;
+
+export const Goals = ({ items }: { items: ReactNode[] }) => (
+    <div className="goals">
+        {items.map((item, index) => (
+            <div className="goal" key={index}><span className="goal-icon">{index + 1}</span><p>{item}</p></div>
+        ))}
+    </div>
+);
+
+export const Cards = ({ children, columns = 3 }: { children: ReactNode; columns?: 2 | 3 }) => (
+    <div className={columns === 2 ? 'cards cards-2' : 'cards'}>{children}</div>
+);
+
+export const Card = ({ title, children }: { title: ReactNode; children: ReactNode }) => (
+    <div className="card"><h3>{title}</h3>{children}</div>
+);
+
+export const Callout = ({ children }: { children: ReactNode }) => <div className="callout">{children}</div>;
+
+export const Takeaways = ({ items }: { items: ReactNode[] }) => (
+    <ol className="takeaways">{items.map((item, index) => <li key={index}>{item}</li>)}</ol>
+);
+
+export const Discussion = ({ items }: { items: ReactNode[] }) => (
+    <ul className="discussion">{items.map((item, index) => <li key={index}>{item}</li>)}</ul>
+);

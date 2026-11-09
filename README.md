@@ -1,0 +1,68 @@
+# Chap learning material
+
+Interactive presentations for Chap training and capacity building, built from the
+[chap-blocks](https://github.com/edvinstava/chap-blocks) UI. Every chart is live: change a choice and the slide recalculates.
+
+Hosted at https://learning-materials.chap.edvinas.no (the root lists every presentation).
+
+## Run
+
+Node.js 22+, pnpm 10. chap-blocks is a git submodule (private: you need read access to it).
+
+```sh
+git clone --recurse-submodules https://github.com/dhis2-chap/learning-material.git
+cd learning-material
+pnpm install
+pnpm dev                # lists presentations
+pnpm dev session-1      # http://127.0.0.1:5191
+pnpm check              # typecheck, lint, tests, build the site
+```
+
+## Make a presentation
+
+Ask Claude Code for one: the [`new-presentation` skill](.claude/skills/new-presentation/SKILL.md) asks about
+audience and goals, reads chap-first-brain, scaffolds and writes the slides. Or by hand:
+
+```sh
+pnpm new session-2 --title "Can climate data beat the baseline?" --label "Session 2"
+pnpm install && pnpm dev session-2
+```
+
+Then edit `presentations/session-2/src/slides.tsx`, using:
+
+- `@learning-material/deck`: the deck and slide blocks (`TitleSlide`, `Heading`, `Cards`, `Quiz`, `Takeaways`, ...). One theme for all.
+- `@learning-material/teaching`: baselines, backtest, metrics, template playground.
+- `@chap-blocks/ui`: the modeling app's charts, maps and tables.
+- Earlier presentations: `import { session1 } from '@learning-material/session-1/slides'` and `reuseSlides(...)`.
+
+Keys: ← → move, F full screen, N speaker notes.
+
+## Data
+
+Slides read one format: Chap Core's observation rows (`period`, `orgUnit`, `featureName`, `value`). The bundled
+synthetic district is generated in it, and a Chap dataset converts to it, so a slide works with either. The data
+button in the top bar switches source; Chap is reached at `/chap-api`:
+
+- Development: Vite forwards to `CHAP_PROXY_TARGET` (default `http://localhost:8000`), set in `presentations/<slug>/.env.local`.
+- Hosted: `api/chap-proxy.ts` forwards to `CHAP_API_ORIGIN` with `CHAP_API_TOKEN` added server-side. Not set yet;
+  anyone with the link could then use that token, so only point it at a training server.
+
+## chap-blocks
+
+`vendor/chap-blocks` is a pinned submodule whose packages are part of this pnpm workspace, so presentations import
+`@chap-blocks/*` from source with no publishing. Updates are explicit:
+
+```sh
+pnpm blocks:update   # move to the tracked branch tip, show what changed, install, pnpm check
+git add vendor/chap-blocks pnpm-lock.yaml && git commit -m "chore: update chap-blocks"
+```
+
+## Deploy
+
+Vercel, from a local checkout (the CLI uploads the submodule, so Vercel needs no access to chap-blocks):
+
+```sh
+pnpm deploy:prod
+```
+
+`site/` is plain static files, so any static host works too.

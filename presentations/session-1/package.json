@@ -1,0 +1,36 @@
+{
+  "name": "@learning-material/session-1",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "What a model is, and why every forecast must first beat a simple guess.",
+  "chapPresentation": {
+    "title": "Start with common sense",
+    "label": "Session 1",
+    "audience": "Ministry of health staff new to forecasting",
+    "duration": "90 minutes",
+    "data": "synthetic",
+    "tags": ["capacity building", "baselines", "backtesting"],
+    "port": 5191
+  },
+  "exports": {
+    "./slides": "./src/slides.tsx"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@learning-material/data": "workspace:*",
+    "@learning-material/deck": "workspace:*",
+    "@learning-material/teaching": "workspace:*",
+    "@tanstack/react-query": "^4.42.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.5"
+  }
+}

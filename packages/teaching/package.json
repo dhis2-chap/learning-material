@@ -1,0 +1,18 @@
+{
+  "name": "@learning-material/teaching",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chap-blocks/ui": "workspace:*",
+    "@learning-material/data": "workspace:*",
+    "@learning-material/deck": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  }
+}

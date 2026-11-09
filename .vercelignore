@@ -1,0 +1,6 @@
+node_modules
+site
+**/dist
+vendor/chap-blocks/apps
+vendor/chap-blocks/examples
+vendor/chap-blocks/site

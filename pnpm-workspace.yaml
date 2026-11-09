@@ -1,0 +1,8 @@
+# chap-blocks is a pinned git submodule; its packages are workspace packages here,
+# so presentations import `@chap-blocks/*` exactly as chap-blocks apps do.
+packages:
+  - packages/*
+  - presentations/*
+  - vendor/chap-blocks/packages/*
+onlyBuiltDependencies:
+  - esbuild
