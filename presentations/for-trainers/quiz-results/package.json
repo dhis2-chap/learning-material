@@ -1,0 +1,25 @@
+{
+  "name": "@learning-material/quiz-results",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./slides": "./src/slides.tsx"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@learning-material/deck": "workspace:*",
+    "@learning-material/session-1-practice": "workspace:*",
+    "@tanstack/react-query": "^4.42.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.5"
+  }
+}

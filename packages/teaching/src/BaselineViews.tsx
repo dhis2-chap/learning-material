@@ -50,6 +50,23 @@ export const BaselineList = ({ selected, onSelect }: { selected: BaselineId; onS
     </div>
 );
 
+/** The four baselines, their rules and what they pay attention to, as a list to present (nothing to click). */
+export const BaselineRules = () => (
+    <ol className="baseline-list">
+        {BASELINES.map((baseline, index) => (
+            <li key={baseline.id} className="baseline-card baseline-card-static">
+                <span className="baseline-index">{index + 1}</span>
+                <span>
+                    <strong>{baseline.name}</strong>
+                    {index === 0 && <span className="badge">Chap default</span>}
+                    <span className="baseline-rule">{baseline.rule}</span>
+                    <Uses baseline={baseline} />
+                </span>
+            </li>
+        ))}
+    </ol>
+);
+
 /** Pick one baseline and see its forecast, with its rule and what it pays attention to. */
 export const BaselineExplorer = ({ data }: { data: CaseSeries }) => {
     const [{ baseline: selected }, update] = useChoices();

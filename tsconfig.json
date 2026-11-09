@@ -18,13 +18,15 @@
     "types": [
       "node",
       "vite/client"
-    ]
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "packages",
     "presentations",
     "config",
     "api",
+    "server",
     "vendor/chap-blocks/packages/ui/src/Globals.d.tsx",
     "vendor/chap-blocks/packages/modeling/src/Globals.d.ts",
     "vendor/chap-blocks/packages/modeling/src/mdx.d.ts"

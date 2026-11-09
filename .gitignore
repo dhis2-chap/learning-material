@@ -7,3 +7,4 @@ site/
 .vercel
 .DS_Store
 coverage/
+server/quiz-api/data/

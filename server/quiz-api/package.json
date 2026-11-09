@@ -1,0 +1,12 @@
+{
+  "name": "@learning-material/quiz-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node main.ts"
+  }
+}

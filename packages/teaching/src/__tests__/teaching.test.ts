@@ -144,6 +144,11 @@ describe('comparisons on the bundled data', () => {
         expect(global.mae).toBeGreaterThan(score('seasonal_median', '2025').mae * 2);
     });
 
+    it('persistence is the closest baseline in the outbreak year (practice question outbreak-year-winner)', () => {
+        const errors = BASELINES.map(baseline => ({ id: baseline.id, mae: score(baseline.id, '2024').mae }));
+        expect(errors.reduce((best, item) => (item.mae < best.mae ? item : best)).id).toBe('seasonal_shift_persistence');
+    });
+
     it('the naive model is too sure of itself', () => {
         expect(score('naive_model', '2025').coverage).toBeLessThan(0.3);
     });

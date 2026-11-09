@@ -49,6 +49,29 @@
     font-size: 14px;
     line-height: 1.4;
 }
+ol.baseline-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.baseline-card-static {
+    padding: 16px 18px;
+    font-size: 19px;
+    cursor: default;
+}
+.baseline-card-static:hover {
+    border-color: var(--line);
+}
+.baseline-card-static .baseline-index {
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    font-size: 15px;
+}
+.baseline-card-static .baseline-rule {
+    margin: 4px 0 8px;
+    font-size: 17px;
+}
 .playground {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -289,6 +312,9 @@
 }
 .scoreboard tbody tr {
     cursor: pointer;
+}
+.scoreboard-fixed tbody tr {
+    cursor: default;
 }
 .scoreboard tbody tr[aria-current='true'] {
     background: var(--accent-soft);

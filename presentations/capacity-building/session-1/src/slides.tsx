@@ -1,9 +1,27 @@
-import { Heading, Quiz, SectionSlide, type Presentation } from '@learning-material/deck';
+import { Heading, SectionSlide, type Presentation } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT } from '@learning-material/data';
-import { BacktestTimeline, BacktestView, BaselineExplorer, BaselineGrid, Quadrant, Scoreboard, TemplatePlayground } from '@learning-material/teaching';
+import { BacktestTimeline, BacktestView, BaselineGrid, BaselineRules, Quadrant, Scoreboard } from '@learning-material/teaching';
 
 const data = SYNTHETIC_DISTRICT;
 const MODEL_CATALOG = 'https://models.edvinas.no/';
+/** The hands-on follow-up: the same tools to click through, with questions whose answers are saved. */
+const PRACTICE = '../session-1-practice/';
+
+/** A question put to the room. Nothing to click: people answer aloud, the answer is in the speaker notes. */
+const RoomQuestion = ({ question, options }: { question: string; options: string[] }) => (
+    <div className="quiz">
+        <p className="quiz-question">{question}</p>
+        <div className="quiz-options">
+            {options.map((option, index) => (
+                <div key={option} className="quiz-option quiz-option-static">
+                    <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
+                    {option}
+                </div>
+            ))}
+        </div>
+        <p className="quiz-feedback">Discuss in pairs, then answer together.</p>
+    </div>
+);
 
 export const PARTS = ['What a model is', 'The four baselines', 'Evaluate a baseline first'];
 
@@ -108,28 +126,46 @@ export const session1: Presentation = {
             ),
         },
         {
-            title: 'Try it: configure a model',
+            title: 'Example: configure a model',
             part: 0,
+            notes: 'Participants try this themselves in the practice presentation afterwards: changing the choices and watching the name change.',
             content: () => (
                 <>
-                    <Heading kicker="Hands on" title="Try it: configure a model" />
-                    <TemplatePlayground />
+                    <Heading kicker="Example" title="From template to configured model" lede="Three choices turn the EWARS template into a model Chap can run." />
+                    <div className="flow">
+                        <div className="flow-step">
+                            <h3>Template</h3>
+                            <p><code>ewars_template</code></p>
+                            <p>Blanks: which climate data, and how many months back to look.</p>
+                        </div>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <div className="flow-step flow-step-rule">
+                            <h3>Choices</h3>
+                            <p>Use <strong>rainfall</strong> only.</p>
+                            <p>Look <strong>2 months</strong> back: rain today means more mosquitoes later.</p>
+                            <p>Name it <strong>rain_only</strong>.</p>
+                        </div>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <div className="flow-step">
+                            <h3>Configured model</h3>
+                            <p><code>ewars_template:rain_only</code></p>
+                            <p>Every blank filled in. Chap can train, test and run it.</p>
+                        </div>
+                    </div>
+                    <p className="note">Another set of choices from the same template, such as rainfall and temperature, is another configured model.</p>
                 </>
             ),
         },
         {
-            title: 'Check: template or configured?',
+            title: 'Question: template or configured?',
             part: 0,
+            notes: 'Answer: B, a configured model. Every choice is filled in, so Chap can train, test and run it. The template is ewars_template, with the blanks still open. It is not a dataset: the data is what goes into the model.',
             content: () => (
                 <>
-                    <Heading kicker="Quick check" title="Template or configured?" />
-                    <Quiz
+                    <Heading kicker="Question for the room" title="Template or configured?" />
+                    <RoomQuestion
                         question="A colleague takes the EWARS template, chooses rainfall only, looks 2 months back, and calls it “rain2”. What is ewars_template:rain2?"
-                        options={[
-                            { label: 'A model template', explanation: 'The template is ewars_template, with the blanks still open. rain2 has them filled in.' },
-                            { label: 'A configured model', correct: true, explanation: 'Every choice is filled in, so Chap can train, test and run it.' },
-                            { label: 'A dataset', explanation: 'The data is what goes into the model. rain2 is a description of the model itself.' },
-                        ]}
+                        options={['A model template', 'A configured model', 'A dataset']}
                     />
                 </>
             ),
@@ -169,11 +205,8 @@ export const session1: Presentation = {
             part: 1,
             content: () => (
                 <>
-                    <Heading
-                        title="Meet the four baselines"
-                        lede="Pick one to see its forecast for the next six months. Orange is what was reported, blue the most likely value, and the shaded bands how unsure it is."
-                    />
-                    <BaselineExplorer data={data} />
+                    <Heading title="Meet the four baselines" lede="Four simple rules. Each pays attention to different things." />
+                    <BaselineRules />
                 </>
             ),
         },
@@ -184,26 +217,22 @@ export const session1: Presentation = {
                 <>
                     <Heading
                         title="Side by side"
-                        lede="Same data, same scale. Look at the shape of the blue line and the width of the band."
+                        lede="Each forecasts the next six months. Orange is what was reported, blue the most likely value, the shaded bands how unsure it is. Look at the shape of the blue line and the width of the band."
                     />
                     <BaselineGrid data={data} />
                 </>
             ),
         },
         {
-            title: 'Check: which baseline notices?',
+            title: 'Question: which baseline notices?',
             part: 1,
+            notes: 'Answer: B, seasonal shift persistence. It starts from the latest month, so a high January gives a high February. The seasonal median looks at earlier Februaries only. For the global median and the naive model, one extra month among six years of data barely moves the forecast.',
             content: () => (
                 <>
-                    <Heading kicker="Quick check" title="Which baseline notices?" />
-                    <Quiz
+                    <Heading kicker="Question for the room" title="Which baseline notices?" />
+                    <RoomQuestion
                         question="This January, cases are twice as high as in any earlier January. Whose forecast for February goes up the most?"
-                        options={[
-                            { label: 'Seasonal median', explanation: 'It looks at earlier Februaries only. One unusual January hardly changes it.' },
-                            { label: 'Seasonal shift persistence', correct: true, explanation: 'It starts from the latest month, so a high January gives a high February.' },
-                            { label: 'Global median', explanation: 'One extra month among six years of data barely moves the middle value.' },
-                            { label: 'Naive model', explanation: 'One extra month among six years of data moves the average only a little.' },
-                        ]}
+                        options={['Seasonal median', 'Seasonal shift persistence', 'Global median', 'Naive model']}
                     />
                 </>
             ),
@@ -223,7 +252,7 @@ export const session1: Presentation = {
                         title="How a backtest works"
                         lede="Pretend it is an earlier date. Hide what came after, forecast it, then compare with what was really reported."
                     />
-                    <BacktestTimeline />
+                    <BacktestTimeline year="2025" />
                     <p className="note">
                         The model never sees the months it is tested on. Repeating from several starting points tells us whether it was
                         good in general, not just lucky once.
@@ -232,12 +261,26 @@ export const session1: Presentation = {
             ),
         },
         {
-            title: 'Test a baseline',
+            title: 'Test a baseline: a normal year',
             part: 2,
             content: () => (
                 <>
-                    <Heading title="Test a baseline" lede="Orange is what was reported. Blue is what the baseline forecast, using only the data it had then." />
-                    <BacktestView data={data} />
+                    <Heading
+                        title="Test a baseline: a normal year"
+                        lede="Seasonal shift persistence, tested on 2025. Orange is what was reported. Blue is what it forecast, using only the data it had then."
+                    />
+                    <BacktestView data={data} year="2025" baseline="seasonal_shift_persistence" />
+                </>
+            ),
+        },
+        {
+            title: 'Test a baseline: the outbreak year',
+            part: 2,
+            notes: 'Compare with the previous slide: same baseline, a harder year. Errors are larger, but it still follows the outbreak because it starts from the latest month.',
+            content: () => (
+                <>
+                    <Heading title="The same baseline in the outbreak year" lede="Tested on 2024, when cases rose far above the usual season." />
+                    <BacktestView data={data} year="2024" baseline="seasonal_shift_persistence" />
                 </>
             ),
         },
@@ -248,9 +291,19 @@ export const session1: Presentation = {
                 <>
                     <Heading
                         title="Read both numbers together"
-                        lede="Being close is not enough, and neither is a wide band. Switch the year: the picture changes."
+                        lede="Being close is not enough, and neither is a wide band. Here are all four baselines in the normal year, 2025."
                     />
-                    <Quadrant data={data} />
+                    <Quadrant data={data} year="2025" />
+                </>
+            ),
+        },
+        {
+            title: 'Close and honest: the outbreak year',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading title="The same picture in the outbreak year" lede="In 2024 the baselines land in different places." />
+                    <Quadrant data={data} year="2024" />
                 </>
             ),
         },
@@ -260,7 +313,7 @@ export const session1: Presentation = {
             content: () => (
                 <>
                     <Heading title="Scoreboard: which simple rule wins?" lede="It depends on the year. That is exactly why we test." />
-                    <Scoreboard data={data} />
+                    <Scoreboard data={data} fixed />
                     <div className="cards cards-2">
                         <div className="card">
                             <h3>Normal year (2025)</h3>
@@ -306,6 +359,10 @@ export const session1: Presentation = {
                             <strong>See it in Chap:</strong> the{' '}
                             <a href={MODEL_CATALOG} target="_blank" rel="noreferrer">model catalog</a> compares every model with these
                             baselines.
+                        </p>
+                        <p>
+                            <strong>Practise on your own:</strong> the <a href={PRACTICE}>Session 1 practice</a> lets you try these tools and
+                            answer a few questions. Your trainer may give you a session code.
                         </p>
                         <p className="muted">Next session: covariates. Can climate data beat the baseline?</p>
                     </div>

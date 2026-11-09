@@ -2,6 +2,7 @@ import React, { useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
+import { PresentationSlug } from './context';
 import { slideHref, useSlideIndex } from './router';
 import type { Presentation } from './types';
 import './theme.css';
@@ -94,7 +95,7 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                     aria-roledescription="slide"
                     aria-label={`${current + 1} of ${slides.length}: ${slide.title}`}
                 >
-                    {slide.content()}
+                    <PresentationSlug.Provider value={presentation.slug}>{slide.content()}</PresentationSlug.Provider>
                 </section>
                 {showNotes && slide.notes && <aside className="speaker-notes" aria-label="Speaker notes">{slide.notes}</aside>}
             </main>

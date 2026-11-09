@@ -903,3 +903,63 @@ td.off {
     align-items: center;
     gap: 8px;
 }
+
+/* Practice presentations: session code, free-text answers, and the participant's own summary. */
+.session-code {
+    margin-top: 20px;
+    max-width: 560px;
+}
+.session-code-row {
+    display: flex;
+    gap: 8px;
+}
+.session-code-row input {
+    flex: 1;
+    min-width: 0;
+}
+.open-question {
+    max-width: 920px;
+}
+.open-question textarea {
+    padding: 10px 12px;
+    border: 1px solid #a0adba;
+    border-radius: 6px;
+    font: inherit;
+    resize: vertical;
+}
+.summary-score {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.summary-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.summary-item {
+    padding: 12px 16px;
+    border-left: 5px solid var(--line);
+    border-radius: 6px;
+    background: var(--soft);
+}
+.summary-item p {
+    margin: 4px 0;
+}
+.summary-question {
+    color: var(--muted);
+}
+.summary-right {
+    border-left-color: var(--good);
+}
+.summary-wrong {
+    border-left-color: var(--bad);
+}
+.quiz-option-static,
+.quiz-option-static:hover {
+    border-color: var(--line);
+    cursor: default;
+}

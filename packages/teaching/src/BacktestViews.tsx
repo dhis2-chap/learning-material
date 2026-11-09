@@ -11,7 +11,7 @@ import {
     toResultPlotData,
     type TestYear,
 } from './backtest';
-import { BASELINES, baselineById, type Baseline } from './baselines';
+import { BASELINES, baselineById, type Baseline, type BaselineId } from './baselines';
 import { nextMonths, type CaseSeries } from '@learning-material/data';
 import { useChoices } from './store';
 
@@ -72,14 +72,14 @@ const BaselineChips = () => {
     );
 };
 
-/** Four rounds of "pretend it is this month": what the model sees, and which months it must forecast. */
-export const BacktestTimeline = () => {
+/** Four rounds of "pretend it is this month": what the model sees, and which months it must forecast. Give `year` to fix it. */
+export const BacktestTimeline = ({ year: fixedYear }: { year?: string } = {}) => {
     const [{ testYear }] = useChoices();
-    const year = testYearOf(testYear);
+    const year = testYearOf(fixedYear ?? testYear);
     const months = nextMonths(`${Number(year.year) - 1}12`, 12);
     return (
         <div className="timeline">
-            <YearToggle />
+            {!fixedYear && <YearToggle />}
             {year.splits.map((split, round) => {
                 const start = months.indexOf(split);
                 const lastSeen = start > 0 ? months[start - 1] : `${Number(year.year) - 1}12`;
@@ -114,18 +114,24 @@ export const BacktestTimeline = () => {
     );
 };
 
-/** One baseline, one test year: the chart, and three numbers in plain words. */
-export const BacktestView = ({ data }: { data: CaseSeries }) => {
-    const [{ baseline: selected, testYear }] = useChoices();
-    const year = testYearOf(testYear);
+/**
+ * One baseline, one test year: the chart, and three numbers in plain words.
+ * Give `year` and/or `baseline` to fix them for a presented slide; only the others can be switched.
+ */
+export const BacktestView = ({ data, year: fixedYear, baseline: fixedBaseline }: { data: CaseSeries; year?: string; baseline?: BaselineId }) => {
+    const [choices] = useChoices();
+    const selected = fixedBaseline ?? choices.baseline;
+    const year = testYearOf(fixedYear ?? choices.testYear);
     const result = useMemo(() => score(data, baselineById(selected), year), [data, selected, year]);
     const window = data.cases.filter(point => point.period >= `${Number(year.year) - 1}01` && point.period <= `${year.year}12`);
     return (
         <div className="stack">
-            <div className="toolbar">
-                <YearToggle />
-                <BaselineChips />
-            </div>
+            {!(fixedYear && fixedBaseline) && (
+                <div className="toolbar">
+                    {!fixedYear && <YearToggle />}
+                    {!fixedBaseline && <BaselineChips />}
+                </div>
+            )}
             <div className="split split-wide">
                 <div className="chart">
                     <ResultPlot data={toResultPlotData(window, result.points)} modelName={result.baseline.name} />
@@ -163,9 +169,10 @@ const Bar = ({ value, max, best }: { value: number; max: number; best: boolean }
     </span>
 );
 
-/** Every baseline in both test years, so the room can see that the ranking depends on the year. */
-export const Scoreboard = ({ data }: { data: CaseSeries }) => {
-    const [{ baseline: selected }, update] = useChoices();
+/** Every baseline in both test years, so the room can see that the ranking depends on the year. `fixed`: rows cannot be picked. */
+export const Scoreboard = ({ data, fixed = false }: { data: CaseSeries; fixed?: boolean }) => {
+    const [{ baseline: chosen }, update] = useChoices();
+    const selected = fixed ? null : chosen;
     const scores = useMemo(
         () => TEST_YEARS.map(year => ({ year, results: BASELINES.map(baseline => score(data, baseline, year)) })),
         [data],
@@ -173,7 +180,7 @@ export const Scoreboard = ({ data }: { data: CaseSeries }) => {
     const maxError = Math.max(...scores.flatMap(({ results }) => results.map(result => result.mae)));
     return (
         <div className="scoreboard-wrap">
-            <table className="scoreboard">
+            <table className={fixed ? 'scoreboard scoreboard-fixed' : 'scoreboard'}>
                 <thead>
                     <tr>
                         <th scope="col" rowSpan={2}>Baseline</th>
@@ -188,7 +195,7 @@ export const Scoreboard = ({ data }: { data: CaseSeries }) => {
                 </thead>
                 <tbody>
                     {BASELINES.map((baseline, row) => (
-                        <tr key={baseline.id} aria-current={baseline.id === selected ? 'true' : undefined} onClick={() => update({ baseline: baseline.id })}>
+                        <tr key={baseline.id} aria-current={baseline.id === selected ? 'true' : undefined} onClick={fixed ? undefined : () => update({ baseline: baseline.id })}>
                             <th scope="row">{baseline.name}</th>
                             {scores.map(({ year, results }) => {
                                 const result = results[row];
@@ -227,15 +234,15 @@ const quadrantOf = (mae: number, best: number, coverage: number) => {
     return honest ? 'vague' : 'poor';
 };
 
-/** Both numbers together: where each baseline lands for the chosen year. */
-export const Quadrant = ({ data }: { data: CaseSeries }) => {
+/** Both numbers together: where each baseline lands for the chosen year. Give `year` to fix it. */
+export const Quadrant = ({ data, year: fixedYear }: { data: CaseSeries; year?: string }) => {
     const [{ testYear }] = useChoices();
-    const year = testYearOf(testYear);
+    const year = testYearOf(fixedYear ?? testYear);
     const results = useMemo(() => BASELINES.map(baseline => score(data, baseline, year)), [data, year]);
     const best = Math.min(...results.map(result => result.mae));
     return (
         <div className="stack">
-            <YearToggle />
+            {!fixedYear && <YearToggle />}
             <div className="quadrant">
                 {QUADRANTS.map((quadrant) => {
                     const members = results.filter(result => quadrantOf(result.mae, best, result.coverage) === quadrant.id);
