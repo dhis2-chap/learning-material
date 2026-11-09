@@ -1,0 +1,25 @@
+# The words presentation.yaml files may use. The site filters on these, and `pnpm check` fails on any other value,
+# so a typo cannot hide a presentation from its audience. Add a value here first, then use it.
+
+audience:
+  district-health-officer: District health officers
+  hmis-staff: HMIS staff
+  epidemiologist: Epidemiologists
+  data-scientist: Data scientists and modellers
+  ministry-lead: Ministry leads and decision makers
+  partner: Partners and funders
+  trainer: Trainers
+
+level:
+  intro: Introductory
+  intermediate: Intermediate
+  advanced: Advanced
+
+delivery:
+  live: Presented live
+  self-paced: Self-paced from a link
+
+data:
+  synthetic: Synthetic data
+  chap: Chap Core data
+  either: Synthetic or Chap Core data

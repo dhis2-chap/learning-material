@@ -1,22 +1,59 @@
 ---
 name: new-presentation
-description: Create or extend an interactive Chap training/capacity-building presentation in this repo. Use when the user asks for a new presentation, session, workshop deck, training material or slides about Chap, disease forecasting, models, baselines, evaluation or climate data, or wants to tailor an existing presentation to an audience, country or dataset.
+description: Create or extend an interactive Chap presentation in this repo (capacity building, concept guide, quiz, pitch/selling deck, trainer demo, or a new collection). Use when the user asks for a new presentation, session, quiz, workshop deck, pitch, training material or slides about Chap, disease forecasting, models, baselines, evaluation or climate data, or wants to tailor existing material to an audience, role, country or dataset.
 ---
 
 # Make a Chap presentation
 
-A presentation here is an app in `presentations/<slug>/` built from shared blocks. The goal is a session people
-learn from by doing: every key idea gets a slide where participants change something and see the effect.
+A presentation here is an app in `presentations/<collection>/<slug>/` built from shared blocks. The goal is a session
+people learn from by doing: every key idea gets a slide where participants change something and see the effect.
+
+## Where it goes: collections and metadata
+
+```
+presentations/
+  vocabulary.yaml              allowed values for audience, level, delivery, data
+  capacity-building/           the training series, taken in order (Session 1, 2, ...)
+  guides/                      one concept per presentation (a baseline, backtesting, a covariate)
+  quiz/                        short checks before or after a session
+  selling/                     why Chap: decks for decision makers and partners
+  for-trainers/                demos for people preparing a session
+    <collection>/collection.yaml   title, description, order on the site
+    <collection>/<slug>/presentation.yaml
+```
+
+Pick the collection from what the material is *for*, not its topic. If none fits, make a new one: `pnpm new` creates
+it when given a collection name that does not exist (`--collection-title "…"`), then fill in its `collection.yaml`.
+Slugs are unique across all collections (they are package names and short links).
+
+`presentation.yaml` is how material gets tailored to people, so fill it carefully:
+
+| Field | Meaning |
+| --- | --- |
+| `audience` | List of roles from `vocabulary.yaml` who should see it. The site filters on it (`/?for=hmis-staff`). |
+| `level` | `intro`, `intermediate` or `advanced`, relative to that audience. |
+| `duration` | Whole minutes. |
+| `delivery` | `live`, `self-paced` or both: self-paced needs slides that explain themselves without a presenter. |
+| `data` | `synthetic`, `chap` or `either` (the data switch is shown). |
+| `builds-on` | Slugs participants should have seen first. |
+| `title`, `label`, `summary`, `tags`, `port` | Shown on the site; `port` is set by `pnpm new`. |
+
+A role that is missing (say, nurses or climate officers) is added to `vocabulary.yaml` first, with a plain display
+name; never invent a value in `presentation.yaml` alone, `pnpm check` rejects it. When asked to tailor existing
+material to a new group, prefer reusing slides (`reuseSlides`) in a new presentation with that `audience` over
+widening an existing presentation's audience it does not really fit.
 
 ## 1. Pin down the brief (ask only what you cannot infer)
 
-- **Audience**: who (district health officers, HMIS staff, epidemiologists, data scientists, ministry leads), and what
-  they already know.
+- **Kind**: capacity-building session, concept guide, quiz, selling deck, trainer demo, or something new. This picks the collection.
+- **Audience**: who, as roles in `presentations/vocabulary.yaml` (district health officers, HMIS staff,
+  epidemiologists, data scientists, ministry leads, partners, trainers), and what they already know (sets `level`).
 - **Outcome**: 2–4 things participants can *do* afterwards ("read a backtest", not "understand evaluation").
 - **Length and setting**: minutes; presented live, or self-paced from a link.
 - **Data**: synthetic only (safe, works offline, numbers can be named in text), or a dataset in Chap Core (their own
   districts; slide text must not depend on specific numbers).
-- **Builds on**: which earlier presentation participants have seen. `pnpm dev` lists them; read their `src/slides.tsx`.
+- **Builds on**: which earlier presentation participants have seen. `pnpm dev` lists them by collection; read their
+  `src/slides.tsx`. This becomes `builds-on`.
 
 ## 2. Gather knowledge before writing
 
@@ -40,12 +77,20 @@ take home → discuss/next. Keep 12–25 slides for 60–90 minutes. Get the use
 ## 4. Build
 
 ```sh
-pnpm new <slug> --title "…" --label "Session N" --summary "One sentence" --audience "…"
+pnpm new <collection>/<slug> --title "…" --label "Session N" --summary "One sentence" --audience role-a,role-b
 pnpm install
 ```
 
-Then edit `presentations/<slug>/src/slides.tsx` and the `chapPresentation` metadata (`duration`, `data`, `tags`)
-in its `package.json`.
+Then edit `presentations/<collection>/<slug>/presentation.yaml` (`level`, `duration`, `delivery`, `data`,
+`builds-on`, `tags`) and `src/slides.tsx`.
+
+- By collection: capacity-building sessions follow the pattern in section 3 and are numbered by `label`
+  ("Session 2"). Guides explain one concept and nothing else, in 3–8 slides, self-paced (`delivery: [self-paced]`),
+  with one interactive slide; name the slug after the concept (`guides/naive-baseline`) and label them "Guide" so
+  sessions can link to or `reuseSlides` them. When a session explains a concept a guide already covers, reuse the
+  guide's slides instead of writing new ones. Quizzes are mostly `Quiz` slides with a short recap and a closing discussion, 10–20 minutes. Selling
+  decks lead with the problem and what Chap changes for the audience, show one live chart, avoid technical detail
+  and unpublished results, and end with a concrete next step.
 
 - Slide blocks from `@learning-material/deck`: `TitleSlide`, `SectionSlide`, `Heading`, `Cards`/`Card`, `Goals`,
   `Callout`, `Note`, `Quiz`, `Takeaways`, `Discussion`. Existing CSS classes in `packages/deck/src/theme.css`
@@ -54,7 +99,7 @@ in its `package.json`.
 - Reuse earlier slides: add `"@learning-material/<old>": "workspace:*"`, import `<old>/slides`, `reuseSlides(...)`.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
-  `presentations/your-data`). Synthetic-only presentations drop `DataSourceProvider` and `DataSourceButton` from `main.tsx`.
+  `presentations/for-trainers/your-data`). Synthetic-only presentations drop `DataSourceProvider` and `DataSourceButton` from `main.tsx`.
 - Logic shared by two presentations goes to `packages/teaching` with a test. Never edit `vendor/chap-blocks`.
 - Add `notes` to slides with facilitation tips (shown with N).
 - Writing: plain words, one idea per slide, short sentences, numbers written the way a health officer says them.
@@ -62,8 +107,9 @@ in its `package.json`.
 ## 5. Verify
 
 ```sh
-pnpm check
+pnpm check          # also checks presentation.yaml against vocabulary.yaml
 pnpm dev <slug>
+pnpm preview        # the site: is it in the right folder, and do search and the audience filter find it?
 ```
 
 Open it and click through every slide: no console errors, interactions respond, the layout works at phone width

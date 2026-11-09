@@ -1,0 +1,11 @@
+title: Same slides, your data
+label: Demo
+summary: Run the same interactive slides on the synthetic example or on a dataset in your Chap Core server.
+audience: [trainer]
+level: intro
+duration: 15 # minutes
+delivery: [live, self-paced]
+data: either
+builds-on: [session-1]
+tags: [Chap Core data, reuse]
+port: 5192

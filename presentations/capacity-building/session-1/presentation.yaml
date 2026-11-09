@@ -1,0 +1,11 @@
+title: Start with common sense
+label: Session 1
+summary: What a model is, and why every forecast must first beat a simple guess.
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intro
+duration: 90 # minutes
+delivery: [live]
+data: synthetic
+builds-on: []
+tags: [baselines, backtesting]
+port: 5191

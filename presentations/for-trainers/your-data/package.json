@@ -3,20 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Run the same interactive slides on the synthetic example or on a dataset in your Chap Core server.",
-  "chapPresentation": {
-    "title": "Same slides, your data",
-    "label": "Demo",
-    "audience": "Trainers preparing a session",
-    "duration": "15 minutes",
-    "data": "synthetic or chap",
-    "tags": [
-      "for trainers",
-      "Chap Core data",
-      "reuse"
-    ],
-    "port": 5192
-  },
   "exports": {
     "./slides": "./src/slides.tsx"
   },

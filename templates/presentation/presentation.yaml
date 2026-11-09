@@ -1,0 +1,13 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# presentations/vocabulary.yaml; the site filters on them.
+title: "__TITLE__"
+label: "__LABEL__"
+summary: "__SUMMARY__"
+audience: [__AUDIENCE__]
+level: intro
+duration: 60 # minutes
+delivery: [live]
+data: either
+builds-on: []
+tags: []
+port: __PORT__

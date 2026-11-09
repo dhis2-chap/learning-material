@@ -3,16 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "__SUMMARY__",
-  "chapPresentation": {
-    "title": "__TITLE__",
-    "label": "__LABEL__",
-    "audience": "__AUDIENCE__",
-    "duration": "60 minutes",
-    "data": "synthetic or chap",
-    "tags": [],
-    "port": __PORT__
-  },
   "exports": {
     "./slides": "./src/slides.tsx"
   },

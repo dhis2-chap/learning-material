@@ -3,7 +3,7 @@
 Interactive presentations for Chap training and capacity building, built from the
 [chap-blocks](https://github.com/edvinstava/chap-blocks) UI. Every chart is live: change a choice and the slide recalculates.
 
-Hosted at https://learning-materials.chap.edvinas.no (the root lists every presentation).
+Hosted at https://learning-materials.chap.edvinas.no: every presentation, in folders by collection, with search.
 
 ## Run
 
@@ -13,7 +13,8 @@ Node.js 22+, pnpm 10. chap-blocks is a git submodule (private: you need read acc
 git clone --recurse-submodules https://github.com/dhis2-chap/learning-material.git
 cd learning-material
 pnpm install
-pnpm dev                # lists presentations
+pnpm dev                # lists presentations by collection
+pnpm preview            # the whole site with its overview, as hosted
 pnpm dev session-1      # http://127.0.0.1:5191
 pnpm check              # typecheck, lint, tests, build the site
 ```
@@ -24,11 +25,50 @@ Ask Claude Code for one: the [`new-presentation` skill](.claude/skills/new-prese
 audience and goals, reads chap-first-brain, scaffolds and writes the slides. Or by hand:
 
 ```sh
-pnpm new session-2 --title "Can climate data beat the baseline?" --label "Session 2"
+pnpm new capacity-building/session-2 --title "Can climate data beat the baseline?" --label "Session 2" \
+  --audience district-health-officer,hmis-staff
 pnpm install && pnpm dev session-2
 ```
 
-Then edit `presentations/session-2/src/slides.tsx`, using:
+### Collections and metadata
+
+```
+presentations/
+  vocabulary.yaml              allowed audiences, levels, delivery modes, data sources
+  capacity-building/
+    collection.yaml            title, description, order on the site
+    session-1/
+      presentation.yaml        who it is for, level, duration, ...
+      src/slides.tsx
+  guides/  quiz/  selling/  for-trainers/
+```
+
+`presentation.yaml` says who a presentation is for, so the same material can be picked for different people:
+
+```yaml
+title: Start with common sense
+label: Session 1
+summary: What a model is, and why every forecast must first beat a simple guess.
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intro
+duration: 90 # minutes
+delivery: [live]
+data: synthetic
+builds-on: []
+tags: [baselines, backtesting]
+port: 5191
+```
+
+`audience`, `level`, `delivery` and `data` must use values from `presentations/vocabulary.yaml` (`pnpm check` fails
+otherwise). The site shows each collection as a folder. Search and the audience and level filters look across every
+folder, and a link like `/?for=hmis-staff` or `/?q=baseline` opens them preset. Everything on the site is public.
+A new collection is just a folder with a `collection.yaml`; `pnpm new` creates one when you name a collection that
+does not exist yet.
+
+The site serves a presentation at `/<collection>/<slug>/`, a collection at `/<collection>/`, and `/<slug>/` redirects
+to the presentation.
+
+Then edit `presentations/capacity-building/session-2/src/slides.tsx`, using:
 
 - `@learning-material/deck`: the deck and slide blocks (`TitleSlide`, `Heading`, `Cards`, `Quiz`, `Takeaways`, ...). One theme for all.
 - `@learning-material/teaching`: baselines, backtest, metrics, template playground.
@@ -43,7 +83,7 @@ Slides read one format: Chap Core's observation rows (`period`, `orgUnit`, `feat
 synthetic district is generated in it, and a Chap dataset converts to it, so a slide works with either. The data
 button in the top bar switches source; Chap is reached at `/chap-api`:
 
-- Development: Vite forwards to `CHAP_PROXY_TARGET` (default `http://localhost:8000`), set in `presentations/<slug>/.env.local`.
+- Development: Vite forwards to `CHAP_PROXY_TARGET` (default `http://localhost:8000`), set in `presentations/<collection>/<slug>/.env.local`.
 - Hosted: `api/chap-proxy.ts` forwards to `CHAP_API_ORIGIN` with `CHAP_API_TOKEN` added server-side (not set yet).
   It allows only `GET` of the dataset list and one dataset, since anyone with the link can use it.
 

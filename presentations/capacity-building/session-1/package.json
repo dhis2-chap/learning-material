@@ -3,16 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "What a model is, and why every forecast must first beat a simple guess.",
-  "chapPresentation": {
-    "title": "Start with common sense",
-    "label": "Session 1",
-    "audience": "Ministry of health staff new to forecasting",
-    "duration": "90 minutes",
-    "data": "synthetic",
-    "tags": ["capacity building", "baselines", "backtesting"],
-    "port": 5191
-  },
   "exports": {
     "./slides": "./src/slides.tsx"
   },

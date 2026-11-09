@@ -1,13 +1,17 @@
 # Chap presentations
 
 Interactive training and capacity-building presentations for Chap, built as small React apps from the
-chap-blocks UI. One presentation is one folder in `presentations/`; the hosted site lists them all.
+chap-blocks UI. Presentations are grouped in collections (capacity building, guides, quizzes, ...): one presentation is one
+folder in `presentations/<collection>/`. The public site shows collections as folders, with search and audience and
+level filters. It is mainly where the team finds material; everything on it is public.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `presentations/<slug>/` | One presentation: `src/slides.tsx` (the content), `src/main.tsx`, metadata in `package.json` → `chapPresentation` |
+| `presentations/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
+| `presentations/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
+| `presentations/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, ...), `src/slides.tsx` (the content), `src/main.tsx` |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
@@ -18,6 +22,9 @@ chap-blocks UI. One presentation is one folder in `presentations/`; the hosted s
 ## Rules
 
 - Never edit `vendor/chap-blocks`. Change chap-blocks in its own repository, push, then `pnpm blocks:update`.
+- Every presentation has a `presentation.yaml` that uses only values from `presentations/vocabulary.yaml`; `pnpm check`
+  fails otherwise. Slugs are unique across collections. To tailor material to a new group of people, add the
+  audience to the vocabulary, then tag the presentations that fit it.
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS; reuse
   slides from earlier presentations with `reuseSlides` (import `@learning-material/<slug>/slides`) instead of copying.
   When a view is useful to more than one presentation, move it into `packages/teaching`.
@@ -50,8 +57,9 @@ Do not copy private material (names, partner details, unpublished results) into 
 
 ```sh
 pnpm install                 # also links vendor/chap-blocks packages
-pnpm dev                     # list presentations; pnpm dev <slug> starts one
-pnpm new <slug> --title "…"  # scaffold from the template
+pnpm dev                     # list presentations by collection; pnpm dev <slug> starts one
+pnpm preview                 # build the whole site and serve it, with the overview page
+pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
 pnpm deploy / deploy:prod    # Vercel preview / production
