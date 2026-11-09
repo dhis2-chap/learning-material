@@ -1,0 +1,230 @@
+/* Views for the metrics presentations: the one-month playground, the misses chart, the band-stretch tiles. */
+.slider {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 90px;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+}
+.slider-label {
+    font-weight: 600;
+    color: var(--ink);
+}
+.slider input {
+    width: 100%;
+    accent-color: var(--accent);
+}
+.slider-value {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.number-line,
+.score-curve {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.score-curve {
+    border-top: 1px dashed var(--line);
+}
+.band-light {
+    fill: #dbe7fb;
+}
+.band-dark {
+    fill: #9bbdff;
+}
+.band-hit {
+    fill: var(--good-soft);
+    stroke: var(--good);
+}
+.band-miss {
+    fill: var(--bad-soft);
+    stroke: var(--bad);
+}
+.band-focus {
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+.median-line {
+    stroke: var(--accent);
+    stroke-width: 3;
+}
+.miss-line {
+    stroke: var(--observed);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.penalty-line {
+    stroke: var(--bad);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.observed-dot {
+    fill: var(--observed);
+    stroke: white;
+    stroke-width: 2;
+}
+.best-dot {
+    fill: var(--good);
+}
+.axis {
+    stroke: #a0adba;
+}
+.tick {
+    fill: var(--muted);
+    font-size: 12px;
+}
+.curve {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+.target-line {
+    stroke: var(--good);
+    stroke-dasharray: 4 3;
+}
+.legend-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+.key {
+    display: inline-block;
+    width: 14px;
+    height: 10px;
+    margin-left: 6px;
+    border-radius: 2px;
+}
+.key-light {
+    background: #dbe7fb;
+}
+.key-dark {
+    background: #9bbdff;
+}
+.key-median {
+    width: 4px;
+    background: var(--accent);
+}
+.key-observed {
+    width: 10px;
+    border-radius: 50%;
+    background: var(--observed);
+}
+
+.misses {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 200px;
+    padding: 0 4px;
+    border-bottom: 1px solid #a0adba;
+}
+.miss-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+}
+.miss-bar {
+    width: 100%;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: #a0adba;
+}
+.miss-bar-big {
+    background: var(--observed);
+}
+.miss-label {
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+}
+
+.scoreboard-metrics td {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.scoreboard-metrics tbody tr {
+    cursor: default;
+}
+.metric-plain {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+.cell-best {
+    color: var(--accent);
+    font-weight: 700;
+}
+.row-total th,
+.row-total td {
+    border-top: 2px solid var(--ink);
+    font-weight: 600;
+}
+.skill-better {
+    color: var(--good);
+    font-weight: 600;
+}
+.skill-worse {
+    color: var(--bad);
+}
+
+.chart-short {
+    min-height: 0;
+}
+.spark-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    align-content: start;
+}
+.spark-grid .muted {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 13px;
+}
+.spark-tile {
+    padding: 8px 10px 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.spark-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.spark-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.spark {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.scale-scores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+}
+
+@media (max-width: 760px) {
+    .slider {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .slider input {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
