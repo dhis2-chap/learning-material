@@ -44,8 +44,8 @@ synthetic district is generated in it, and a Chap dataset converts to it, so a s
 button in the top bar switches source; Chap is reached at `/chap-api`:
 
 - Development: Vite forwards to `CHAP_PROXY_TARGET` (default `http://localhost:8000`), set in `presentations/<slug>/.env.local`.
-- Hosted: `api/chap-proxy.ts` forwards to `CHAP_API_ORIGIN` with `CHAP_API_TOKEN` added server-side. Not set yet;
-  anyone with the link could then use that token, so only point it at a training server.
+- Hosted: `api/chap-proxy.ts` forwards to `CHAP_API_ORIGIN` with `CHAP_API_TOKEN` added server-side (not set yet).
+  It allows only `GET` of the dataset list and one dataset, since anyone with the link can use it.
 
 ## chap-blocks
 
