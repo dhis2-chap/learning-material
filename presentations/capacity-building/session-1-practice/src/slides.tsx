@@ -77,7 +77,7 @@ export const presentation: Presentation = {
             title: 'Part 1: Configure a model',
             kind: 'section',
             part: 0,
-            content: () => <Section part={0} title="Configure a model" question="Fill in a template's blanks and see what you get." />,
+            content: () => <Section part={0} title="Configure a model" question="Make the choices in a modeling package and see what you get." />,
         },
         {
             title: 'Try it: configure a model',
@@ -87,14 +87,15 @@ export const presentation: Presentation = {
                     <Heading
                         kicker="Try it"
                         title="Configure a model"
-                        lede="Pick a template, change the choices, and watch the configured model's name change. Save two different ones."
+                        lede="Pick a modeling package (Chap still calls it a template), change the choices, and watch the configured model's name change. Save two different ones."
                     />
                     <TemplatePlayground />
                 </>
             ),
         },
-        questionSlide(0, 'Template or configured?', QUESTIONS.templateOrConfigured),
+        questionSlide(0, 'Package or configured?', QUESTIONS.packageOrConfigured),
         questionSlide(0, 'How many configured models?', QUESTIONS.howManyConfigured),
+        questionSlide(0, 'Was it trained?', QUESTIONS.trainedBefore),
         {
             title: 'Part 2: The four baselines',
             kind: 'section',

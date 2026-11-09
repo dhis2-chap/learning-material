@@ -374,6 +374,15 @@ button {
     align-items: stretch;
     gap: 12px;
 }
+.flow-4 {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.flow-step code {
+    overflow-wrap: anywhere;
+}
+.flow-step p + p {
+    margin-top: 8px;
+}
 .flow-step {
     padding: 22px;
     border-radius: 10px;

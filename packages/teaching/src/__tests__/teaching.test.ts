@@ -149,6 +149,13 @@ describe('comparisons on the bundled data', () => {
         expect(errors.reduce((best, item) => (item.mae < best.mae ? item : best)).id).toBe('seasonal_shift_persistence');
     });
 
+    it('persistence is close and honest in the normal year (gallery: close and honest)', () => {
+        const persistence = score('seasonal_shift_persistence', '2025');
+        expect(persistence.coverage).toBeGreaterThanOrEqual(0.65);
+        expect(persistence.coverage).toBeLessThanOrEqual(0.95);
+        expect(persistence.mae).toBeLessThan(score('global_median', '2025').mae / 2);
+    });
+
     it('the naive model is too sure of itself', () => {
         expect(score('naive_model', '2025').coverage).toBeLessThan(0.3);
     });

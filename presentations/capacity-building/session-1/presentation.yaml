@@ -1,11 +1,11 @@
 title: Start with common sense
 label: Session 1
-summary: What a model is, and why every forecast must first beat a simple guess.
+summary: From modeling package to forecast, reading an evaluation, baseline models and metrics. A 45-minute webinar.
 audience: [district-health-officer, hmis-staff, epidemiologist]
 level: intro
-duration: 90 # minutes
+duration: 45 # minutes
 delivery: [live]
 data: synthetic
 builds-on: []
-tags: [baselines, backtesting]
+tags: [models, baselines, backtesting, evaluation, metrics, webinar]
 port: 5191

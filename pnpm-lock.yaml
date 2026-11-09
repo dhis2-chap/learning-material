@@ -92,6 +92,9 @@ importers:
       '@learning-material/deck':
         specifier: workspace:*
         version: link:../../../packages/deck
+      '@learning-material/metrics-together':
+        specifier: workspace:*
+        version: link:../../metrics/metrics-together
       '@learning-material/teaching':
         specifier: workspace:*
         version: link:../../../packages/teaching

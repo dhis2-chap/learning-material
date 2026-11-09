@@ -7,22 +7,31 @@ import { SYNTHETIC_DISTRICT } from '@learning-material/data';
  * these to show the question text next to the totals.
  */
 export const QUESTIONS = {
-    templateOrConfigured: {
-        id: 'template-or-configured',
-        question: 'A colleague takes the EWARS template, chooses rainfall only, looks 2 months back, and calls it “rain2”. What is ewars_template:rain2?',
+    packageOrConfigured: {
+        id: 'package-or-configured',
+        question: 'A colleague takes the EWARS modeling package, chooses rainfall only, looks 2 months back, and calls it “rain2”. What is ewars_template:rain2?',
         options: [
-            { label: 'A model template', explanation: 'The template is ewars_template, with the blanks still open. rain2 has them filled in.' },
+            { label: 'A modeling package', explanation: 'The modeling package is ewars_template, with the choices still open. rain2 has them made.' },
             { label: 'A configured model', correct: true, explanation: 'Every choice is filled in, so Chap can train, test and run it.' },
             { label: 'A dataset', explanation: 'The data is what goes into the model. rain2 is a description of the model itself.' },
         ],
     },
     howManyConfigured: {
-        id: 'how-many-configured',
-        question: 'Two colleagues start from the EWARS template. One uses rainfall only, the other rainfall and temperature. How many configured models do they have?',
+        id: 'how-many-configured-models',
+        question: 'Two colleagues start from the EWARS modeling package. One uses rainfall only, the other rainfall and temperature. How many configured models do they have?',
         options: [
-            { label: 'One: they used the same template', explanation: 'The template is shared, but the choices differ. Each set of choices is its own configured model.' },
+            { label: 'One: they used the same package', explanation: 'The package is shared, but the choices differ. Each set of choices is its own configured model.' },
             { label: 'Two', correct: true, explanation: 'Each set of choices is a configured model, and each is tested on its own.' },
             { label: 'None until they are trained on data', explanation: 'A configured model exists as soon as every choice is made. Training on data comes after.' },
+        ],
+    },
+    trainedBefore: {
+        id: 'trained-before',
+        question: 'You add a mechanistic model to Chap and run it. You never pressed anything to train it. Is the forecast from a trained model?',
+        options: [
+            { label: 'No: nobody trained it', explanation: 'It was fitted to data before you got it, often called calibration. That is training, done earlier.' },
+            { label: 'Yes: it was fitted to data before you got it', correct: true, explanation: 'Calibrating a mechanistic model on data is training. Every forecast comes from a trained model.' },
+            { label: 'Only if it uses climate data', explanation: 'Climate data is what goes in. Whether it was trained depends on fitting it to data, which happened before you got it.' },
         ],
     },
     whichNotices: {

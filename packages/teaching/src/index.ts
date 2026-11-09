@@ -5,10 +5,12 @@
 
 export * from './baselines';
 export * from './backtest';
+export * from './explain';
 export * from './metrics';
 export * from './templates';
 export * from './BacktestViews';
 export * from './BaselineViews';
+export * from './EvaluationViews';
 export * from './MetricViews';
 export * from './MetricGuide';
 export * from './TemplatePlayground';
