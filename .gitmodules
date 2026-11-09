@@ -1,4 +1,4 @@
 [submodule "vendor/chap-blocks"]
 	path = vendor/chap-blocks
-	url = https://github.com/edvinstava/chap-blocks.git
+	url = https://github.com/dhis2-chap/chap-blocks.git
 	branch = main
