@@ -1,0 +1,13 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# presentations/vocabulary.yaml; the site filters on them.
+title: "MAE: cases off, on average"
+label: "Metric guide"
+summary: "MAE is how many cases the middle line was off, on average. The easiest metric to explain."
+audience: [epidemiologist, data-scientist, hmis-staff, district-health-officer]
+level: intermediate
+duration: 10 # minutes
+delivery: [self-paced, live]
+data: synthetic
+builds-on: [session-1]
+tags: [point forecast, median]
+port: 5303

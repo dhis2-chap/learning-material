@@ -32,7 +32,7 @@ const coverageVerdict = (coverage: number) => {
     return 'About right: roughly 8 in 10 real values fell inside.';
 };
 
-const YearToggle = () => {
+export const YearToggle = () => {
     const [{ testYear }, update] = useChoices();
     return (
         <div className="segmented" role="radiogroup" aria-label="Test year">
@@ -52,7 +52,7 @@ const YearToggle = () => {
     );
 };
 
-const BaselineChips = () => {
+export const BaselineChips = () => {
     const [{ baseline }, update] = useChoices();
     return (
         <div className="chips" role="radiogroup" aria-label="Baseline model">

@@ -34,7 +34,7 @@ export const presentation: Presentation = {
         {
             title: TITLE,
             kind: 'title',
-            content: () => <TitleSlide eyebrow={`Capacity building · ${LABEL}`} title={TITLE} lede={SUMMARY} parts={PARTS} />,
+            content: () => <TitleSlide eyebrow={LABEL} title={TITLE} lede={SUMMARY} parts={PARTS} />,
         },
         {
             title: 'What you will be able to do',
