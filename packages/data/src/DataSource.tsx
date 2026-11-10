@@ -17,6 +17,8 @@ interface DataSourceContext {
     orgUnit?: string;
     setOrgUnit: (orgUnit: string) => void;
     state: DatasetState;
+    /** What slides show without a live Chap dataset: the synthetic example, or a snapshot saved with `pnpm snapshot`. */
+    fallback: PresentationDataset;
 }
 
 const Context = createContext<DataSourceContext | null>(null);
@@ -53,8 +55,9 @@ const saveChoice = (choice: SourceChoice) => {
 };
 
 /**
- * Lets the slides inside it read the presenter's chosen data: the bundled synthetic dataset by default,
- * or a dataset from a Chap Core server. While Chap loads or fails, slides keep showing `fallback`.
+ * Lets the slides inside it read the presenter's chosen data: `fallback` (a snapshot saved from Chap with
+ * `pnpm snapshot`, or the synthetic example) or a live dataset from a Chap Core server. While Chap loads or fails,
+ * slides keep showing `fallback`.
  */
 export const DataSourceProvider = ({ children, fallback = SYNTHETIC_DATASET }: { children: ReactNode; fallback?: PresentationDataset }) => {
     const [choice, setChoiceState] = useState<SourceChoice>(readChoice);
@@ -87,7 +90,8 @@ export const DataSourceProvider = ({ children, fallback = SYNTHETIC_DATASET }: {
         orgUnit,
         setOrgUnit,
         state,
-    }), [choice, orgUnit, state]);
+        fallback,
+    }), [choice, orgUnit, state, fallback]);
     return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
@@ -108,7 +112,7 @@ export const useCaseSeries = (feature?: string) => {
 
 /** Top bar control: switch between synthetic data and a Chap Core dataset, and pick the org unit. */
 export const DataSourceButton = () => {
-    const { choice, setChoice, state, orgUnit, setOrgUnit } = useDataSource();
+    const { choice, setChoice, state, orgUnit, setOrgUnit, fallback } = useDataSource();
     const [settings, setSettings] = useState<ChapSettings>(choice.kind === 'chap' ? choice.settings : DEFAULT_CHAP_SETTINGS);
     const [datasets, setDatasets] = useState<DataSetInfo[]>();
     const [error, setError] = useState<string>();
@@ -137,7 +141,7 @@ export const DataSourceButton = () => {
                     <legend>Data</legend>
                     <label>
                         <input type="radio" checked={choice.kind === 'synthetic'} onChange={() => setChoice({ kind: 'synthetic' })} />
-                        Synthetic example (works offline)
+                        {fallback.snapshot ? `Saved from Chap: ${fallback.name}` : 'Synthetic example'} (works offline)
                     </label>
                     <label>
                         <input type="radio" checked={choice.kind === 'chap'} readOnly onClick={() => void connect()} />
@@ -156,7 +160,7 @@ export const DataSourceButton = () => {
                     {busy ? 'Connecting…' : 'List datasets'}
                 </button>
                 {error && <p className="data-source-error" role="alert">Could not reach Chap: {error}</p>}
-                {state.status === 'error' && <p className="data-source-error" role="alert">Could not load the dataset: {state.error}. Showing synthetic data.</p>}
+                {state.status === 'error' && <p className="data-source-error" role="alert">Could not load the dataset: {state.error}. Showing {fallback.snapshot ? 'the saved snapshot' : 'synthetic data'}.</p>}
                 {datasets && (
                     <label className="field">
                         <span className="field-label">Dataset</span>

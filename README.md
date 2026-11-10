@@ -133,8 +133,19 @@ Slides read one format: Chap Core's observation rows (`period`, `orgUnit`, `feat
 synthetic district is generated in it, and a Chap dataset converts to it, so a slide works with either. The data
 button in the top bar switches source; Chap is reached at `/chap-api`:
 
-- Development: Vite forwards to `CHAP_PROXY_TARGET` (default `http://localhost:8000`), set in `material/<collection>/<slug>/.env.local`.
-- Hosted: the NREC site does not serve `/chap-api` yet, so the hosted slides use the synthetic data.
+- Development: Vite forwards to `CHAP_PROXY_TARGET`: Chap Core master on climate-demo by default, or `stable`, `local`
+  (`http://localhost:8000`) or a url, set in the shell or `material/<collection>/<slug>/.env.local`.
+- Hosted: the NREC site does not serve `/chap-api` yet, so the hosted slides use the data bundled with them.
+
+New material takes its data from a Chap Core server, saved through the API into the presentation:
+
+```sh
+CHAP_TOKEN=… pnpm snapshot presentations/session-3                 # list the datasets on master
+CHAP_TOKEN=… pnpm snapshot presentations/session-3 --dataset 12    # save src/data/chap-dataset-12.json
+CHAP_TOKEN=… pnpm snapshot presentations/session-3 --dataset 4 --server stable   # or local, or a url
+```
+
+Pass the file as `fallback` to `DataSourceProvider`. It records the server, Chap Core version, dataset id and date.
 
 ## chap-blocks
 

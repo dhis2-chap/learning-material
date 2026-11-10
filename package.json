@@ -13,6 +13,7 @@
     "new": "node scripts/new-presentation.mjs",
     "new:topic": "node scripts/new-topic.mjs",
     "new:series": "node scripts/new-series.mjs",
+    "snapshot": "node scripts/snapshot.ts",
     "build": "pnpm --filter \"./material/*/*\" -r build",
     "build:site": "pnpm build && node scripts/assemble-site.mjs",
     "preview": "pnpm build:site && npx --yes serve site",

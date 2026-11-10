@@ -1,4 +1,4 @@
-import type { ObservationBase } from '@chap-blocks/api';
+import type { DataSetWithObservations, ObservationBase } from '@chap-blocks/api';
 
 /**
  * The one data format every presentation reads. It is a subset of Chap Core's `DataSetWithObservations`,
@@ -22,6 +22,8 @@ export interface PresentationDataset {
     observations: Observation[];
     /** Where the numbers come from, shown on slides so nobody mistakes synthetic data for real data. */
     source: 'synthetic' | 'chap';
+    /** Set on a dataset saved from a Chap server with `pnpm snapshot`: which server, version and dataset, and when. */
+    snapshot?: { server: string; chapCoreVersion: string; datasetId: number; takenAt: string };
 }
 
 /** One observed value: a DHIS2 period id (`202401`) and its value. */
@@ -56,3 +58,16 @@ export const seriesFromDataset = (
 /** The reverse of `seriesFromDataset`: rows in Chap's observation format. */
 export const observationsFromSeries = (series: CaseSeries, featureName: string): Observation[] =>
     series.cases.map(({ period, value }) => ({ period, orgUnit: series.id, featureName, value }));
+
+/** Converts Chap's response to the presentation format. Chap knows org unit ids only, so they double as names. */
+export const toPresentationDataset = (dataset: DataSetWithObservations): PresentationDataset => {
+    const ids = dataset.orgUnits?.length ? dataset.orgUnits : [...new Set(dataset.observations.map(row => row.orgUnit))];
+    return {
+        name: dataset.name,
+        periodType: dataset.periodType ?? 'month',
+        targetColumn: dataset.targetColumn ?? 'disease_cases',
+        orgUnits: [...ids].sort().map(id => ({ id, name: id })),
+        observations: dataset.observations,
+        source: 'chap',
+    };
+};

@@ -15,7 +15,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
 | `material/series/<slug>/` | One series, a group of material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links, `items` for material not built here). Served at `/series/<slug>/`, listing the presentations whose `series` name it and the items, in label order |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
-| `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
+| `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and snapshots (`CHAP_SERVERS`, `takeSnapshot`), and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
 | `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, and live answers from phones (`LivePoll`, codes `LIVE-…`). Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
@@ -41,8 +41,14 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS; reuse
   slides from earlier presentations with `reuseSlides` (import `@learning-material/<slug>/slides`) instead of copying.
   When a view is useful to more than one presentation, move it into `packages/teaching`.
-- Slides whose text names specific numbers use the synthetic data (`SYNTHETIC_DISTRICT`). Slides that read
-  `useCaseSeries()` / `useDataset()` must work for any dataset: guard for too little data and non-monthly periods.
+- Data in new material comes from an actual Chap Core server, never made up: Chap Core master
+  (https://climate-demo.dhis2.org/chap/master) by default, stable (`/chap/stable`) or a local Chap if the user picks
+  it. Save the dataset through the API with `pnpm snapshot <collection>/<slug> --dataset <id> [--server stable|local|<url>]`
+  (token in `CHAP_TOKEN`, run without `--dataset` to list) and pass the JSON as `fallback` to `DataSourceProvider`;
+  slides can also load a live dataset through the data switch (`/chap-api`, master unless `CHAP_PROXY_TARGET` says
+  otherwise). Write synthetic or invented numbers only when the user explicitly asks for them. Existing presentations
+  keep their synthetic data (`SYNTHETIC_DISTRICT`). Slides that read `useCaseSeries()` / `useDataset()` must work for
+  any dataset: guard for too little data and non-monthly periods.
 - Slide `content` is a render function called by the deck, not a component: never call hooks in it directly.
   Put hooks in a component and render `<MySlide />`.
 - Every view imports its own CSS (packages declare `sideEffects`, so a CSS import in a barrel `index.ts` is dropped).
@@ -103,6 +109,8 @@ pnpm preview                 # build the whole site and serve it, with the overv
 pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
 pnpm new:topic <slug> --title "…"                        # scaffold a topic in material/topics/
 pnpm new:series <slug> --title "…" [--when "…"]        # scaffold a series in material/series/
+CHAP_TOKEN=… pnpm snapshot <collection>/<slug> [--dataset <id>] [--server master|stable|local|<url>]
+                             # save a Chap dataset to src/data/ (lists datasets without --dataset)
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to NREC (.github/workflows/deploy.yml)
