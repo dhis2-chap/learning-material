@@ -1,5 +1,5 @@
 # Build the site and copy it to chap-sandbox, the NREC host behind
-# https://chap-sandbox.dhis2.org/, where site/ is served at /presentations/.
+# https://chap-sandbox.dhis2.org/, where site/ is served at /learning-material/.
 # The server is described in dhis2-chap/climate-sre under hosts/chap-sandbox/.
 #
 # The copy is rsync over SSH as the server's `deploy` account, whose only key is
@@ -51,4 +51,4 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           echo '158.39.75.126 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL3q+49ScHeF+of+0SfLQf7WBmxEPIVraSPCfkfIM8cJ' > ~/.ssh/known_hosts
           rsync -az --delete --info=stats1 -e 'ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes' site/ deploy@158.39.75.126:/
-          echo 'https://chap-sandbox.dhis2.org/presentations/'
+          echo 'https://chap-sandbox.dhis2.org/learning-material/'

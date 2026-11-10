@@ -7,8 +7,8 @@ import { presentationConfig } from './vite';
 
 /**
  * `pnpm dev` without a slug: every presentation in one dev server, at the same paths as the built site
- * (/presentations/<collection>/<slug>/), with the overview, topic and series pages around them. The presentations live in
- * `material/`, so anything else under /presentations/ is served from there.
+ * (/learning-material/<collection>/<slug>/), with the overview, topic and series pages around them. The presentations live in
+ * `material/`, so anything else under /learning-material/ is served from there.
  */
 const repo = join(import.meta.dirname, '..');
 export const ALL_PORT = 5190;
@@ -21,10 +21,10 @@ const allPresentations = (): Plugin => ({
         server.middlewares.use(async (req, res, next) => {
             const path = req.url?.split('?')[0] ?? '';
             if (path === '/') {
-                res.writeHead(302, { Location: '/presentations/' });
+                res.writeHead(302, { Location: '/learning-material/' });
                 return res.end();
             }
-            if (path === '/presentations/chap-icon.svg') {
+            if (path === '/learning-material/chap-icon.svg') {
                 res.setHeader('Content-Type', 'image/svg+xml');
                 return res.end(await readFile(join(repo, 'packages/deck/src/assets/chap-icon.svg')));
             }
@@ -52,7 +52,7 @@ const allPresentations = (): Plugin => ({
                     return res.end(html);
                 }
             }
-            if (path.startsWith('/presentations/')) req.url = `/material/${req.url!.slice('/presentations/'.length)}`;
+            if (path.startsWith('/learning-material/')) req.url = `/material/${req.url!.slice('/learning-material/'.length)}`;
             next();
         });
     },

@@ -11,7 +11,7 @@ const slug = args.find(arg => !arg.startsWith('-'));
 const viteArgs = args.filter(arg => arg !== slug);
 const match = collections.flatMap(collection => collection.presentations).find(item => item.slug === slug);
 if (!slug) {
-    console.log('All presentations: http://127.0.0.1:5190/presentations/\n');
+    console.log('All presentations: http://127.0.0.1:5190/learning-material/\n');
     spawn('pnpm', ['exec', 'vite', '--config', 'config/vite.all.config.ts', ...viteArgs], { stdio: 'inherit', cwd: root }).on('exit', code => process.exit(code ?? 0));
 } else if (!match) {
     console.log('Usage: pnpm dev           every presentation, with the overview page\n       pnpm dev <slug>    one presentation\n');
