@@ -9,3 +9,4 @@ data: synthetic
 builds-on: []
 tags: [models, baselines, backtesting, evaluation, metrics, webinar]
 port: 5191
+series: [autumn-2026-webinars]

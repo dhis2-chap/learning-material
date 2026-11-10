@@ -1,0 +1,23 @@
+# A series is a group of presentations taken together: a webinar series, a workshop, a course. It owns only this
+# file: a presentation joins it with `series: [__SLUG__]` in its presentation.yaml, and the site lists the series'
+# presentations in label order ("Session 1", "Session 2", ...). `links` is for what lives elsewhere, such as the
+# sign-up page or the Jira epic; each link's `kind` comes from material/vocabulary.yaml, and links to private places
+# (vocabulary `private-links`) are rejected by `pnpm check`. `items` is material in the series that is not built here
+# (a document, a dataset, a recording): it is listed with the presentations, in label order.
+title: "__TITLE__"
+summary: "__SUMMARY__"
+# when: "Weekly from 13 November 2026"   # free text, shown under the title
+# order: 1                               # position on the front page; lower comes first
+links: []
+#  - kind: site
+#    url: https://...
+#    title: Sign up
+#  - kind: jira-epic
+#    key: CLIM-1234
+#    title: What the epic is about
+items: []
+#  - label: "Session 1 exercises"
+#    title: Exercises on baselines
+#    summary: One sentence, optional
+#    kind: doc
+#    url: https://...

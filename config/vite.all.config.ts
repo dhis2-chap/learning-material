@@ -1,13 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ConfigEnv, Plugin, UserConfig } from 'vite';
-import { listCollections, TOPICS } from '../scripts/lib/presentations.mjs';
-import { renderPage, renderTopicPage, renderTopicsPage } from '../scripts/lib/site-page.mjs';
+import { listCollections, SERIES, TOPICS } from '../scripts/lib/presentations.mjs';
+import { renderPage, renderSeriesListPage, renderSeriesPage, renderTopicPage, renderTopicsPage } from '../scripts/lib/site-page.mjs';
 import { presentationConfig } from './vite';
 
 /**
  * `pnpm dev` without a slug: every presentation in one dev server, at the same paths as the built site
- * (/presentations/<collection>/<slug>/), with the overview and topic pages around them. The presentations live in
+ * (/presentations/<collection>/<slug>/), with the overview, topic and series pages around them. The presentations live in
  * `material/`, so anything else under /presentations/ is served from there.
  */
 const repo = join(import.meta.dirname, '..');
@@ -34,14 +34,19 @@ const allPresentations = (): Plugin => ({
                 const [, first, second] = page;
                 const { vocabulary } = collections;
                 const topic = first === TOPICS && second ? collections.topics.find(item => item.slug === second) : undefined;
+                const series = first === SERIES && second ? collections.series.find(item => item.slug === second) : undefined;
                 const html =
                     first === TOPICS && !second
                         ? renderTopicsPage({ collections, vocabulary })
                         : topic
                           ? renderTopicPage({ collections, vocabulary, topic })
-                          : !second && (!first || collections.some(collection => collection.slug === first))
-                            ? renderPage({ collections, vocabulary, depth: first ? 1 : 0, only: first })
-                            : undefined;
+                          : first === SERIES && !second
+                            ? renderSeriesListPage({ collections })
+                            : series
+                              ? renderSeriesPage({ collections, vocabulary, series })
+                              : !second && (!first || collections.some(collection => collection.slug === first))
+                                ? renderPage({ collections, vocabulary, depth: first ? 1 : 0, only: first })
+                                : undefined;
                 if (html) {
                     res.setHeader('Content-Type', 'text/html');
                     return res.end(html);

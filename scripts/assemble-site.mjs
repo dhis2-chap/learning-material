@@ -1,12 +1,13 @@
 // Combines every presentation build into site/<collection>/<slug>/ and writes the pages around them:
 // site/index.html (every collection as a folder, with search), site/<collection>/index.html (one folder),
-// site/topics/index.html (every topic) and site/topics/<slug>/index.html (one topic with its links and material).
+// site/topics/index.html (every topic), site/topics/<slug>/index.html (one topic with its links and material),
+// site/series/index.html (every series) and site/series/<slug>/index.html (one series with its presentations in order).
 // site/<slug>/ redirects to the presentation, so short links (and links from before collections) keep working.
 // The folder is plain static files: NREC nginx serves it, and any static host would work.
 import { copyFile, cp, mkdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { escapeHtml, listCollections, TOPICS } from './lib/presentations.mjs';
-import { renderPage, renderTopicPage, renderTopicsPage } from './lib/site-page.mjs';
+import { escapeHtml, listCollections, SERIES, TOPICS } from './lib/presentations.mjs';
+import { renderPage, renderSeriesListPage, renderSeriesPage, renderTopicPage, renderTopicsPage } from './lib/site-page.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const site = join(root, 'site');
@@ -14,7 +15,7 @@ await rm(site, { recursive: true, force: true });
 await mkdir(site);
 
 const collections = await listCollections(root);
-const { vocabulary, topics } = collections;
+const { vocabulary, topics, series } = collections;
 const built = [];
 for (const collection of collections) {
     const ready = [];
@@ -31,11 +32,12 @@ for (const collection of collections) {
     built.push({ ...collection, presentations: ready });
 }
 const all = built.flatMap(collection => collection.presentations);
-// Topics list only material that was built.
+// Topics and series list only material that was built.
 built.topics = topics.map(topic => ({ ...topic, presentations: topic.presentations.filter(item => all.includes(item)) }));
+built.series = series.map(item => ({ ...item, presentations: item.presentations.filter(presentation => all.includes(presentation)) }));
 await copyFile(join(root, 'packages/deck/src/assets/chap-icon.svg'), join(site, 'chap-icon.svg'));
 
-await writeFile(join(site, 'presentations.json'), JSON.stringify({ vocabulary, collections: built, topics: built.topics }, null, 2));
+await writeFile(join(site, 'presentations.json'), JSON.stringify({ vocabulary, collections: built, topics: built.topics, series: built.series }, null, 2));
 await writeFile(join(site, 'index.html'), renderPage({ collections: built, vocabulary, depth: 0 }));
 for (const collection of built) {
     await mkdir(join(site, collection.slug), { recursive: true });
@@ -52,7 +54,15 @@ for (const topic of built.topics) {
     console.log(`site/${topic.path}`);
 }
 
-const taken = new Set([TOPICS, ...collections.map(collection => collection.slug)]);
+await mkdir(join(site, SERIES), { recursive: true });
+await writeFile(join(site, SERIES, 'index.html'), renderSeriesListPage({ collections: built }));
+for (const item of built.series) {
+    await mkdir(join(site, item.path), { recursive: true });
+    await writeFile(join(site, item.path, 'index.html'), renderSeriesPage({ collections: built, vocabulary, series: item }));
+    console.log(`site/${item.path}`);
+}
+
+const taken = new Set([TOPICS, SERIES, ...collections.map(collection => collection.slug)]);
 for (const presentation of all) {
     if (taken.has(presentation.slug)) continue;
     const href = `../${presentation.path}/`;
@@ -64,4 +74,4 @@ for (const presentation of all) {
             `<a href="${href}">${escapeHtml(presentation.title)}</a>\n`,
     );
 }
-console.log(`site/index.html (${all.length} presentations in ${built.filter(item => item.presentations.length).length} collections, ${built.topics.length} topics)`);
+console.log(`site/index.html (${all.length} presentations in ${built.filter(item => item.presentations.length).length} collections, ${built.topics.length} topics, ${built.series.length} series)`);

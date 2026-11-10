@@ -45,6 +45,9 @@ material/
     explainability/
       topic.yaml               status, links to Jira epics, slides, documents, code
       topic.md                 short text: what it is, where we are, how to contribute
+  series/
+    autumn-2026-webinars/
+      series.yaml              title, when it runs, links, items that are not built here
 ```
 
 `presentation.yaml` says who a presentation is for, so the same material can be picked for different people:
@@ -61,6 +64,7 @@ data: synthetic
 builds-on: []
 tags: [baselines, backtesting]
 topics: []            # slugs from material/topics/, see "Topics" below
+series: []            # slugs from material/series/, see "Series" below
 port: 5191
 ```
 
@@ -92,6 +96,26 @@ links to the `private-links` listed there (such as chap-first-brain) are rejecte
 
 ```sh
 pnpm new:topic explainability --title "Explainability" --summary "One sentence"
+```
+
+### Series
+
+A series is a group of material taken together: a webinar series, a workshop, a course. The site lists series at
+`/series/` and shows one at `/series/<slug>/`, with everything in it in label order ("Session 1", "Session 1 ·
+Practice", "Session 2", ...).
+
+```
+material/series/<slug>/
+  series.yaml       title, summary, when it runs, links (sign-up page, Jira epic), items
+```
+
+Anything built here joins a series with `series: [<slug>]` in its `presentation.yaml`, whatever its collection: a
+session, its practice set, a quiz, a guide. Material that is not built here (a document, a dataset, a recording) goes
+in `items` in `series.yaml`, each with a `label` for the order, a `title`, a `kind` from `material/vocabulary.yaml` and
+a `url`. Links to `private-links` are rejected, as for topics.
+
+```sh
+pnpm new:series autumn-2026-webinars --title "Autumn 2026 Webinar Series" --when "Weekly from 13 November 2026"
 ```
 
 Then edit `material/presentations/session-2/src/slides.tsx`, using:

@@ -11,8 +11,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 | --- | --- |
 | `material/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
 | `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
-| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `topics`, ...), `src/slides.tsx` (the content), `src/main.tsx` |
+| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `topics`, `series`, ...), `src/slides.tsx` (the content), `src/main.tsx` |
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
+| `material/series/<slug>/` | One series, a group of material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links, `items` for material not built here). Served at `/series/<slug>/`, listing the presentations whose `series` name it and the items, in label order |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
@@ -30,7 +31,8 @@ level filters. It is mainly where the team finds material; everything on it is p
   fails otherwise. Slugs are unique across collections. To tailor material to a new group of people, add the
   audience to the vocabulary, then tag the presentations that fit it.
 - A topic owns only its own short text, links and `assets/`. Never list presentations in `topic.md`: set
-  `topics: [<slug>]` on the presentation instead, and the topic page lists it. Link what lives elsewhere (Jira epics,
+  `topics: [<slug>]` on the presentation instead, and the topic page lists it. A series works the same way with
+  `series: [<slug>]`, from any collection; only material that is not built here goes in its `items`. Link what lives elsewhere (Jira epics,
   slides, documents, user stories, code) from `topic.yaml`, Jira by key, the rest by url, each with a `kind` from
   `material/vocabulary.yaml`. Keep `topic.md` under about 150 words and date "Where we are": status, decisions and
   open questions belong in the Jira epic, so the page does not go stale. Links go only to places the site's readers can
@@ -100,6 +102,7 @@ pnpm dev                     # every presentation with the overview, at :5190; p
 pnpm preview                 # build the whole site and serve it, with the overview page
 pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
 pnpm new:topic <slug> --title "…"                        # scaffold a topic in material/topics/
+pnpm new:series <slug> --title "…" [--when "…"]        # scaffold a series in material/series/
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to NREC (.github/workflows/deploy.yml)

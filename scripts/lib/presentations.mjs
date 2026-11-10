@@ -1,4 +1,4 @@
-// Helpers shared by the scripts: find collections, presentations and topics, read their metadata, fill the templates.
+// Helpers shared by the scripts: find collections, presentations, topics and series, read their metadata, fill the templates.
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
@@ -9,12 +9,14 @@ export const JIRA_BROWSE = 'https://dhis2.atlassian.net/browse/';
 const JIRA_KEY = /^[A-Z][A-Z0-9]+-[0-9]+$/;
 /** The folder under material/ that holds topics, and the site path they are served at. Not a collection. */
 export const TOPICS = 'topics';
+/** The folder under material/ that holds series, and the site path they are served at. Not a collection. */
+export const SERIES = 'series';
 
 /**
  * Presentations are grouped in collections: `material/<collection>/<slug>/`. A collection folder holds
  * `collection.yaml` (title, description, order) and one folder per presentation with `presentation.yaml`.
- * Slugs are unique across collections. The result also carries `vocabulary` and `topics` (see `listTopics`).
- * Throws when any metadata breaks `material/vocabulary.yaml`.
+ * Slugs are unique across collections. The result also carries `vocabulary`, `topics` (see `listTopics`) and
+ * `series` (see `listSeries`). Throws when any metadata breaks `material/vocabulary.yaml`.
  */
 export async function listCollections(root) {
     const folder = join(root, 'material');
@@ -34,10 +36,12 @@ export async function listCollections(root) {
         collections.push({ slug: entry, title: meta.title ?? entry, description: meta.description ?? '', order: meta.order, presentations });
     }
     collections.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || compareNames(a.slug, b.slug));
-    const topics = await listTopics(root, collections.flatMap(collection => collection.presentations));
-    const problems = checkMetadata(collections, vocabulary, topics);
+    const all = collections.flatMap(collection => collection.presentations);
+    const topics = await listTopics(root, all);
+    const series = await listSeries(root, all);
+    const problems = checkMetadata(collections, vocabulary, topics, series);
     if (problems.length) throw new Error(`Presentation metadata:\n  ${problems.join('\n  ')}`);
-    return Object.assign(collections, { vocabulary, topics });
+    return Object.assign(collections, { vocabulary, topics, series });
 }
 
 /** Every presentation in every collection, collections in order and presentations in folder order. */
@@ -70,16 +74,72 @@ export async function listTopics(root, presentations = []) {
     return topics;
 }
 
+/**
+ * A series is a group of presentations taken together, such as a webinar series or a workshop. `material/series/<slug>/`
+ * holds `series.yaml` (title, summary, when it runs, links such as a sign-up page or the Jira epic, and `items`:
+ * material that is not built here, such as a document, a dataset or a recording). Like a topic it owns nothing else:
+ * a presentation from any collection joins it with `series: [slug]` in its presentation.yaml. The series page lists
+ * its presentations and items together in label order ("Session 1", "Session 1 exercises", "Session 2", ...).
+ */
+export async function listSeries(root, presentations = []) {
+    const folder = join(root, 'material', SERIES);
+    const series = [];
+    for (const slug of await sortedFolders(folder)) {
+        const meta = await readYaml(join(folder, slug, 'series.yaml'));
+        if (!meta) continue;
+        const members = presentations
+            .filter(item => (item.series ?? []).includes(slug))
+            .sort((a, b) => compareNames(String(a.label), String(b.label)) || compareNames(a.path, b.path));
+        const items = Array.isArray(meta.items) ? meta.items.filter(item => item && typeof item === 'object') : [];
+        series.push({
+            ...meta,
+            slug,
+            path: `${SERIES}/${slug}`,
+            links: meta.links ?? [],
+            items: meta.items ?? [],
+            presentations: members,
+            // What the series page lists, in order: presentations built here and items from elsewhere, by label.
+            entries: [...members.map(item => ({ kind: 'presentation', item })), ...items.map(item => ({ kind: 'item', item }))].sort(
+                (a, b) => compareNames(String(a.item.label ?? ''), String(b.item.label ?? '')) || compareNames(String(a.item.path ?? a.item.url ?? ''), String(b.item.path ?? b.item.url ?? '')),
+            ),
+        });
+    }
+    series.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || compareNames(a.slug, b.slug));
+    return series;
+}
+
 /** Where a topic link goes: Jira links are written as keys, everything else as a URL. */
 export const linkHref = link => (link.kind?.startsWith('jira-') ? `${JIRA_BROWSE}${link.key}` : link.url);
 /** What a topic link is called on the page. */
 export const linkLabel = link => link.title ?? link.key ?? link.url;
 
+/** What is wrong with a list of links (a topic's or a series'), one line per problem. `copyTo` says where private material could go instead. */
+function checkLinks(at, links, vocabulary, copyTo) {
+    const problems = [];
+    if (!Array.isArray(links)) return [`${at}: links is a list`];
+    links.forEach((link, index) => {
+        const here = `${at}: links[${index}]`;
+        if (!link || typeof link !== 'object') return problems.push(`${here}: needs kind and url (or key for Jira)`);
+        if (!(link.kind in vocabulary['link-kind'])) problems.push(`${here}: kind "${link.kind}" is not in vocabulary.yaml`);
+        else if (link.kind.startsWith('jira-')) {
+            if (!JIRA_KEY.test(link.key ?? '')) problems.push(`${here}: a ${link.kind} link needs a key such as CLIM-1234`);
+        } else if (!/^https?:\/\//.test(link.url ?? '')) problems.push(`${here}: a ${link.kind} link needs a url`);
+        else {
+            const bare = link.url.replace(/^https?:\/\//, '');
+            const closed = (vocabulary['private-links'] ?? []).find(prefix => bare.startsWith(prefix));
+            if (closed) problems.push(`${here}: ${closed} is private, readers of the site cannot open it. Copy what they need into ${copyTo} or leave it out`);
+        }
+        if (link.title !== undefined && typeof link.title !== 'string') problems.push(`${here}: title is text`);
+    });
+    return problems;
+}
+
 /** What is wrong with the metadata, one line per problem. */
-export function checkMetadata(collections, vocabulary, topics = []) {
+export function checkMetadata(collections, vocabulary, topics = [], series = []) {
     const problems = [];
     const all = collections.flatMap(collection => collection.presentations);
     const topicSlugs = new Set(topics.map(topic => topic.slug));
+    const seriesSlugs = new Set(series.map(item => item.slug));
     const slugs = new Set();
     for (const item of all) {
         const at = `${item.path}/presentation.yaml`;
@@ -98,12 +158,36 @@ export function checkMetadata(collections, vocabulary, topics = []) {
         if (item.tags !== undefined && !Array.isArray(item.tags)) problems.push(`${at}: tags is a list`);
         if (item.topics !== undefined && !Array.isArray(item.topics)) problems.push(`${at}: topics is a list`);
         else for (const slug of item.topics ?? []) if (!topicSlugs.has(slug)) problems.push(`${at}: topics "${slug}" is not a folder in material/${TOPICS}`);
+        if (item.series !== undefined && !Array.isArray(item.series)) problems.push(`${at}: series is a list`);
+        else for (const slug of item.series ?? []) if (!seriesSlugs.has(slug)) problems.push(`${at}: series "${slug}" is not a folder in material/${SERIES}`);
     }
     const ports = all.map(item => item.port);
     for (const port of new Set(ports.filter((port, index) => ports.indexOf(port) !== index))) problems.push(`dev port ${port} is used twice`);
 
     if (collections.some(collection => collection.slug === TOPICS) || all.some(item => item.slug === TOPICS)) {
         problems.push(`"${TOPICS}" is reserved for topics: it cannot be a collection or a presentation slug`);
+    }
+    if (collections.some(collection => collection.slug === SERIES) || all.some(item => item.slug === SERIES)) {
+        problems.push(`"${SERIES}" is reserved for series: it cannot be a collection or a presentation slug`);
+    }
+    for (const item of series) {
+        const at = `${item.path}/series.yaml`;
+        for (const key of ['title', 'summary']) if (typeof item[key] !== 'string' || !item[key].trim()) problems.push(`${at}: needs ${key}`);
+        if (item.when !== undefined && typeof item.when !== 'string') problems.push(`${at}: when is text, e.g. "Weekly from 13 November 2026"`);
+        if ((item.links.length || (Array.isArray(item.items) && item.items.length)) && !vocabulary['link-kind']) {
+            problems.push(`${at}: vocabulary.yaml needs link-kind before a series can have links or items`);
+            continue;
+        }
+        problems.push(...checkLinks(at, item.links, vocabulary, 'the presentations'));
+        if (!Array.isArray(item.items)) problems.push(`${at}: items is a list`);
+        else item.items.forEach((entry, index) => {
+            const here = `${at}: items[${index}]`;
+            if (!entry || typeof entry !== 'object') return problems.push(`${here}: needs title, kind and url`);
+            if (typeof entry.title !== 'string' || !entry.title.trim()) problems.push(`${here}: needs title`);
+            if (entry.label !== undefined && typeof entry.label !== 'string') problems.push(`${here}: label is text, e.g. "Session 1 exercises"`);
+            if (entry.summary !== undefined && typeof entry.summary !== 'string') problems.push(`${here}: summary is text`);
+            problems.push(...checkLinks(at, [entry], vocabulary, 'the presentations').map(problem => problem.replace(`${at}: links[0]`, here)));
+        });
     }
     if (topics.length && !(vocabulary['topic-status'] && vocabulary['link-kind'])) {
         problems.push('vocabulary.yaml needs topic-status and link-kind before topics can be used');
@@ -119,21 +203,7 @@ export function checkMetadata(collections, vocabulary, topics = []) {
             if (slug === topic.slug) problems.push(`${at}: related lists the topic itself`);
             else if (!topicSlugs.has(slug)) problems.push(`${at}: related "${slug}" is not a topic`);
         }
-        if (!Array.isArray(topic.links)) problems.push(`${at}: links is a list`);
-        else topic.links.forEach((link, index) => {
-            const here = `${at}: links[${index}]`;
-            if (!link || typeof link !== 'object') return problems.push(`${here}: needs kind and url (or key for Jira)`);
-            if (!(link.kind in vocabulary['link-kind'])) problems.push(`${here}: kind "${link.kind}" is not in vocabulary.yaml`);
-            else if (link.kind.startsWith('jira-')) {
-                if (!JIRA_KEY.test(link.key ?? '')) problems.push(`${here}: a ${link.kind} link needs a key such as CLIM-1234`);
-            } else if (!/^https?:\/\//.test(link.url ?? '')) problems.push(`${here}: a ${link.kind} link needs a url`);
-            else {
-                const bare = link.url.replace(/^https?:\/\//, '');
-                const closed = (vocabulary['private-links'] ?? []).find(prefix => bare.startsWith(prefix));
-                if (closed) problems.push(`${here}: ${closed} is private, readers of the site cannot open it. Copy what they need into ${topic.path}/assets/ or leave it out`);
-            }
-            if (link.title !== undefined && typeof link.title !== 'string') problems.push(`${here}: title is text`);
-        });
+        problems.push(...checkLinks(at, topic.links, vocabulary, `${topic.path}/assets/`));
     }
     return problems;
 }
