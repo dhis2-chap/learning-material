@@ -1,6 +1,10 @@
 import { Fragment } from 'react';
 import { Callout, Card, Cards, Discussion, Heading, Note, Points, Reveal, TitleSlide, type Presentation } from '@learning-material/deck';
 import { FlowLegend, ProposedFlow, TodayFlow } from './FlowDiagrams';
+import mockupSetupTop from './mockups/mockup-1a-setup.png';
+import mockupSetupBottom from './mockups/mockup-1b-setup.png';
+import mockupJob from './mockups/mockup-2-job.png';
+import mockupReview from './mockups/mockup-3-review.png';
 
 const TITLE = 'The Modeling App: recent feedback and some ideas';
 const LABEL = 'Proposal';
@@ -91,6 +95,45 @@ const CLI_DECISIONS = [
         carry it too?
     </>,
 ];
+
+/** Knut's three mockups of the proposed screens, from the meeting artifact; names and numbers in them are made up. */
+const MOCKUPS = [
+    {
+        src: mockupSetupTop,
+        title: 'Set up a forecast: what, and with which data',
+        text: 'The first screen the data setup person sees. Each covariate has a source picker listing what the Open Climate Service or CAPS on the same instance can provide, and whether it is already in DHIS2 or will be imported.',
+    },
+    {
+        src: mockupSetupBottom,
+        title: 'Set up a forecast: which packages, and how hard to try',
+        text: 'Further down the same screen: the modeling packages to try, with the naive baseline always included, and one choice between tuning every package automatically or using the defaults. Then Start, and leave the page.',
+    },
+    {
+        src: mockupJob,
+        title: 'The long job, and the notification',
+        text: 'What both people see while Chap works. Each step that used to be a page is now a line in a progress list. When it is done, the reviewer gets a message in their DHIS2 inbox.',
+    },
+    {
+        src: mockupReview,
+        title: 'Review and promote',
+        text: 'The reviewer’s screen. Models are ranked against the naive baseline, with a forecast plot for the selected one. Promoting turns the chosen model into a prediction that runs every month. No dataset, package or covariate settings appear here.',
+    },
+];
+
+const Mockup = ({ step }: { step: number }) => {
+    const mockup = MOCKUPS[Math.min(step, MOCKUPS.length - 1)];
+    return (
+        <div className="mockup">
+            <div className="mockup-text">
+                <p className="eyebrow">Mockup {step + 1} of {MOCKUPS.length}</p>
+                <h3>{mockup.title}</h3>
+                <p>{mockup.text}</p>
+                <p className="muted">Screens, names and numbers are illustrative.</p>
+            </div>
+            <img src={mockup.src} alt={`Mockup: ${mockup.title}`} />
+        </div>
+    );
+};
 
 const CliFlow = () => (
     <div className="cli-flow">
@@ -204,6 +247,17 @@ export const presentation: Presentation = {
                             </div>
                         </Reveal>
                     </div>
+                </div>
+            ),
+        },
+        {
+            title: 'How it could look',
+            part: 1,
+            steps: MOCKUPS.length - 1,
+            content: ({ step }) => (
+                <div className="proposal-compact">
+                    <Heading kicker="Mockups, not designs" title="How it could look" />
+                    <Mockup step={step} />
                 </div>
             ),
         },
