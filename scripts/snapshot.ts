@@ -1,7 +1,7 @@
 // pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
 // Runs the requests in the presentation's src/chap-data.ts against a Chap Core server (master by default), through the
 // generated Chap client, and saves what they return to src/data/chap.json. Slides read that file, so they show real
-// Chap data offline and the file holds only what the slides use. `pnpm snapshot` alone lists the prediction setups.
+// Chap data offline and the file holds only what the slides use. `pnpm snapshot` alone shows what the server has: datasets, their backtests, and the prediction setups.
 // The token is CHAP_TOKEN, in the shell or in the repository's .env (never committed; see .env.example).
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -28,9 +28,32 @@ const chap = createChapClient({ baseUrl: server, token });
 
 const presentation = positionals[0];
 if (!presentation) {
-    const setups = await chap.predictionSetups.listPredictionSetupsV1CrudPredictionSetupsGet().catch(error => fail(reason(error)));
-    console.log(`Prediction setups on ${server}:`);
-    for (const setup of setups) console.log(`  ${setup.id}\t${setup.name} (backtest ${setup.backtestId})`);
+    // What the server has, to pick data that fits the slides: datasets with what was run on them, and the setups.
+    const [datasets, backtests, predictions, setups, alerts] = await Promise.all([
+        chap.datasets.getDatasetsV1CrudDatasetsGet(),
+        chap.backtests.getBacktestsV1CrudBacktestsGet(),
+        chap.predictions.getPredictionsV1CrudPredictionsGet(),
+        chap.predictionSetups.listPredictionSetupsV1CrudPredictionSetupsGet(),
+        chap.alerts.listAlertsV1CrudAlertsGet(),
+    ]).catch(error => fail(reason(error)));
+    console.log(`Chap Core on ${server}\n\nDatasets (id, name, period, org units, range, features):`);
+    for (const dataset of datasets) {
+        const own = backtests.filter(backtest => backtest.datasetId === dataset.id);
+        console.log(`  ${dataset.id}\t${dataset.name}\n\t${dataset.periodType}, ${dataset.orgUnits?.length ?? '?'} org units, ` +
+            `${dataset.firstPeriod ?? '?'}–${dataset.lastPeriod ?? '?'}, ${(dataset.covariates ?? []).join(', ')}`);
+        for (const backtest of own) {
+            const metrics = backtest.aggregateMetrics;
+            console.log(`\tbacktest ${backtest.id}: ${backtest.configuredModel?.name ?? backtest.modelId}, ${backtest.nSplits ?? '?'} splits, CRPS ${metrics.crps?.toFixed(2) ?? '?'}`);
+        }
+        const used = predictions.filter(prediction => prediction.datasetId === dataset.id).length;
+        if (used) console.log(`\tinput to ${used} prediction${used > 1 ? 's' : ''}`);
+    }
+    console.log('\nPrediction setups (id, name, model, backtest, predictions, alerts):');
+    for (const setup of setups) {
+        const own = predictions.filter(prediction => prediction.predictionSetupId === setup.id).map(prediction => prediction.id);
+        const raised = alerts.filter(alert => own.includes(alert.predictionId ?? -1)).length;
+        console.log(`  ${setup.id}\t${setup.name}\n\t${setup.configuredModel.name}, backtest ${setup.backtestId}, ${own.length} predictions (${own.join(', ')}), ${raised} alerts`);
+    }
     process.exit(0);
 }
 

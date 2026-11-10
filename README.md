@@ -156,7 +156,7 @@ To take the data, copy `.env.example` to `.env` and put the Chap token in `CHAP_
 committed). `pnpm snapshot` reads it, and so does the dev proxy, so live data in `pnpm dev` works without typing the token:
 
 ```sh
-pnpm snapshot                                        # list the prediction setups on master
+pnpm snapshot                                        # what master has: datasets, backtests, setups, alerts
 pnpm snapshot guides/my-guide                        # run its src/chap-data.ts, save src/data/chap.json
 pnpm snapshot guides/my-guide --server stable        # or local, or a url
 ```

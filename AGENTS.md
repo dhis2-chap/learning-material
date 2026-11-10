@@ -41,20 +41,10 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS; reuse
   slides from earlier presentations with `reuseSlides` (import `@learning-material/<slug>/slides`) instead of copying.
   When a view is useful to more than one presentation, move it into `packages/teaching`.
-- Data in new material comes from an actual Chap Core server, never made up: Chap Core master
-  (https://climate-demo.dhis2.org/chap/master) by default, stable (`/chap/stable`) or a local Chap if the user picks
-  it. Each presentation saves only what its slides show: `src/chap-data.ts` holds one named request per thing a slide
-  shows, made with the generated client (`@chap-blocks/api`) and cut down to what the slide uses (one province, one
-  backtest, the metrics it names). `pnpm snapshot <collection>/<slug> [--server stable|local|<url>]` runs them and
-  saves `src/data/chap.json`; slides import `chap` from `./chap-data` and read `chap.data.<name>`. Token in
-  `CHAP_TOKEN` in the repository's `.env` (see `.env.example`); without a slug it lists the prediction setups.
-  Material shares prediction setup 2 on master ("Weekly simulated dengue": dataset 5, backtest 4, 8 backtests on the
-  dataset) unless the user picks another; its case numbers are simulated, so slides must not present them as real
-  dengue cases. The data switch can load a live dataset instead
-  (`/chap-api`, master unless `CHAP_PROXY_TARGET` says otherwise). Write synthetic or invented numbers only when the
-  user explicitly asks for them. Existing presentations keep their synthetic data (`SYNTHETIC_DISTRICT`). Slides that
-  read `useCaseSeries()` / `useDataset()` must work for any dataset: guard for too little data and non-monthly periods
-  (setup 2 is weekly).
+- Data in new material comes from an actual Chap Core server, fetched with the generated client and saved per
+  presentation, never made up; see "Chap data" below. Write synthetic or invented numbers only when the user
+  explicitly asks for them. Existing presentations keep their synthetic data (`SYNTHETIC_DISTRICT`). Slides that read
+  `useCaseSeries()` / `useDataset()` must work for any dataset: guard for too little data and non-monthly periods.
 - Slide `content` is a render function called by the deck, not a component: never call hooks in it directly.
   Put hooks in a component and render `<MySlide />`.
 - Every view imports its own CSS (packages declare `sideEffects`, so a CSS import in a barrel `index.ts` is dropped).
@@ -82,6 +72,40 @@ level filters. It is mainly where the team finds material; everything on it is p
   officer would not know without explaining it.
 - Run `pnpm check` after a functional change. Test logic (data conversion, metrics, scripts), not markup.
 - The repository is private. Do not change visibility, publish packages or add domains without the user's go-ahead.
+
+## Chap data
+
+Slides show data from Chap Core master (https://climate-demo.dhis2.org/chap/master) unless the user picks stable
+(`--server stable`), a local Chap (`--server local`) or a url. The token is `CHAP_TOKEN` in the repository's `.env`
+(see `.env.example`). If it is missing, ask the user to add it; never write it yourself.
+
+1. **Find data that fits.** `pnpm snapshot` (no slug) prints what the server has: every dataset (period type, org
+   units, range, features), the backtests on it (model, splits, CRPS), and the prediction setups with their predictions
+   and alerts. Pick what shows the slide's point best: a dataset with several backtests to compare models, a setup
+   with predictions and alerts for a forecast or alert slide. Default to prediction setup 2 ("Weekly simulated
+   dengue": dataset 5, its own backtest 4, 8 backtests on dataset 5 including the `configurable_baseline_model`
+   variants, latest prediction 16, alert policy 1) and province `XKGgynPS1WZ` (12 of its 14 alerts), so material uses
+   the same data. Everything on master is weekly, and the case numbers in setup 2 are simulated: never present them as
+   real dengue cases. Chap knows org units by id only; do not invent province names.
+2. **Ask for it in `src/chap-data.ts`.** One named request per thing a slide shows, made with the generated client
+   (`chap.<service>.<operation>`, see `vendor/chap-blocks/packages/api/src/generated/services/`), returning only what
+   the slide uses: one province, one split, the fields it draws. Recipes, all checked against master:
+
+   | Slide shows | Request |
+   | --- | --- |
+   | Cases over time (and the data switch default) | `toPresentationDataset(await chap.datasets.getDatasetV1CrudDatasetsDatasetIdGet(5))`, filtered to one org unit and the features used |
+   | Models compared on one metric | `(await chap.backtests.getBacktestsV1CrudBacktestsGet(null, 5)).map(b => ({ model: b.configuredModel?.name ?? b.modelId, crps: b.aggregateMetrics.crps }))` |
+   | A backtest forecast against what happened | `chap.backtests.getEvaluationEntriesV1AnalyticsEvaluationEntryGet(4, [0.1, 0.5, 0.9], '2026W08', [orgUnit])` and `chap.backtests.getActualCasesAliasV1AnalyticsActualCasesBacktestIdGet(4, [orgUnit])` |
+   | The latest forecast | `(await chap.predictions.getPredictionEntriesV1AnalyticsPredictionEntryPredictionIdGet(16, [0.1, 0.5, 0.9])).filter(e => e.orgUnit === orgUnit)` |
+   | Alerts | `(await chap.alerts.listAlertsV1CrudAlertsGet(1)).map(({ orgUnit, timePeriod, level, predictionId }) => ({ orgUnit, timePeriod, level, predictionId }))` |
+   | The setup's model and policy | `chap.predictionSetups.getPredictionSetupV1CrudPredictionSetupsPredictionSetupIdGet(2)`, keeping the names |
+
+   `aggregateMetrics` also has `mae`, `rmse`, `mape`, `coverage_10_90`, `coverage_25_75`, `winkler_score_10_90` and more.
+3. **Save it.** `pnpm snapshot <collection>/<slug>` runs the requests and writes `src/data/chap.json` with the
+   server, Chap Core version and date. Commit that file. Run it again after changing a request; never edit the
+   JSON by hand. Keep it small: a request that saves more than about 50 KB is saving more than one slide needs.
+4. **Use it.** `import { chap } from './chap-data'` and read `chap.data.<name>`, typed by its request. Numbers named in
+   slide text come from there. `main.tsx` passes `chap.data.dataset` to `DataSourceProvider` as `fallback`.
 
 ## Knowledge: chap-first-brain
 
@@ -117,7 +141,8 @@ pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new co
 pnpm new:topic <slug> --title "…"                        # scaffold a topic in material/topics/
 pnpm new:series <slug> --title "…" [--when "…"]        # scaffold a series in material/series/
 pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
-                             # run src/chap-data.ts against Chap and save src/data/chap.json (no slug: list setups)
+                             # run src/chap-data.ts against Chap and save src/data/chap.json
+pnpm snapshot                # what the Chap server has: datasets, backtests, setups, predictions, alerts
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to NREC (.github/workflows/deploy.yml)

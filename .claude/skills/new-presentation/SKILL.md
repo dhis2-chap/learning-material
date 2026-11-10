@@ -62,12 +62,9 @@ it from the sources (Jira, chap-first-brain), dating what you write under "Where
   epidemiologists, data scientists, ministry leads, partners, trainers), and what they already know (sets `level`).
 - **Outcome**: 2–4 things participants can *do* afterwards ("read a backtest", not "understand evaluation").
 - **Length and setting**: minutes; presented live, or self-paced from a link.
-- **Data**: always from a Chap Core server, never made up. By default prediction setup 2 on master (dataset 5,
-  backtest 4), so presentations use the same data; another setup or server only if the user asks. For each slide that
-  shows data, add a named request to `src/chap-data.ts` that returns only what the slide uses, then run
-  `pnpm snapshot <collection>/<slug> [--server stable|local|<url>]` (the token is `CHAP_TOKEN` in `.env`: if it is
-  missing, ask the user to add it, never write it yourself). Numbers named in slide text come from `chap.data`; the
-  case numbers in setup 2 are simulated, so say so. Synthetic data only when the user explicitly asks for it.
+- **Data**: always from a Chap Core server, never made up; follow "Chap data" in `AGENTS.md`. Run `pnpm snapshot` to
+  see what the server has and pick the data that shows each slide's point best (default: prediction setup 2 on
+  master, province `XKGgynPS1WZ`). Synthetic data only when the user explicitly asks for it.
 - **Builds on**: which earlier presentation participants have seen. `pnpm dev` lists them by collection; read their
   `src/slides.tsx`. This becomes `builds-on`.
 
@@ -116,9 +113,9 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
 - Reuse earlier slides: add `"@learning-material/<old>": "workspace:*"`, import `<old>/slides`, `reuseSlides(...)`.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
-  `material/for-trainers/your-data`; setup 2 is weekly). Backtests, metrics, forecasts, predictions and alerts:
-  `import { chap } from './chap-data'` and `chap.data.<name>`; find the client call in
-  `vendor/chap-blocks/packages/api/src/generated/services/`.
+  `material/for-trainers/your-data`; setup 2 is weekly). Anything else from Chap (metrics, forecasts, predictions,
+  alerts): a request in `src/chap-data.ts` (recipes in `AGENTS.md`, "Chap data"), `pnpm snapshot <collection>/<slug>`,
+  then `chap.data.<name>` in the slide.
 - Logic shared by two presentations goes to `packages/teaching` with a test. Never edit `vendor/chap-blocks`.
 - Writing: plain words, one idea per slide, short sentences, numbers written the way a health officer says them.
   Titles are plain and descriptive ("Mockups of a possible flow"), not rhetorical pairs or teasers. Lists and cards
