@@ -1,0 +1,184 @@
+/* The user stories guide: the story browser and the proposal form. Built on the theme's toolbar, chips and fields. */
+.story-browser {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.story-search,
+.propose-form input,
+.propose-form textarea,
+.propose-form select {
+    padding: 8px 10px;
+    border: 1px solid #a0adba;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+}
+.story-search {
+    min-width: 240px;
+}
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+}
+.story {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+}
+.story header,
+.story footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+}
+.story header .eyebrow {
+    margin: 0;
+}
+.story h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.35;
+}
+.story h3::first-letter {
+    text-transform: uppercase;
+}
+.story-block ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 15px;
+}
+.story-block p {
+    margin: 0;
+    font-size: 15px;
+}
+.story-links {
+    list-style: none;
+    padding-left: 0 !important;
+}
+.story-links a {
+    overflow-wrap: anywhere;
+}
+.story-label {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.story-notes {
+    font-size: 15px;
+}
+.story-notes summary {
+    color: var(--muted);
+    cursor: pointer;
+}
+.story-notes p {
+    margin: 6px 0 0;
+}
+.story footer {
+    justify-content: flex-start;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+}
+.story footer code {
+    color: var(--muted);
+}
+.story-change {
+    margin-left: auto;
+}
+.story-status {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--soft);
+    color: var(--muted);
+}
+.story-status-current {
+    background: var(--good-soft);
+    color: var(--good);
+}
+.story-status-planned {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.story-status-proposed {
+    background: var(--warn-soft);
+    color: #7a5a00;
+}
+.story-source {
+    margin: 0;
+}
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.propose {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.propose-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.propose-form textarea {
+    resize: vertical;
+}
+.propose-result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.propose-yaml {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.propose-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.propose-actions a.button {
+    text-decoration: none;
+}
+
+@media (max-width: 760px) {
+    .story-grid,
+    .propose {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .story-browser .segmented {
+        flex-wrap: wrap;
+    }
+    .story-search {
+        min-width: 0;
+        width: 100%;
+    }
+}
