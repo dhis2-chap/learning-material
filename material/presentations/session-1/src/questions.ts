@@ -1,4 +1,4 @@
-import type { QuizQuestion } from '@learning-material/deck';
+import type { LiveQuestion, QuizQuestion } from '@learning-material/deck';
 
 /**
  * The quick questions of Session 1, one set per part of the session. Answers are saved under each `id`, so never
@@ -198,3 +198,17 @@ export const METRIC_QUESTIONS: QuizQuestion[] = [
 ];
 
 export const ALL_QUESTIONS: QuizQuestion[] = [...TERMINOLOGY_QUESTIONS, ...BASELINE_QUESTIONS, ...METRIC_QUESTIONS];
+
+/** Feedback at the end of the webinar, answered on phones. Read it before preparing the next session. */
+export const FEEDBACK_QUESTIONS: LiveQuestion[] = [
+    {
+        id: 's1-feedback-pace',
+        question: 'How was the pace today?',
+        options: [{ label: 'Too slow' }, { label: 'About right' }, { label: 'Too fast' }],
+    },
+    {
+        id: 's1-feedback-unclear',
+        question: 'What should we explain better next week?',
+        help: 'A few words is enough. Anonymous.',
+    },
+];

@@ -12,13 +12,14 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `material/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
 | `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
 | `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, ...), `src/slides.tsx` (the content), `src/main.tsx` |
-| `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
+| `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
-| `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`. Node + SQLite, deployed next to the site |
+| `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, and live answers from phones (`LivePoll`, codes `LIVE-…`). Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
 | `templates/presentation` | What `pnpm new` copies |
 | `.claude/skills/new-presentation` | The skill for writing a tailored presentation |
+| `.claude/skills/live-responses` | The skill for live quizzes, polls and feedback answered from phones through a QR code |
 
 ## Rules
 

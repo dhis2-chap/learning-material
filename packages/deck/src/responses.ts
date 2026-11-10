@@ -140,3 +140,130 @@ export const recordText = (presentation: string, question: string, text: string)
     saveMyAnswers(presentation, { ...answers, [question]: { picks: previous?.picks ?? [], text } });
     send({ presentation, question, attempt: (previous?.text ? 2 : 1), text });
 };
+
+// Live answers ---------------------------------------------------------------------------------------------------
+
+/** Letters and digits that cannot be mixed up when read off a screen (no 0/O, 1/I/L). */
+const LIVE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const LIVE_CODE = /^LIVE-[A-Z0-9]{6,12}$/;
+
+/** A fresh live session code, e.g. `LIVE-7KQ4M2`. Random, so people outside the room cannot guess it. */
+export const newLiveCode = (random: (n: number) => Uint8Array = n => crypto.getRandomValues(new Uint8Array(n))) =>
+    `LIVE-${[...random(6)].map(byte => LIVE_ALPHABET[byte % LIVE_ALPHABET.length]).join('')}`;
+
+export const isLiveCode = (value: string) => LIVE_CODE.test(value);
+
+/** `?live=LIVE-…` in the link: this browser is a participant answering from their phone. */
+export const liveCodeFromUrl = (search = window.location.search) => {
+    const code = (new URLSearchParams(search).get('live') ?? '').toUpperCase();
+    return isLiveCode(code) ? code : null;
+};
+
+/**
+ * The presenter's live room for a presentation: the code (public, in the QR code) and a key that stays in this browser
+ * and lets only this presenter move the room to the next question. Kept so a reload keeps the same room.
+ */
+interface Room {
+    code: string;
+    key: string;
+}
+const presenterKey = (presentation: string) => `chap-learning:live:${presentation}`;
+const newRoom = (): Room => ({
+    code: newLiveCode(),
+    key: [...crypto.getRandomValues(new Uint8Array(18))].map(byte => byte.toString(16).padStart(2, '0')).join(''),
+});
+const rooms = new Map<string, Room>();
+const getRoom = (presentation: string): Room => {
+    const cached = rooms.get(presentation);
+    if (cached) return cached;
+    let room: Room | null = null;
+    try {
+        const stored = JSON.parse(read(presenterKey(presentation)) ?? 'null') as Room | null;
+        if (stored && isLiveCode(stored.code) && typeof stored.key === 'string' && stored.key.length >= 16) room = stored;
+    } catch {
+        room = null;
+    }
+    room ??= newRoom();
+    write(presenterKey(presentation), JSON.stringify(room));
+    rooms.set(presentation, room);
+    return room;
+};
+export const getPresenterCode = (presentation: string) => getRoom(presentation).code;
+/** Start a new room: answers from the previous one stay saved, but are no longer shown. */
+export const resetPresenterCode = (presentation: string) => {
+    const room = newRoom();
+    rooms.set(presentation, room);
+    write(presenterKey(presentation), JSON.stringify(room));
+    notify();
+};
+export const usePresenterCode = (presentation: string) => useSyncExternalStore(subscribe, () => getPresenterCode(presentation));
+
+/** The link a participant opens (the QR code holds it): one link per room, the phone follows the presenter. */
+export const joinUrl = (code: string, location: { origin: string; pathname: string } = window.location) =>
+    `${location.origin}${location.pathname}?live=${code}`;
+
+/** Tell the phones in the room which question is on the screen now; null shows "waiting". Best effort. */
+export const openLiveQuestion = (presentation: string, question: string | null) => {
+    const { code, key } = getRoom(presentation);
+    try {
+        void fetch(`${QUIZ_API}/open`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ presentation, session: code, key, question }),
+        }).catch(() => undefined);
+    } catch {
+        // The slide still works without the service.
+    }
+};
+
+/** The question the presenter shows now, or null while waiting. `undefined` when the service cannot be reached. */
+export const fetchCurrentQuestion = async (presentation: string, session: string): Promise<string | null | undefined> => {
+    try {
+        const params = new URLSearchParams({ presentation, session });
+        const response = await fetch(`${QUIZ_API}/current?${params}`, { cache: 'no-store' });
+        if (!response.ok) return undefined;
+        return ((await response.json()) as { question: string | null }).question;
+    } catch {
+        return undefined;
+    }
+};
+
+/** Send one live answer. Unlike practice answers, the participant is told when it did not arrive. */
+export const sendLive = async (body: {
+    presentation: string;
+    session: string;
+    question: string;
+    attempt: number;
+    choice?: number;
+    label?: string;
+    correct?: boolean;
+    text?: string;
+}) => {
+    try {
+        const response = await fetch(`${QUIZ_API}/answers`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ ...body, attempt: Math.min(body.attempt, 50), participant: participantId() }),
+        });
+        return response.ok;
+    } catch {
+        return false;
+    }
+};
+
+export interface LiveResult {
+    participants: number;
+    picks: { choice: number; count: number }[];
+    texts: { text: string; receivedAt: string }[];
+}
+
+/** Totals for one question in a live session, from `GET /quiz-api/live`. Null when the service cannot be reached. */
+export const fetchLive = async (presentation: string, session: string, question: string): Promise<LiveResult | null> => {
+    try {
+        const params = new URLSearchParams({ presentation, session, question });
+        const response = await fetch(`${QUIZ_API}/live?${params}`, { cache: 'no-store' });
+        return response.ok ? ((await response.json()) as LiveResult) : null;
+    } catch {
+        return null;
+    }
+};

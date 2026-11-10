@@ -128,6 +128,22 @@ describe('the service', () => {
         expect((await right.json()).participants).toBe(1);
     });
 
+    it('lets only the presenter who opened a live room move it to the next question', async () => {
+        const { base } = await start();
+        const open = (body: Record<string, unknown>) => fetch(`${base}/open`, { method: 'POST', body: JSON.stringify(body) });
+        const current = async () => (await (await fetch(`${base}/current?presentation=demo&session=LIVE-ABC123`)).json()).question;
+        const presenter = { presentation: 'demo', session: 'LIVE-ABC123', key: 'k'.repeat(24) };
+        expect(await current()).toBeNull();
+        expect((await open({ ...presenter, question: 'q-1' })).status).toBe(201);
+        expect(await current()).toBe('q-1');
+        expect((await open({ ...presenter, key: 'x'.repeat(24), question: 'q-2' })).status).toBe(403);
+        expect((await open({ ...presenter, presentation: 'other', question: 'q-2' })).status).toBe(403);
+        expect((await open({ ...presenter, session: 'MW-2026-11', question: 'q-2' })).status).toBe(400);
+        expect(await current()).toBe('q-1');
+        expect((await open({ ...presenter, question: null })).status).toBe(201);
+        expect(await current()).toBeNull();
+    });
+
     it('switches results off without a key, and limits answers per minute', async () => {
         const { base, post } = await start();
         expect((await fetch(`${base}/results?presentation=x`, { headers: { authorization: 'Bearer x' } })).status).toBe(503);

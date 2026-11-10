@@ -6,8 +6,18 @@ results key. This folder is the service behind those paths: plain Node 24, the b
 
 What is saved per pick: time, presentation, session code, a random participant id made by the browser, question id,
 attempt number, option number and label, right or wrong. Free-text answers are saved as text. Nothing else: no IP
-address, no name. The site is public, so anyone can send answers; there is a size limit and a limit of 120 answers a
-minute per address.
+address, no name. The site is public, so anyone can send answers; there is a size limit and a limit of 300 answers a
+minute per address (a whole room on one wifi often shares an address).
+
+Live questions (`LivePoll` in the deck) use the same table. The presenter's browser makes a random session code such as
+`LIVE-7KQ4M2` and puts it in the QR code; phones send their answers under it. Totals for a `LIVE-` code can be read
+without the results key, one question at a time, because the room sees them on the screen anyway. Practice answers
+(any other code) stay behind the key.
+
+Phones show only the question on the presenter's screen. Each time the presenter shows a live question, their browser
+adds a row to `opened`; phones ask for the latest one every two seconds. The first `open` for a code registers the
+presenter's key (a random key that never leaves their browser, stored only as a hash in `rooms`), so nobody else with
+the code can switch the room's question. The service still only inserts: nothing is ever changed or deleted.
 
 ## Run it
 
@@ -15,6 +25,7 @@ minute per address.
 | --- | --- | --- |
 | `RESULTS_KEY` | none | Needed to read results. Long and random; share it with trainers only. Without it, `/results` is off. |
 | `DB_PATH` | `data/answers.db` | The SQLite file. Keep it on a volume and back it up. |
+| `ANSWERS_PER_MINUTE` | `300` | Per address. Raise it for very large rooms on one connection. |
 | `PORT` | `8787` | |
 
 ```sh
@@ -50,6 +61,12 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
 - `POST /quiz-api/answers`: one answer as JSON (see `parseAnswer` in `app.ts`). `201` when saved.
 - `GET /quiz-api/results?presentation=<slug>[&session=<code>]` with `Authorization: Bearer <RESULTS_KEY>`: totals per
   question (people who answered, right first time, first picks and all picks per option) and the free-text answers.
+- `GET /quiz-api/live?presentation=<slug>&session=LIVE-…&question=<id>`: no key. For one question in one live session:
+  people who answered, each person's latest pick counted per option, and each person's latest text (newest first).
+  Only codes starting with `LIVE-` are served.
+- `POST /quiz-api/open`: `{ presentation, session: "LIVE-…", key, question }` from the presenter's browser; `question`
+  null means "waiting". `403` when the code belongs to another key.
+- `GET /quiz-api/current?presentation=<slug>&session=LIVE-…`: `{ question, openedAt }`, what phones show now.
 - `GET /quiz-api/health`.
 
 To export everything: `sqlite3 answers.db -csv -header "SELECT * FROM answers" > answers.csv`.

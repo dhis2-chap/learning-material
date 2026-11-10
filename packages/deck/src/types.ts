@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { LiveQuestion } from './Live';
 
 export interface Slide {
     /** Short title for the browser tab, the slide list and the next/previous buttons. */
@@ -28,6 +29,8 @@ export interface Presentation {
     title: string;
     parts: string[];
     slides: Slide[];
+    /** Questions the room answers from their phones (`LivePoll` slides). The page behind the QR code lists these. */
+    live?: LiveQuestion[];
 }
 
 /** Slides from another presentation, renumbered into `part` of this one. Use it to recap or extend a previous session. */

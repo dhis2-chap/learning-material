@@ -1,0 +1,90 @@
+---
+name: live-responses
+description: Add live quizzes, polls or feedback questions to a Chap presentation, answered by the room on their phones through a QR code, with totals updating on the presenter's screen. Use when the user asks for a live quiz, live poll, audience questions, Mentimeter-style voting, a QR code on a slide, feedback at the end of a session, or wants a presentation's quiz slides answered from phones.
+---
+
+# Live questions answered from phones
+
+A live question is a slide with the question, the answers as they come in, and a QR code. People scan it once and
+keep the page open: their phone shows only the question the presenter is on, and switches when the presenter moves to
+the next live slide. Everything is anonymous and goes to the insert-only answers service (`server/quiz-api`).
+
+Read first: `packages/deck/src/Live.tsx` (the blocks), `server/quiz-api/README.md` (the service), and
+`material/presentations/session-1/src/slides.tsx` (a full example: join slide, live quizzes, feedback at the end).
+
+## The three kinds
+
+All use one type, `LiveQuestion` (`{ id, question, options?, help? }`); a `QuizQuestion` is one too.
+
+| Kind | How to write it | On the screen |
+| --- | --- | --- |
+| Quiz | `options` with one `correct: true`, each with an `explanation` | Bars per option; "Show the answer" reveals the right one and its explanation |
+| Poll | `options` with no `correct` (e.g. pace: too slow / about right / too fast) | Bars per option |
+| Open feedback | no `options`; a short `help` such as "A few words is enough." | The texts, newest first |
+
+People can change their pick or send a new text; each person's latest answer counts. Texts are at most 280 characters.
+
+## Add it to a presentation
+
+1. **Write the questions as data**, next to the slides (`src/questions.ts`), with stable ids prefixed by the
+   presentation, e.g. `s2-feedback-pace`. Answers are saved under the id: never reuse an id for a changed question.
+2. **List them all in `live`** on the `Presentation`, in order. The phone page only knows these questions:
+
+   ```tsx
+   export const presentation: Presentation = { slug, label, title, parts, live: [...QUIZ, ...FEEDBACK], slides: [...] };
+   ```
+
+3. **One question per slide** with `LivePoll`. Showing the slide switches every phone to that question, so never put
+   two `LivePoll`s on one slide:
+
+   ```tsx
+   ...FEEDBACK.map((question, index) => ({
+       title: `Your feedback ${index + 1}`,
+       part: 2,
+       content: () => (
+           <>
+               <Heading kicker="Your feedback" title={`Before you go: ${index + 1} of ${FEEDBACK.length}`} />
+               <LivePoll question={question} />
+           </>
+       ),
+   })),
+   ```
+
+4. **A join slide early on** with `LiveJoin` (a large QR code; phones show "waiting" there), so people are connected
+   before the first question. Put it in a `split` next to a short `Heading` and a `Note` that answers are anonymous.
+5. Run `pnpm check`.
+
+`LivePoll` and `LiveJoin` use hooks, and they are components, so they can go straight into slide `content`.
+
+## Good live questions
+
+- Quizzes check one idea from the part just shown, with 3 options; wrong options are mistakes people really make.
+  Use Chap's terminology (see AGENTS.md). Explanations say why, in one or two short sentences.
+- End a live session with feedback: one poll (pace, or "how sure are you now that you can …") and one open question
+  ("What should we explain better next time?"). Read the answers before preparing the next session.
+- Webinars: people scan the QR code from the shared screen; "Copy link for the chat" is for those on a laptop.
+- Do not ask for names, places or anything personal: the texts are shown to the room.
+
+## How it works (when changing it)
+
+- The presenter's browser makes a room: a random code (`LIVE-7KQ4M2`, in the QR code) and a secret key (stays in that
+  browser's localStorage). "New room" makes a fresh one; old answers stay saved but are no longer shown.
+- `LivePoll` posts `/quiz-api/open` with the question when shown; `LiveJoin` posts it with `null` (waiting). The first
+  open registers the key's hash for the code; only that key can move the room later.
+- Phones (`?live=LIVE-…`, rendered by `renderPresentation` instead of the deck) poll `/quiz-api/current` every two
+  seconds and post answers to `/quiz-api/answers` with the live code as the session.
+- The presenter's slide polls `/quiz-api/live` for totals. Only `LIVE-` codes can be read without the results key;
+  practice answers stay private.
+- The service only inserts rows (`answers`, `rooms`, `opened`). Keep it that way: no update or delete endpoints.
+
+## Trying it locally
+
+```sh
+pnpm quiz-api                  # the answers service on :8787 (results key "dev")
+pnpm dev <slug> --host         # listen on the wifi too; QR codes then use this computer's wifi address
+```
+
+Open the deck on this computer and scan the code with a phone on the same wifi. If the address guess is wrong (VPN,
+several networks), set `LIVE_HOST=<address> pnpm dev <slug> --host`. If the phone still cannot connect, the macOS
+firewall may be blocking Node: allow incoming connections for it. Without `--host`, the slide says phones cannot open
+it. On the hosted site this needs the answers service deployed (see `server/quiz-api/README.md`).
