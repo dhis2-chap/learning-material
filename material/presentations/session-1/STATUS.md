@@ -1,9 +1,9 @@
 # Session 1 rewrite: status
 
-Last updated 2026-11-10 (afternoon). Session 1 was rebuilt from scratch to follow the webinar flow in the team's
+Last updated 2026-11-10 (evening). Session 1 was rebuilt from scratch to follow the webinar flow in the team's
 "Chap platform work session running notes" (Google Doc `1Q7WI7xVJgRYTY1nv_vruCrQuCnvqwiqRShTi6s4-UjE`,
 section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everything below is committed and pushed on
-`main` (latest commit `d0de7f8`; the rewrite itself is `6091dd7`).
+`main` (the rewrite is `6091dd7`; later commits are listed under "Latest changes").
 
 ## Decisions this work rests on
 
@@ -20,6 +20,20 @@ section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everythin
   `config/vite.all.config.ts` rewrites `/presentations/…` to `material/…`.
 
 ## Latest changes (2026-11-10, after the rewrite)
+
+Newest first. `git log --oneline 6091dd7..main -- material/presentations/session-1 packages/deck packages/teaching` shows them all.
+
+- Webinar feedback (`845a7ea`): slide 5 starts from the trained model and steps back to the configured model and
+  the modeling package; the stages demo uses `ewars_template`'s real options (n_lags, precision, region_seasonal)
+  with chap-core's default configuration; baseline quiz question 2 is concrete (35 vs 30 cases, id `s1-base-4`);
+  the RMSE demo keeps a fixed bar scale; the log-scale slide shows a small and a large district side by side;
+  "The best of many" and its take-home point are removed.
+- Live responses (`2f03c6c` … `08d1fc9`, merged as PR #3 and #5): the quizzes run live. `LivePoll` shows a question
+  with live totals and a QR code, phones follow the presenter, `LiveJoin` opens the session, and it ends with two
+  feedback questions. Answers go through the answers service (live codes `LIVE-…`) and show on
+  `for-trainers/quiz-results` per live code. See `.claude/skills/live-responses`. `pnpm dev --host` puts the wifi
+  address in the QR codes.
+- Vercel hosting is removed (`df27527`); the site deploys to NREC only.
 
 - Slide 2 (goals) and slide 3 (how the sessions work) now reveal one point per "Next point". Slide 3 became
   bullet points (`Points`) instead of three cards. `Goals` in `packages/deck` got an optional `step` prop; without
@@ -55,9 +69,9 @@ Layout: `material/presentations/session-1/` (collection "Presentations", slug `s
 
 - `src/slides.tsx`: the deck. Parts: What is a model? · Baseline models · Metrics. Intro has goals and a
   "How these sessions work" slide (weekly, site, practice set).
-- `src/questions.ts` + test: three quiz sets of three (`TERMINOLOGY_QUESTIONS`, `BASELINE_QUESTIONS`,
-  `METRIC_QUESTIONS`, ids `s1-term-1` …). One question per slide, via `Quiz`.
-- Reused from `material/metrics/metrics-together`: "Better than the baseline?" (SkillTable) and "The best of many".
+- `src/questions.ts` + test: three quiz sets (`TERMINOLOGY_QUESTIONS`, `BASELINE_QUESTIONS`, `METRIC_QUESTIONS`,
+  ids `s1-term-1` …) plus `FEEDBACK_QUESTIONS`. One question per slide, via `LivePoll`.
+- Reused from `material/metrics/metrics-together`: "Better than the baseline?" (SkillTable).
 - "Take home" keeps that exact title: `material/for-trainers/your-data` reuses it by title.
 
 New views in `packages/teaching` (each with a pure `.ts` module and vitest tests):
@@ -88,10 +102,8 @@ Deck features added in `packages/deck`:
 
 ## Open items, in rough priority
 
-1. **Save the quiz answers.** The new questions are not sent to the answers service. Needs
-   `"./questions": "./src/questions.ts"` in `material/presentations/session-1/package.json`, an entry in
-   `PRACTICES` in `material/for-trainers/quiz-results/src/ResultsView.tsx` (plus the dependency), and the
-   `Quiz` slides to pass an `id`/session code the way `session-1-practice` does.
+1. ~~Save the quiz answers.~~ Done: the live quizzes save through the answers service and show on
+   `for-trainers/quiz-results`. The service must run next to the site for that (see `server/quiz-api/README.md`).
 2. **Practice set.** `material/presentations/session-1-practice` still covers the old Session 1 (configure a
    model, four baselines, test a baseline). Align its parts and questions with the new deck; the new views
    (`ModelStages`, `HowSamplesAreMade`, `ChapEvaluationPlot`) can be reused there.
@@ -100,7 +112,7 @@ Deck features added in `packages/deck`:
    band", lede), why metrics rather than plots (slide "What a metric is").
 4. **Slide 15 legend**: the last "how to judge" line sits just below the fold at 720px. Shorten or move into the lede.
 5. **Reused SkillTable slide** says "Pick the reference" in its lede; fine for a demo, but check it reads well in
-   the Session 1 context.
+   the Session 1 context. ("The best of many" is no longer reused.)
 6. **Phone width** (≤760px) pass on the new views.
 7. **Next session** idea from the doc: the full evaluation flow and what can go wrong (a bad model can beat the
    best baseline by chance; what to do when results are bad; can you know one model is better?).
