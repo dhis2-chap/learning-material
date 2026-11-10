@@ -125,15 +125,15 @@ const Routed = ({ presentation, actions }: { presentation: Presentation; actions
  * Mounts a presentation into `#root` with the DHIS2 CSS reset the chap-blocks UI expects.
  * `wrap` puts providers around the deck, e.g. `DataSourceProvider` for presentations that read Chap.
  */
-let root: Root | undefined;
-
 export const renderPresentation = (
     presentation: Presentation,
     { wrap = deck => deck, actions }: { wrap?: (deck: ReactNode) => ReactNode; actions?: ReactNode } = {},
 ) => {
-    // Reuse the root: in development main.tsx runs again when the slides change (config/edit-text.ts).
-    root ??= createRoot(document.getElementById('root')!);
-    root.render(
+    // In development main.tsx runs again when the slides change (config/edit-text.ts). The root is kept on its element,
+    // so the same root renders again even when this module was reloaded too.
+    const container = document.getElementById('root') as HTMLElement & { reactRoot?: Root };
+    container.reactRoot ??= createRoot(container);
+    container.reactRoot.render(
         <React.StrictMode>
             <CssReset />
             <CssVariables theme spacers colors elevations />

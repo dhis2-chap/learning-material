@@ -1,79 +1,98 @@
 import { useEffect, useState } from 'react';
 import './edit-text.css';
 
-/** The text node under the pointer and the caret position there, if any. */
-const caretAt = (x: number, y: number) => {
-    const position = document.caretPositionFromPoint?.(x, y);
-    const range = position ? undefined : document.caretRangeFromPoint?.(x, y);
+/** The text in the clicked element nearest the pointer, and the caret offset in it. */
+const textAt = (event: MouseEvent) => {
+    const position = document.caretPositionFromPoint?.(event.clientX, event.clientY);
+    const range = position ? undefined : document.caretRangeFromPoint?.(event.clientX, event.clientY);
     const node = position?.offsetNode ?? range?.startContainer;
-    const offset = position?.offset ?? range?.startOffset ?? 0;
-    return node instanceof Text && node.data.trim() && node.parentElement ? { node, offset, element: node.parentElement } : undefined;
+    // Off any text the browser still gives the nearest one, so it must belong to the clicked element: a click on the
+    // space around the slide or in a card's padding edits nothing.
+    if (!(node instanceof Text) || !node.data.trim() || node.parentElement !== event.target) return undefined;
+    return { node, offset: position?.offset ?? range?.startOffset ?? 0 };
 };
 
 /**
- * Development only (`pnpm dev`): "Edit text" lets you click a text on the slide and change it in place. Enter or
- * clicking elsewhere saves it to the source file (a message names the file), Esc cancels. The dev server does the writing (config/edit-text.ts);
+ * Development only (`pnpm dev`): "Edit text" lets you click a text on the slide and change it in place. Enter or a
+ * click anywhere else saves it to the source file, Esc cancels. The dev server does the writing (config/edit-text.ts);
  * built sites do not include this.
  */
 export const EditText = () => {
-    // Saving reloads the page, so edit mode is kept for the tab.
+    // Kept for the tab, so edit mode survives a reload.
     const [on, setOn] = useState(() => sessionStorage.getItem('edit-text') === 'on');
     const [status, setStatus] = useState<{ text: string; saved: boolean }>();
 
     useEffect(() => {
         sessionStorage.setItem('edit-text', on ? 'on' : 'off');
         if (!on) return;
-        let editing: { node: Text; element: HTMLElement; oldText: string } | undefined;
+        // The text node is wrapped in an editable span while it is edited, so only that text can change. The span is
+        // removed again before React sees the page.
+        let editing: { node: Text; span: HTMLSpanElement; oldText: string } | undefined;
 
-        const stop = (keep: boolean) => {
+        const stop = (save: boolean) => {
             if (!editing) return;
-            const { node, element, oldText } = editing;
+            const { node, span, oldText } = editing;
             editing = undefined;
-            element.removeAttribute('contenteditable');
-            element.removeAttribute('data-editing');
-            const newText = node.data.trim();
-            if (!keep || !newText || newText === oldText.trim()) return void (node.data = oldText);
-            void fetch('/__edit-text', {
+            const newText = (span.textContent ?? '').replace(/\s+/g, ' ').trim();
+            span.replaceWith(node);
+            node.data = oldText;
+            if (!save || !newText || newText === oldText.trim()) return;
+            // Keep the spaces around the text, such as between it and a bold word.
+            node.data = oldText.replace(oldText.trim(), () => newText);
+            const failed = (text: string) => {
+                node.data = oldText;
+                setStatus({ text, saved: false });
+            };
+            fetch('/__edit-text', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ oldText, newText }),
-            }).then(async response => {
-                const result = await response.json();
-                if (response.ok) return setStatus({ text: `Saved in ${result.file}${result.count > 1 ? ` (${result.count} places)` : ''}`, saved: true });
-                node.data = oldText;
-                setStatus({ text: result.error ?? 'Could not save.', saved: false });
-            });
+            })
+                .then(async response => {
+                    const result = await response.json();
+                    if (!response.ok) return failed(result.error ?? 'Could not save.');
+                    setStatus({ text: `Saved in ${result.file}${result.count > 1 ? ` (${result.count} places)` : ''}`, saved: true });
+                })
+                .catch(() => failed('Could not save: is pnpm dev running?'));
+        };
+
+        const start = (node: Text, offset: number) => {
+            // Keep what was just selected in this text (by dragging over it), else put the caret where it was clicked.
+            const selection = document.getSelection();
+            const [anchor, focus] = selection?.anchorNode === node && selection.focusNode === node ? [selection.anchorOffset, selection.focusOffset] : [offset, offset];
+            const span = document.createElement('span');
+            span.className = 'editing-text-field';
+            span.contentEditable = 'plaintext-only';
+            node.replaceWith(span);
+            span.append(node);
+            editing = { node, span, oldText: node.data };
+            setStatus(undefined);
+            span.focus();
+            selection?.setBaseAndExtent(node, anchor, node, focus);
         };
 
         const onClick = (event: MouseEvent) => {
             if (!(event.target instanceof Element)) return;
-            // A click outside the slide (top bar, buttons, "Done editing") saves the text and then does what it does.
+            const inField = editing?.span.contains(event.target);
+            // A click outside the slide (top bar, footer) saves the text, then does what it does.
             if (!event.target.closest('.stage')) return stop(true);
+            // On the slide, clicks only edit: links, buttons and quiz answers do not react.
             event.preventDefault();
             event.stopPropagation();
-            // A click in the text being edited only moves the caret. A click made by a key (space or Enter on a button
-            // around the text) is not a click elsewhere.
-            if (editing && (editing.element.contains(event.target) || event.detail === 0)) return;
+            // A click in the text being edited moves the caret; space on a button around it also makes a click.
+            if (inField || (editing && event.detail === 0)) return;
             stop(true);
-            const caret = caretAt(event.clientX, event.clientY);
-            if (!caret) return;
-            setStatus(undefined);
-            editing = { node: caret.node, element: caret.element, oldText: caret.node.data };
-            caret.element.setAttribute('contenteditable', 'plaintext-only');
-            caret.element.setAttribute('data-editing', '');
-            caret.element.focus();
-            document.getSelection()?.collapse(caret.node, caret.offset);
+            const text = textAt(event);
+            if (text) start(text.node, text.offset);
         };
 
         // While editing, keys only edit the text: the deck (arrows, F, N) and buttons around the text do not see them.
         const onKey = (event: KeyboardEvent) => {
             if (!editing) return;
             event.stopPropagation();
-            if (event.type !== 'keydown') {
-                if (event.key === ' ') event.preventDefault(); // keyup of space would press a button around the text
-                return;
-            }
-            if (event.key === 'Enter' || event.key === 'Escape') {
+            if (event.type === 'keyup') {
+                if (event.key === ' ') event.preventDefault(); // space is pressed on keyup in some browsers
+            } else if (event.key === 'Enter' || event.key === 'Escape') {
                 event.preventDefault();
                 stop(event.key === 'Enter');
             } else if (event.key === ' ') {
@@ -82,8 +101,10 @@ export const EditText = () => {
                 document.execCommand('insertText', false, ' ');
             }
         };
+
+        // Leaving the page or the window also saves.
         const onBlur = (event: FocusEvent) => {
-            if (event.target instanceof Node && editing && (event.target === editing.element || event.target.contains(editing.element))) stop(true);
+            if (editing && event.target === editing.span) stop(true);
         };
 
         document.body.classList.add('editing-text');
@@ -114,7 +135,7 @@ export const EditText = () => {
                 className="icon-button"
                 aria-pressed={on}
                 onClick={() => setOn(value => !value)}
-                title="Click a text on the slide to change it. Enter saves, Esc cancels."
+                title="Click a text on the slide to change it. Enter or a click elsewhere saves, Esc cancels."
             >
                 {on ? 'Done editing' : 'Edit text'}
             </button>

@@ -2,7 +2,7 @@
 .editing-text .stage {
     cursor: text;
 }
-.editing-text [data-editing] {
+.editing-text-field {
     outline: 2px dashed var(--accent);
     outline-offset: 4px;
 }
