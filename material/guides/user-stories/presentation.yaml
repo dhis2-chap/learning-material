@@ -1,0 +1,16 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about,
+# `series` the series (material/series/) it is part of.
+title: "User stories"
+label: "Guide"
+summary: "Who uses Chap and the climate data tools, and what each of them needs to be able to do, read live from the user-stories repository. Propose a new story from the page."
+audience: [trainer, partner, data-scientist, ministry-lead, hmis-staff]
+level: intro
+duration: 10 # minutes
+delivery: [self-paced]
+data: synthetic
+builds-on: []
+tags: [user stories, readers, docs, contributing]
+topics: [user-stories]
+series: []
+port: 5309

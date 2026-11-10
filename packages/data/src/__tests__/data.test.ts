@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { DataSetWithObservations } from '@chap-blocks/api';
-import { featureNames, seriesFromDataset } from '../format';
-import { listChapDatasets, loadChapDataset, toPresentationDataset, type DatasetReader } from '../chap';
+import { featureNames, seriesFromDataset, toPresentationDataset } from '../format';
+import { listChapDatasets, loadChapDataset, type DatasetReader } from '../chap';
 import { nextMonths, SYNTHETIC_DATASET, SYNTHETIC_DISTRICT } from '../synthetic';
 
 const chapResponse: DataSetWithObservations = {

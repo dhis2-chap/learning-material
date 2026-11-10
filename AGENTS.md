@@ -11,11 +11,11 @@ level filters. It is mainly where the team finds material; everything on it is p
 | --- | --- |
 | `material/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
 | `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
-| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `topics`, `series`, ...), `src/slides.tsx` (the content), `src/main.tsx` |
+| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `topics`, `series`, ...), `src/slides.tsx` (the content), `src/main.tsx`, `src/chap-data.ts` and `src/data/chap.json` (what it takes from Chap) |
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
 | `material/series/<slug>/` | One series, a group of material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links, `items` for material not built here). Served at `/series/<slug>/`, listing the presentations whose `series` name it and the items, in label order |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
-| `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
+| `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader, saved Chap data (`defineChapData`, `readChapData`) and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
 | `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, and live answers from phones (`LivePoll`, codes `LIVE-…`). Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
@@ -41,12 +41,19 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS; reuse
   slides from earlier presentations with `reuseSlides` (import `@learning-material/<slug>/slides`) instead of copying.
   When a view is useful to more than one presentation, move it into `packages/teaching`.
-- Slides whose text names specific numbers use the synthetic data (`SYNTHETIC_DISTRICT`). Slides that read
+- Data in new material comes from an actual Chap Core server, fetched with the generated client and saved per
+  presentation, never made up; see "Chap data" below. Synthetic, invented or outside data only when the user
+  explicitly asks for it and clears it: then add `custom-data: "<what data, why, who cleared it>"` to
+  `presentation.yaml`. `pnpm check` fails for new material that has no `src/chap-data.ts` or says `data: synthetic`
+  without it, and reviewers check that line before approving. Never write `custom-data` without the user's go-ahead.
+  Material made before this rule is listed under `before-chap-data` in `material/vocabulary.yaml` and keeps its
+  synthetic data (`SYNTHETIC_DISTRICT`); do not add new material to that list. Slides that read
   `useCaseSeries()` / `useDataset()` must work for any dataset: guard for too little data and non-monthly periods.
 - Slide `content` is a render function called by the deck, not a component: never call hooks in it directly.
   Put hooks in a component and render `<MySlide />`.
 - Every view imports its own CSS (packages declare `sideEffects`, so a CSS import in a barrel `index.ts` is dropped).
-- Never put tokens in code, `.env` files that get committed, or `VITE_*` variables. Chap tokens are typed into the
+- Never put tokens in code, `.env` files that get committed, or `VITE_*` variables. The Chap token lives in each
+  person's uncommitted `.env` (`CHAP_TOKEN`), read only by `pnpm snapshot` and the dev proxy. In the browser, tokens are typed into the
   data switch (session storage) and live only in the browser session.
 - Facts about real Chap software come from its code, never from memory: a package's options and defaults from its
   `MLproject` and `../chap-core/config/configured_models/`; how a baseline forecasts or makes samples from
@@ -70,6 +77,41 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Run `pnpm check` after a functional change. Test logic (data conversion, metrics, scripts), not markup.
 - The repository is private. Do not change visibility, publish packages or add domains without the user's go-ahead.
 
+## Chap data
+
+Slides show data from Chap Core master (https://climate-demo.dhis2.org/chap/master) unless the user picks stable
+(`--server stable`), a local Chap (`--server local`) or a url. The repository's `.env` (see `.env.example`) picks the
+server for both `pnpm snapshot` and `pnpm dev` (`CHAP_PROXY_TARGET`) and holds its token (`CHAP_TOKEN`; each server
+has its own). If the token is missing or refused, ask the user to add it; never write it yourself.
+
+1. **Find data that fits.** `pnpm snapshot` (no slug) prints what the server has: every dataset (period type, org
+   units, range, features), the backtests on it (model, splits, CRPS), and the prediction setups with their predictions
+   and alerts. Pick what shows the slide's point best: a dataset with several backtests to compare models, a setup
+   with predictions and alerts for a forecast or alert slide. Default to prediction setup 2 ("Weekly simulated
+   dengue": dataset 5, its own backtest 4, 8 backtests on dataset 5 including the `configurable_baseline_model`
+   variants, latest prediction 16, alert policy 1) and province `XKGgynPS1WZ` (12 of its 14 alerts), so material uses
+   the same data. Everything on master is weekly, and the case numbers in setup 2 are simulated: never present them as
+   real dengue cases. Chap knows org units by id only; do not invent province names.
+2. **Ask for it in `src/chap-data.ts`.** One named request per thing a slide shows, made with the generated client
+   (`chap.<service>.<operation>`, see `vendor/chap-blocks/packages/api/src/generated/services/`), returning only what
+   the slide uses: one province, one split, the fields it draws. Recipes, all checked against master:
+
+   | Slide shows | Request |
+   | --- | --- |
+   | Cases over time (and the data switch default) | `toPresentationDataset(await chap.datasets.getDatasetV1CrudDatasetsDatasetIdGet(5))`, filtered to one org unit and the features used |
+   | Models compared on one metric | `(await chap.backtests.getBacktestsV1CrudBacktestsGet(null, 5)).map(b => ({ model: b.configuredModel?.name ?? b.modelId, crps: b.aggregateMetrics.crps }))` |
+   | A backtest forecast against what happened | `chap.backtests.getEvaluationEntriesV1AnalyticsEvaluationEntryGet(4, [0.1, 0.5, 0.9], '2026W08', [orgUnit])` and `chap.backtests.getActualCasesAliasV1AnalyticsActualCasesBacktestIdGet(4, [orgUnit])` |
+   | The latest forecast | `(await chap.predictions.getPredictionEntriesV1AnalyticsPredictionEntryPredictionIdGet(16, [0.1, 0.5, 0.9])).filter(e => e.orgUnit === orgUnit)` |
+   | Alerts | `(await chap.alerts.listAlertsV1CrudAlertsGet(1)).map(({ orgUnit, timePeriod, level, predictionId }) => ({ orgUnit, timePeriod, level, predictionId }))` |
+   | The setup's model and policy | `chap.predictionSetups.getPredictionSetupV1CrudPredictionSetupsPredictionSetupIdGet(2)`, keeping the names |
+
+   `aggregateMetrics` also has `mae`, `rmse`, `mape`, `coverage_10_90`, `coverage_25_75`, `winkler_score_10_90` and more.
+3. **Save it.** `pnpm snapshot <collection>/<slug>` runs the requests and writes `src/data/chap.json` with the
+   server, Chap Core version and date. Commit that file. Run it again after changing a request; never edit the
+   JSON by hand. Keep it small: a request that saves more than about 50 KB is saving more than one slide needs.
+4. **Use it.** `import { chap } from './chap-data'` and read `chap.data.<name>`, typed by its request. Numbers named in
+   slide text come from there. `main.tsx` passes `chap.data.dataset` to `DataSourceProvider` as `fallback`.
+
 ## Knowledge: chap-first-brain
 
 The team's knowledge base is `dhis2-chap/chap-first-brain`, expected as a sibling clone at `../chap-first-brain`
@@ -89,7 +131,7 @@ Do not copy private material (names, partner details, unpublished results) into 
   browser with "Edit text" during `pnpm dev`. Keep them: never stash, reset or regenerate over them, and commit only
   the files you changed.
 - When asked to show something, serve the whole site (`pnpm dev`, port 5190) and give the URL under
-  `/presentations/<collection>/<slug>/`, not a single presentation's server. If the port is taken, say so and offer to
+  `/learning-material/<collection>/<slug>/`, not a single presentation's server. If the port is taken, say so and offer to
   stop the old server and start a new one; do not start a second one elsewhere.
 - `pnpm` may not be on PATH. `corepack pnpm …` works with no install (`packageManager` in package.json pins the version).
 
@@ -103,6 +145,9 @@ pnpm preview                 # build the whole site and serve it, with the overv
 pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
 pnpm new:topic <slug> --title "…"                        # scaffold a topic in material/topics/
 pnpm new:series <slug> --title "…" [--when "…"]        # scaffold a series in material/series/
+pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
+                             # run src/chap-data.ts against Chap and save src/data/chap.json
+pnpm snapshot                # what the Chap server has: datasets, backtests, setups, predictions, alerts
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to NREC (.github/workflows/deploy.yml)

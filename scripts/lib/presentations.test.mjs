@@ -63,6 +63,17 @@ describe('presentation metadata', () => {
         ]));
     });
 
+    it('needs new material to take its data from Chap, or to say what custom data it uses and who cleared it', () => {
+        const rule = { ...vocabulary, data: { ...vocabulary.data, either: 'Either' }, 'before-chap-data': ['old'] };
+        const check = item => checkMetadata([{ presentations: [item] }], rule);
+        expect(check(valid('old'))).toEqual([]);
+        expect(check(valid('new', { chapData: true, data: 'either' }))).toEqual([]);
+        expect(check(valid('new'))).toEqual([expect.stringContaining('c/new/presentation.yaml: has no src/chap-data.ts')]);
+        expect(check(valid('new', { chapData: true }))).toEqual([expect.stringContaining('says data: synthetic')]);
+        expect(check(valid('new', { 'custom-data': 'Invented numbers for a quiz, cleared with the trainer team' }))).toEqual([]);
+        expect(check(valid('new', { 'custom-data': ' ' }))).toHaveLength(1);
+    });
+
     it('escapes template values for YAML files as JSON strings', () => {
         expect(escaperFor('presentation.yaml')).toBe(escapeJson);
     });

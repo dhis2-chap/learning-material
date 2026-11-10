@@ -24,11 +24,16 @@ const allPresentations = (): Plugin => ({
                 res.writeHead(302, { Location: '/learning-material/' });
                 return res.end();
             }
+            // The site was served at /presentations/ until November 2026; keep old links working, as the server does.
+            if (path === '/presentations' || path.startsWith('/presentations/')) {
+                res.writeHead(301, { Location: `/learning-material${req.url!.slice('/presentations'.length)}` });
+                return res.end();
+            }
             if (path === '/learning-material/chap-icon.svg') {
                 res.setHeader('Content-Type', 'image/svg+xml');
                 return res.end(await readFile(join(repo, 'packages/deck/src/assets/chap-icon.svg')));
             }
-            const page = /^\/presentations\/(?:([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?)?$/.exec(path);
+            const page = /^\/learning-material\/(?:([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?)?$/.exec(path);
             const collections = page && (await listCollections(repo));
             if (page && collections) {
                 const [, first, second] = page;

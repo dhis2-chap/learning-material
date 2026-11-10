@@ -1,0 +1,22 @@
+# A topic is a hub for one thing the team works on. It owns only this file and topic.md: presentations point at it
+# with `topics: [user-stories]` in their presentation.yaml, and the site lists them here. `links` is for what lives
+# elsewhere, and it is shown first: the Jira epic is where status, decisions and open questions live, so keep topic.md
+# short. `status` and each link's `kind` come from material/vocabulary.yaml; `pnpm check` rejects other values, and
+# links to private places (vocabulary `private-links`). Images for topic.md go in assets/ next to this file.
+title: "User stories"
+summary: "Who uses Chap and the climate data tools, and what each of them needs to be able to do: one reader and one goal per story, kept in one repository for all the teams."
+status: active
+related: [modeling-app-user-flow]
+links:
+  - kind: jira-issue
+    key: CLIM-1491
+    title: "Review of the user stories with the team"
+  - kind: user-story
+    url: https://github.com/dhis2-chap/user-stories
+    title: "dhis2-chap/user-stories: the stories, one YAML file per domain, and how to propose one"
+  - kind: user-story
+    url: https://github.com/dhis2-chap/user-stories/issues
+    title: "Proposals and questions about stories"
+  - kind: repo
+    url: https://github.com/dhis2-chap/claude-plugins
+    title: "claude-plugins: docs-review, which walks each story through the docs as its reader"
