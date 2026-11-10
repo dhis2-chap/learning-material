@@ -11,9 +11,10 @@ export const requests = defineChapData({
     // most of setup 2's alerts. Drop features the slides do not use. More recipes: AGENTS.md, "Chap data".
     dataset: async chap => {
         const dataset = toPresentationDataset(await chap.datasets.getDatasetV1CrudDatasetsDatasetIdGet(5));
+        if (!dataset.orgUnits.some(unit => unit.id === PROVINCE)) throw new Error(`Dataset 5 on this server has no org unit ${PROVINCE}`);
         return { ...dataset, orgUnits: dataset.orgUnits.filter(unit => unit.id === PROVINCE), observations: dataset.observations.filter(row => row.orgUnit === PROVINCE) };
     },
 });
 
-/** What the requests above returned, typed by them: `chap.data.dataset`. */
-export const chap = readChapData<typeof requests>(saved);
+/** What the requests above returned, typed by them: `chap.data.dataset`. Fails until `pnpm snapshot` has saved them. */
+export const chap = readChapData(saved, requests);

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { ChapClient } from '@chap-blocks/api';
-import { defineChapData, takeChapData } from '../chapData';
-import { chapServerUrl } from '../servers';
+import { defineChapData, readChapData, takeChapData } from '../chapData';
+import { chapConnection, chapServerUrl } from '../servers';
 
 const fakeChap = () => ({
     system: { systemInfoSystemInfoGet: vi.fn(async () => ({ chap_core_version: '2.8.0.dev0' })) },
@@ -13,6 +13,15 @@ describe('chap servers', () => {
         expect(chapServerUrl()).toBe('https://climate-demo.dhis2.org/chap/master');
         expect(chapServerUrl('stable')).toBe('https://climate-demo.dhis2.org/chap/stable');
         expect(chapServerUrl('http://localhost:9000/')).toBe('http://localhost:9000');
+    });
+
+    it('sends the token only to the server it is set for', () => {
+        const env = { CHAP_PROXY_TARGET: 'stable', CHAP_TOKEN: 'stable-token' };
+        expect(chapConnection(env)).toEqual({ server: 'https://climate-demo.dhis2.org/chap/stable', token: 'stable-token' });
+        expect(chapConnection(env, 'stable')).toEqual({ server: 'https://climate-demo.dhis2.org/chap/stable', token: 'stable-token' });
+        expect(chapConnection(env, 'master').token).toBeUndefined();
+        expect(chapConnection(env, 'https://elsewhere.example').token).toBeUndefined();
+        expect(chapConnection({ CHAP_TOKEN: 'master-token' })).toEqual({ server: 'https://climate-demo.dhis2.org/chap/master', token: 'master-token' });
     });
 });
 
@@ -29,6 +38,18 @@ describe('chap data', () => {
             data: { crpsByModel: [{ model: 'mstl', crps: 7.17 }] },
         });
         expect(chap.backtests.getBacktestsV1CrudBacktestsGet).toHaveBeenCalledWith(null, 5);
+    });
+
+    it('fails on an empty result instead of saving an empty slide', async () => {
+        const chap = fakeChap();
+        await expect(takeChapData(chap, { none: async () => [] }, 'https://chap.test')).rejects.toThrow('"none" returned nothing');
+        await expect(takeChapData(chap, { dataset: async () => ({ observations: [] }) }, 'https://chap.test')).rejects.toThrow('"dataset" returned nothing');
+    });
+
+    it('fails when a request has not been saved yet', () => {
+        const requests = defineChapData({ dataset: async () => 1, crps: async () => 2 });
+        expect(() => readChapData({ taken: null, data: {} }, requests)).toThrow('has no dataset, crps: run `pnpm snapshot');
+        expect(readChapData({ taken: null, data: { dataset: 1, crps: 2 } }, requests).data.crps).toBe(2);
     });
 
     it('fails when the server refuses', async () => {

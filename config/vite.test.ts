@@ -1,6 +1,6 @@
 import type { NetworkInterfaceInfo } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { lanAddress } from './vite';
+import { addsChapToken, lanAddress } from './vite';
 
 const ipv4 = (address: string, internal = false) => ({ address, family: 'IPv4', internal }) as NetworkInterfaceInfo;
 
@@ -15,5 +15,23 @@ describe('lanAddress', () => {
         expect(lanAddress(['vite'], mac, undefined)).toBeNull();
         expect(lanAddress(['vite', '--host'], mac, '10.0.0.5')).toBe('10.0.0.5');
         expect(lanAddress(['vite', '--host'], { lo0: [ipv4('127.0.0.1', true)] }, undefined)).toBeNull();
+    });
+});
+
+describe('addsChapToken', () => {
+    const request = (method: string, remoteAddress: string, headers: Record<string, string> = {}) =>
+        ({ method, socket: { remoteAddress }, headers: { host: '127.0.0.1:5190', ...headers } });
+
+    it('adds the token to reads the deck makes from this computer', () => {
+        expect(addsChapToken(request('GET', '127.0.0.1'))).toBe(true);
+        expect(addsChapToken(request('GET', '::1', { 'sec-fetch-site': 'same-origin', origin: 'http://127.0.0.1:5190' }))).toBe(true);
+    });
+
+    it('does not add it to writes, to phones on the wifi, or to other websites in the same browser', () => {
+        expect(addsChapToken(request('DELETE', '127.0.0.1'))).toBe(false);
+        expect(addsChapToken(request('GET', '192.168.68.20'))).toBe(false);
+        expect(addsChapToken(request('GET', '127.0.0.1', { 'sec-fetch-site': 'cross-site' }))).toBe(false);
+        expect(addsChapToken(request('GET', '127.0.0.1', { origin: 'https://evil.example' }))).toBe(false);
+        expect(addsChapToken(request('GET', '127.0.0.1', { origin: 'null' }))).toBe(false);
     });
 });

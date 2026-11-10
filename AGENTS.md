@@ -42,8 +42,12 @@ level filters. It is mainly where the team finds material; everything on it is p
   slides from earlier presentations with `reuseSlides` (import `@learning-material/<slug>/slides`) instead of copying.
   When a view is useful to more than one presentation, move it into `packages/teaching`.
 - Data in new material comes from an actual Chap Core server, fetched with the generated client and saved per
-  presentation, never made up; see "Chap data" below. Write synthetic or invented numbers only when the user
-  explicitly asks for them. Existing presentations keep their synthetic data (`SYNTHETIC_DISTRICT`). Slides that read
+  presentation, never made up; see "Chap data" below. Synthetic, invented or outside data only when the user
+  explicitly asks for it and clears it: then add `custom-data: "<what data, why, who cleared it>"` to
+  `presentation.yaml`. `pnpm check` fails for new material that has no `src/chap-data.ts` or says `data: synthetic`
+  without it, and reviewers check that line before approving. Never write `custom-data` without the user's go-ahead.
+  Material made before this rule is listed under `before-chap-data` in `material/vocabulary.yaml` and keeps its
+  synthetic data (`SYNTHETIC_DISTRICT`); do not add new material to that list. Slides that read
   `useCaseSeries()` / `useDataset()` must work for any dataset: guard for too little data and non-monthly periods.
 - Slide `content` is a render function called by the deck, not a component: never call hooks in it directly.
   Put hooks in a component and render `<MySlide />`.

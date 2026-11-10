@@ -134,7 +134,8 @@ synthetic district is generated in it, and a Chap dataset converts to it, so a s
 button in the top bar switches source; Chap is reached at `/chap-api`:
 
 - Development: Vite forwards to `CHAP_PROXY_TARGET`: Chap Core master on climate-demo by default, or `stable`, `local`
-  (`http://localhost:8000`) or a url, set in `.env`, the shell or `material/<collection>/<slug>/.env.local`.
+  (`http://localhost:8000`) or a url, set in the repository's `.env` or the shell with the token for that server
+  (`CHAP_TOKEN`). `pnpm snapshot` reads the same settings, so live and saved data come from one server.
 - Hosted: the NREC site does not serve `/chap-api` yet, so the hosted slides use the data bundled with them.
 
 New material takes its data from a Chap Core server and saves only what its slides show. `src/chap-data.ts` lists
@@ -145,7 +146,7 @@ export const requests = defineChapData({
     crpsByModel: async chap => (await chap.backtests.getBacktestsV1CrudBacktestsGet(null, 5))
         .map(backtest => ({ model: backtest.configuredModel?.name ?? backtest.modelId, crps: backtest.aggregateMetrics.crps })),
 });
-export const chap = readChapData<typeof requests>(saved); // slides: chap.data.crpsByModel, typed by the request
+export const chap = readChapData(saved, requests); // slides: chap.data.crpsByModel, typed by the request
 ```
 
 `pnpm snapshot <collection>/<slug>` runs them and saves the results, with the server, Chap Core version and date, to
