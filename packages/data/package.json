@@ -5,8 +5,7 @@
   "version": "0.1.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./snapshot": "./src/defaultSnapshot.ts"
+    ".": "./src/index.ts"
   },
   "dependencies": {
     "@chap-blocks/api": "workspace:*",

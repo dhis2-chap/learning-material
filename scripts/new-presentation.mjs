@@ -65,6 +65,7 @@ const placeholdersFor = path => {
     const escape = escaperFor(path);
     return {
         SLUG: slug,
+        COLLECTION: collection,
         PORT: String(port),
         AUDIENCE: audience.join(', '),
         ...Object.fromEntries(Object.entries(text).map(([key, value]) => [key, escape(value)])),
@@ -85,6 +86,7 @@ console.log(`Created material/${collection}/${slug} (dev port ${port}).
 
 Next:
   pnpm install
+  pnpm snapshot ${collection}/${slug}   (saves the Chap data in src/chap-data.ts; needs CHAP_TOKEN in .env)
   pnpm dev ${slug}
   edit material/${collection}/${slug}/presentation.yaml (level, duration, delivery, data, builds-on, tags)
-  edit material/${collection}/${slug}/src/slides.tsx`);
+  edit material/${collection}/${slug}/src/slides.tsx, and src/chap-data.ts for the data its slides show`);

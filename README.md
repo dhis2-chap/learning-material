@@ -137,22 +137,29 @@ button in the top bar switches source; Chap is reached at `/chap-api`:
   (`http://localhost:8000`) or a url, set in `.env`, the shell or `material/<collection>/<slug>/.env.local`.
 - Hosted: the NREC site does not serve `/chap-api` yet, so the hosted slides use the data bundled with them.
 
-New material takes its data from a Chap Core server, saved through the generated Chap client (`@chap-blocks/api`).
-All new presentations share one set: prediction setup 2 on master ("Weekly simulated dengue (OCS temperature,
-WorldPop)"), with its dataset (18 Lao provinces, weekly; the cases are simulated), the 8 backtests on that dataset
-with their metrics and forecasts, the setup's predictions and its alerts. It is `packages/data/snapshots/master-setup-2.json`,
-imported as `CHAP_SNAPSHOT` from `@learning-material/data/snapshot`; slides read it with `useChapSnapshot()`.
+New material takes its data from a Chap Core server and saves only what its slides show. `src/chap-data.ts` lists
+named requests made with the generated Chap client (`@chap-blocks/api`), each cut down to what one slide uses:
 
-To refresh it, copy `.env.example` to `.env` and put the Chap token in `CHAP_TOKEN` (ask the team; it is never
+```ts
+export const requests = defineChapData({
+    crpsByModel: async chap => (await chap.backtests.getBacktestsV1CrudBacktestsGet(null, 5))
+        .map(backtest => ({ model: backtest.configuredModel?.name ?? backtest.modelId, crps: backtest.aggregateMetrics.crps })),
+});
+export const chap = readChapData<typeof requests>(saved); // slides: chap.data.crpsByModel, typed by the request
+```
+
+`pnpm snapshot <collection>/<slug>` runs them and saves the results, with the server, Chap Core version and date, to
+`src/data/chap.json`. Material shares prediction setup 2 on master ("Weekly simulated dengue (OCS temperature,
+WorldPop)": dataset 5, 18 Lao provinces, weekly; the cases are simulated).
+
+To take the data, copy `.env.example` to `.env` and put the Chap token in `CHAP_TOKEN` (ask the team; it is never
 committed). `pnpm snapshot` reads it, and so does the dev proxy, so live data in `pnpm dev` works without typing the token:
 
 ```sh
-pnpm snapshot                              # list the prediction setups on master
-pnpm snapshot --setup 2                    # save packages/data/snapshots/master-setup-2.json
-pnpm snapshot --setup 1 --server stable    # or local, or a url
+pnpm snapshot                                        # list the prediction setups on master
+pnpm snapshot guides/my-guide                        # run its src/chap-data.ts, save src/data/chap.json
+pnpm snapshot guides/my-guide --server stable        # or local, or a url
 ```
-
-The file records the server, Chap Core version, date and the forecast quantiles kept (0.1, 0.5, 0.9).
 
 ## chap-blocks
 
