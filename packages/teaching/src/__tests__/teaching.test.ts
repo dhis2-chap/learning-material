@@ -57,11 +57,20 @@ describe('baselines', () => {
         expect(persistence.median).toBeGreaterThan(median.median * 5);
     });
 
-    it('naive model is Poisson around the mean', () => {
-        const [forecast] = baselineById('naive_model').forecast(training, ['202301']);
-        expect(forecast.median).toBe(65);
-        expect(forecast.quantile_low).toBeLessThan(65);
-        expect(forecast.quantile_high).toBeGreaterThan(65);
+    it('persistence keeps the last value as the median, with a band that widens with the horizon', () => {
+        const last = training[training.length - 1].value;
+        const [one, two, three] = baselineById('persistence').forecast(training, ['202301', '202302', '202303']);
+        expect(one.median).toBeCloseTo(last);
+        expect(three.median).toBeCloseTo(last);
+        expect(one.quantile_low).toBeLessThan(last);
+        expect(one.quantile_high).toBeGreaterThan(last);
+        expect(three.quantile_high - three.quantile_low).toBeGreaterThanOrEqual(two.quantile_high - two.quantile_low);
+    });
+
+    it('persistence with a single difference has no spread', () => {
+        const [forecast] = baselineById('persistence').forecast([{ period: '202201', value: 10 }, { period: '202202', value: 30 }], ['202203']);
+        expect(forecast.quantile_low).toBe(30);
+        expect(forecast.quantile_high).toBe(30);
     });
 
     it('every baseline gives ordered, non-negative quantiles on the bundled data', () => {
@@ -156,7 +165,7 @@ describe('comparisons on the bundled data', () => {
         expect(persistence.mae).toBeLessThan(score('global_median', '2025').mae / 2);
     });
 
-    it('the naive model is too sure of itself', () => {
-        expect(score('naive_model', '2025').coverage).toBeLessThan(0.3);
+    it('persistence lags the season (gallery: a step behind)', () => {
+        expect(score('persistence', '2025').mae).toBeGreaterThan(score('seasonal_shift_persistence', '2025').mae * 1.5);
     });
 });

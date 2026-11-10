@@ -62,11 +62,17 @@ const Steps = ({ explanation, period }: { explanation: Explanation; period: stri
                     {result}
                 </>
             );
-        case 'average':
+        case 'persist':
             return (
                 <>
-                    <p>Add up all <strong>{explanation.count}</strong> months seen and divide: on average <strong>{cases(explanation.mean)}</strong> cases a month.</p>
-                    <p>The band only allows for the chance ups and downs of counting cases, not for the season. So it is narrow.</p>
+                    <p>
+                        Start from the last month seen: <strong>{monthName(explanation.last.period)}, {cases(explanation.last.value)} cases</strong>.
+                        Keep that as the middle of the forecast: a flat line from where we are.
+                    </p>
+                    <p>
+                        For the band, look at every {explanation.monthsAhead === 1 ? 'pair of neighbouring months' : `pair of months ${explanation.monthsAhead} apart`} in the
+                        past ({explanation.count} of them, at any time of year) and how much cases changed between them. The further ahead, the wider.
+                    </p>
                     {result}
                 </>
             );
@@ -113,7 +119,7 @@ export const HowRulesPredict = ({ data }: { data: CaseSeries }) => {
         };
     }, [baseline, data, months]);
     return (
-        <div className="split">
+        <div className="split split-rules">
             <BaselineList selected={selected} onSelect={id => update({ baseline: id })} />
             <div className="split-main">
                 <div className="segmented" role="radiogroup" aria-label="Month to forecast">
@@ -132,7 +138,7 @@ export const HowRulesPredict = ({ data }: { data: CaseSeries }) => {
                 </div>
                 <div className="worked">
                     <div className="chart">
-                        <UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={280} />
+                        <UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={340} />
                     </div>
                     <div className="worked-steps">
                         <Uses baseline={baseline} />
@@ -188,7 +194,7 @@ export const ReadingEvaluationPlot = ({ data, baseline = 'seasonal_shift_persist
 
 export const GALLERY: { baseline: BaselineId; testYear: string; title: string; text: string; good: boolean }[] = [
     { baseline: 'seasonal_shift_persistence', testYear: '2025', title: 'Close and honest', good: true, text: 'The blue follows the orange, and most orange points sit inside the band.' },
-    { baseline: 'naive_model', testYear: '2025', title: 'Too sure of itself', good: false, text: 'A narrow band in the wrong place: the season goes right through it.' },
+    { baseline: 'persistence', testYear: '2025', title: 'A step behind', good: false, text: 'It carries the last month forward, so it only rises after cases have risen, and falls after they have fallen.' },
     { baseline: 'global_median', testYear: '2025', title: 'Honest, but vague', good: false, text: 'The band catches the truth only because it is very wide. Hard to act on.' },
     { baseline: 'seasonal_median', testYear: '2024', title: 'Misses the outbreak', good: false, text: 'It expects a usual year, so it stays low while cases rise.' },
 ];

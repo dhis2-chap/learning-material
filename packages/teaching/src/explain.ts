@@ -1,5 +1,5 @@
 import { monthOf, type MonthlyCases } from '@learning-material/data';
-import { baselineById, quantile, type BaselineId, type Quantiles } from './baselines';
+import { baselineById, centredDifferences, quantile, type BaselineId, type Quantiles } from './baselines';
 
 /**
  * How one baseline arrives at its forecast for one future month, in numbers a presenter can read out.
@@ -9,7 +9,7 @@ import { baselineById, quantile, type BaselineId, type Quantiles } from './basel
 export type Explanation =
     | { kind: 'same-month'; forecast: Quantiles; inputs: MonthlyCases[] }
     | { kind: 'all-months'; forecast: Quantiles; count: number; median: number }
-    | { kind: 'average'; forecast: Quantiles; count: number; mean: number }
+    | { kind: 'persist'; forecast: Quantiles; last: MonthlyCases; monthsAhead: number; count: number }
     | {
           kind: 'shift';
           forecast: Quantiles;
@@ -45,8 +45,8 @@ export const explainForecast = (id: BaselineId, training: MonthlyCases[], period
         }
         case 'global_median':
             return { kind: 'all-months', forecast, count: values.length, median: quantile(values, 0.5) };
-        case 'naive_model':
-            return { kind: 'average', forecast, count: values.length, mean: values.reduce((sum, value) => sum + value, 0) / values.length };
+        case 'persistence':
+            return { kind: 'persist', forecast, last, monthsAhead: ahead, count: centredDifferences(training, Math.min(ahead, 12, training.length - 1)).length };
         case 'seasonal_shift_persistence': {
             if (ahead > 12) return null;
             const changes = training.flatMap((to, index) => {

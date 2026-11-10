@@ -1,7 +1,11 @@
 /* How the rules predict, the evaluation plot legend, and the good/bad gallery. */
+/* "How do they actually predict?": a narrower rule list so the chart gets the room. */
+.split-rules {
+    grid-template-columns: minmax(220px, 0.55fr) minmax(0, 2.6fr);
+}
 .worked {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
     gap: 18px;
     margin-top: 12px;
 }

@@ -28,21 +28,21 @@ export const TERMINOLOGY_QUESTIONS: QuizQuestion[] = [
         ],
     },
     {
-        id: 's1-term-2',
-        question: 'A developer hands you a mechanistic model and says they calibrated it on data from their country. In Chap’s words, what did they do?',
+        id: 's1-term-4',
+        question: 'Chap shows you a forecast for next month. Which stage of the model produced it?',
         options: [
             {
-                label: 'They trained it',
+                label: 'The modeling package',
+                explanation: 'The package has open choices and has seen no data. It cannot forecast until it is configured and trained.',
+            },
+            {
+                label: 'The configured model',
+                explanation: 'Close: the configured model is what Chap trains, and what a score belongs to. But it has to learn from your data before it can forecast.',
+            },
+            {
+                label: 'The trained model',
                 correct: true,
-                explanation: 'Calibrating a model on data is training, done before you got it. Every forecast comes from a trained model.',
-            },
-            {
-                label: 'They configured it',
-                explanation: 'Configuring is choosing the inputs and settings. Fitting those settings to data is training.',
-            },
-            {
-                label: 'Nothing special: mechanistic models do not need training',
-                explanation: 'A mechanistic model has numbers in it that were fitted to data. That fitting is training, whatever it is called.',
+                explanation: 'Every forecast comes from a trained model: the configured model after it learned from your historical data.',
             },
         ],
     },
@@ -125,8 +125,8 @@ export const BASELINE_QUESTIONS: QuizQuestion[] = [
                 explanation: 'A more advanced model used for comparison is a comparison model. The baselines are the simple rules Chap runs on its own.',
             },
             {
-                label: 'Naive model',
-                explanation: 'The naive model is one particular baseline: the average month with a narrow band. An advanced model is not that.',
+                label: 'Persistence',
+                explanation: 'Persistence is one particular baseline: carry the last month forward. An advanced model is not that.',
             },
         ],
     },
