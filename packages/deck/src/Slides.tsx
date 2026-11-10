@@ -35,11 +35,17 @@ export const Heading = ({ kicker, title, lede }: { kicker?: string; title: strin
 
 export const Note = ({ children }: { children: ReactNode }) => <p className="note">{children}</p>;
 
-export const Goals = ({ items }: { items: ReactNode[] }) => (
+/** Numbered goals. Pass the deck's `step` (and give the slide `steps: items.length - 1`) to reveal them one by one. */
+export const Goals = ({ items, step }: { items: ReactNode[]; step?: number }) => (
     <div className="goals">
-        {items.map((item, index) => (
-            <div className="goal" key={index}><span className="goal-icon">{index + 1}</span><p>{item}</p></div>
-        ))}
+        {items.map((item, index) => {
+            const hidden = step !== undefined && index > step;
+            return (
+                <div className={hidden ? 'goal reveal-hidden' : 'goal'} key={index} aria-hidden={hidden || undefined}>
+                    <span className="goal-icon">{index + 1}</span><p>{item}</p>
+                </div>
+            );
+        })}
     </div>
 );
 

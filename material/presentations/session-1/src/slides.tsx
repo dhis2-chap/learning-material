@@ -1,4 +1,4 @@
-import { Card, Cards, Discussion, Goals, Heading, Note, Points, Quiz, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Callout, Card, Cards, Discussion, Goals, Heading, Note, Points, Quiz, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT } from '@learning-material/data';
 import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
@@ -65,15 +65,17 @@ export const session1: Presentation = {
         },
         {
             title: 'What you will be able to do',
-            content: () => (
+            steps: 3,
+            content: ({ step }) => (
                 <>
                     <Heading kicker="Today" title="By the end of this session you can…" />
                     <Goals
+                        step={step}
                         items={[
                             <>Tell a <strong>modeling package</strong>, a <strong>configured model</strong> and a <strong>trained model</strong> apart, and say which one makes the forecast.</>,
-                            <>Say what a <strong>baseline model</strong> is, how it forecasts next month, and why no model is judged without one.</>,
-                            <>Read Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
-                            <>Explain what a <strong>metric</strong> adds to a plot, and read a score <strong>against the baseline</strong>.</>,
+                            <>Know what a <strong>baseline model</strong> is, how it forecasts next month, and why and how they can be used when evaluating a model.</>,
+                            <>Read and understand Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
+                            <>Explain what a <strong>metric</strong> adds to a plot, and read a metric score <strong>against the baseline</strong>.</>,
                         ]}
                     />
                     <Note>
@@ -85,26 +87,27 @@ export const session1: Presentation = {
         },
         {
             title: 'How these sessions work',
-            content: () => (
+            steps: 2,
+            content: ({ step }) => (
                 <>
                     <Heading title="How these sessions work" lede="One short session a week, each building on the last." />
-                    <Cards>
-                        <Card title="Every week">
-                            <p>45 minutes, live. We show, you ask. Next week builds on today, so questions now save time later.</p>
-                        </Card>
-                        <Card title="Everything is online">
-                            <p>
-                                These slides, and all other material, live on <a href={SITE}>the Chap learning site</a>. Every chart there is
-                                interactive: open it later and click through it yourself.
-                            </p>
-                        </Card>
-                        <Card title="Try it after">
-                            <p>
-                                Each session has a <a href={PRACTICE}>practice set</a>: the same tools, a few questions, about 20 minutes. Your
-                                answers tell us what to explain better.
-                            </p>
-                        </Card>
-                    </Cards>
+                    <Points
+                        step={step}
+                        items={[
+                            <>
+                                <strong>Every week</strong>: 45 minutes, live. We show, you ask. Next week builds on today, so questions now save
+                                time later.
+                            </>,
+                            <>
+                                <strong>Everything is online</strong>: these slides, and all other material, live on <a href={SITE}>the Chap learning site</a>.
+                                Every chart there is interactive: open it later and click through it yourself.
+                            </>,
+                            <>
+                                <strong>Try it after</strong>: each session has a <a href={PRACTICE}>practice set</a>: the same tools, a few questions,
+                                about 20 minutes. Your answers tell us what to explain better.
+                            </>,
+                        ]}
+                    />
                 </>
             ),
         },
@@ -119,7 +122,7 @@ export const session1: Presentation = {
         {
             title: 'One word, several things',
             part: 0,
-            steps: 3,
+            steps: 4,
             content: ({ step }) => (
                 <>
                     <Heading title="“The model” means different things to different people" lede="Chap keeps the stages apart, and names each one." />
@@ -127,13 +130,13 @@ export const session1: Presentation = {
                         step={step}
                         items={[
                             <>
-                                <strong>Modeling package</strong>: the model’s code, with choices still open. Which climate data to use, how many months
-                                back to look. It cannot forecast yet.
+                                <strong>Modeling package</strong>: the model’s code, with choices still open. Which climate variables to use, and
+                                settings such as how hard to penalise weak effects. It cannot forecast yet.
                                 <p className="muted">Chap’s screens still call this a <em>model template</em>.</p>
                             </>,
                             <>
-                                <strong>Configured model</strong>: the package with every choice made. Rainfall only, two months back. This is what gets
-                                trained, and what makes the forecast.
+                                <strong>Configured model</strong>: the package with every choice made. Rainfall and temperature, lasso penalty. This is
+                                what gets trained, and what makes the forecast.
                             </>,
                             <>
                                 <strong>Trained model</strong>: the configured model after it has learned from your historical data. It is tied to that
@@ -145,6 +148,15 @@ export const session1: Presentation = {
                             </>,
                         ]}
                     />
+                    <div style={{ marginTop: 20 }} className={step < 4 ? 'reveal-hidden' : undefined} aria-hidden={step < 4 || undefined}>
+                        <Callout>
+                            <p>
+                                <strong>Configuring a model</strong> means choosing its <strong>covariates</strong> (which climate and other variables it
+                                uses) and its <strong>hyperparameters</strong> (the settings the package leaves open, such as the penalty). How much
+                                history it is trained on is a property of the dataset, not of the model.
+                            </p>
+                        </Callout>
+                    </div>
                 </>
             ),
         },
