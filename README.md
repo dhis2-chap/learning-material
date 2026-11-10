@@ -99,7 +99,7 @@ git add vendor/chap-blocks pnpm-lock.yaml && git commit -m "chore: update chap-b
 ## Deploy
 
 Every push to `main` builds the site and copies it to chap-sandbox, the NREC host behind
-https://chap-learning-materials.edvinas.no/presentations/ (`.github/workflows/deploy.yml`; the
+https://chap-sandbox.dhis2.org/presentations/ (`.github/workflows/deploy.yml`; the
 server is in dhis2-chap/climate-sre under `hosts/chap-sandbox/`). The copy runs as a server
 account that can write that one directory and nothing else. `site/` is plain static files, so
 `/chap-api` and `/quiz-api` are not served there.
