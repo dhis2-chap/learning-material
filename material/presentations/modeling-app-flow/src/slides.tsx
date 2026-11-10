@@ -134,7 +134,6 @@ export const presentation: Presentation = {
                 <TitleSlide
                     eyebrow="Ideas for feedback · 12 November 2026"
                     title={TITLE}
-                    lede=".."
                 />
             ),
         },
