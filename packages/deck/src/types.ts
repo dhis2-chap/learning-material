@@ -11,7 +11,7 @@ export interface Slide {
 }
 
 export interface Presentation {
-    /** Folder name under `presentations/<collection>/`; the site serves it at `/<collection>/<slug>/` and `/<slug>/`. */
+    /** Folder name under `material/<collection>/`; the site serves it at `/<collection>/<slug>/` and `/<slug>/`. */
     slug: string;
     /** Shown next to the logo, e.g. `Session 1`. */
     label: string;

@@ -1,7 +1,7 @@
 import { Heading, type Presentation } from '@learning-material/deck';
 import { ResultsView } from './ResultsView';
 
-const PRACTICE = '../../capacity-building/session-1-practice/';
+const PRACTICE = '../../presentations/session-1-practice/';
 
 export const presentation: Presentation = {
     slug: 'quiz-results',

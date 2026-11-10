@@ -1,5 +1,5 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
-# presentations/vocabulary.yaml; the site filters on them.
+# material/vocabulary.yaml; the site filters on them.
 title: "MAPE: percent off"
 label: "Metric guide"
 summary: "MAPE is the miss as a share of what really happened, and why it breaks in quiet months."

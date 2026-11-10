@@ -73,15 +73,15 @@ describe('collections on disk', () => {
 
     it('reads collections in order with their presentations, skipping folders without metadata', async () => {
         root = await mkdtemp(join(tmpdir(), 'collections-'));
-        await put('presentations/vocabulary.yaml', 'audience: { trainer: Trainers }\nlevel: { intro: Intro }\ndelivery: { live: Live }\ndata: { synthetic: Synthetic }\n');
-        await put('presentations/b-second/collection.yaml', 'title: Second\norder: 2\n');
-        await put('presentations/a-first/collection.yaml', 'title: First\ndescription: Start here\norder: 1\n');
-        await put('presentations/not-a-collection/readme.txt', '');
+        await put('material/vocabulary.yaml', 'audience: { trainer: Trainers }\nlevel: { intro: Intro }\ndelivery: { live: Live }\ndata: { synthetic: Synthetic }\n');
+        await put('material/b-second/collection.yaml', 'title: Second\norder: 2\n');
+        await put('material/a-first/collection.yaml', 'title: First\ndescription: Start here\norder: 1\n');
+        await put('material/not-a-collection/readme.txt', '');
         const yaml = port => `title: T\nlabel: L\nsummary: S\naudience: [trainer]\nlevel: intro\nduration: 30\ndelivery: [live]\ndata: synthetic\nport: ${port}\n`;
-        await put('presentations/a-first/session-10/presentation.yaml', yaml(5192));
-        await put('presentations/a-first/session-2/presentation.yaml', yaml(5191));
-        await put('presentations/a-first/session-2/package.json', '{ "name": "@learning-material/session-2" }');
-        await put('presentations/a-first/no-metadata/package.json', '{}');
+        await put('material/a-first/session-10/presentation.yaml', yaml(5192));
+        await put('material/a-first/session-2/presentation.yaml', yaml(5191));
+        await put('material/a-first/session-2/package.json', '{ "name": "@learning-material/session-2" }');
+        await put('material/a-first/no-metadata/package.json', '{}');
 
         const collections = await listCollections(root);
         expect(collections.map(item => [item.slug, item.title])).toEqual([['a-first', 'First'], ['b-second', 'Second']]);

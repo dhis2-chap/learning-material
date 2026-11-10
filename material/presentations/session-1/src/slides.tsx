@@ -42,7 +42,7 @@ export const session1: Presentation = {
             kind: 'title',
             content: () => (
                 <div className="title-slide">
-                    <p className="eyebrow">Capacity building · Session 1</p>
+                    <p className="eyebrow">Session 1</p>
                     <h1>Start with common sense</h1>
                     <p className="title-lede">How a model gets from code to forecast, how to read an evaluation, and why every model must beat a simple guess.</p>
                     <ol className="title-parts">

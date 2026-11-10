@@ -5,15 +5,15 @@ description: Create or extend an interactive Chap presentation in this repo (cap
 
 # Make a Chap presentation
 
-A presentation here is an app in `presentations/<collection>/<slug>/` built from shared blocks. The goal is a session
+A presentation here is an app in `material/<collection>/<slug>/` built from shared blocks. The goal is a session
 people learn from by doing: every key idea gets a slide where participants change something and see the effect.
 
 ## Where it goes: collections and metadata
 
 ```
-presentations/
+material/
   vocabulary.yaml              allowed values for audience, level, delivery, data
-  capacity-building/           the training series, taken in order (Session 1, 2, ...)
+  presentations/               the training series, taken in order (Session 1, 2, ...)
   guides/                      one concept per presentation (a baseline, backtesting, a covariate)
   quiz/                        short checks before or after a session
   selling/                     why Chap: decks for decision makers and partners
@@ -45,8 +45,8 @@ widening an existing presentation's audience it does not really fit.
 
 ## 1. Pin down the brief (ask only what you cannot infer)
 
-- **Kind**: capacity-building session, concept guide, quiz, selling deck, trainer demo, or something new. This picks the collection.
-- **Audience**: who, as roles in `presentations/vocabulary.yaml` (district health officers, HMIS staff,
+- **Kind**: presentations session, concept guide, quiz, selling deck, trainer demo, or something new. This picks the collection.
+- **Audience**: who, as roles in `material/vocabulary.yaml` (district health officers, HMIS staff,
   epidemiologists, data scientists, ministry leads, partners, trainers), and what they already know (sets `level`).
 - **Outcome**: 2–4 things participants can *do* afterwards ("read a backtest", not "understand evaluation").
 - **Length and setting**: minutes; presented live, or self-paced from a link.
@@ -81,10 +81,10 @@ pnpm new <collection>/<slug> --title "…" --label "Session N" --summary "One se
 pnpm install
 ```
 
-Then edit `presentations/<collection>/<slug>/presentation.yaml` (`level`, `duration`, `delivery`, `data`,
+Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`, `delivery`, `data`,
 `builds-on`, `tags`) and `src/slides.tsx`.
 
-- By collection: capacity-building sessions follow the pattern in section 3 and are numbered by `label`
+- By collection: presentations sessions follow the pattern in section 3 and are numbered by `label`
   ("Session 2"). Guides explain one concept and nothing else, in 3–8 slides, self-paced (`delivery: [self-paced]`),
   with one interactive slide; name the slug after the concept (`guides/naive-baseline`) and label them "Guide" so
   sessions can link to or `reuseSlides` them. When a session explains a concept a guide already covers, reuse the
@@ -99,7 +99,7 @@ Then edit `presentations/<collection>/<slug>/presentation.yaml` (`level`, `durat
 - Reuse earlier slides: add `"@learning-material/<old>": "workspace:*"`, import `<old>/slides`, `reuseSlides(...)`.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
-  `presentations/for-trainers/your-data`). Synthetic-only presentations drop `DataSourceProvider` and `DataSourceButton` from `main.tsx`.
+  `material/for-trainers/your-data`). Synthetic-only presentations drop `DataSourceProvider` and `DataSourceButton` from `main.tsx`.
 - Logic shared by two presentations goes to `packages/teaching` with a test. Never edit `vendor/chap-blocks`.
 - Writing: plain words, one idea per slide, short sentences, numbers written the way a health officer says them.
 

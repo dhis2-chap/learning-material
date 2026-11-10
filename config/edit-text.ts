@@ -5,12 +5,12 @@ import type { Plugin } from 'vite';
 
 /**
  * Edit slide text in the browser during `pnpm dev`. The deck sends the old and new text of what was clicked; this
- * finds it in the JSX text and string literals under `presentations/` and `packages/` and rewrites the source file.
+ * finds it in the JSX text and string literals under `material/` and `packages/` and rewrites the source file.
  * Development only: the plugin is not part of a build, so the deployed site has nothing to edit with.
  */
 
 const repo = join(import.meta.dirname, '..');
-const searched = ['presentations', 'packages'];
+const searched = ['material', 'packages'];
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -111,7 +111,7 @@ export const editTextPlugin = (): Plugin => ({
     // Slides export a plain object, which React cannot hot-swap, so a saved text would reload the page. Instead each
     // presentation's main.tsx accepts the update and renders again into the same root, keeping the deck's state.
     transform(code, id) {
-        if (/\/presentations\/[^/]+\/[^/]+\/src\/main\.tsx$/.test(id)) return `${code}\nimport.meta.hot?.accept();\n`;
+        if (/\/material\/[^/]+\/[^/]+\/src\/main\.tsx$/.test(id)) return `${code}\nimport.meta.hot?.accept();\n`;
     },
     configureServer(server) {
         server.middlewares.use('/__edit-text', async (req, res) => {

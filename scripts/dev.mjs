@@ -13,7 +13,7 @@ if (!slug) {
 } else if (!match) {
     console.log('Usage: pnpm dev           every presentation, with the overview page\n       pnpm dev <slug>    one presentation\n');
     for (const collection of collections) {
-        console.log(`${collection.title}  (presentations/${collection.slug})`);
+        console.log(`${collection.title}  (material/${collection.slug})`);
         if (!collection.presentations.length) console.log('  (empty)');
         for (const item of collection.presentations) {
             console.log(`  ${item.slug.padEnd(26)} http://127.0.0.1:${item.port}  ${item.title} · ${item.audience.join(', ')}`);

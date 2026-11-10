@@ -2,7 +2,7 @@
 # so presentations import `@chap-blocks/*` exactly as chap-blocks apps do.
 packages:
   - packages/*
-  - presentations/*/*
+  - material/*/*
   - vendor/chap-blocks/packages/*
 onlyBuiltDependencies:
   - esbuild

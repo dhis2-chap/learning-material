@@ -1,13 +1,13 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
-# presentations/vocabulary.yaml; the site filters on them.
-title: "CRPS: scoring the whole forecast"
+# material/vocabulary.yaml; the site filters on them.
+title: "Winkler score: tight and right"
 label: "Metric guide"
-summary: "CRPS (log1p) scores the middle line and the band together, on a scale where every district counts the same."
+summary: "Winkler 25-75 (log1p) rewards a narrow middle band and penalises every value that lands outside it."
 audience: [epidemiologist, data-scientist, hmis-staff]
 level: intermediate
 duration: 10 # minutes
 delivery: [self-paced, live]
 data: synthetic
 builds-on: [session-1]
-tags: [probabilistic, log scale]
-port: 5301
+tags: [prediction interval, log scale]
+port: 5302

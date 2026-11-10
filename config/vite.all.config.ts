@@ -7,7 +7,8 @@ import { presentationConfig } from './vite';
 
 /**
  * `pnpm dev` without a slug: every presentation in one dev server, at the same paths as the built site
- * (/presentations/<collection>/<slug>/), with the overview pages around them.
+ * (/presentations/<collection>/<slug>/), with the overview pages around them. The presentations live in `material/`,
+ * so anything else under /presentations/ is served from there.
  */
 const repo = join(import.meta.dirname, '..');
 export const ALL_PORT = 5190;
@@ -29,9 +30,12 @@ const allPresentations = (): Plugin => ({
             }
             const page = /^\/presentations\/(?:([a-z0-9-]+)\/)?$/.exec(path);
             const collections = page && (await listCollections(repo));
-            if (!page || !collections || (page[1] && !collections.some(collection => collection.slug === page[1]))) return next();
-            res.setHeader('Content-Type', 'text/html');
-            res.end(renderPage({ collections, vocabulary: collections.vocabulary, depth: page[1] ? 1 : 0, only: page[1] }));
+            if (page && collections && (!page[1] || collections.some(collection => collection.slug === page[1]))) {
+                res.setHeader('Content-Type', 'text/html');
+                return res.end(renderPage({ collections, vocabulary: collections.vocabulary, depth: page[1] ? 1 : 0, only: page[1] }));
+            }
+            if (path.startsWith('/presentations/')) req.url = `/material/${req.url!.slice('/presentations/'.length)}`;
+            next();
         });
     },
 });

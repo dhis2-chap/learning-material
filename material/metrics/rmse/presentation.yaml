@@ -1,5 +1,5 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
-# presentations/vocabulary.yaml; the site filters on them.
+# material/vocabulary.yaml; the site filters on them.
 title: "RMSE: when big misses matter more"
 label: "Metric guide"
 summary: "RMSE squares each miss before averaging, so one missed outbreak weighs more than many small misses."

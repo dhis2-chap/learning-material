@@ -87,15 +87,15 @@ describe('editText', () => {
     };
 
     it('writes the one file that has the text', async () => {
-        const root = await repo({ 'presentations/a/one/src/slides.tsx': '<h1>Hello</h1>', 'packages/deck/src/x.tsx': '<p>Other</p>' });
-        expect(await editText('Hello', 'Hi', root)).toEqual({ file: 'presentations/a/one/src/slides.tsx', count: 1 });
-        expect(await readFile(join(root, 'presentations/a/one/src/slides.tsx'), 'utf8')).toBe('<h1>Hi</h1>');
+        const root = await repo({ 'material/a/one/src/slides.tsx': '<h1>Hello</h1>', 'packages/deck/src/x.tsx': '<p>Other</p>' });
+        expect(await editText('Hello', 'Hi', root)).toEqual({ file: 'material/a/one/src/slides.tsx', count: 1 });
+        expect(await readFile(join(root, 'material/a/one/src/slides.tsx'), 'utf8')).toBe('<h1>Hi</h1>');
     });
 
     it('leaves text alone when it is in several files, or not found', async () => {
-        const root = await repo({ 'presentations/a/one/src/slides.tsx': '<h1>Hello</h1>', 'presentations/a/two/src/slides.tsx': '<h1>Hello</h1>', 'packages/deck/src/x.tsx': '' });
+        const root = await repo({ 'material/a/one/src/slides.tsx': '<h1>Hello</h1>', 'material/a/two/src/slides.tsx': '<h1>Hello</h1>', 'packages/deck/src/x.tsx': '' });
         await expect(editText('Hello', 'Hi', root)).rejects.toThrow('2 files');
         await expect(editText('Missing', 'Hi', root)).rejects.toThrow('not found');
-        expect(await readFile(join(root, 'presentations/a/one/src/slides.tsx'), 'utf8')).toBe('<h1>Hello</h1>');
+        expect(await readFile(join(root, 'material/a/one/src/slides.tsx'), 'utf8')).toBe('<h1>Hello</h1>');
     });
 });
