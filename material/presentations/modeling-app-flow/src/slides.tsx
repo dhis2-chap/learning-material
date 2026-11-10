@@ -1,9 +1,23 @@
-import { Discussion, Heading, Points, Reveal, TitleSlide, type Presentation } from '@learning-material/deck';
+import { Fragment } from 'react';
+import { Callout, Card, Cards, Discussion, Heading, Note, Points, Reveal, TitleSlide, type Presentation } from '@learning-material/deck';
 import { FlowLegend, ProposedFlow, TodayFlow } from './FlowDiagrams';
 
-const TITLE = 'A simpler flow for the Modeling App';
+const TITLE = 'The Modeling App: what we heard, and what we propose';
 const LABEL = 'Proposal';
-const PARTS = ['Today and proposed', 'What would change, and what we ask you'];
+const PARTS = ['What we heard', 'A simpler flow in the Modeling App', 'Building blocks, user stories and the CLI'];
+
+const USER_STORIES = 'https://github.com/dhis2-chap/user-stories';
+const BLOCKS_GALLERY = 'https://blocks.edvinas.no';
+
+const HEARD = [
+    <>
+        <strong>The Modeling App has become very advanced.</strong> It has a lot of functionality now, and it is difficult to use and
+        understand.
+    </>,
+    <>
+        <strong>Some modelers would often rather use the Chap command line.</strong> And it is unclear how to do that efficiently today.
+    </>,
+];
 
 const CHANGES = [
     <>
@@ -51,7 +65,62 @@ const QUESTIONS = [
     </>,
 ];
 
-/** Three slides for the Thursday meeting on 12 November 2026: a title, the two flows, and the points to discuss. */
+/** The CLI proposal: tune on the train part of a split the app defined, then evaluate without overlap. */
+const CLI_STEPS: { where: 'Modeling App' | 'CLI'; title: string; text: string }[] = [
+    { where: 'Modeling App', title: '1 Define the split', text: 'Pick a dataset and backtest parameters. Chap stores them as a specification.' },
+    { where: 'Modeling App', title: '2 Export the train part', text: 'Download the data up to the split point, with a small file that says which split it is.' },
+    { where: 'CLI', title: '3 Tune', text: 'Run chap eval in HPO mode on the exported data. The CLI checks that the data is unchanged.' },
+    { where: 'CLI', title: '4 Write the tuned config', text: 'The file holds the chosen option values and the split it was tuned on.' },
+    { where: 'Modeling App', title: '5 Upload the config', text: 'The app creates a configured model and keeps the record of what it was tuned on.' },
+    { where: 'Modeling App', title: '6 Evaluate', text: 'Under the same split: clean. Any other split is checked for overlap with the tuning data.' },
+];
+
+const CLI_DECISIONS = [
+    <>
+        <strong>Metadata format.</strong> A separate small file next to the CSV, or header lines in it? Header lines would break pandas, R
+        and Excel.
+    </>,
+    <>
+        <strong>On overlap.</strong> Warn and record it on the backtest, or refuse to run?
+    </>,
+    <>
+        <strong>Split parameters.</strong> Tuning fixes them up front: tune on 12 splits, and the clean evaluation is also 12 splits.
+    </>,
+    <>
+        <strong>Hand-picked configs.</strong> Should the CLI print the “tuned on” record for a run from MLflow, so a config made by hand can
+        carry it too?
+    </>,
+];
+
+const CliFlow = () => (
+    <div className="cli-flow">
+        {[CLI_STEPS.slice(0, 3), CLI_STEPS.slice(3)].map((row, rowIndex) => (
+            <div className="flow" key={rowIndex}>
+                {row.map((step, index) => (
+                    <Fragment key={step.title}>
+                        {index > 0 && (
+                            <span className="flow-arrow" aria-hidden="true">
+                                →
+                            </span>
+                        )}
+                        <div className={step.where === 'CLI' ? 'flow-step flow-step-rule' : 'flow-step'}>
+                            <p className="eyebrow">{step.where}</p>
+                            <p>
+                                <strong>{step.title}</strong>
+                            </p>
+                            <p>{step.text}</p>
+                        </div>
+                    </Fragment>
+                ))}
+            </div>
+        ))}
+    </div>
+);
+
+/**
+ * For the Thursday meeting on 12 November 2026: about 15 minutes of slides and 5 minutes of discussion, following the
+ * plan in the team's work session notes. Everything is presented as ideas to get feedback on.
+ */
 export const presentation: Presentation = {
     slug: 'modeling-app-flow',
     label: LABEL,
@@ -63,16 +132,54 @@ export const presentation: Presentation = {
             kind: 'title',
             content: () => (
                 <TitleSlide
-                    eyebrow="Ideas for feedback · November 2026"
+                    eyebrow="Ideas for feedback · 12 November 2026"
                     title={TITLE}
-                    lede="The Modeling App has grown a lot of functionality and has become hard to use and understand. These are the team’s thoughts on how to address that. Nothing is decided: we want your feedback."
+                    lede="About 15 minutes of slides and 5 minutes of discussion. Nothing here is decided: we want your feedback."
                     parts={PARTS}
                 />
             ),
         },
+
+        // Part 1: what we heard --------------------------------------------------------------------------------------
+        {
+            title: 'What we heard',
+            part: 0,
+            steps: HEARD.length - 1,
+            content: ({ step }) => (
+                <>
+                    <Heading kicker="Feedback on the Modeling App" title="What we heard" lede="Our understanding of the feedback so far. Correct us if we got it wrong." />
+                    <Points items={HEARD} step={step} />
+                </>
+            ),
+        },
+        {
+            title: 'How we want to address it',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading kicker="Four threads" title="How we want to address it" lede="Each is a suggestion, and each is work in progress." />
+                    <Cards columns={2}>
+                        <Card title="A simpler user flow in the Modeling App">
+                            <p>Organise the app around what people need to do, not around the database tables. Details on the next slides.</p>
+                        </Card>
+                        <Card title="Building blocks for the Modeling App and other apps">
+                            <p>A repository of components that can be used to tailor apps and user interfaces to different use cases.</p>
+                        </Card>
+                        <Card title="Refined user stories">
+                            <p>Who uses Chap and what they need to do, written down in one place that anyone can contribute to.</p>
+                        </Card>
+                        <Card title="Changes to working with the command line">
+                            <p>A clear path for modelers who tune and evaluate in the CLI, without losing the link to what the app shows.</p>
+                        </Card>
+                    </Cards>
+                </>
+            ),
+        },
+
+        // Part 2: the flow -------------------------------------------------------------------------------------------
         {
             title: 'Today and proposed',
-            part: 0,
+            part: 1,
             steps: 1,
             content: ({ step }) => (
                 <div className="proposal-compact">
@@ -116,6 +223,113 @@ export const presentation: Presentation = {
                         </div>
                     </div>
                 </div>
+            ),
+        },
+
+        // Part 3: blocks, user stories, CLI ---------------------------------------------------------------------------
+        {
+            title: 'Building blocks',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Work in progress"
+                        title="Building blocks for the Modeling App and other apps"
+                        lede="Reusable blocks for Chap Core: a typed API client, period utilities, charts, maps, tables, and composed modeling screens. Use one chart or a whole workflow; nothing requires DHIS2 or an app shell."
+                    />
+                    <Cards>
+                        <Card title="Why">
+                            <p>So apps and user interfaces can be tailored to a use case, and so it is easier to cooperate with the community on apps.</p>
+                        </Card>
+                        <Card title="What it is today">
+                            <p>A private repository with five packages, from the API client up to whole modeling screens. A gallery shows every block with synthetic data.</p>
+                        </Card>
+                        <Card title="Where it is already used">
+                            <p>These learning materials: every live chart in the sessions is one of the blocks, with the Modeling App’s own evaluation plot among them.</p>
+                        </Card>
+                    </Cards>
+                    <Note>
+                        This is a suggestion for how to set things up, not a decision. Gallery: <a href={BLOCKS_GALLERY}>{BLOCKS_GALLERY.replace('https://', '')}</a>.
+                    </Note>
+                </>
+            ),
+        },
+        {
+            title: 'User stories',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Anyone can contribute"
+                        title="User stories: who uses Chap, and what they need to do"
+                        lede="The stories now live in their own repository, one file per domain, so a story can span several products and be edited without a release. Tools read them too: the documentation review walks each story through the docs as that reader."
+                    />
+                    <Cards columns={2}>
+                        <Card title="Start an evaluation (planned)">
+                            <p>
+                                <em>An analyst at the Ministry of Health:</em> choose the disease to predict, the covariates available in my instance and
+                                the candidate models, and start an evaluation of them.
+                            </p>
+                        </Card>
+                        <Card title="Judge evaluations (planned)">
+                            <p>
+                                <em>An analyst or modeler at the Ministry of Health:</em> see whether any evaluated model is good enough for my decision, and
+                                promote it to a prediction setup. May be a different person.
+                            </p>
+                        </Card>
+                    </Cards>
+                    <Callout>
+                        <p>
+                            These two are the two jobs in the proposed flow. Are they the right readers, and what is missing? Suggest a story or a
+                            change at <a href={USER_STORIES}>github.com/dhis2-chap/user-stories</a>.
+                        </p>
+                    </Callout>
+                </>
+            ),
+        },
+        {
+            title: 'Working with the CLI',
+            part: 2,
+            content: () => (
+                <div className="proposal-compact">
+                    <Heading
+                        kicker="A chap-core design sketch"
+                        title="Working with the CLI: tune on a train split, evaluate without overlap"
+                        lede="A modeler tunes in the CLI on exactly the training part of a split the app defined, and the app knows it when the tuned model is evaluated."
+                    />
+                    <CliFlow />
+                </div>
+            ),
+        },
+        {
+            title: 'CLI: decisions before building',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading kicker="A chap-core design sketch" title="Decisions before building the CLI path" />
+                    <Discussion items={CLI_DECISIONS} />
+                </>
+            ),
+        },
+
+        // Close -------------------------------------------------------------------------------------------------------
+        {
+            title: 'Discuss',
+            content: () => (
+                <>
+                    <Heading kicker="Five minutes" title="What we would like from you" />
+                    <Discussion
+                        items={[
+                            <>Does the two-job flow fit how work is done where you are? Who would the two people be?</>,
+                            <>Are the user stories the right readers, and which stories are missing?</>,
+                            <>Would you build your own app or screen on the blocks, and what would it need?</>,
+                            <>Does the CLI path serve the modelers you know?</>,
+                        ]}
+                    />
+                    <Note>
+                        User stories: <a href={USER_STORIES}>github.com/dhis2-chap/user-stories</a>. Learning material, including these slides: the site you are looking at.
+                    </Note>
+                </>
             ),
         },
     ],

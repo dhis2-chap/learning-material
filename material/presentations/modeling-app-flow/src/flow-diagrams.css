@@ -199,3 +199,16 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* The six CLI steps as two rows of three. */
+.cli-flow {
+    display: grid;
+    gap: 12px;
+}
+.cli-flow .flow-step p {
+    font-size: 15px;
+}
+.cli-flow .flow-step .eyebrow {
+    margin-bottom: 4px;
+    font-size: 11px;
+}

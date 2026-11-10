@@ -1,13 +1,13 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
 # material/vocabulary.yaml; the site filters on them.
-title: "A simpler flow for the Modeling App"
+title: "The Modeling App: what we heard, and what we propose"
 label: "Proposal"
-summary: "Two jobs instead of one long chain: set up a forecast, let Chap configure and evaluate, then review and promote. Ideas for feedback."
+summary: "Feedback on the Modeling App and four threads to address it: a simpler user flow, building blocks, user stories and a CLI path. Ideas for feedback."
 audience: [implementer, partner, data-scientist]
 level: intro
-duration: 10 # minutes
+duration: 20 # minutes
 delivery: [live, self-paced]
 data: synthetic
 builds-on: []
-tags: [modeling app, user flow, proposal]
+tags: [modeling app, user flow, building blocks, user stories, cli, proposal]
 port: 5308
