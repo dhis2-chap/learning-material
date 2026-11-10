@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, openDatabase, parseAnswer, readResults } from '../app.ts';
+import { createApp, openDatabase, parseAnswer, readLive, readResults } from '../app.ts';
 
 const answer = (overrides: Record<string, unknown> = {}) => ({
     presentation: 'session-1-practice',
@@ -82,7 +82,40 @@ describe('readResults', () => {
     });
 });
 
+describe('readLive', () => {
+    it("counts each person's latest pick, for one question and live session", () => {
+        const db = openDatabase(':memory:');
+        const insert = db.prepare(
+            'INSERT INTO answers (received_at, presentation, session, participant, question, attempt, choice, text) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        );
+        const add = (participant: string, choice: number | null, text: string | null = null, session = 'LIVE-ABC123', question = 'q') =>
+            insert.run('2026-11-10T10:00:00Z', 'demo', session, participant, question, 1, choice, text);
+        add('p-1111111', 0);
+        add('p-1111111', 2); // changed their mind
+        add('p-2222222', 2);
+        add('p-3333333', 1);
+        add('p-4444444', 0, null, 'LIVE-OTHER1');
+        add('p-5555555', 0, null, 'LIVE-ABC123', 'other');
+        add('p-6666666', null, 'More time for practice');
+
+        const live = readLive(db, 'demo', 'LIVE-ABC123', 'q');
+        expect(live.participants).toBe(4);
+        expect(live.picks).toEqual([{ choice: 1, count: 1 }, { choice: 2, count: 2 }]);
+        expect(live.texts.map(row => row.text)).toEqual(['More time for practice']);
+    });
+});
+
 describe('the service', () => {
+    it('serves live totals without a key, but only for live session codes', async () => {
+        const { base, post } = await start('secret');
+        await post(answer({ presentation: 'demo', session: 'LIVE-ABC123', question: 'q', choice: 1 }));
+        const live = await fetch(`${base}/live?presentation=demo&session=live-abc123&question=q`);
+        expect(live.status).toBe(200);
+        expect((await live.json()).picks).toEqual([{ choice: 1, count: 1 }]);
+        expect((await fetch(`${base}/live?presentation=session-1-practice&session=MW-2026-11&question=q`)).status).toBe(400);
+        expect((await fetch(`${base}/live?presentation=demo&session=LIVE-ABC123&question=../x`)).status).toBe(400);
+    });
+
     it('stores answers and serves results only with the key', async () => {
         const { base, post } = await start('secret');
         expect((await post(answer())).status).toBe(201);
