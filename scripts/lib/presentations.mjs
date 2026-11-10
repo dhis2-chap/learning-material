@@ -1,4 +1,5 @@
 // Helpers shared by the scripts: find collections, presentations, topics and series, read their metadata, fill the templates.
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
@@ -31,7 +32,8 @@ export async function listCollections(root) {
             const metadata = await readYaml(join(folder, entry, slug, 'presentation.yaml'));
             if (!metadata) continue;
             const manifest = await readJson(join(folder, entry, slug, 'package.json'));
-            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name });
+            const chapData = existsSync(join(folder, entry, slug, 'src/chap-data.ts'));
+            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name, chapData });
         }
         collections.push({ slug: entry, title: meta.title ?? entry, description: meta.description ?? '', order: meta.order, presentations });
     }
@@ -134,6 +136,20 @@ function checkLinks(at, links, vocabulary, copyTo) {
     return problems;
 }
 
+/**
+ * New material takes its data from Chap (`src/chap-data.ts`). Material that does not, or says `data: synthetic`,
+ * needs `custom-data` in presentation.yaml: what data, why, and who cleared it, so a reviewer checks it before
+ * approving. Material made before the rule is listed in vocabulary.yaml under `before-chap-data`.
+ */
+function checkCustomData(at, item, vocabulary) {
+    const before = vocabulary['before-chap-data'];
+    if (!Array.isArray(before) || before.includes(item.slug)) return [];
+    const custom = typeof item['custom-data'] === 'string' && item['custom-data'].trim();
+    if (custom) return [];
+    const why = !item.chapData ? 'has no src/chap-data.ts' : item.data === 'synthetic' ? 'says data: synthetic' : null;
+    return why ? [`${at}: ${why}. Take the data from Chap, or add custom-data: "<what data, why, who cleared it>" once the user has cleared it`] : [];
+}
+
 /** What is wrong with the metadata, one line per problem. */
 export function checkMetadata(collections, vocabulary, topics = [], series = []) {
     const problems = [];
@@ -160,6 +176,7 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
         else for (const slug of item.topics ?? []) if (!topicSlugs.has(slug)) problems.push(`${at}: topics "${slug}" is not a folder in material/${TOPICS}`);
         if (item.series !== undefined && !Array.isArray(item.series)) problems.push(`${at}: series is a list`);
         else for (const slug of item.series ?? []) if (!seriesSlugs.has(slug)) problems.push(`${at}: series "${slug}" is not a folder in material/${SERIES}`);
+        problems.push(...checkCustomData(at, item, vocabulary));
     }
     const ports = all.map(item => item.port);
     for (const port of new Set(ports.filter((port, index) => ports.indexOf(port) !== index))) problems.push(`dev port ${port} is used twice`);

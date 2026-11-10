@@ -47,3 +47,19 @@ link-kind:
 # what the reader needs into the topic's assets/ folder instead, if it can be public, or leave it out.
 private-links:
   - github.com/dhis2-chap/chap-first-brain
+
+# Material made before data had to come from Chap. Anything else takes its data from Chap (src/chap-data.ts), or
+# says in presentation.yaml what custom data it uses and who cleared it (`custom-data`); `pnpm check` fails otherwise.
+before-chap-data:
+  - quiz-results
+  - your-data
+  - user-stories
+  - crps
+  - mae
+  - mape
+  - metrics-together
+  - rmse
+  - winkler-score
+  - modeling-app-flow
+  - session-1-practice
+  - session-1
