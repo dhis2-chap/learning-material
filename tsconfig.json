@@ -25,7 +25,6 @@
     "packages",
     "material",
     "config",
-    "api",
     "server",
     "vendor/chap-blocks/packages/ui/src/Globals.d.tsx",
     "vendor/chap-blocks/packages/modeling/src/Globals.d.ts",

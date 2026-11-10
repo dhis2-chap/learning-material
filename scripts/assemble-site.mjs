@@ -1,7 +1,7 @@
 // Combines every presentation build into site/<collection>/<slug>/ and writes the pages around them:
 // site/index.html (every collection as a folder, with search) and site/<collection>/index.html (one folder).
 // site/<slug>/ redirects to the presentation, so short links (and links from before collections) keep working.
-// The same folder deploys to Vercel or to any static host (NREC nginx, GitHub Pages).
+// The folder is plain static files: NREC nginx serves it, and any static host would work.
 import { copyFile, cp, mkdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { escapeHtml, listCollections } from './lib/presentations.mjs';

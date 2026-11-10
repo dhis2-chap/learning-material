@@ -84,8 +84,7 @@ synthetic district is generated in it, and a Chap dataset converts to it, so a s
 button in the top bar switches source; Chap is reached at `/chap-api`:
 
 - Development: Vite forwards to `CHAP_PROXY_TARGET` (default `http://localhost:8000`), set in `material/<collection>/<slug>/.env.local`.
-- Hosted: `api/chap-proxy.ts` forwards to `CHAP_API_ORIGIN` with `CHAP_API_TOKEN` added server-side (not set yet).
-  It allows only `GET` of the dataset list and one dataset, since anyone with the link can use it.
+- Hosted: the NREC site does not serve `/chap-api` yet, so the hosted slides use the synthetic data.
 
 ## chap-blocks
 
@@ -105,17 +104,9 @@ server is in dhis2-chap/climate-sre under `hosts/chap-sandbox/`). The copy runs 
 account that can write that one directory and nothing else. `site/` is plain static files, so
 `/chap-api` and `/quiz-api` are not served there.
 
-Vercel, from a local checkout (the CLI uploads the submodule, so Vercel needs no access to chap-blocks):
-
-```sh
-pnpm deploy:prod
-```
-
-`site/` is plain static files, so any static host works too.
-
 Practice presentations save participants' answers through `/quiz-api` on the same host, and trainers read them on
 `for-trainers/quiz-results`. That needs the small service in [`server/quiz-api`](server/quiz-api/README.md) running
-next to the site under `/quiz-api`. It is not running on NREC or Vercel yet, so answers are not saved there. Locally: `pnpm quiz-api`, then `pnpm dev <slug>`.
+next to the site under `/quiz-api`. It is not running on NREC yet, so answers are not saved there. Locally: `pnpm quiz-api`, then `pnpm dev <slug>`.
 
 ## License
 

@@ -6,7 +6,7 @@ import { editTextPlugin } from './edit-text';
 /**
  * Vite settings for one presentation. Reuses chap-blocks' app config (React, the /chap-api
  * development proxy, map-library hints, deduped React) so blocks behave as in chap-blocks.
- * `base: './'` lets the same build run at `/<slug>/` on Vercel, NREC or any static host.
+ * `base: './'` lets the same build run at `/<slug>/` on NREC or any static host.
  * In development, /quiz-api goes to the answers service started with `pnpm quiz-api`, and slide text can be edited
  * in the browser (see `edit-text.ts`). With `--host`, the QR codes of live questions use this computer's wifi address.
  */

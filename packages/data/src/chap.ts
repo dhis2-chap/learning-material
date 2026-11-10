@@ -10,7 +10,7 @@ export interface DatasetReader {
 }
 
 export interface ChapSettings {
-    /** `/chap-api` goes through the development proxy or the hosted proxy function. */
+    /** `/chap-api` goes through the development proxy (not served on the hosted site yet). */
     baseUrl: string;
     /** Session-only bearer token. Never commit or build one into a presentation. */
     token?: string;

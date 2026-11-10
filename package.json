@@ -16,13 +16,11 @@
     "preview": "pnpm build:site && npx --yes serve site",
     "quiz-api": "RESULTS_KEY=${RESULTS_KEY:-dev} DB_PATH=${DB_PATH:-server/quiz-api/data/answers.db} node --disable-warning=ExperimentalWarning server/quiz-api/main.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint packages material scripts api config server",
+    "lint": "eslint packages material scripts config server",
     "test": "vitest run",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build:site",
     "blocks:status": "git submodule status vendor/chap-blocks && git -C vendor/chap-blocks log --oneline -1",
-    "blocks:update": "node scripts/update-blocks.mjs",
-    "deploy": "vercel deploy",
-    "deploy:prod": "vercel deploy --prod"
+    "blocks:update": "node scripts/update-blocks.mjs"
   },
   "devDependencies": {
     "@chap-blocks/ui": "workspace:*",

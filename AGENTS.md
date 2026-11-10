@@ -36,7 +36,7 @@ level filters. It is mainly where the team finds material; everything on it is p
   Put hooks in a component and render `<MySlide />`.
 - Every view imports its own CSS (packages declare `sideEffects`, so a CSS import in a barrel `index.ts` is dropped).
 - Never put tokens in code, `.env` files that get committed, or `VITE_*` variables. Chap tokens are typed into the
-  data switch (session storage) or set as Vercel secrets for the `/chap-api` proxy.
+  data switch (session storage) and live only in the browser session.
 - Use Chap's terminology (see "Knowledge" below). Plain English, short sentences, no jargon a district health
   officer would not know without explaining it.
 - Run `pnpm check` after a functional change. Test logic (data conversion, metrics, scripts), not markup.
@@ -65,5 +65,5 @@ pnpm preview                 # build the whole site and serve it, with the overv
 pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
-pnpm deploy / deploy:prod    # Vercel preview / production
+                             # a push to main deploys the site to NREC (.github/workflows/deploy.yml)
 ```
