@@ -76,8 +76,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 ## Chap data
 
 Slides show data from Chap Core master (https://climate-demo.dhis2.org/chap/master) unless the user picks stable
-(`--server stable`), a local Chap (`--server local`) or a url. The token is `CHAP_TOKEN` in the repository's `.env`
-(see `.env.example`). If it is missing, ask the user to add it; never write it yourself.
+(`--server stable`), a local Chap (`--server local`) or a url. The repository's `.env` (see `.env.example`) picks the
+server for both `pnpm snapshot` and `pnpm dev` (`CHAP_PROXY_TARGET`) and holds its token (`CHAP_TOKEN`; each server
+has its own). If the token is missing or refused, ask the user to add it; never write it yourself.
 
 1. **Find data that fits.** `pnpm snapshot` (no slug) prints what the server has: every dataset (period type, org
    units, range, features), the backtests on it (model, splits, CRPS), and the prediction setups with their predictions

@@ -1,5 +1,5 @@
 // pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
-// Runs the requests in the presentation's src/chap-data.ts against a Chap Core server (master by default), through the
+// Runs the requests in the presentation's src/chap-data.ts against a Chap Core server (CHAP_PROXY_TARGET in .env, master by default), through the
 // generated Chap client, and saves what they return to src/data/chap.json. Slides read that file, so they show real
 // Chap data offline and the file holds only what the slides use. `pnpm snapshot` alone shows what the server has: datasets, their backtests, and the prediction setups.
 // The token is CHAP_TOKEN, in the shell or in the repository's .env (never committed; see .env.example).
@@ -19,9 +19,13 @@ const fail = (message: string): never => {
     console.error(`${message}\n\nUsage: pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]`);
     process.exit(1);
 };
-const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
+const reason = (error: unknown) => {
+    const text = error instanceof Error ? error.message : String(error);
+    return /unauthori[sz]ed|401|403/i.test(text) ? `${text} by ${server}: CHAP_TOKEN in .env must be the token for this server (see .env.example).` : text;
+};
 
-const server = chapServerUrl(values.server);
+// --server, else the server chosen in .env (the same one `pnpm dev` uses), else master.
+const server = chapServerUrl(values.server ?? (process.env.CHAP_PROXY_TARGET || undefined));
 const token = process.env.CHAP_TOKEN || undefined;
 if (!token) console.warn('No CHAP_TOKEN in the shell or .env (see .env.example); servers that need one answer 401.');
 const chap = createChapClient({ baseUrl: server, token });
