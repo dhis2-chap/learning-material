@@ -113,7 +113,7 @@ export const HowRulesPredict = ({ data }: { data: CaseSeries }) => {
         };
     }, [baseline, data, months]);
     return (
-        <div className="split">
+        <div className="split split-rules">
             <BaselineList selected={selected} onSelect={id => update({ baseline: id })} />
             <div className="split-main">
                 <div className="segmented" role="radiogroup" aria-label="Month to forecast">
@@ -132,7 +132,7 @@ export const HowRulesPredict = ({ data }: { data: CaseSeries }) => {
                 </div>
                 <div className="worked">
                     <div className="chart">
-                        <UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={280} />
+                        <UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={340} />
                     </div>
                     <div className="worked-steps">
                         <Uses baseline={baseline} />

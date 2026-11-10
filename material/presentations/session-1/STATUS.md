@@ -28,6 +28,10 @@ section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everythin
   slide 6 demo: rainfall and temperature, lasso penalty). "How many months back to look" was dropped, since
   training history is a property of the dataset, not the model. A definition box saying so appears as a fifth
   step. Fits at 1280×720 with the box ending at the fold; shorten if anything is added.
+- Slide 13 ("How do they actually predict?"): bigger chart. The rule list column is narrower (`.split-rules` in
+  `packages/teaching/src/evaluation.css`), the chart takes 1.8 of 2.8 parts of the middle, and its height is 340px
+  (was 280). The slide still scrolls slightly at 720px, as before, because the forecast box in the right column
+  sits at the fold.
 - Terminology: the deck deliberately proposes "modeling package" even though the vault still says "model template".
   No need to flag it again.
 
