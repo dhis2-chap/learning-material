@@ -15,11 +15,11 @@ const BLOCKS_GALLERY = 'https://blocks.edvinas.no';
 
 const HEARD = [
     <>
-        <strong>The Modeling App has become very advanced.</strong> It has a lot of functionality now, and it is difficult to use and
+        <strong>The Modeling App has become quite advanced.</strong> It has a lot of functionality now, and it is difficult to use and
         understand.
     </>,
     <>
-        <strong>Some modelers would often rather use the Chap command line.</strong> And it is unclear how to do that efficiently today.
+        <strong>Some modelers would often want to use the Chap command line.</strong> And it is unclear how to do that efficiently and correctly today.
     </>,
 ];
 
@@ -60,12 +60,6 @@ const QUESTIONS = [
     </>,
     <>
         <strong>What should tuning cost by default?</strong> Tuning every package can take hours on a small server.
-    </>,
-    <>
-        <strong>What if a package cannot use a covariate?</strong> Run it without, or leave it out and say why?
-    </>,
-    <>
-        <strong>Does this help modelers who would rather use the command line?</strong> Or does that need its own path?
     </>,
 ];
 
@@ -116,7 +110,7 @@ const MOCKUPS = [
     {
         src: mockupReview,
         title: 'Review and promote',
-        text: 'The reviewer’s screen. Models are ranked against the naive baseline, with a forecast plot for the selected one. Promoting turns the chosen model into a prediction that runs every month. No dataset, package or covariate settings appear here.',
+        text: 'The reviewer’s screen. Models are ranked against baselines, with a forecast plot for the selected one. Promoting turns the chosen model into a prediction that runs every month. No dataset, package or covariate settings appear here.',
     },
 ];
 
@@ -188,7 +182,7 @@ export const presentation: Presentation = {
             steps: HEARD.length - 1,
             content: ({ step }) => (
                 <>
-                    <Heading kicker="What we heard" title="Recent feedback on the Modeling App" lede="Our understanding of the feedback so far. Correct us if we got it wrong." />
+                    <Heading kicker="What we heard" title="Recent feedback on the Modeling App" lede="Our understanding of the feedback so far (correct us if we got it wrong)." />
                     <Points items={HEARD} step={step} />
                 </>
             ),
@@ -199,7 +193,7 @@ export const presentation: Presentation = {
             steps: 3,
             content: ({ step }) => (
                 <>
-                    <Heading kicker="Four threads" title="How we want to address it" lede="Each is a suggestion, and each is work in progress." />
+                    <Heading kicker="Four threads" title="How we want to address it" lede="Each is a suggestion based on internal discussions. We very much want feedback and to develop the changes with you." />
                     <Cards columns={2}>
                         <Reveal step={step}>
                             <Card title="A simpler user flow in the Modeling App">
@@ -251,23 +245,23 @@ export const presentation: Presentation = {
             ),
         },
         {
-            title: 'How it could look',
+            title: 'Mockups of a possible flow',
             part: 1,
             steps: MOCKUPS.length - 1,
             content: ({ step }) => (
                 <div className="proposal-compact">
-                    <Heading kicker="Mockups, not designs" title="How it could look" />
+                    <Heading kicker="MOCKUPS, NOT DESIGNS" title="Mockups of a possible flow" />
                     <Mockup step={step} />
                 </div>
             ),
         },
         {
-            title: 'What would change, and what we ask you',
+            title: 'Overview of changes and questions to you',
             part: 1,
             steps: CHANGES.length - 1,
             content: ({ step }) => (
                 <div className="proposal-compact">
-                    <Heading kicker="Ideas, not decisions" title="What would change, and what we ask you" />
+                    <Heading kicker="Ideas, not decisions" title="Overview of changes and questions to you" />
                     <div className="split">
                         <div className="split-main">
                             <Points items={CHANGES} step={step} />
@@ -297,7 +291,7 @@ export const presentation: Presentation = {
                             <p>So apps and user interfaces can be tailored to a use case, and so it is easier to cooperate with the community on apps.</p>
                         </Card>
                         <Card title="What it is today">
-                            <p>A private repository with five packages, from the API client up to whole modeling screens. A gallery shows every block with synthetic data.</p>
+                            <p>API client up to whole modeling screens. A gallery shows every block with synthetic data.</p>
                         </Card>
                         <Card title="Where it is already used">
                             <p>These learning materials: every live chart in the sessions is one of the blocks, with the Modeling App’s own evaluation plot among them.</p>
