@@ -105,6 +105,11 @@ export const isLocalHost = (host: string | undefined) => /^(localhost|127\.0\.0\
 export const editTextPlugin = (): Plugin => ({
     name: 'learning-material:edit-text',
     apply: 'serve',
+    // Slides export a plain object, which React cannot hot-swap, so a saved text would reload the page. Instead each
+    // presentation's main.tsx accepts the update and renders again into the same root, keeping the deck's state.
+    transform(code, id) {
+        if (/\/presentations\/[^/]+\/[^/]+\/src\/main\.tsx$/.test(id)) return `${code}\nimport.meta.hot?.accept();\n`;
+    },
     configureServer(server) {
         server.middlewares.use('/__edit-text', async (req, res) => {
             const reply = (status: number, body: object) => {
