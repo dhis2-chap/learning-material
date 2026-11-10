@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
 import { PresentationSlug } from './context';
+import { EditText } from './EditText';
 import { slideHref, useSlideIndex } from './router';
 import type { Presentation } from './types';
 import './theme.css';
@@ -81,6 +82,7 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                     })}
                 </nav>
                 {actions}
+                {import.meta.env.DEV && <EditText />}
                 <button type="button" className="icon-button" onClick={toggleFullscreen} title="Full screen (F)">
                     {fullscreen ? 'Exit full screen' : 'Full screen'}
                 </button>
