@@ -162,7 +162,25 @@
     text-align: left;
 }
 
+/* A join slide: the text and the QR code side by side, centred on the slide. */
+.live-join-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+    justify-items: center;
+    max-width: 1100px;
+    margin: 32px auto 0;
+}
+.live-join-slide > :first-child {
+    justify-self: stretch;
+}
+
 @media (max-width: 900px) {
+    .live-join-slide {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
     .live {
         grid-template-columns: minmax(0, 1fr);
     }

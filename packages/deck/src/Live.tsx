@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { encode } from 'uqr';
 import chapIcon from './assets/chap-icon.svg';
 import { usePresentationSlug } from './context';
@@ -338,6 +338,16 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
     useEffect(() => {
         if (viewing && viewing === current.question) setViewing(null);
     }, [viewing, current.question]);
+    // When the presenter moves on, the phone follows only if this question was answered; otherwise it stays, with
+    // "Back to live" to move on by hand.
+    const lastLive = useRef<string | null>(null);
+    useEffect(() => {
+        const previous = lastLive.current;
+        lastLive.current = current.question;
+        if (previous === current.question) return;
+        const showing = viewing ?? previous;
+        setViewing(showing && !sent[showing] && showing !== current.question ? showing : null);
+    }, [current.question, viewing, sent]);
 
     useEffect(() => {
         document.title = `Answer · ${presentation.label} · Chap`;

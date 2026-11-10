@@ -113,7 +113,7 @@ export const session1: Presentation = {
         {
             title: 'Answer from your phone',
             content: () => (
-                <div className="split">
+                <div className="live-join-slide">
                     <div>
                         <Heading
                             kicker="Before we start"
