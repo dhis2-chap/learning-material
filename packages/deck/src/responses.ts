@@ -37,11 +37,21 @@ const write = (key: string, value: string) => {
 export const cleanSessionCode = (value: string) =>
     value.toUpperCase().replace(/[^A-Z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
 
+/**
+ * A random UUID. `crypto.randomUUID` exists only on https and localhost; phones on `pnpm dev --host` open the page
+ * over plain http at the wifi address, where only `getRandomValues` is there.
+ */
+export const randomId = () => {
+    if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    const hex = [...crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+};
+
 let memoryParticipant: string | null = null;
 export const participantId = () => {
     const stored = read(PARTICIPANT_KEY) ?? memoryParticipant;
     if (stored) return stored;
-    const id = `p-${crypto.randomUUID()}`;
+    const id = `p-${randomId()}`;
     memoryParticipant = id;
     write(PARTICIPANT_KEY, id);
     return id;

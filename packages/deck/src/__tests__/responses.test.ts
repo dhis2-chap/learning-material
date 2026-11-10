@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, newLiveCode } from '../responses';
+import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, newLiveCode, randomId } from '../responses';
 
 describe('session codes', () => {
     it('are upper case letters, digits and hyphens, as the answers service expects', () => {
@@ -26,5 +26,17 @@ describe('live codes', () => {
     it('make one join link per room, on the same page', () => {
         const location = { origin: 'https://example.org', pathname: '/session-1/' };
         expect(joinUrl('LIVE-ABC234', location)).toBe('https://example.org/session-1/?live=LIVE-ABC234');
+    });
+});
+
+describe('randomId', () => {
+    it('works without crypto.randomUUID, as on plain http at a wifi address', () => {
+        const original = crypto.randomUUID;
+        Object.defineProperty(crypto, 'randomUUID', { value: undefined, configurable: true });
+        try {
+            expect(randomId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+        } finally {
+            Object.defineProperty(crypto, 'randomUUID', { value: original, configurable: true });
+        }
     });
 });
