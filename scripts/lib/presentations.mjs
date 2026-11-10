@@ -45,8 +45,8 @@ export const listPresentations = async root => (await listCollections(root)).fla
 
 /**
  * A topic is a hub for one thing the team works on (a subdomain, a change under way). `material/topics/<slug>/`
- * holds `topic.yaml` (summary, status, links to what lives elsewhere: Jira epics, slides, documents, code) and
- * `topic.md` (the text). A topic owns nothing else: material points at it with `topics: [slug]` in its
+ * holds `topic.yaml` (summary, status, links to what lives elsewhere: Jira epics, slides, documents, code),
+ * `topic.md` (a short text) and, if needed, `assets/` (images the text shows). A topic owns nothing else: material points at it with `topics: [slug]` in its
  * presentation.yaml, and the topic lists that material by reverse lookup, so a topic never has to be updated when
  * material is added.
  */
@@ -127,6 +127,11 @@ export function checkMetadata(collections, vocabulary, topics = []) {
             else if (link.kind.startsWith('jira-')) {
                 if (!JIRA_KEY.test(link.key ?? '')) problems.push(`${here}: a ${link.kind} link needs a key such as CLIM-1234`);
             } else if (!/^https?:\/\//.test(link.url ?? '')) problems.push(`${here}: a ${link.kind} link needs a url`);
+            else {
+                const bare = link.url.replace(/^https?:\/\//, '');
+                const closed = (vocabulary['private-links'] ?? []).find(prefix => bare.startsWith(prefix));
+                if (closed) problems.push(`${here}: ${closed} is private, readers of the site cannot open it. Copy what they need into ${topic.path}/assets/ or leave it out`);
+            }
             if (link.title !== undefined && typeof link.title !== 'string') problems.push(`${here}: title is text`);
         });
     }

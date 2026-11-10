@@ -48,8 +48,9 @@ widening an existing presentation's audience it does not really fit.
 ### Topics
 
 A topic (`material/topics/<slug>/`) is a hub for one thing the team works on: `topic.yaml` holds the summary, status
-and links to Jira epics, slides, documents and code; `topic.md` the text (what it is, why it matters, where we are,
-how to contribute). When a presentation is about a topic, add its slug to `topics` in `presentation.yaml`; the topic
+and links to Jira epics, slides, documents and code; `topic.md` a short text (what it is, where we are, how to
+contribute; under about 150 words, since status and decisions live in the epic); `assets/` any images it shows. Links
+go only where the site's readers can go: never to chap-first-brain. When a presentation is about a topic, add its slug to `topics` in `presentation.yaml`; the topic
 page lists the presentation, so never list presentations in `topic.md`. When no topic fits and the presentation is
 about a change or subdomain the team works on, offer to create one with `pnpm new:topic <slug> --title "…"` and fill
 it from the sources (Jira, chap-first-brain), dating what you write under "Where we are".

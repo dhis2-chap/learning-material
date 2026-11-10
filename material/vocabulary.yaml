@@ -42,3 +42,8 @@ link-kind:
   user-story: User stories
   repo: Code
   site: Websites
+
+# Places the readers of the site cannot open. A topic link that starts with one of these fails `pnpm check`: copy
+# what the reader needs into the topic's assets/ folder instead, if it can be public, or leave it out.
+private-links:
+  - github.com/dhis2-chap/chap-first-brain

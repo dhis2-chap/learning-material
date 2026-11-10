@@ -56,7 +56,7 @@ const styles = `
       .status { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; vertical-align: middle; }
       .topic-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 6px; }
       .topic-head h1 { margin: 0; }
-      .prose { max-width: 760px; padding: 4px 28px; border: 1px solid var(--line); border-radius: 10px; background: white; line-height: 1.55; }
+      .prose { max-width: 760px; margin: 24px 0 0; padding: 4px 28px; border: 1px solid var(--line); border-radius: 10px; background: white; line-height: 1.55; }
       .prose h2 { margin: 24px 0 8px; color: var(--ink); font-size: 20px; }
       .prose h3 { margin: 18px 0 6px; color: var(--ink); font-size: 17px; }
       .prose p, .prose li { margin: 0 0 10px; }
@@ -273,7 +273,7 @@ export function renderTopicsPage({ collections, vocabulary }) {
     return shell({ up, title: 'Topics · Chap presentations', description: 'What the Chap team is working on, one page per topic', body });
 }
 
-/** One topic, at /topics/<slug>/: its text, its links grouped by kind, and the material that points at it. */
+/** One topic, at /topics/<slug>/: its links grouped by kind first, then its short text, then the material that points at it. */
 export function renderTopicPage({ collections, vocabulary, topic }) {
     const up = '../../';
     const topics = collections.topics ?? [];
@@ -304,16 +304,16 @@ export function renderTopicPage({ collections, vocabulary, topic }) {
       <p class="meta">Roadmap objective: <code>${escapeHtml(topic.objective)}</code></p>`
               : ''
       }
-      <article class="prose">
-${marked.parse(topic.text, { async: false })}
-      </article>${
+${
           linkGroups
               ? `
-      <h2 class="section">Links</h2>
       <div class="links">${linkGroups}
       </div>`
               : ''
       }
+      <article class="prose">
+${marked.parse(topic.text, { async: false })}
+      </article>
       <h2 class="section">Material on this topic</h2>${
           cards
               ? `

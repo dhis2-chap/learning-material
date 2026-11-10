@@ -47,6 +47,8 @@ await writeFile(join(site, TOPICS, 'index.html'), renderTopicsPage({ collections
 for (const topic of built.topics) {
     await mkdir(join(site, topic.path), { recursive: true });
     await writeFile(join(site, topic.path, 'index.html'), renderTopicPage({ collections: built, vocabulary, topic }));
+    const assets = join(root, 'material', topic.path, 'assets');
+    if ((await stat(assets).catch(() => null))?.isDirectory()) await cp(assets, join(site, topic.path, 'assets'), { recursive: true });
     console.log(`site/${topic.path}`);
 }
 

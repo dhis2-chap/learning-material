@@ -1,6 +1,8 @@
 # A topic is a hub for one thing the team works on. It owns only this file and topic.md: presentations point at it
 # with `topics: [__SLUG__]` in their presentation.yaml, and the site lists them here. `links` is for what lives
-# elsewhere. `status` and each link's `kind` come from material/vocabulary.yaml; `pnpm check` rejects other values.
+# elsewhere, and it is shown first: the Jira epic is where status, decisions and open questions live, so keep topic.md
+# short. `status` and each link's `kind` come from material/vocabulary.yaml; `pnpm check` rejects other values, and
+# links to private places (vocabulary `private-links`). Images for topic.md go in assets/ next to this file.
 title: "__TITLE__"
 summary: "__SUMMARY__"
 status: exploring

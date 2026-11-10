@@ -44,7 +44,7 @@ material/
   topics/
     explainability/
       topic.yaml               status, links to Jira epics, slides, documents, code
-      topic.md                 what it is, why it matters, where we are, how to contribute
+      topic.md                 short text: what it is, where we are, how to contribute
 ```
 
 `presentation.yaml` says who a presentation is for, so the same material can be picked for different people:
@@ -75,18 +75,20 @@ to the presentation.
 
 ### Topics
 
-A topic is a page for one thing the team works on, such as "Explainability" or "New Modeling App user flow": a short
-text (what it is, why it matters, where we are, how to contribute), links to the Jira epics, slides, documents and
-code about it, and the presentations on it. The site lists topics at `/topics/` and shows one at `/topics/<slug>/`.
+A topic is a page for one thing the team works on, such as "Explainability" or "New Modeling App user flow": links to
+the Jira epics, slides, documents and code about it, a short text (what it is, where we are, how to contribute), and
+the presentations on it. The site lists topics at `/topics/` and shows one at `/topics/<slug>/`.
 
 ```
 material/topics/<slug>/
   topic.yaml        title, summary, status, objective, related topics, links (Jira epics by key, the rest by url)
-  topic.md          the text
+  topic.md          the text, short: status and decisions live in the Jira epic
+  assets/           images the text shows (optional)
 ```
 
 A topic owns nothing else: material points at it with `topics: [<slug>]` in `presentation.yaml`, and the topic page
-lists that material by reverse lookup. `status` and every link's `kind` come from `material/vocabulary.yaml`.
+lists that material by reverse lookup. `status` and every link's `kind` come from `material/vocabulary.yaml`, and
+links to the `private-links` listed there (such as chap-first-brain) are rejected, since readers cannot open them.
 
 ```sh
 pnpm new:topic explainability --title "Explainability" --summary "One sentence"

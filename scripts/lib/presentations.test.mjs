@@ -11,6 +11,7 @@ const vocabulary = {
     data: { synthetic: 'Synthetic data' },
     'topic-status': { active: 'Active' },
     'link-kind': { 'jira-epic': 'Jira epics', doc: 'Documents' },
+    'private-links': ['github.com/dhis2-chap/chap-first-brain'],
 };
 const topic = (slug, extra = {}) => ({ slug, path: `topics/${slug}`, title: 'T', summary: 'S', status: 'active', text: '## What it is\n', links: [], related: [], ...extra });
 const valid = (slug, extra = {}) => ({
@@ -88,6 +89,13 @@ describe('topic metadata', () => {
             'topics/a/topic.yaml: links[1]: a doc link needs a url',
             'topics/a/topic.yaml: links[2]: kind "song" is not in vocabulary.yaml',
         ]));
+    });
+
+    it('rejects links readers of the site cannot open', () => {
+        const topics = [topic('a', { links: [{ kind: 'doc', url: 'https://github.com/dhis2-chap/chap-first-brain/blob/main/x.md' }] })];
+        expect(checkMetadata([{ presentations: [] }], vocabulary, topics)).toEqual([
+            'topics/a/topic.yaml: links[0]: github.com/dhis2-chap/chap-first-brain is private, readers of the site cannot open it. Copy what they need into topics/a/assets/ or leave it out',
+        ]);
     });
 
     it('needs the topic vocabulary before any topic', () => {
