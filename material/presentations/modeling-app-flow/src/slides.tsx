@@ -279,27 +279,37 @@ export const presentation: Presentation = {
         {
             title: 'Building blocks',
             part: 2,
-            content: () => (
+            steps: 2,
+            content: ({ step }) => (
                 <>
                     <Heading
                         kicker="Work in progress"
                         title="Building blocks for the Modeling App and other apps"
-                        lede="Reusable blocks for Chap Core: a typed API client, period utilities, charts, maps, tables, and composed modeling screens. Use one chart or a whole workflow; nothing requires DHIS2 or an app shell."
+                        lede="A set of reusable blocks for Chap: charts, maps, tables, period controls, data hooks and whole modeling screens, each usable on its own."
                     />
-                    <Cards>
-                        <Card title="Why">
-                            <p>So apps and user interfaces can be tailored to a use case, and so it is easier to cooperate with the community on apps.</p>
-                        </Card>
-                        <Card title="What it is today">
-                            <p>API client up to whole modeling screens. A gallery shows every block with synthetic data.</p>
-                        </Card>
-                        <Card title="Where it is already used">
-                            <p>These learning materials: every live chart in the sessions is one of the blocks, with the Modeling App’s own evaluation plot among them.</p>
-                        </Card>
-                    </Cards>
-                    <Note>
-                        This is a suggestion for how to set things up, not a decision. Gallery: <a href={BLOCKS_GALLERY}>{BLOCKS_GALLERY.replace('https://', '')}</a>.
-                    </Note>
+                    <Points
+                        step={step}
+                        items={[
+                            <>
+                                <strong>Tailor an app to a use case.</strong> Pick the blocks a country or a team needs and leave out the rest, instead of
+                                one app that has to do everything.
+                            </>,
+                            <>
+                                <strong>Cooperate with the community on apps.</strong> Others can build their own screens and tools on the same blocks, and
+                                improvements to a block reach every app that uses it.
+                            </>,
+                            <>
+                                <strong>Use one chart or a whole workflow.</strong> Nothing requires DHIS2 or an app shell, so the same blocks work in the
+                                Modeling App, in a dashboard, or in material like these slides.
+                            </>,
+                        ]}
+                    />
+                    <Callout>
+                        <p>
+                            Browse the blocks in the gallery: <a href={BLOCKS_GALLERY}>{BLOCKS_GALLERY.replace('https://', '')}</a>. A suggestion for how
+                            to set things up, not a decision.
+                        </p>
+                    </Callout>
                 </>
             ),
         },
