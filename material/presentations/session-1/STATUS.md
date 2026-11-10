@@ -2,8 +2,8 @@
 
 Last updated 2026-11-10 (afternoon). Session 1 was rebuilt from scratch to follow the webinar flow in the team's
 "Chap platform work session running notes" (Google Doc `1Q7WI7xVJgRYTY1nv_vruCrQuCnvqwiqRShTi6s4-UjE`,
-section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everything below is committed on `main`
-(commit `6091dd7` and the two before it), except the 2026-11-10 changes listed under "Latest changes".
+section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everything below is committed and pushed on
+`main` (latest commit `d0de7f8`; the rewrite itself is `6091dd7`).
 
 ## Decisions this work rests on
 
@@ -19,7 +19,7 @@ section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everythin
 - The hosted site stays at `/presentations/`; the repo folder is `material/`. In dev,
   `config/vite.all.config.ts` rewrites `/presentations/…` to `material/…`.
 
-## Latest changes (2026-11-10, uncommitted)
+## Latest changes (2026-11-10, after the rewrite)
 
 - Slide 2 (goals) and slide 3 (how the sessions work) now reveal one point per "Next point". Slide 3 became
   bullet points (`Points`) instead of three cards. `Goals` in `packages/deck` got an optional `step` prop; without
@@ -45,6 +45,7 @@ section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everythin
   notes: "calibration is training"); "See it in Chap" is gone from the last slide. Still mentioning mechanistic
   models: the "Transmission model" example package in the stages demo (`stages.ts`), and the practice set's question
   about calibrating a mechanistic model. Decide whether those go too.
+- Baselines: persistence (seasonal shift persistence) is the fourth baseline, not the naive model (commit `d0de7f8`).
 - Terminology: the deck deliberately proposes "modeling package" even though the vault still says "model template".
   No need to flag it again.
 
