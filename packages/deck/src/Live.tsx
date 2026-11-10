@@ -375,6 +375,15 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                 <span className="phone-code">{code}</span>
             </header>
             <main className="phone-main">
+                {question ? (
+                    // Keyed, so a new question starts with an empty text box.
+                    <PhoneQuestion key={question.id} question={question} sent={sent[question.id]} onSend={send(question)} />
+                ) : (
+                    <section className="phone-question phone-waiting" aria-live="polite">
+                        <span className="live-dot" aria-hidden="true" />
+                        <p>{current.loaded ? 'Waiting for the next question. Keep this page open: it changes by itself.' : 'Connecting…'}</p>
+                    </section>
+                )}
                 {released.length > 0 && (
                     <nav className="phone-nav" aria-label="Questions">
                         <button type="button" className="button" disabled={position <= 0} onClick={() => go(released[position - 1])}>
@@ -394,15 +403,6 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                             Next →
                         </button>
                     </nav>
-                )}
-                {question ? (
-                    // Keyed, so a new question starts with an empty text box.
-                    <PhoneQuestion key={question.id} question={question} sent={sent[question.id]} onSend={send(question)} />
-                ) : (
-                    <section className="phone-question phone-waiting" aria-live="polite">
-                        <span className="live-dot" aria-hidden="true" />
-                        <p>{current.loaded ? 'Waiting for the next question. Keep this page open: it changes by itself.' : 'Connecting…'}</p>
-                    </section>
                 )}
                 {current.offline && <p className="phone-status">Cannot reach the answers service. Check your connection; this page keeps trying.</p>}
                 <p className="phone-note">Anonymous: no name is saved, only a random number for this phone and your answers.</p>
