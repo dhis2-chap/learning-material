@@ -46,7 +46,9 @@ export const EditText = () => {
         };
 
         const onClick = (event: MouseEvent) => {
-            if (!(event.target instanceof Element) || !event.target.closest('.stage')) return;
+            if (!(event.target instanceof Element)) return;
+            // A click outside the slide (top bar, buttons, "Done editing") saves the text and then does what it does.
+            if (!event.target.closest('.stage')) return stop(true);
             event.preventDefault();
             event.stopPropagation();
             // A click in the text being edited only moves the caret. A click made by a key (space or Enter on a button
