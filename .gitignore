@@ -9,3 +9,4 @@ site/
 coverage/
 server/quiz-api/data/
 .playwright-mcp/
+shell.nix
