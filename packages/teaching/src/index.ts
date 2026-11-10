@@ -15,3 +15,6 @@ export * from './MetricViews';
 export * from './MetricGuide';
 export * from './TemplatePlayground';
 export { useChoices } from './store';
+export * from './ModelStages';
+export * from './ChapEvaluationPlot';
+export * from './SamplingViews';

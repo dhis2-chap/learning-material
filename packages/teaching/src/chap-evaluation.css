@@ -1,0 +1,42 @@
+/* The modeling app's evaluation plot with a legend underneath it. */
+.chap-plot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+.chap-plot-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.chap-plot-legend li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.3;
+}
+.chap-plot-legend li > span:last-child {
+    display: flex;
+    flex-direction: column;
+}
+.chap-plot-legend .chap-plot-how {
+    grid-column: 1 / -1;
+    color: var(--muted);
+}
+@media (max-width: 900px) {
+    .chap-plot-legend {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Fit one slide: the app's card has its own outer margin, and Highcharts takes the height it is given here. */
+.chap-plot > div {
+    margin: 0;
+}
+.chap-plot [data-highcharts-chart] {
+    height: 250px;
+}

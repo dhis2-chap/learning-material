@@ -1,57 +1,67 @@
-import { Card, Cards, Discussion, Goals, Heading, Note, SectionSlide, Takeaways, reuseSlides, type Presentation } from '@learning-material/deck';
+import { Card, Cards, Discussion, Goals, Heading, Note, Points, Quiz, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT } from '@learning-material/data';
 import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
     BacktestGallery,
     BacktestTimeline,
     BaselineRules,
+    ChapEvaluationPlot,
     HowRulesPredict,
+    HowSamplesAreMade,
     MetricPlayground,
-    ReadingEvaluationPlot,
+    MissesPlayground,
+    ModelStages,
     ScaleComparison,
 } from '@learning-material/teaching';
+import { BASELINE_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from './questions';
 
 const data = SYNTHETIC_DISTRICT;
-const BENCHMARKS = 'https://modeling.edvinas.no/#/evaluate/benchmarks';
+const TITLE = 'What is a model, and is it any good?';
+const SUMMARY = 'The stages of a model, baseline models, how to read an evaluation, and what a metric adds.';
+const SITE = '../../';
 /** The hands-on follow-up: the same tools to click through, with questions whose answers are saved. */
 const PRACTICE = '../session-1-practice/';
+const BENCHMARKS = 'https://modeling.edvinas.no/#/evaluate/benchmarks';
 
-export const PARTS = ['From package to forecast', 'Simple rules that forecast', 'Reading an evaluation', 'Metrics'];
+export const PARTS = ['What is a model?', 'Baseline models', 'Metrics'];
 
 const Section = ({ part, title, question }: { part: number; title: string; question: string }) => (
     <SectionSlide part={part} of={PARTS.length} title={title} question={question} />
 );
 
+/** One question per slide, so the room answers together before the presenter moves on. */
+const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]) =>
+    questions.map((question, index) => ({
+        title: `${kicker}: question ${index + 1}`,
+        part,
+        content: () => (
+            <>
+                <Heading kicker="Check" title={`${kicker}: question ${index + 1} of ${questions.length}`} />
+                <Quiz {...question} />
+            </>
+        ),
+    }));
+
 /** Comparing with the baseline and the risk of many evaluations, as the metrics collection explains them. */
 const [againstBaseline, bestOfMany] = ['Better than the baseline?', 'The best of many'].map(
-    title => reuseSlides(metricsTogether.slides.filter(slide => slide.title === title), 3)[0],
+    title => reuseSlides(metricsTogether.slides.filter(slide => slide.title === title), 2)[0],
 );
 
 /**
- * Session 1, written for a 45-minute webinar. The presenter drives the "Demo" slides; participants watch, then try
- * the same tools themselves in the practice presentation.
+ * Session 1 of the webinar series, 45 minutes live. The presenter drives the "Demo" slides; participants watch,
+ * then try the same tools in the practice presentation.
  */
 export const session1: Presentation = {
     slug: 'session-1',
     label: 'Session 1',
-    title: 'Start with common sense',
+    title: TITLE,
     parts: PARTS,
     slides: [
+        // Intro ---------------------------------------------------------------------------------------------------
         {
-            title: 'Start with common sense',
+            title: TITLE,
             kind: 'title',
-            content: () => (
-                <div className="title-slide">
-                    <p className="eyebrow">Session 1</p>
-                    <h1>Start with common sense</h1>
-                    <p className="title-lede">How a model gets from code to forecast, how to read an evaluation, and why every model must beat a simple guess.</p>
-                    <ol className="title-parts">
-                        {PARTS.map((part, index) => (
-                            <li key={part}><span>{index + 1}</span>{part}</li>
-                        ))}
-                    </ol>
-                </div>
-            ),
+            content: () => <TitleSlide eyebrow="Chap webinar · Session 1" title={TITLE} lede={SUMMARY} parts={PARTS} />,
         },
         {
             title: 'What you will be able to do',
@@ -60,10 +70,10 @@ export const session1: Presentation = {
                     <Heading kicker="Today" title="By the end of this session you can…" />
                     <Goals
                         items={[
-                            <>Explain the steps from a <strong>modeling package</strong> to a <strong>configured</strong> and a <strong>trained model</strong>.</>,
-                            <>Read an <strong>evaluation plot</strong>, and tell a good forecast from a bad one.</>,
-                            <>Say what a <strong>baseline model</strong> is, and why every model is compared with one.</>,
-                            <>Explain what <strong>metrics</strong> add to plots, and why picking the best of many is risky.</>,
+                            <>Tell a <strong>modeling package</strong>, a <strong>configured model</strong> and a <strong>trained model</strong> apart, and say which one makes the forecast.</>,
+                            <>Say what a <strong>baseline model</strong> is, how it forecasts next month, and why no model is judged without one.</>,
+                            <>Read Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
+                            <>Explain what a <strong>metric</strong> adds to a plot, and read a score <strong>against the baseline</strong>.</>,
                         ]}
                     />
                     <Note>
@@ -73,85 +83,127 @@ export const session1: Presentation = {
                 </>
             ),
         },
-
-        // Part 1 --------------------------------------------------------------------------------------------------
         {
-            title: 'Part 1: From package to forecast',
-            kind: 'section',
-            part: 0,
-            content: () => <Section part={0} title="From package to forecast" question="What do we mean when we say “a model”?" />,
-        },
-        {
-            title: 'From modeling package to forecast',
-            part: 0,
+            title: 'How these sessions work',
             content: () => (
                 <>
-                    <Heading title="From modeling package to forecast" lede="“The model” can mean any of these four steps. Chap keeps them apart." />
-                    <div className="flow flow-4">
-                        <div className="flow-step">
-                            <h3>Modeling package</h3>
-                            <p>The model’s code, with choices still open: which climate data, how many months back.</p>
-                            <p className="muted"><code>ewars_template</code></p>
-                        </div>
-                        <span className="flow-arrow" aria-hidden="true">→</span>
-                        <div className="flow-step flow-step-rule">
-                            <h3>Configured model</h3>
-                            <p>Every choice made: rainfall only, 2 months back.</p>
-                            <p className="muted"><code>ewars_template:rain_only</code></p>
-                        </div>
-                        <span className="flow-arrow" aria-hidden="true">→</span>
-                        <div className="flow-step">
-                            <h3>Trained model</h3>
-                            <p>The configured model after it has learned from your data.</p>
-                        </div>
-                        <span className="flow-arrow" aria-hidden="true">→</span>
-                        <div className="flow-step">
-                            <h3>Forecast</h3>
-                            <p>The most likely number of cases, <strong>and a range</strong> showing how sure it is.</p>
-                        </div>
-                    </div>
-                    <Note>In Chap today you will still see <strong>model template</strong>: it is the same thing as a modeling package.</Note>
-                </>
-            ),
-        },
-        {
-            title: 'Configuring and training',
-            part: 0,
-            content: () => (
-                <>
-                    <Heading title="Two steps that are easy to miss" lede="Often you do not see them happen. They happen anyway." />
-                    <Cards columns={2}>
-                        <Card title="Configuring can be automatic">
+                    <Heading title="How these sessions work" lede="One short session a week, each building on the last." />
+                    <Cards>
+                        <Card title="Every week">
+                            <p>45 minutes, live. We show, you ask. Next week builds on today, so questions now save time later.</p>
+                        </Card>
+                        <Card title="Everything is online">
                             <p>
-                                Most packages come with <strong>default choices</strong>, so you get a configured model without choosing anything.
-                                Some packages have <strong>only one possible configuration</strong>.
+                                These slides, and all other material, live on <a href={SITE}>the Chap learning site</a>. Every chart there is
+                                interactive: open it later and click through it yourself.
                             </p>
                         </Card>
-                        <Card title="“But I never trained it”">
+                        <Card title="Try it after">
                             <p>
-                                Some models, such as mechanistic models built on how the disease spreads, were fitted to data{' '}
-                                <strong>before</strong> you got them. This is often called <strong>calibration</strong>. It is training, done earlier.
+                                Each session has a <a href={PRACTICE}>practice set</a>: the same tools, a few questions, about 20 minutes. Your
+                                answers tell us what to explain better.
                             </p>
                         </Card>
                     </Cards>
-                    <Note>Every forecast comes from a configured model that has been trained on data, whether or not you did the training.</Note>
                 </>
             ),
         },
 
-        // Part 2 --------------------------------------------------------------------------------------------------
+        // Part 1 --------------------------------------------------------------------------------------------------
         {
-            title: 'Part 2: Simple rules that forecast',
+            title: 'Part 1: What is a model?',
             kind: 'section',
-            part: 1,
-            content: () => <Section part={1} title="Simple rules that forecast" question="What would a sensible person guess, with just a calculator?" />,
+            part: 0,
+            content: () => <Section part={0} title="What is a model?" question="When someone says “the model”, which thing do they mean?" />,
         },
         {
-            title: 'Four simple rules',
+            title: 'One word, several things',
+            part: 0,
+            steps: 3,
+            content: ({ step }) => (
+                <>
+                    <Heading title="“The model” means different things to different people" lede="Chap keeps the stages apart, and names each one." />
+                    <Points
+                        step={step}
+                        items={[
+                            <>
+                                <strong>Modeling package</strong>: the model’s code, with choices still open. Which climate data to use, how many months
+                                back to look. It cannot forecast yet.
+                                <p className="muted">Chap’s screens still call this a <em>model template</em>.</p>
+                            </>,
+                            <>
+                                <strong>Configured model</strong>: the package with every choice made. Rainfall only, two months back. This is what gets
+                                trained, and what makes the forecast.
+                            </>,
+                            <>
+                                <strong>Trained model</strong>: the configured model after it has learned from your historical data. It is tied to that
+                                data: new data, new training.
+                            </>,
+                            <>
+                                Most people picture the last one, ready to predict. In this series, “model” on its own means a configured model, and we
+                                say which stage we mean whenever it matters.
+                            </>,
+                        ]}
+                    />
+                </>
+            ),
+        },
+        {
+            title: 'Demo: from package to forecast',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading kicker="Demo" title="From package to forecast" lede="Pick a package. Watch what each stage adds, and which choices you make yourself." />
+                    <ModelStages />
+                </>
+            ),
+        },
+        {
+            title: 'The steps you do not see',
+            part: 0,
+            steps: 3,
+            content: ({ step }) => (
+                <>
+                    <Heading title="The steps you do not see" lede="Often you never configure or train anything. The steps happen anyway." />
+                    <Points
+                        step={step}
+                        items={[
+                            <>
+                                <strong>Configuring can be automatic.</strong> Most packages come with default choices, so you get a configured model
+                                without deciding anything. Some packages have only one possible configuration.
+                            </>,
+                            <>
+                                <strong>Training can hide inside predicting.</strong> Some packages train every time they forecast, as one step. You never
+                                press “train”, but the model still learned from your data first.
+                            </>,
+                            <>
+                                <strong>“But I never trained it.”</strong> A mechanistic model, built on how the disease spreads, was fitted to data before
+                                you got it. People call that calibration. It is training, done earlier, by someone else.
+                            </>,
+                            <>
+                                <strong>So why have packages at all?</strong> The developer cannot know your districts, data and questions. A package is a
+                                flexible starting point; the configuration tailors it to your case.
+                            </>,
+                        ]}
+                    />
+                </>
+            ),
+        },
+        ...quizSlides(0, 'The stages of a model', TERMINOLOGY_QUESTIONS),
+
+        // Part 2 --------------------------------------------------------------------------------------------------
+        {
+            title: 'Part 2: Baseline models',
+            kind: 'section',
+            part: 1,
+            content: () => <Section part={1} title="Baseline models" question="What would a sensible person guess, with only past case numbers?" />,
+        },
+        {
+            title: 'Four baseline models',
             part: 1,
             content: () => (
                 <>
-                    <Heading title="Four simple rules" lede="Each is a complete forecasting model. Each pays attention to different things." />
+                    <Heading title="Chap’s four baseline models" lede="Each is a simple rule a person could follow with pen and paper. Each pays attention to something different." />
                     <BaselineRules />
                 </>
             ),
@@ -166,21 +218,13 @@ export const session1: Presentation = {
                 </>
             ),
         },
-
-        // Part 3 --------------------------------------------------------------------------------------------------
-        {
-            title: 'Part 3: Reading an evaluation',
-            kind: 'section',
-            part: 2,
-            content: () => <Section part={2} title="Reading an evaluation" question="How do we know whether a forecast is any good, without waiting a year?" />,
-        },
         {
             title: 'How a backtest works',
-            part: 2,
+            part: 1,
             content: () => (
                 <>
                     <Heading
-                        title="How a backtest works"
+                        title="How Chap tests a model: the backtest"
                         lede="Pretend it is an earlier date. Hide what came after, forecast it, then compare with what was really reported."
                     />
                     <BacktestTimeline year="2025" />
@@ -190,73 +234,120 @@ export const session1: Presentation = {
         },
         {
             title: 'Reading the evaluation plot',
-            part: 2,
+            part: 1,
             content: () => (
                 <>
-                    <Heading title="Reading the evaluation plot" lede="Seasonal shift persistence, tested on 2025. This is the plot Chap shows for every evaluation." />
-                    <ReadingEvaluationPlot data={data} />
+                    <Heading
+                        title="Reading the evaluation plot"
+                        lede="This is the plot Chap shows for every evaluation. Seasonal shift persistence, tested on 2025."
+                    />
+                    <ChapEvaluationPlot data={data} />
                 </>
             ),
         },
         {
             title: 'Good and bad',
-            part: 2,
+            part: 1,
             content: () => (
                 <>
-                    <Heading title="Good and bad" lede="Close is not enough, and neither is a wide band. Look at the line and the band together." />
+                    <Heading title="Good and bad" lede="Close is not enough, and neither is a wide band. Read the line and the band together." />
                     <BacktestGallery data={data} />
                 </>
             ),
         },
         {
-            title: 'These were baseline models',
-            part: 2,
+            title: 'What makes a baseline',
+            part: 1,
             content: () => (
                 <>
-                    <Heading title="These four rules are Chap’s baseline models" lede="Common sense, written down. They set the bar for every other model." />
+                    <Heading title="What makes a model a baseline" lede="Common sense, written down. Chap runs them in every evaluation, without being asked." />
                     <Cards>
                         <Card title="What a baseline is">
                             <p>
-                                A simple rule that uses only past cases and needs no choices. Chap runs the baselines{' '}
-                                <strong>automatically</strong> in every evaluation, on the same data as your model.
-                            </p>
-                        </Card>
-                        <Card title="Why compare with one">
-                            <p>
-                                A score means nothing on its own. If a model cannot beat a simple rule, it is not worth the extra data, effort and
-                                trust.
+                                A rule a person could follow with <strong>pen and paper</strong>. It uses only past cases: no rainfall, no
+                                temperature. It needs <strong>no configuration</strong>, so it is always there to compare with.
                             </p>
                         </Card>
                         <Card title="What real models add">
                             <p>
-                                Climate data such as rainfall and temperature, with their delays. Patterns learned across districts. For
+                                Climate data such as rainfall and temperature, with their delays. Patterns learned across many districts. For
                                 mechanistic models, how the disease spreads.
+                            </p>
+                        </Card>
+                        <Card title="Comparison models">
+                            <p>
+                                Not every model you compare with is a baseline. A <strong>comparison model</strong> can be as advanced as yours.
+                                It is just the one you measure against.
                             </p>
                         </Card>
                     </Cards>
                 </>
             ),
         },
-
-        // Part 4 --------------------------------------------------------------------------------------------------
         {
-            title: 'Part 4: Metrics',
-            kind: 'section',
-            part: 3,
-            content: () => <Section part={3} title="Metrics" question="Why turn a plot into a number?" />,
-        },
-        {
-            title: 'Why metrics',
-            part: 3,
+            title: 'Demo: a baseline still gives a band',
+            part: 1,
             content: () => (
                 <>
-                    <Heading title="Why metrics, not just plots?" lede="A metric turns a plot into one number, computed the same way every time." />
+                    <Heading
+                        kicker="Demo"
+                        title="A baseline still has to give a band"
+                        lede="Chap wants a band, not one number. Here is how a pen-and-paper rule makes one."
+                    />
+                    <HowSamplesAreMade data={data} />
+                </>
+            ),
+        },
+        {
+            title: 'Why compare with a baseline',
+            part: 1,
+            content: () => (
+                <>
+                    <Heading title="Why compare with a baseline at all?" lede="A score on its own tells you almost nothing." />
                     <Cards columns={2}>
-                        <Card title="Plots do not scale">
-                            <p>Ten models, a hundred districts, several test periods: thousands of plots. Nobody reads them all, or reads them the same way.</p>
+                        <Card title="Alone, a model cannot be judged">
+                            <p>
+                                “Off by 40 cases on average”: is that good? It depends on how hard the district is to forecast. If a simple rule is
+                                off by 30, the model is not worth the extra data, effort and trust.
+                            </p>
                         </Card>
-                        <Card title="Numbers can be compared">
-                            <p>The same metric on the same backtest ranks models fairly, and shows how much better a model is than the baseline.</p>
+                        <Card title="Plots stop working at scale">
+                            <p>
+                                One district, one year: look at the plot. Fifty districts, three test periods, five models: hundreds of plots, read
+                                differently by every reader. That is where metrics come in.
+                            </p>
+                        </Card>
+                    </Cards>
+                </>
+            ),
+        },
+        ...quizSlides(1, 'Baseline models', BASELINE_QUESTIONS),
+
+        // Part 3 --------------------------------------------------------------------------------------------------
+        {
+            title: 'Part 3: Metrics',
+            kind: 'section',
+            part: 2,
+            content: () => <Section part={2} title="Metrics" question="Why turn a plot into one number?" />,
+        },
+        {
+            title: 'What a metric is',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading title="What a metric is" lede="One number that says how the forecasts compared with what really happened." />
+                    <Cards columns={2}>
+                        <Card title="The definition">
+                            <p>
+                                Take the forecast samples and the real values for every month and district in the backtest. A metric turns all of
+                                that into <strong>one number</strong>, the same way every time.
+                            </p>
+                        </Card>
+                        <Card title="Why we want one">
+                            <p>
+                                Numbers can be <strong>compared and ranked</strong>. The same metric on the same backtest treats every model
+                                alike, and shows how much better one is than another.
+                            </p>
                         </Card>
                     </Cards>
                     <table className="versus">
@@ -265,7 +356,7 @@ export const session1: Presentation = {
                         </thead>
                         <tbody>
                             <tr><th scope="row">Looks at</th><td>The middle line only</td><td>The whole forecast: line and band</td></tr>
-                            <tr><th scope="row">Example</th><td>MAE: cases off, on average</td><td>Coverage, CRPS</td></tr>
+                            <tr><th scope="row">Examples</th><td>MAE, RMSE</td><td>CRPS, coverage</td></tr>
                             <tr><th scope="row">Misses</th><td>Whether the model was honest about how unsure it was</td><td className="ok">Nothing of the forecast</td></tr>
                         </tbody>
                     </table>
@@ -273,8 +364,8 @@ export const session1: Presentation = {
             ),
         },
         {
-            title: 'Demo: a deterministic metric',
-            part: 3,
+            title: 'Demo: MAE',
+            part: 2,
             content: () => (
                 <>
                     <Heading kicker="Demo" title="MAE: how far off was the middle line?" lede="One month, one forecast. Drag the real value, then change the band width." />
@@ -283,8 +374,18 @@ export const session1: Presentation = {
             ),
         },
         {
-            title: 'Demo: a probabilistic metric',
-            part: 3,
+            title: 'Demo: RMSE',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading kicker="Demo" title="RMSE: big misses count extra" lede="Five ordinary misses and one you set. MAE moves a little, RMSE a lot." />
+                    <MissesPlayground />
+                </>
+            ),
+        },
+        {
+            title: 'Demo: CRPS',
+            part: 2,
             content: () => (
                 <>
                     <Heading kicker="Demo" title="CRPS: how good was the whole forecast?" lede="Now the band matters. Being sure pays off only when you are right." />
@@ -294,7 +395,7 @@ export const session1: Presentation = {
         },
         {
             title: 'CRPS or log-CRPS',
-            part: 3,
+            part: 2,
             content: () => (
                 <>
                     <Heading
@@ -307,19 +408,51 @@ export const session1: Presentation = {
             ),
         },
         againstBaseline,
+        {
+            title: 'How Chap compares',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading title="How Chap compares a model with the baseline" lede="One rule for the error scores: how much lower is the model’s score?" />
+                    <Cards>
+                        <Card title="The number">
+                            <p>
+                                <strong>1 − model score ÷ baseline score.</strong> Chap calls it the skill ratio. 0.2 means 20% better than the
+                                baseline. A negative number means worse.
+                            </p>
+                        </Card>
+                        <Card title="Where it applies">
+                            <p>
+                                MAE, RMSE, CRPS and the Winkler score: lower is better, so the ratio works. Coverage is different: it has a target
+                                (about 80% of real values inside the band), so Chap reports the distance to that target instead.
+                            </p>
+                        </Card>
+                        <Card title="How to read it">
+                            <p>
+                                Always with the baseline named: “20% better than seasonal shift persistence on 2025”. The same model can win on one
+                                year and lose on another.
+                            </p>
+                        </Card>
+                    </Cards>
+                </>
+            ),
+        },
         bestOfMany,
+        ...quizSlides(2, 'Metrics', METRIC_QUESTIONS),
+
+        // Close ---------------------------------------------------------------------------------------------------
         {
             title: 'Take home',
-            part: 3,
+            part: 2,
             content: () => (
                 <>
                     <Heading kicker="Summary" title="Take home" />
                     <Takeaways
                         items={[
-                            <>A <strong>modeling package</strong> becomes a <strong>configured model</strong>, then a <strong>trained model</strong>. Some steps happen automatically or before you get it.</>,
+                            <>A <strong>modeling package</strong> becomes a <strong>configured model</strong>, then a <strong>trained model</strong>. Some steps happen automatically, or before you get it.</>,
                             <>Read an evaluation plot by the <strong>line and the band together</strong>: close, and honest about how unsure it is.</>,
-                            <><strong>Baseline models</strong> are common-sense rules that Chap runs every time. A model must beat them.</>,
-                            <><strong>Metrics</strong> make many plots comparable. Use probabilistic ones such as CRPS, and read them against the baseline.</>,
+                            <><strong>Baseline models</strong> are pen-and-paper rules Chap runs every time. They still give a band. A model must beat them.</>,
+                            <><strong>Metrics</strong> make many plots comparable. Prefer probabilistic ones such as CRPS, and read them as “better or worse than the baseline”.</>,
                             <>Picking the <strong>best of many</strong> evaluations flatters the winner.</>,
                         ]}
                     />
@@ -328,14 +461,14 @@ export const session1: Presentation = {
         },
         {
             title: 'Discuss and next steps',
-            part: 3,
+            part: 2,
             content: () => (
                 <>
                     <Heading kicker="Your turn" title="Discuss" />
                     <Discussion
                         items={[
-                            'Which of the four simple rules is closest to how your team guesses next month today?',
-                            'Think of an unusual year in your district. Which rule would have done best, and why?',
+                            'Which of the four baselines is closest to how your team guesses next month today?',
+                            'Think of an unusual year in your district. Which baseline would have done best, and why?',
                             'If a new model is only a little better than the best baseline, would you trust it? What else would you want to know?',
                         ]}
                     />
@@ -347,6 +480,9 @@ export const session1: Presentation = {
                         <p>
                             <strong>See it in Chap:</strong> the <a href={BENCHMARKS} target="_blank" rel="noreferrer">benchmarks</a> in the modeling
                             workspace compare every model with the baselines.
+                        </p>
+                        <p>
+                            <strong>Next week:</strong> the full evaluation flow, and what can go wrong.
                         </p>
                     </div>
                 </>
