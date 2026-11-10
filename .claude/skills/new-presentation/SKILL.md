@@ -115,8 +115,23 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
   `material/for-trainers/your-data`). Synthetic-only presentations drop `DataSourceProvider` and `DataSourceButton` from `main.tsx`.
 - Logic shared by two presentations goes to `packages/teaching` with a test. Never edit `vendor/chap-blocks`.
 - Writing: plain words, one idea per slide, short sentences, numbers written the way a health officer says them.
+  Titles are plain and descriptive ("Mockups of a possible flow"), not rhetorical pairs or teasers. Lists and cards
+  in a live deck appear one item at a time (`steps` with `Points` or `Reveal`). A proposal deck says the ideas come
+  from internal discussions and asks for feedback; it presents ideas, not decisions. Cut filler: see "Rules" in
+  `AGENTS.md`.
 
-## 5. Verify
+## 5. Check against chap-first-brain
+
+Before the deck is shown to anyone, start a fresh subagent that sees only `src/slides.tsx` (and the files it
+imports), chap-first-brain's `Vault-overviews/terminology.md` and `Human-input/principles.md`, and chap-core's code
+where a slide describes how Chap behaves. Ask it for, in this order: wrong or disputable statements (with the source
+that contradicts them), terms that differ from the terminology file or are used in two senses, claims about Chap
+software not backed by its code, wording that sounds generated rather than like the team, and slides that could be
+cut. The author of a deck is a poor judge of it, so do not skip this or do it yourself. Show the findings to the user
+with the deck and fix what they agree with. The first such review found a wrong baseline, a word the team does not
+use and an inconsistent claim about which model makes the forecast.
+
+## 6. Verify
 
 ```sh
 pnpm check          # also checks presentation.yaml against vocabulary.yaml
@@ -128,6 +143,8 @@ Open it and click through every slide: no console errors, interactions respond, 
 (≤760px). If a slide states a number from synthetic data, add a test like the "comparisons on the bundled data"
 block in `packages/teaching/src/__tests__/teaching.test.ts`, so the text stays true.
 
-## 6. Ship (only when the user asks)
+## 7. Ship (only when the user asks)
 
-Commit on a branch, push, and deploy a preview with `pnpm deploy`; production is `pnpm deploy:prod`.
+Commit and push to `main` when the user asks; every push to `main` builds the site and deploys it to chap-sandbox
+(`.github/workflows/deploy.yml`). Use a branch and a pull request only when the user wants one. Before committing,
+check `git status` for edits made in the browser with "Edit text" and for commits from other sessions, and keep them.

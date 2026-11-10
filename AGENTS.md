@@ -49,6 +49,20 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Facts about real Chap software come from its code, never from memory: a package's options and defaults from its
   `MLproject` and `../chap-core/config/configured_models/`; how a baseline forecasts or makes samples from
   `chap_core/models/builtin/`. When the deck reimplements a baseline, compare its output with chap-core's on the same data.
+- Slides say one thing each. Cut what does not carry the idea: no "what it is today / where it is used" filler,
+  no extra discussion questions, no cards or notes about work done in this repo ("already used in these learning
+  materials"). When in doubt, leave it out; the user cuts such things every time.
+- Titles are plain and descriptive, the way a colleague would say them: "Mockups of a possible flow", "Overview of
+  changes and questions to you". Not rhetorical pairs ("What would change, and what we ask you") or teasers ("How it
+  could look"). Do not overstate feedback ("quite advanced", not "very advanced").
+- A proposal deck presents ideas, not decisions: say that they come from internal discussions and that the team wants
+  feedback and to develop the changes together with the audience. Mockups are called mockups, not designs.
+- Lists and cards in a live deck appear one item at a time (`steps` with `Points` or `Reveal`); the presenter steps
+  through them with the arrow keys. Make this the default, not something to add on request.
+- Before a deck is shown, have a fresh subagent that sees only the slides and chap-first-brain review it for wrong or
+  disputable statements, terminology and tone (the "Check against chap-first-brain" step in the `new-presentation`
+  skill). The first such review found a wrong baseline, a word the team does not use and an inconsistent claim about
+  which model makes the forecast.
 - Use Chap's terminology (see "Knowledge" below). Plain English, short sentences, no jargon a district health
   officer would not know without explaining it.
 - Run `pnpm check` after a functional change. Test logic (data conversion, metrics, scripts), not markup.
@@ -66,6 +80,16 @@ The team's knowledge base is `dhis2-chap/chap-first-brain`, expected as a siblin
 - `Archive/files/gdrive/meeting-notes/` (DVC, see its AGENTS.md): meeting notes, e.g. capacity-building plans
 
 Do not copy private material (names, partner details, unpublished results) into slides; the site is public.
+
+## Working with the user
+
+- Several sessions and people work on one checkout. `git status` may show commits not yet pushed and edits made in the
+  browser with "Edit text" during `pnpm dev`. Keep them: never stash, reset or regenerate over them, and commit only
+  the files you changed.
+- When asked to show something, serve the whole site (`pnpm dev`, port 5190) and give the URL under
+  `/presentations/<collection>/<slug>/`, not a single presentation's server. If the port is taken, say so and offer to
+  stop the old server and start a new one; do not start a second one elsewhere.
+- `pnpm` may not be on PATH. `corepack pnpm …` works with no install (`packageManager` in package.json pins the version).
 
 ## Commands
 
