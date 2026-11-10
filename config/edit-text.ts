@@ -46,7 +46,9 @@ export const replaceText = (source: string, oldText: string, newText: string, fi
     const visit = (node: ts.Node) => {
         if (ts.isJsxText(node)) {
             const raw = node.getText();
-            const changed = raw.replace(pattern(oldText), (_, before, after) => before + newText.trim() + after);
+            // A line break in slide text is written as <br />.
+            const text = newText.trim().split(/\s*\n\s*/).join('<br />');
+            const changed = raw.replace(pattern(oldText), (_, before, after) => before + text + after);
             if (changed !== raw) {
                 if (/[{}<>]/.test(newText)) throw new Error('Text on a slide cannot contain { } < or >.');
                 edits.push({ start: node.getStart(), end: node.getEnd(), text: changed });
@@ -54,6 +56,7 @@ export const replaceText = (source: string, oldText: string, newText: string, fi
         } else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
             const changed = node.text.replace(pattern(oldText), (_, before, after) => before + newText.trim() + after);
             if (changed !== node.text) {
+                if (newText.includes('\n')) throw new Error('This text cannot have a new line: it is a title or label, not text on the slide itself.');
                 const quote = node.getText()[0];
                 const text = ts.isJsxAttribute(node.parent) ? quoteAttribute(changed, quote) : quoteLiteral(changed, quote);
                 edits.push({ start: node.getStart(), end: node.getEnd(), text });

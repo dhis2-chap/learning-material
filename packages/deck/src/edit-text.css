@@ -3,6 +3,7 @@
     cursor: text;
 }
 .editing-text-field {
+    white-space: pre-line; /* shows line breaks added with Shift+Enter */
     outline: 2px dashed var(--accent);
     outline-offset: 4px;
 }

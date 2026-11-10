@@ -66,6 +66,11 @@ describe('replaceText', () => {
         expect(replaceText(slides, 'Today', 'x').source).toContain('kicker="x"');
     });
 
+    it('writes a new line in JSX text as <br />, and refuses it in a string', () => {
+        expect(replaceText('<p>Read the plot</p>', 'Read the plot', 'Read the\nplot').source).toBe('<p>Read the<br />plot</p>');
+        expect(() => replaceText('<A title="Today" />', 'Today', 'To\nday')).toThrow('new line');
+    });
+
     it('refuses markup in JSX text', () => {
         expect(() => replaceText(slides, 'Start with common sense', 'Start <b>now</b>')).toThrow();
     });

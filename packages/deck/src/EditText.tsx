@@ -14,7 +14,7 @@ const textAt = (event: MouseEvent) => {
 
 /**
  * Development only (`pnpm dev`): "Edit text" lets you click a text on the slide and change it in place. Enter or a
- * click anywhere else saves it to the source file, Esc cancels. The dev server does the writing (config/edit-text.ts);
+ * click anywhere else saves it to the source file, Shift+Enter adds a line break, Esc cancels. The dev server does the writing (config/edit-text.ts);
  * built sites do not include this.
  */
 export const EditText = () => {
@@ -33,7 +33,8 @@ export const EditText = () => {
             if (!editing) return;
             const { node, span, oldText } = editing;
             editing = undefined;
-            const newText = (span.textContent ?? '').replace(/\s+/g, ' ').trim();
+            // innerText keeps the line breaks added with Shift+Enter; other runs of spaces become one.
+            const newText = span.innerText.split('\n').map(line => line.replace(/\s+/g, ' ').trim()).join('\n').trim();
             span.replaceWith(node);
             node.data = oldText;
             if (!save || !newText || newText === oldText.trim()) return;
@@ -92,7 +93,8 @@ export const EditText = () => {
             event.stopPropagation();
             if (event.type === 'keyup') {
                 if (event.key === ' ') event.preventDefault(); // space is pressed on keyup in some browsers
-            } else if (event.key === 'Enter' || event.key === 'Escape') {
+            } else if ((event.key === 'Enter' && !event.shiftKey) || event.key === 'Escape') {
+                // Shift+Enter is left to the browser: it adds a line break.
                 event.preventDefault();
                 stop(event.key === 'Enter');
             } else if (event.key === ' ') {
@@ -135,7 +137,7 @@ export const EditText = () => {
                 className="icon-button"
                 aria-pressed={on}
                 onClick={() => setOn(value => !value)}
-                title="Click a text on the slide to change it. Enter or a click elsewhere saves, Esc cancels."
+                title="Click a text on the slide to change it. Enter or a click elsewhere saves, Shift+Enter adds a line, Esc cancels."
             >
                 {on ? 'Done editing' : 'Edit text'}
             </button>
