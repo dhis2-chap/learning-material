@@ -1,36 +1,79 @@
-import type { DataSetWithObservations } from '@chap-blocks/api';
-import { toPresentationDataset, type PresentationDataset } from './format.ts';
+import type {
+    AlertRead,
+    BacktestRead,
+    DataSetWithObservations,
+    EvaluationEntry,
+    PredictionEntry,
+    PredictionInfo,
+    PredictionSetupReadWithPredictions,
+    SystemInfoResponse,
+} from '@chap-blocks/api';
+import { toPresentationDataset, type PresentationDataset } from './format';
 
-/** The Chap Core servers presentations take data from. `master` is the default. */
-export const CHAP_SERVERS = {
-    master: 'https://climate-demo.dhis2.org/chap/master',
-    stable: 'https://climate-demo.dhis2.org/chap/stable',
-    local: 'http://localhost:8000',
-} as const;
+/**
+ * One prediction setup from a Chap server and everything around it, saved with `pnpm snapshot --setup <id>`:
+ * the dataset its backtest ran on, every backtest on that dataset (metrics and forecasts), the setup's predictions
+ * (forecasts) and their alerts. Shapes are Chap Core's own, from the generated client.
+ */
+export interface ChapSnapshot {
+    taken: { server: string; chapCoreVersion: string; takenAt: string; quantiles: number[] };
+    setup: PredictionSetupReadWithPredictions;
+    dataset: PresentationDataset;
+    backtests: { info: BacktestRead; forecasts: EvaluationEntry[] }[];
+    predictions: { info: PredictionInfo; forecasts: PredictionEntry[] }[];
+    alerts: AlertRead[];
+}
 
-export type ChapServerName = keyof typeof CHAP_SERVERS;
+/** The quantiles saved for forecasts: the 80% interval and the median. */
+export const SNAPSHOT_QUANTILES = [0.1, 0.5, 0.9];
 
-/** A server name (`master`, `stable`, `local`) or a url; nothing means master. */
-export const chapServerUrl = (server?: string) =>
-    (server ? (CHAP_SERVERS[server as ChapServerName] ?? server) : CHAP_SERVERS.master).replace(/\/+$/, '');
+type Request<T> = PromiseLike<T>;
 
-type Fetch = (url: string, init?: { headers?: Record<string, string> }) => Promise<{ ok: boolean; status: number; json: () => Promise<unknown> }>;
+/** The Chap Core requests a snapshot needs. A `ChapClient` satisfies it; tests pass a fake. */
+export interface SnapshotReader {
+    system: { systemInfoSystemInfoGet: () => Request<SystemInfoResponse> };
+    predictionSetups: { getPredictionSetupV1CrudPredictionSetupsPredictionSetupIdGet: (id: number) => Request<PredictionSetupReadWithPredictions> };
+    datasets: { getDatasetV1CrudDatasetsDatasetIdGet: (id: number) => Request<DataSetWithObservations> };
+    backtests: {
+        getBacktestInfoV1CrudBacktestsBacktestIdGet: (id: number) => Request<BacktestRead>;
+        getBacktestsV1CrudBacktestsGet: (specificationId?: number | null, datasetId?: number | null) => Request<BacktestRead[]>;
+        getEvaluationEntriesV1AnalyticsEvaluationEntryGet: (backtestId: number, quantiles: number[]) => Request<EvaluationEntry[]>;
+    };
+    predictions: { getPredictionEntriesV1AnalyticsPredictionEntryPredictionIdGet: (id: number, quantiles: number[]) => Request<PredictionEntry[]> };
+    alerts: { listAlertsV1CrudAlertsGet: (alertPolicyId?: number | null, predictionId?: number | null) => Request<AlertRead[]> };
+}
 
-const getter = (fetcher: Fetch, server: string, token?: string) => async <T>(path: string): Promise<T> => {
-    const response = await fetcher(`${server}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-    if (!response.ok) throw new Error(`${server}${path} answered ${response.status}`);
-    return (await response.json()) as T;
-};
+/** Two decimals are plenty for slides and keep the saved file a third of the size. */
+const round = <T extends { value: number | null }>(row: T): T => (row.value === null ? row : { ...row, value: Math.round(row.value * 100) / 100 });
 
-export const listServerDatasets = (fetcher: Fetch, server: string, token?: string) =>
-    getter(fetcher, server, token)<{ id: number; name: string }[]>('/v1/crud/datasets');
-
-/** One dataset from a Chap server in the presentation format, with where and when it was taken. */
-export const takeSnapshot = async (fetcher: Fetch, server: string, datasetId: number, token?: string, now = new Date()): Promise<PresentationDataset> => {
-    const get = getter(fetcher, server, token);
-    const [info, dataset] = await Promise.all([
-        get<{ chap_core_version: string }>('/system/info'),
-        get<DataSetWithObservations>(`/v1/crud/datasets/${datasetId}`),
+export const takeSnapshot = async (chap: SnapshotReader, setupId: number, server: string, now = new Date()): Promise<ChapSnapshot> => {
+    const quantiles = SNAPSHOT_QUANTILES;
+    const [info, setup] = await Promise.all([
+        chap.system.systemInfoSystemInfoGet(),
+        chap.predictionSetups.getPredictionSetupV1CrudPredictionSetupsPredictionSetupIdGet(setupId),
     ]);
-    return { ...toPresentationDataset(dataset), snapshot: { server, chapCoreVersion: info.chap_core_version, datasetId, takenAt: now.toISOString() } };
+    const { datasetId } = await chap.backtests.getBacktestInfoV1CrudBacktestsBacktestIdGet(setup.backtestId);
+    const [dataset, backtestList] = await Promise.all([
+        chap.datasets.getDatasetV1CrudDatasetsDatasetIdGet(datasetId),
+        chap.backtests.getBacktestsV1CrudBacktestsGet(null, datasetId),
+    ]);
+    const backtests = await Promise.all(backtestList.map(async backtest => ({
+        info: backtest,
+        forecasts: (await chap.backtests.getEvaluationEntriesV1AnalyticsEvaluationEntryGet(backtest.id, quantiles)).map(round),
+    })));
+    const predictions = await Promise.all((setup.predictions ?? []).map(async prediction => ({
+        info: prediction,
+        forecasts: (await chap.predictions.getPredictionEntriesV1AnalyticsPredictionEntryPredictionIdGet(prediction.id, quantiles)).map(round),
+    })));
+    const ids = new Set(predictions.map(prediction => prediction.info.id));
+    const alerts = setup.alertPolicy ? (await chap.alerts.listAlertsV1CrudAlertsGet(setup.alertPolicy.id)).filter(alert => ids.has(alert.predictionId ?? -1)) : [];
+    const presentationDataset = toPresentationDataset(dataset);
+    return {
+        taken: { server, chapCoreVersion: info.chap_core_version, takenAt: now.toISOString(), quantiles },
+        setup,
+        dataset: { ...presentationDataset, observations: presentationDataset.observations.map(round) },
+        backtests: backtests.sort((a, b) => a.info.id - b.info.id),
+        predictions: predictions.sort((a, b) => a.info.id - b.info.id),
+        alerts: alerts.sort((a, b) => a.id - b.id),
+    };
 };

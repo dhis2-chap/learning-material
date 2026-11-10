@@ -22,8 +22,6 @@ export interface PresentationDataset {
     observations: Observation[];
     /** Where the numbers come from, shown on slides so nobody mistakes synthetic data for real data. */
     source: 'synthetic' | 'chap';
-    /** Set on a dataset saved from a Chap server with `pnpm snapshot`: which server, version and dataset, and when. */
-    snapshot?: { server: string; chapCoreVersion: string; datasetId: number; takenAt: string };
 }
 
 /** One observed value: a DHIS2 period id (`202401`) and its value. */

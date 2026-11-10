@@ -137,17 +137,22 @@ button in the top bar switches source; Chap is reached at `/chap-api`:
   (`http://localhost:8000`) or a url, set in `.env`, the shell or `material/<collection>/<slug>/.env.local`.
 - Hosted: the NREC site does not serve `/chap-api` yet, so the hosted slides use the data bundled with them.
 
-New material takes its data from a Chap Core server, saved through the API into the presentation. Copy
-`.env.example` to `.env` and put the Chap token in `CHAP_TOKEN` (ask the team; it is never committed). `pnpm snapshot`
-reads it, and so does the dev proxy, so live data in `pnpm dev` works without typing the token:
+New material takes its data from a Chap Core server, saved through the generated Chap client (`@chap-blocks/api`).
+All new presentations share one set: prediction setup 2 on master ("Weekly simulated dengue (OCS temperature,
+WorldPop)"), with its dataset (18 Lao provinces, weekly; the cases are simulated), the 8 backtests on that dataset
+with their metrics and forecasts, the setup's predictions and its alerts. It is `packages/data/snapshots/master-setup-2.json`,
+imported as `CHAP_SNAPSHOT` from `@learning-material/data/snapshot`; slides read it with `useChapSnapshot()`.
+
+To refresh it, copy `.env.example` to `.env` and put the Chap token in `CHAP_TOKEN` (ask the team; it is never
+committed). `pnpm snapshot` reads it, and so does the dev proxy, so live data in `pnpm dev` works without typing the token:
 
 ```sh
-pnpm snapshot presentations/session-3                 # list the datasets on master
-pnpm snapshot presentations/session-3 --dataset 12    # save src/data/chap-dataset-12.json
-pnpm snapshot presentations/session-3 --dataset 4 --server stable   # or local, or a url
+pnpm snapshot                              # list the prediction setups on master
+pnpm snapshot --setup 2                    # save packages/data/snapshots/master-setup-2.json
+pnpm snapshot --setup 1 --server stable    # or local, or a url
 ```
 
-Pass the file as `fallback` to `DataSourceProvider`. It records the server, Chap Core version, dataset id and date.
+The file records the server, Chap Core version, date and the forecast quantiles kept (0.1, 0.5, 0.9).
 
 ## chap-blocks
 

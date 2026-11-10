@@ -13,7 +13,7 @@
     "new": "node scripts/new-presentation.mjs",
     "new:topic": "node scripts/new-topic.mjs",
     "new:series": "node scripts/new-series.mjs",
-    "snapshot": "node scripts/snapshot.ts",
+    "snapshot": "tsx scripts/snapshot.ts",
     "build": "pnpm --filter \"./material/*/*\" -r build",
     "build:site": "pnpm build && node scripts/assemble-site.mjs",
     "preview": "pnpm build:site && npx --yes serve site",
@@ -26,6 +26,7 @@
     "blocks:update": "node scripts/update-blocks.mjs"
   },
   "devDependencies": {
+    "@chap-blocks/api": "workspace:*",
     "@chap-blocks/ui": "workspace:*",
     "@tanstack/react-query": "^4.44.0",
     "@types/node": "^22.18.0",
@@ -37,6 +38,7 @@
     "marked": "17.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.43.0",
     "vite": "^6.4.5",

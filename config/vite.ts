@@ -1,7 +1,7 @@
 import type { ClientRequest, IncomingMessage } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { loadEnv, type ConfigEnv, type UserConfig, type UserConfigFnObject } from 'vite';
-import { chapServerUrl } from '../packages/data/src/snapshot.ts';
+import { chapServerUrl } from '../packages/data/src/servers.ts';
 import { chapAppConfig } from '../vendor/chap-blocks/deploy/vite-app.config';
 import { editTextPlugin } from './edit-text';
 

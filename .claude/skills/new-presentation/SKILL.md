@@ -62,11 +62,12 @@ it from the sources (Jira, chap-first-brain), dating what you write under "Where
   epidemiologists, data scientists, ministry leads, partners, trainers), and what they already know (sets `level`).
 - **Outcome**: 2–4 things participants can *do* afterwards ("read a backtest", not "understand evaluation").
 - **Length and setting**: minutes; presented live, or self-paced from a link.
-- **Data**: always from a Chap Core server, never made up. Which server (master on climate-demo by default, stable,
-  or a local Chap) and which dataset. Save it with `pnpm snapshot <collection>/<slug> --dataset <id>`
-  (without `--dataset` it lists them; the token is `CHAP_TOKEN` in `.env`: if it is missing, ask the user to add it, never write it yourself) and pass it as `fallback`
-  to `DataSourceProvider`; numbers named in slide text come from that snapshot. Synthetic data only when the user
-  explicitly asks for it.
+- **Data**: always from a Chap Core server, never made up. By default the shared snapshot of prediction setup 2 on
+  master (`CHAP_SNAPSHOT`, already wired in the template), so presentations use the same data. Another setup or server
+  only if the user asks: `pnpm snapshot --setup <id> [--server stable|local|<url>]` (without `--setup` it lists them;
+  the token is `CHAP_TOKEN` in `.env`: if it is missing, ask the user to add it, never write it yourself). Numbers
+  named in slide text come from the snapshot; its case numbers are simulated, so say so. Synthetic data only when the
+  user explicitly asks for it.
 - **Builds on**: which earlier presentation participants have seen. `pnpm dev` lists them by collection; read their
   `src/slides.tsx`. This becomes `builds-on`.
 
@@ -115,8 +116,8 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
 - Reuse earlier slides: add `"@learning-material/<old>": "workspace:*"`, import `<old>/slides`, `reuseSlides(...)`.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
-  `material/for-trainers/your-data`). In `main.tsx`: `import snapshot from './data/chap-dataset-<id>.json'` and
-  `<DataSourceProvider fallback={snapshot as PresentationDataset}>`.
+  `material/for-trainers/your-data`; setup 2 is weekly). Backtests, metrics (`info.aggregateMetrics`), forecasts,
+  predictions and alerts: `useChapSnapshot()`, in Chap Core's shapes from `@chap-blocks/api`.
 - Logic shared by two presentations goes to `packages/teaching` with a test. Never edit `vendor/chap-blocks`.
 - Writing: plain words, one idea per slide, short sentences, numbers written the way a health officer says them.
   Titles are plain and descriptive ("Mockups of a possible flow"), not rhetorical pairs or teasers. Lists and cards
