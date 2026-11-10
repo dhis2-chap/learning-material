@@ -7,6 +7,8 @@ import { DatabaseSync } from 'node:sqlite';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SESSION = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
+/** Live session codes: made at random by the presenter's browser. Only these can be read without the results key. */
+export const LIVE_SESSION = /^LIVE-[A-Z0-9]{6,12}$/;
 const PARTICIPANT = /^[A-Za-z0-9-]{8,64}$/;
 const MAX_BODY = 8 * 1024;
 
@@ -42,6 +44,23 @@ export const openDatabase = (path: string) => {
             text TEXT
         );
         CREATE INDEX IF NOT EXISTS answers_by_presentation ON answers (presentation, session);
+        CREATE INDEX IF NOT EXISTS answers_by_question ON answers (presentation, session, question);
+        -- Live rooms: the first presenter to open a question under a LIVE- code registers a key; only that key can
+        -- open questions there later. Then one row per question the presenter shows; phones show the latest.
+        CREATE TABLE IF NOT EXISTS rooms (
+            session TEXT PRIMARY KEY,
+            presentation TEXT NOT NULL,
+            key_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS opened (
+            id INTEGER PRIMARY KEY,
+            received_at TEXT NOT NULL,
+            presentation TEXT NOT NULL,
+            session TEXT NOT NULL,
+            question TEXT
+        );
+        CREATE INDEX IF NOT EXISTS opened_by_session ON opened (session, id);
     `);
     return db;
 };
@@ -146,9 +165,67 @@ export const readResults = (db: DatabaseSync, presentation: string, session: str
     return { presentation, session, sessions, participants, questions };
 };
 
-const sameKey = (given: string, expected: string) => {
-    const digest = (value: string) => createHash('sha256').update(value).digest();
-    return timingSafeEqual(digest(given), digest(expected));
+export interface LiveResult {
+    /** People who answered this question in this live session. */
+    participants: number;
+    /** Each person's latest pick, counted per option: people may change their mind while the poll is open. */
+    picks: { choice: number; count: number }[];
+    /** Each person's latest text, newest first. */
+    texts: { text: string; receivedAt: string }[];
+}
+
+/** The answers to one question in one live session: what the room sees on the presenter's screen. */
+export const readLive = (db: DatabaseSync, presentation: string, session: string, question: string): LiveResult => {
+    const latest = db
+        .prepare(`
+            WITH ranked AS (
+                SELECT choice, text, received_at,
+                       ROW_NUMBER() OVER (PARTITION BY participant ORDER BY id DESC) AS position
+                FROM answers WHERE presentation = ? AND session = ? AND question = ?
+            )
+            SELECT choice, text, received_at AS receivedAt FROM ranked WHERE position = 1 ORDER BY receivedAt DESC LIMIT 2000`)
+        .all(presentation, session, question) as { choice: number | null; text: string | null; receivedAt: string }[];
+    const counts = new Map<number, number>();
+    for (const row of latest) if (row.choice !== null) counts.set(row.choice, (counts.get(row.choice) ?? 0) + 1);
+    return {
+        participants: latest.length,
+        picks: [...counts].sort(([a], [b]) => a - b).map(([choice, count]) => ({ choice, count })),
+        texts: latest.filter(row => row.text !== null).slice(0, 200).map(row => ({ text: row.text!, receivedAt: row.receivedAt })),
+    };
+};
+
+const digest = (value: string) => createHash('sha256').update(value).digest();
+const sameKey = (given: string, expected: string) => timingSafeEqual(digest(given), digest(expected));
+
+const PRESENTER_KEY = /^[A-Za-z0-9_-]{16,128}$/;
+
+/** A presenter's "now showing this question" (or no question: waiting). Returns a reason when it is refused. */
+export const parseOpen = (body: unknown) => {
+    if (!body || typeof body !== 'object') return 'expected a JSON object';
+    const input = body as Record<string, unknown>;
+    const presentation = typeof input.presentation === 'string' ? input.presentation : '';
+    const session = typeof input.session === 'string' ? input.session.toUpperCase() : '';
+    const key = typeof input.key === 'string' ? input.key : '';
+    const question = input.question === null || input.question === undefined ? null : String(input.question);
+    if (!SLUG.test(presentation)) return 'presentation must be a slug';
+    if (!LIVE_SESSION.test(session)) return 'session must be a live code (LIVE-…)';
+    if (!PRESENTER_KEY.test(key)) return 'presenter key must be 16-128 letters, digits, - or _';
+    if (question !== null && (question.length > 64 || !SLUG.test(question))) return 'question must be a slug';
+    return { presentation, session, key, question };
+};
+
+/**
+ * The question the presenter shows now (null while they wait or before they start), and every question shown so far
+ * in this live session, so phones can go back to earlier ones.
+ */
+export const readCurrent = (db: DatabaseSync, presentation: string, session: string) => {
+    const row = db
+        .prepare('SELECT question, received_at AS openedAt FROM opened WHERE presentation = ? AND session = ? ORDER BY id DESC LIMIT 1')
+        .get(presentation, session) as { question: string | null; openedAt: string } | undefined;
+    const released = db
+        .prepare('SELECT DISTINCT question FROM opened WHERE presentation = ? AND session = ? AND question IS NOT NULL')
+        .all(presentation, session) as { question: string }[];
+    return { question: row?.question ?? null, openedAt: row?.openedAt ?? null, released: released.map(item => item.question) };
 };
 
 const send = (res: ServerResponse, status: number, body: unknown) => {
@@ -169,7 +246,10 @@ const readBody = (req: IncomingMessage) =>
         req.on('error', reject);
     });
 
-/** At most `limit` answers a minute from one address, so one script cannot flood the table. */
+/**
+ * At most `limit` answers a minute from one address, so one script cannot flood the table. A whole room on one wifi
+ * often shares an address, so the default leaves room for a full workshop answering at once.
+ */
 const rateLimiter = (limit: number, now: () => number) => {
     const windows = new Map<string, { start: number; count: number }>();
     return (address: string) => {
@@ -194,10 +274,13 @@ export interface AppOptions {
 }
 
 /** The request handler. Paths are the same with or without the /quiz-api prefix, so a proxy may strip it or not. */
-export const createApp = ({ db, resultsKey, answersPerMinute = 120, now = Date.now }: AppOptions) => {
+export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.now }: AppOptions) => {
     const insert = db.prepare(`INSERT INTO answers (received_at, presentation, session, participant, question, attempt, choice, label, correct, text)
                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const allow = rateLimiter(answersPerMinute, now);
+    const findRoom = db.prepare('SELECT presentation, key_hash AS keyHash FROM rooms WHERE session = ?');
+    const addRoom = db.prepare('INSERT INTO rooms (session, presentation, key_hash, created_at) VALUES (?, ?, ?, ?)');
+    const addOpened = db.prepare('INSERT INTO opened (received_at, presentation, session, question) VALUES (?, ?, ?, ?)');
 
     return async (req: IncomingMessage, res: ServerResponse) => {
         const url = new URL(req.url ?? '/', 'http://localhost');
@@ -223,6 +306,48 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 120, now = Date.n
                     answer.attempt, answer.choice, answer.label, answer.correct === null ? null : Number(answer.correct), answer.text,
                 );
                 return send(res, 201, { ok: true });
+            }
+
+            // Open to anyone with the live code: the room sees these totals on the screen anyway. Practice sessions
+            // (codes without LIVE-) stay behind the results key.
+            if (path === '/live' && req.method === 'GET') {
+                const presentation = url.searchParams.get('presentation') ?? '';
+                const question = url.searchParams.get('question') ?? '';
+                const session = (url.searchParams.get('session') ?? '').toUpperCase();
+                if (!SLUG.test(presentation) || !SLUG.test(question)) return send(res, 400, { error: 'presentation and question must be slugs' });
+                if (!LIVE_SESSION.test(session)) return send(res, 400, { error: 'only live session codes (LIVE-…) can be read here' });
+                return send(res, 200, readLive(db, presentation, session, question));
+            }
+
+            // The presenter shows a live question: phones in that room switch to it.
+            if (path === '/open' && req.method === 'POST') {
+                const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
+                if (!allow(address)) return send(res, 429, { error: 'too many requests, wait a minute' });
+                const raw = await readBody(req);
+                if (raw === null) return send(res, 413, { error: 'body must be under 8 KB' });
+                let body: unknown;
+                try {
+                    body = JSON.parse(raw);
+                } catch {
+                    return send(res, 400, { error: 'expected a JSON body' });
+                }
+                const open = parseOpen(body);
+                if (typeof open === 'string') return send(res, 400, { error: open });
+                const time = new Date(now()).toISOString();
+                const room = findRoom.get(open.session) as { presentation: string; keyHash: string } | undefined;
+                if (!room) addRoom.run(open.session, open.presentation, digest(open.key).toString('hex'), time);
+                else if (room.presentation !== open.presentation || !timingSafeEqual(digest(open.key), Buffer.from(room.keyHash, 'hex'))) {
+                    return send(res, 403, { error: 'this live code belongs to another presenter' });
+                }
+                addOpened.run(time, open.presentation, open.session, open.question);
+                return send(res, 201, { ok: true });
+            }
+
+            if (path === '/current' && req.method === 'GET') {
+                const presentation = url.searchParams.get('presentation') ?? '';
+                const session = (url.searchParams.get('session') ?? '').toUpperCase();
+                if (!SLUG.test(presentation) || !LIVE_SESSION.test(session)) return send(res, 400, { error: 'expected a presentation and a live code' });
+                return send(res, 200, readCurrent(db, presentation, session));
             }
 
             if (path === '/results' && req.method === 'GET') {

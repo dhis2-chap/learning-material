@@ -1,15 +1,18 @@
 // pnpm dev: every presentation in one dev server, with the overview page (config/vite.all.config.ts).
 // pnpm dev <slug>: start one presentation's dev server. An unknown slug lists them by collection.
+// Options after it go to Vite, e.g. `pnpm dev session-1 --host` so phones on the same wifi can open live questions.
 import { spawn } from 'node:child_process';
 import { listCollections } from './lib/presentations.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const collections = await listCollections(root);
-const slug = process.argv[2];
+const args = process.argv.slice(2);
+const slug = args.find(arg => !arg.startsWith('-'));
+const viteArgs = args.filter(arg => arg !== slug);
 const match = collections.flatMap(collection => collection.presentations).find(item => item.slug === slug);
 if (!slug) {
     console.log('All presentations: http://127.0.0.1:5190/presentations/\n');
-    spawn('pnpm', ['exec', 'vite', '--config', 'config/vite.all.config.ts'], { stdio: 'inherit', cwd: root }).on('exit', code => process.exit(code ?? 0));
+    spawn('pnpm', ['exec', 'vite', '--config', 'config/vite.all.config.ts', ...viteArgs], { stdio: 'inherit', cwd: root }).on('exit', code => process.exit(code ?? 0));
 } else if (!match) {
     console.log('Usage: pnpm dev           every presentation, with the overview page\n       pnpm dev <slug>    one presentation\n');
     for (const collection of collections) {
@@ -22,5 +25,5 @@ if (!slug) {
     }
     process.exit(1);
 } else {
-    spawn('pnpm', ['--filter', match.name, 'dev'], { stdio: 'inherit', cwd: root }).on('exit', code => process.exit(code ?? 0));
+    spawn('pnpm', ['--filter', match.name, 'dev', ...viteArgs], { stdio: 'inherit', cwd: root }).on('exit', code => process.exit(code ?? 0));
 }

@@ -1,4 +1,4 @@
-import { Callout, Card, Cards, Discussion, Goals, Heading, Note, Points, Quiz, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT } from '@learning-material/data';
 import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
@@ -13,7 +13,7 @@ import {
     ModelStages,
     ScaleComparison,
 } from '@learning-material/teaching';
-import { BASELINE_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from './questions';
+import { ALL_QUESTIONS, BASELINE_QUESTIONS, FEEDBACK_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from './questions';
 
 const data = SYNTHETIC_DISTRICT;
 const TITLE = 'What is a model, and is it any good?';
@@ -28,7 +28,7 @@ const Section = ({ part, title, question }: { part: number; title: string; quest
     <SectionSlide part={part} of={PARTS.length} title={title} question={question} />
 );
 
-/** One question per slide, so the room answers together before the presenter moves on. */
+/** One question per slide, answered on phones through the QR code; the totals update as people answer. */
 const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]) =>
     questions.map((question, index) => ({
         title: `${kicker}: question ${index + 1}`,
@@ -36,7 +36,7 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]) =>
         content: () => (
             <>
                 <Heading kicker="Check" title={`${kicker}: question ${index + 1} of ${questions.length}`} />
-                <Quiz {...question} />
+                <LivePoll question={question} />
             </>
         ),
     }));
@@ -55,6 +55,7 @@ export const session1: Presentation = {
     label: 'Session 1',
     title: TITLE,
     parts: PARTS,
+    live: [...ALL_QUESTIONS, ...FEEDBACK_QUESTIONS],
     slides: [
         // Intro ---------------------------------------------------------------------------------------------------
         {
@@ -108,6 +109,23 @@ export const session1: Presentation = {
                         ]}
                     />
                 </>
+            ),
+        },
+
+        {
+            title: 'Answer from your phone',
+            content: () => (
+                <div className="live-join-slide">
+                    <div>
+                        <Heading
+                            kicker="Before we start"
+                            title="Answer from your phone"
+                            lede="Scan the code now and keep the page open. During the session you answer short questions there, and we all see the totals."
+                        />
+                        <Note>Anonymous: no name is saved. On a laptop, open the link we paste in the chat.</Note>
+                    </div>
+                    <LiveJoin />
+                </div>
             ),
         },
 
@@ -465,6 +483,16 @@ export const session1: Presentation = {
                 </>
             ),
         },
+        ...FEEDBACK_QUESTIONS.map((question, index) => ({
+            title: `Your feedback ${index + 1}`,
+            part: 2,
+            content: () => (
+                <>
+                    <Heading kicker="Your feedback" title={`Before you go: ${index + 1} of ${FEEDBACK_QUESTIONS.length}`} />
+                    <LivePoll question={question} />
+                </>
+            ),
+        })),
         {
             title: 'Discuss and next steps',
             part: 2,

@@ -93,7 +93,8 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
   and unpublished results, and end with a concrete next step.
 
 - Slide blocks from `@learning-material/deck`: `TitleSlide`, `SectionSlide`, `Heading`, `Cards`/`Card`, `Goals`,
-  `Callout`, `Note`, `Quiz`, `Takeaways`, `Discussion`. Existing CSS classes in `packages/deck/src/theme.css`
+  `Callout`, `Note`, `Quiz`, `Takeaways`, `Discussion`. For a session presented live, `LivePoll` and `LiveJoin` let
+  the room answer quizzes and feedback from their phones through a QR code (see the `live-responses` skill). Existing CSS classes in `packages/deck/src/theme.css`
   (`flow`, `versus`, `split`, `chips`, `segmented`, `tile-grid`) before new CSS.
 - Charts from `@chap-blocks/ui` (`UncertaintyAreaChart`, `ResultPlot`) and views from `@learning-material/teaching`.
 - Reuse earlier slides: add `"@learning-material/<old>": "workspace:*"`, import `<old>/slides`, `reuseSlides(...)`.

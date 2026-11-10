@@ -4,6 +4,8 @@ import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
 import { PresentationSlug } from './context';
 import { EditText } from './EditText';
+import { LiveRespond } from './Live';
+import { liveCodeFromUrl } from './responses';
 import { parseStep, slideHref, stepBack, stepForward, useSlideIndex, useSlideStep } from './router';
 import type { Presentation } from './types';
 import './theme.css';
@@ -140,11 +142,14 @@ export const renderPresentation = (
     // so the same root renders again even when this module was reloaded too.
     const container = document.getElementById('root') as HTMLElement & { reactRoot?: Root };
     container.reactRoot ??= createRoot(container);
+    // A participant who scanned a live QR code gets the phone page with the questions, not the slides.
+    const liveCode = liveCodeFromUrl();
+    const page = liveCode ? <LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} />);
     container.reactRoot.render(
         <React.StrictMode>
             <CssReset />
             <CssVariables theme spacers colors elevations />
-            {wrap(<Routed presentation={presentation} actions={actions} />)}
+            {page}
         </React.StrictMode>,
     );
 };
