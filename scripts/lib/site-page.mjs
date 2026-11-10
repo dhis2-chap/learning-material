@@ -1,4 +1,4 @@
-// The site's pages. The root (`only` unset) shows collections as folders and the topics; a folder page (`only` = a
+// The site's pages. The root (`only` unset) shows the topics, then collections as folders; a folder page (`only` = a
 // collection slug) lists its presentations. Both have a search field and audience/level filters that run in the
 // browser: on the root, searching or filtering swaps the folders for a flat list of matches across every collection.
 // `?q=<text>&for=<audience>&level=<level>` in the URL preselects them, so a filtered view can be shared as a link.
@@ -21,6 +21,7 @@ const styles = `
       main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
       h1 { margin: 0 0 6px; color: var(--ink); font-size: 30px; }
       h2.section { margin: 36px 0 12px; color: var(--ink); font-size: 22px; }
+      h2.section.first { margin-top: 0; }
       .crumb { margin: 0 0 10px; font-size: 15px; }
       .crumb a { color: var(--accent); }
       .lede { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 680px; line-height: 1.5; }
@@ -199,7 +200,7 @@ const finder = ({ listed, vocabulary, placeholder, hasFolders }) => {
     return { html, script };
 };
 
-/** The root page (every collection as a folder, plus the topics) or one collection's folder page. */
+/** The root page (the topics, then every collection as a folder) or one collection's folder page. */
 export function renderPage({ collections, vocabulary, depth, only }) {
     const up = depth ? '../'.repeat(depth) : './';
     const topics = collections.topics ?? [];
@@ -230,17 +231,18 @@ export function renderPage({ collections, vocabulary, depth, only }) {
         folder
             ? ''
             : `
-      <div class="browse">
-      <div class="grid folders">${collections.map(folderCard).join('')}
-      </div>${
+      <div class="browse">${
           topics.length
               ? `
-      <h2 class="section" id="topics"><a href="${up}${TOPICS}/" style="color: inherit; text-decoration: none">Topics</a></h2>
-      <p class="lede">What the team is working on: each topic gathers the material, the Jira epics and the documents about one thing.</p>
+      <h2 class="section first" id="topics"><a href="${up}${TOPICS}/" style="color: inherit; text-decoration: none">Topics</a></h2>
+      <p class="lede">What the team is working on: each topic gathers the Jira epics, the documents and the material about one thing.</p>
       <div class="grid topics-grid">${topics.map(topic => topicCard({ topic, up, vocabulary })).join('')}
-      </div>`
+      </div>
+      <h2 class="section">Material</h2>`
               : ''
       }
+      <div class="grid folders">${collections.map(folderCard).join('')}
+      </div>
       </div>`
     }
       <div class="grid results"${folder ? '' : ' hidden'}>${listed.map(card).join('')}
