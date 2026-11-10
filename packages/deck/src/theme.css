@@ -47,7 +47,8 @@ button {
     grid-template-rows: 56px 4px minmax(0, 1fr) 60px;
     grid-template-columns: minmax(0, 1fr); /* a wide top bar never makes the page wider */
     height: 100vh;
-    height: 100dvh;
+    height: calc(100dvh / var(--deck-zoom, 1));
+    zoom: var(--deck-zoom, 1);
 }
 .topbar {
     display: flex;
@@ -739,6 +740,19 @@ td.off {
 }
 .next p:last-child {
     margin: 0;
+}
+
+/* Wide screens (large monitors, projectors) show the whole deck larger, as browser zoom would. The deck's height is
+   divided by the same factor, so it still fits the window. */
+@media (min-width: 1500px) {
+    .deck {
+        --deck-zoom: 1.25;
+    }
+}
+@media (min-width: 1800px) {
+    .deck {
+        --deck-zoom: 1.5;
+    }
 }
 
 @media (max-width: 1100px) {
