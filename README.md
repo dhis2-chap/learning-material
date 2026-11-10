@@ -115,7 +115,7 @@ pnpm deploy:prod
 
 Practice presentations save participants' answers through `/quiz-api` on the same host, and trainers read them on
 `for-trainers/quiz-results`. That needs the small service in [`server/quiz-api`](server/quiz-api/README.md) running
-next to the site (it does on NREC; on Vercel nothing is saved). Locally: `pnpm quiz-api`, then `pnpm dev <slug>`.
+next to the site under `/quiz-api`. It is not running on NREC or Vercel yet, so answers are not saved there. Locally: `pnpm quiz-api`, then `pnpm dev <slug>`.
 
 ## License
 

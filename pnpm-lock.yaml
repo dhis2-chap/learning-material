@@ -453,11 +453,11 @@ importers:
         specifier: ^2.0.5
         version: 2.0.5
       highcharts:
-        specifier: 11.4.8
-        version: 11.4.8
+        specifier: 11.4.9
+        version: 11.4.9
       highcharts-react-official:
         specifier: ^3.2.1
-        version: 3.2.3(highcharts@11.4.8)(react@18.3.1)
+        version: 3.2.3(highcharts@11.4.9)(react@18.3.1)
       jszip:
         specifier: ^3.10.1
         version: 3.10.2
@@ -559,11 +559,11 @@ importers:
         specifier: ^4.1.0
         version: 4.4.0
       highcharts:
-        specifier: 11.4.8
-        version: 11.4.8
+        specifier: 11.4.9
+        version: 11.4.9
       highcharts-react-official:
         specifier: ^3.2.1
-        version: 3.2.3(highcharts@11.4.8)(react@18.3.1)
+        version: 3.2.3(highcharts@11.4.9)(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -2333,8 +2333,16 @@ packages:
       highcharts: '>=6.0.0'
       react: '>=16.8.0'
 
-  highcharts@11.4.8:
-    resolution: {integrity: sha512-5Tke9LuzZszC4osaFisxLIcw7xgNGz4Sy3Jc9pRMV+ydm6sYqsPYdU8ELOgpzGNrbrRNDRBtveoR5xS3SzneEA==}
+  highcharts@11.4.9:
+    resolution: {integrity: sha512-LSFxFZBeffm45OUiTDntYfzZPCbMTs0oyg6lxsE6EHhdIWhlq/8WTYkHlEUHl3+vabdgWP7+EQx0DkoaaE/4rg==}
+    peerDependencies:
+      jspdf: ^4.1.0
+      svg2pdf.js: ^2.7.0
+    peerDependenciesMeta:
+      jspdf:
+        optional: true
+      svg2pdf.js:
+        optional: true
 
   i18next@10.6.0:
     resolution: {integrity: sha512-ycRlN145kQf8EsyDAzMfjqv1ZT1Jwp7P2H/07bP8JLWm+7cSLD4XqlJOvq4mKVS2y2mMIy10lX9ZeYUdQ0qSRw==}
@@ -5191,12 +5199,12 @@ snapshots:
 
   has-flag@4.0.0: {}
 
-  highcharts-react-official@3.2.3(highcharts@11.4.8)(react@18.3.1):
+  highcharts-react-official@3.2.3(highcharts@11.4.9)(react@18.3.1):
     dependencies:
-      highcharts: 11.4.8
+      highcharts: 11.4.9
       react: 18.3.1
 
-  highcharts@11.4.8: {}
+  highcharts@11.4.9: {}
 
   i18next@10.6.0: {}
 
