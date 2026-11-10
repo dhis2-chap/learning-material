@@ -1,10 +1,11 @@
-import { Heading, MyAnswersSummary, OpenQuestion, Quiz, SectionSlide, SessionCode, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Heading, MyAnswersSummary, Note, OpenQuestion, Quiz, SectionSlide, SessionCode, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT } from '@learning-material/data';
-import { BacktestView, BaselineExplorer, TemplatePlayground } from '@learning-material/teaching';
+import { BacktestGallery, HowRulesPredict, HowSamplesAreMade, MetricPlayground, ModelStages } from '@learning-material/teaching';
 import { ALL_QUESTIONS, OPEN_QUESTION, QUESTIONS } from './questions';
 
 const data = SYNTHETIC_DISTRICT;
-export const PARTS = ['Configure a model', 'The four baselines', 'Test a baseline'];
+/** The same three parts as Session 1, with the same tools to click through. */
+export const PARTS = ['What is a model?', 'Baseline models', 'Metrics'];
 
 const Section = ({ part, title, question }: { part: number; title: string; question: string }) => (
     <SectionSlide part={part} of={PARTS.length} title={title} question={question} />
@@ -21,6 +22,10 @@ const questionSlide = (part: number, title: string, question: QuizQuestion) => (
     ),
 });
 
+/**
+ * The self-paced follow-up to Session 1: the deck's demos to try alone, with a question after each. Answers are
+ * saved under the question ids when a session code is set.
+ */
 export const presentation: Presentation = {
     slug: 'session-1-practice',
     label: 'Session 1 · Practice',
@@ -34,7 +39,7 @@ export const presentation: Presentation = {
                 <div className="title-slide">
                     <p className="eyebrow">Session 1 · Practice</p>
                     <h1>Practise what you saw</h1>
-                    <p className="title-lede">Try the tools from Session 1 yourself, then answer a few questions. About 20 minutes.</p>
+                    <p className="title-lede">The demos from Session 1, for you to try alone, with a question after each. About 20 minutes.</p>
                     <ol className="title-parts">
                         {PARTS.map((part, index) => (
                             <li key={part}><span>{index + 1}</span>{part}</li>
@@ -72,75 +77,129 @@ export const presentation: Presentation = {
                 </>
             ),
         },
+
+        // Part 1: what is a model? ------------------------------------------------------------------------------
         {
-            title: 'Part 1: Configure a model',
+            title: 'Part 1: What is a model?',
             kind: 'section',
             part: 0,
-            content: () => <Section part={0} title="Configure a model" question="Make the choices in a modeling package and see what you get." />,
+            content: () => <Section part={0} title="What is a model?" question="A modeling package becomes a configured model, then a trained model. Which is which?" />,
         },
         {
-            title: 'Try it: configure a model',
+            title: 'Try it: from package to forecast',
             part: 0,
             content: () => (
                 <>
                     <Heading
                         kicker="Try it"
-                        title="Configure a model"
-                        lede="Pick a modeling package (Chap still calls it a template), change the choices, and watch the configured model's name change. Save two different ones."
+                        title="From package to forecast"
+                        lede="Pick each package in turn. On the regression package, change the covariates and the penalty, and watch the configured model’s name follow."
                     />
-                    <TemplatePlayground />
+                    <ModelStages />
                 </>
             ),
         },
         questionSlide(0, 'Package or configured?', QUESTIONS.packageOrConfigured),
         questionSlide(0, 'How many configured models?', QUESTIONS.howManyConfigured),
-        questionSlide(0, 'Was it trained?', QUESTIONS.trainedBefore),
+        questionSlide(0, 'Trained without pressing train', QUESTIONS.trainedInsidePredict),
+
+        // Part 2: baseline models -------------------------------------------------------------------------------
         {
-            title: 'Part 2: The four baselines',
+            title: 'Part 2: Baseline models',
             kind: 'section',
             part: 1,
-            content: () => <Section part={1} title="The four baselines" question="How does each simple rule forecast?" />,
+            content: () => <Section part={1} title="Baseline models" question="What would a sensible person guess, with only past case numbers?" />,
         },
         {
-            title: 'Try it: the four baselines',
+            title: 'Try it: how the four rules predict',
             part: 1,
             content: () => (
                 <>
                     <Heading
                         kicker="Try it"
-                        title="Explore the four baselines"
-                        lede="Pick each one in turn. Orange is what was reported, blue the most likely value, and the shaded bands how unsure it is."
+                        title="How do the four baselines predict?"
+                        lede="Pick a rule and a month. Which rules start from the latest month, and which look only at earlier years? The numbers are the district’s own."
                     />
-                    <BaselineExplorer data={data} />
+                    <HowRulesPredict data={data} />
                 </>
             ),
         },
-        questionSlide(1, 'Which baseline notices?', QUESTIONS.whichNotices),
-        questionSlide(1, 'Which baseline ignores the season?', QUESTIONS.noSeason),
-        questionSlide(1, 'Does the model beat the baseline?', QUESTIONS.beatTheBaseline),
+        questionSlide(1, 'Which baselines follow the latest month?', QUESTIONS.followsLatestMonth),
+        questionSlide(1, 'A flat line at the usual level', QUESTIONS.flatAtUsualLevel),
         {
-            title: 'Part 3: Test a baseline',
+            title: 'Try it: a baseline still gives a band',
+            part: 1,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Try it"
+                        title="A baseline still has to give a band"
+                        lede="Chap wants a band, not one number. Step through how seasonal shift persistence turns the last month into 100 samples."
+                    />
+                    <HowSamplesAreMade data={data} />
+                </>
+            ),
+        },
+        questionSlide(1, 'Why a band?', QUESTIONS.baselineBand),
+        questionSlide(1, 'Baseline or comparison model?', QUESTIONS.comparisonModel),
+        {
+            title: 'Try it: good and bad forecasts',
+            part: 1,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Try it"
+                        title="Good and bad forecasts in a backtest"
+                        lede="Each panel is a forecast tested on months the model never saw. Read the line and the band together: close, and honest about how unsure it is."
+                    />
+                    <BacktestGallery data={data} />
+                </>
+            ),
+        },
+        questionSlide(1, 'What can the model see?', QUESTIONS.whatModelSees),
+        questionSlide(1, 'A narrow band', QUESTIONS.narrowBand),
+
+        // Part 3: metrics ---------------------------------------------------------------------------------------
+        {
+            title: 'Part 3: Metrics',
             kind: 'section',
             part: 2,
-            content: () => <Section part={2} title="Test a baseline" question="How close was each rule, and was it honest about how unsure it was?" />,
+            content: () => <Section part={2} title="Metrics" question="One number for how the forecasts compared with what really happened." />,
         },
-        questionSlide(2, 'What can the model see?', QUESTIONS.whatModelSees),
         {
-            title: 'Try it: test a baseline',
+            title: 'Try it: MAE',
             part: 2,
             content: () => (
                 <>
                     <Heading
                         kicker="Try it"
-                        title="Test the baselines yourself"
-                        lede="Switch the year and the baseline. Which one is closest in the normal year? In the outbreak year?"
+                        title="MAE: how far off was the middle line?"
+                        lede="One month, one forecast. Drag the real value, then change the band width. Does the band change MAE?"
                     />
-                    <BacktestView data={data} />
+                    <MetricPlayground metric="mae" />
                 </>
             ),
         },
-        questionSlide(2, 'Which baseline won the outbreak year?', QUESTIONS.outbreakYear),
-        questionSlide(2, 'A narrow band', QUESTIONS.narrowBand),
+        questionSlide(2, 'Why metrics at all?', QUESTIONS.whyMetrics),
+        {
+            title: 'Try it: CRPS',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Try it"
+                        title="CRPS: how good was the whole forecast?"
+                        lede="Now the band matters. Make the band narrow with the real value far away, then wide. Being sure pays off only when you are right."
+                    />
+                    <MetricPlayground metric="crps_log1p" />
+                    <Note>Chap computes CRPS on log(1 + cases), so a large district does not drown out a small one. The score has no unit: read it against the baseline’s score.</Note>
+                </>
+            ),
+        },
+        questionSlide(2, 'Which metric sees the band?', QUESTIONS.bandMetric),
+        questionSlide(2, 'Reading the skill ratio', QUESTIONS.skillRatio),
+
+        // Close -------------------------------------------------------------------------------------------------
         {
             title: 'What was unclear?',
             part: 2,
