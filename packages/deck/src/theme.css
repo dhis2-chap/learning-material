@@ -45,6 +45,7 @@ button {
 .deck {
     display: grid;
     grid-template-rows: 56px 4px minmax(0, 1fr) 60px;
+    grid-template-columns: minmax(0, 1fr); /* a wide top bar never makes the page wider */
     height: 100vh;
     height: 100dvh;
 }
@@ -60,6 +61,7 @@ button {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0; /* when the top bar is full, the session title shortens first (…) */
     color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
@@ -68,6 +70,8 @@ button {
     height: 26px;
 }
 .brand-session {
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding-left: 10px;
     border-left: 1px solid var(--line);
     color: var(--muted);
@@ -75,6 +79,7 @@ button {
 }
 .parts {
     display: flex;
+    flex-shrink: 0;
     gap: 4px;
     margin: 0 auto;
 }
@@ -112,6 +117,7 @@ button {
     background: var(--accent);
 }
 .icon-button {
+    flex-shrink: 0;
     padding: 6px 12px;
     border: 1px solid var(--line);
     border-radius: 4px;
