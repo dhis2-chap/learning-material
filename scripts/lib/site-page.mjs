@@ -1,79 +1,17 @@
-// The site's pages. The root (`only` unset) shows collections as folders; a folder page (`only` = a collection slug)
-// lists its presentations. Both have a search field and audience/level filters that run in the browser: on the root,
-// searching or filtering swaps the folders for a flat list of matches across every collection.
+// The site's pages. The root (`only` unset) shows collections as folders and the topics; a folder page (`only` = a
+// collection slug) lists its presentations. Both have a search field and audience/level filters that run in the
+// browser: on the root, searching or filtering swaps the folders for a flat list of matches across every collection.
 // `?q=<text>&for=<audience>&level=<level>` in the URL preselects them, so a filtered view can be shared as a link.
-import { escapeHtml } from './presentations.mjs';
+// `renderTopicsPage` lists the topics and `renderTopicPage` shows one: its text, its links and the material on it.
+import { marked } from 'marked';
+import { escapeHtml, linkHref, linkLabel, TOPICS } from './presentations.mjs';
 
 const attr = escapeHtml;
 
 const folderIcon = `<svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>`;
 const count = n => `${n} ${n === 1 ? 'presentation' : 'presentations'}`;
 
-export function renderPage({ collections, vocabulary, depth, only }) {
-    const up = depth ? '../'.repeat(depth) : './';
-    const folder = only ? collections.find(collection => collection.slug === only) : undefined;
-    const all = collections.flatMap(collection => collection.presentations);
-    const listed = folder ? folder.presentations : all;
-    const hrefOf = item => `${up}${item.path}/`;
-    const collectionOf = item => collections.find(collection => collection.slug === item.collection);
-
-    const filter = (key, label, everyone) => {
-        const options = Object.entries(vocabulary[key]).filter(([value]) => listed.some(item => [item[key]].flat().includes(value)));
-        if (options.length < 2) return '';
-        return `
-        <div class="filter" role="group" aria-label="${attr(label)}" data-filter="${key}">
-          <span class="filter-label">${escapeHtml(label)}</span>
-          <button type="button" data-value="" aria-pressed="true">${escapeHtml(everyone)}</button>${options
-              .map(([value, name]) => `<button type="button" data-value="${attr(value)}" aria-pressed="false">${escapeHtml(name)}</button>`)
-              .join('')}
-        </div>`;
-    };
-
-    const card = item => {
-        const meta = [
-            vocabulary.level[item.level],
-            `${item.duration} min`,
-            item.delivery.map((value, index) => (index ? vocabulary.delivery[value].toLowerCase() : vocabulary.delivery[value])).join(' or '),
-            vocabulary.data[item.data],
-        ];
-        const audience = item.audience.map(value => vocabulary.audience[value]);
-        const before = (item['builds-on'] ?? []).map(slug => all.find(other => other.slug === slug)).filter(Boolean);
-        const collection = collectionOf(item);
-        const searchText = [item.title, item.label, item.summary, item.slug, collection?.title, ...audience, ...(item.tags ?? [])].join(' ').toLowerCase();
-        return `
-          <article class="card" data-audience="${attr(item.audience.join(' '))}" data-level="${attr(item.level)}" data-search="${attr(searchText)}">
-            <p class="label">${folder ? '' : `<span class="in">${escapeHtml(collection?.title ?? '')}</span> · `}${escapeHtml(item.label)}</p>
-            <h3><a href="${attr(hrefOf(item))}">${escapeHtml(item.title)}</a></h3>
-            <p>${escapeHtml(item.summary)}</p>
-            <p class="for">For ${audience.map(escapeHtml).join(', ')}</p>
-            <p class="meta">${meta.filter(Boolean).map(escapeHtml).join(' · ')}</p>${
-                before.length
-                    ? `
-            <p class="meta">After ${before.map(other => `<a href="${attr(hrefOf(other))}">${escapeHtml(other.label)}: ${escapeHtml(other.title)}</a>`).join(', ')}</p>`
-                    : ''
-            }${(item.tags ?? []).length ? `
-            <p class="tags">${item.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</p>` : ''}
-          </article>`;
-    };
-
-    const folderCard = collection => `
-          <a class="folder" href="${attr(`${up}${collection.slug}/`)}">
-            ${folderIcon}
-            <h2>${escapeHtml(collection.title)}</h2>
-            <p>${escapeHtml(collection.description)}</p>
-            <p class="meta">${collection.presentations.length ? count(collection.presentations.length) : 'Empty for now'}</p>
-          </a>`;
-
-    const title = folder ? `${folder.title} · Chap presentations` : 'Chap presentations';
-    return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="${attr(folder?.description ?? 'Every Chap presentation and piece of learning material, in one place')}" />
-    <link rel="icon" type="image/svg+xml" href="${up}chap-icon.svg" />
-    <title>${escapeHtml(title)}</title>
-    <style>
+const styles = `
       :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; }
       * { box-sizing: border-box; }
       body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: #e9eef3; }
@@ -82,6 +20,7 @@ export function renderPage({ collections, vocabulary, depth, only }) {
       header img { height: 26px; }
       main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
       h1 { margin: 0 0 6px; color: var(--ink); font-size: 30px; }
+      h2.section { margin: 36px 0 12px; color: var(--ink); font-size: 22px; }
       .crumb { margin: 0 0 10px; font-size: 15px; }
       .crumb a { color: var(--accent); }
       .lede { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 680px; line-height: 1.5; }
@@ -104,46 +43,127 @@ export function renderPage({ collections, vocabulary, depth, only }) {
       .card h3 a { color: var(--ink); text-decoration: none; }
       .card h3 a::after { content: ''; position: absolute; inset: 0; }
       .card p { margin: 0 0 10px; line-height: 1.45; }
-      .card .meta a { position: relative; z-index: 1; color: var(--accent); }
+      .card .meta a, .card .topics a { position: relative; z-index: 1; }
+      .card .meta a { color: var(--accent); }
       .label { color: var(--accent); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
       .label .in { color: var(--muted); }
       .for { font-weight: 600; color: var(--ink); }
       .meta { color: var(--muted); font-size: 14px; }
-      .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tags, .topics { display: flex; flex-wrap: wrap; gap: 6px; }
       .tags span { padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
+      .topics a { padding: 2px 10px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
+      .topics a:hover { background: var(--accent); color: white; }
+      .status { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; vertical-align: middle; }
+      .topic-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 6px; }
+      .topic-head h1 { margin: 0; }
+      .prose { max-width: 760px; padding: 4px 28px; border: 1px solid var(--line); border-radius: 10px; background: white; line-height: 1.55; }
+      .prose h2 { margin: 24px 0 8px; color: var(--ink); font-size: 20px; }
+      .prose h3 { margin: 18px 0 6px; color: var(--ink); font-size: 17px; }
+      .prose p, .prose li { margin: 0 0 10px; }
+      .prose ul, .prose ol { padding-left: 22px; }
+      .prose a { color: var(--accent); }
+      .prose code { padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); font-size: 0.92em; }
+      .prose img { max-width: 100%; }
+      .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+      .links section { padding: 18px 22px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+      .links h3 { margin: 0 0 10px; color: var(--ink); font-size: 16px; }
+      .links ul { margin: 0; padding-left: 18px; line-height: 1.5; }
+      .links li { margin: 0 0 6px; }
+      .links a { color: var(--accent); }
+      .links .key { color: var(--muted); font-size: 13px; }
       .empty { color: var(--muted); }
       [hidden] { display: none !important; }
-    </style>
+`;
+
+/** The page around any content: head, header bar and styles. `up` is the relative path to the site root. */
+const shell = ({ up, title, description, body, script = '' }) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="${attr(description)}" />
+    <link rel="icon" type="image/svg+xml" href="${up}chap-icon.svg" />
+    <title>${escapeHtml(title)}</title>
+    <style>${styles}    </style>
   </head>
   <body>
     <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> presentations</a></header>
-    <main>${
-        folder
-            ? `
-      <p class="crumb"><a href="${up}">All folders</a> / ${escapeHtml(folder.title)}</p>
-      <h1>${escapeHtml(folder.title)}</h1>
-      <p class="lede">${escapeHtml(folder.description)}</p>`
-            : `
-      <h1>Chap presentations</h1>
-      <p class="lede">All Chap presentations and learning material, in one place. Everything here is public.</p>`
-    }
+    <main>${body}
+    </main>${script}
+  </body>
+</html>
+`;
+
+/** One presentation as a card. `inFolder` drops the collection name from the label. */
+const presentationCard = ({ item, up, vocabulary, collections, topics, inFolder }) => {
+    const all = collections.flatMap(collection => collection.presentations);
+    const hrefOf = other => `${up}${other.path}/`;
+    const collection = collections.find(other => other.slug === item.collection);
+    const meta = [
+        vocabulary.level[item.level],
+        `${item.duration} min`,
+        item.delivery.map((value, index) => (index ? vocabulary.delivery[value].toLowerCase() : vocabulary.delivery[value])).join(' or '),
+        vocabulary.data[item.data],
+    ];
+    const audience = item.audience.map(value => vocabulary.audience[value]);
+    const before = (item['builds-on'] ?? []).map(slug => all.find(other => other.slug === slug)).filter(Boolean);
+    const onTopics = (item.topics ?? []).map(slug => topics.find(topic => topic.slug === slug)).filter(Boolean);
+    const searchText = [item.title, item.label, item.summary, item.slug, collection?.title, ...audience, ...(item.tags ?? []), ...onTopics.map(topic => topic.title)]
+        .join(' ')
+        .toLowerCase();
+    return `
+          <article class="card" data-audience="${attr(item.audience.join(' '))}" data-level="${attr(item.level)}" data-search="${attr(searchText)}">
+            <p class="label">${inFolder ? '' : `<span class="in">${escapeHtml(collection?.title ?? '')}</span> · `}${escapeHtml(item.label)}</p>
+            <h3><a href="${attr(hrefOf(item))}">${escapeHtml(item.title)}</a></h3>
+            <p>${escapeHtml(item.summary)}</p>
+            <p class="for">For ${audience.map(escapeHtml).join(', ')}</p>
+            <p class="meta">${meta.filter(Boolean).map(escapeHtml).join(' · ')}</p>${
+                before.length
+                    ? `
+            <p class="meta">After ${before.map(other => `<a href="${attr(hrefOf(other))}">${escapeHtml(other.label)}: ${escapeHtml(other.title)}</a>`).join(', ')}</p>`
+                    : ''
+            }${
+                onTopics.length
+                    ? `
+            <p class="topics">${onTopics.map(topic => `<a href="${attr(`${up}${topic.path}/`)}">${escapeHtml(topic.title)}</a>`).join('')}</p>`
+                    : ''
+            }${(item.tags ?? []).length ? `
+            <p class="tags">${item.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</p>` : ''}
+          </article>`;
+};
+
+const topicCard = ({ topic, up, vocabulary }) => `
+          <a class="folder" href="${attr(`${up}${topic.path}/`)}">
+            <span class="status">${escapeHtml(vocabulary['topic-status'][topic.status] ?? topic.status)}</span>
+            <h2>${escapeHtml(topic.title)}</h2>
+            <p>${escapeHtml(topic.summary)}</p>
+            <p class="meta">${[topic.presentations.length ? count(topic.presentations.length) : '', topic.links.length ? `${topic.links.length} ${topic.links.length === 1 ? 'link' : 'links'}` : '']
+                .filter(Boolean)
+                .join(' · ') || 'Nothing linked yet'}</p>
+          </a>`;
+
+/** The search field and filters, and the script that runs them. */
+const finder = ({ listed, vocabulary, placeholder, hasFolders }) => {
+    const filter = (key, label, everyone) => {
+        const options = Object.entries(vocabulary[key]).filter(([value]) => listed.some(item => [item[key]].flat().includes(value)));
+        if (options.length < 2) return '';
+        return `
+        <div class="filter" role="group" aria-label="${attr(label)}" data-filter="${key}">
+          <span class="filter-label">${escapeHtml(label)}</span>
+          <button type="button" data-value="" aria-pressed="true">${escapeHtml(everyone)}</button>${options
+              .map(([value, name]) => `<button type="button" data-value="${attr(value)}" aria-pressed="false">${escapeHtml(name)}</button>`)
+              .join('')}
+        </div>`;
+    };
+    const html = `
       <div class="find"${listed.length ? '' : ' hidden'}>
-        <input class="search" type="search" placeholder="${folder ? `Search ${attr(folder.title.toLowerCase())}` : 'Search all presentations'}" aria-label="Search presentations" />${filter('audience', 'For', 'Everyone')}${filter('level', 'Level', 'Any level')}
-      </div>${
-          folder
-              ? ''
-              : `
-      <div class="grid folders">${collections.map(folderCard).join('')}
-      </div>`
-      }
-      <div class="grid results"${folder ? '' : ' hidden'}>${listed.map(card).join('')}
-      </div>
-      <p class="empty" hidden>${listed.length ? 'Nothing matches. Try another word or filter.' : 'Nothing here yet.'}</p>
-    </main>
+        <input class="search" type="search" placeholder="${attr(placeholder)}" aria-label="Search presentations" />${filter('audience', 'For', 'Everyone')}${filter('level', 'Level', 'Any level')}
+      </div>`;
+    const script = `
     <script>
       const params = new URLSearchParams(location.search);
       const search = document.querySelector('.search');
-      const folders = document.querySelector('.folders');
+      const browse = ${hasFolders ? "document.querySelector('.browse')" : 'null'};
       const results = document.querySelector('.results');
       const chosen = { audience: params.get('for') ?? '', level: params.get('level') ?? '' };
       search.value = params.get('q') ?? '';
@@ -163,8 +183,8 @@ export function renderPage({ collections, vocabulary, depth, only }) {
           card.hidden = !show;
           if (show) visible += 1;
         });
-        if (folders) { folders.hidden = finding; results.hidden = !finding; }
-        document.querySelector('.empty').hidden = visible > 0 || (folders && !finding);
+        if (browse) { browse.hidden = finding; results.hidden = !finding; }
+        document.querySelector('.empty').hidden = visible > 0 || (browse && !finding);
         const next = new URLSearchParams();
         if (search.value.trim()) next.set('q', search.value.trim());
         if (chosen.audience) next.set('for', chosen.audience);
@@ -175,8 +195,139 @@ export function renderPage({ collections, vocabulary, depth, only }) {
       document.querySelectorAll('[data-filter] button').forEach(button =>
         button.addEventListener('click', () => { chosen[button.closest('[data-filter]').dataset.filter] = button.dataset.value; apply(); }));
       apply();
-    </script>
-  </body>
-</html>
-`;
+    </script>`;
+    return { html, script };
+};
+
+/** The root page (every collection as a folder, plus the topics) or one collection's folder page. */
+export function renderPage({ collections, vocabulary, depth, only }) {
+    const up = depth ? '../'.repeat(depth) : './';
+    const topics = collections.topics ?? [];
+    const folder = only ? collections.find(collection => collection.slug === only) : undefined;
+    const all = collections.flatMap(collection => collection.presentations);
+    const listed = folder ? folder.presentations : all;
+    const card = item => presentationCard({ item, up, vocabulary, collections, topics, inFolder: Boolean(folder) });
+
+    const folderCard = collection => `
+          <a class="folder" href="${attr(`${up}${collection.slug}/`)}">
+            ${folderIcon}
+            <h2>${escapeHtml(collection.title)}</h2>
+            <p>${escapeHtml(collection.description)}</p>
+            <p class="meta">${collection.presentations.length ? count(collection.presentations.length) : 'Empty for now'}</p>
+          </a>`;
+
+    const find = finder({ listed, vocabulary, placeholder: folder ? `Search ${folder.title.toLowerCase()}` : 'Search all presentations', hasFolders: !folder });
+    const body = `${
+        folder
+            ? `
+      <p class="crumb"><a href="${up}">All folders</a> / ${escapeHtml(folder.title)}</p>
+      <h1>${escapeHtml(folder.title)}</h1>
+      <p class="lede">${escapeHtml(folder.description)}</p>`
+            : `
+      <h1>Chap presentations</h1>
+      <p class="lede">All Chap presentations and learning material, in one place. Everything here is public.</p>`
+    }${find.html}${
+        folder
+            ? ''
+            : `
+      <div class="browse">
+      <div class="grid folders">${collections.map(folderCard).join('')}
+      </div>${
+          topics.length
+              ? `
+      <h2 class="section" id="topics"><a href="${up}${TOPICS}/" style="color: inherit; text-decoration: none">Topics</a></h2>
+      <p class="lede">What the team is working on: each topic gathers the material, the Jira epics and the documents about one thing.</p>
+      <div class="grid topics-grid">${topics.map(topic => topicCard({ topic, up, vocabulary })).join('')}
+      </div>`
+              : ''
+      }
+      </div>`
+    }
+      <div class="grid results"${folder ? '' : ' hidden'}>${listed.map(card).join('')}
+      </div>
+      <p class="empty" hidden>${listed.length ? 'Nothing matches. Try another word or filter.' : 'Nothing here yet.'}</p>`;
+    return shell({
+        up,
+        title: folder ? `${folder.title} · Chap presentations` : 'Chap presentations',
+        description: folder?.description ?? 'Every Chap presentation and piece of learning material, in one place',
+        body,
+        script: find.script,
+    });
+}
+
+/** The list of every topic, at /topics/. */
+export function renderTopicsPage({ collections, vocabulary }) {
+    const up = '../';
+    const topics = collections.topics ?? [];
+    const body = `
+      <p class="crumb"><a href="${up}">All folders</a> / Topics</p>
+      <h1>Topics</h1>
+      <p class="lede">What the team is working on. A topic gathers the presentations, Jira epics, documents and code about one thing, with a short text on where it stands and how to contribute.</p>${
+          topics.length
+              ? `
+      <div class="grid">${topics.map(topic => topicCard({ topic, up, vocabulary })).join('')}
+      </div>`
+              : `
+      <p class="empty">No topics yet.</p>`
+      }`;
+    return shell({ up, title: 'Topics · Chap presentations', description: 'What the Chap team is working on, one page per topic', body });
+}
+
+/** One topic, at /topics/<slug>/: its text, its links grouped by kind, and the material that points at it. */
+export function renderTopicPage({ collections, vocabulary, topic }) {
+    const up = '../../';
+    const topics = collections.topics ?? [];
+    const kinds = Object.entries(vocabulary['link-kind']);
+    const linkGroups = kinds
+        .map(([kind, name]) => [name, topic.links.filter(link => link.kind === kind)])
+        .filter(([, links]) => links.length)
+        .map(
+            ([name, links]) => `
+        <section>
+          <h3>${escapeHtml(name)}</h3>
+          <ul>${links
+              .map(link => `
+            <li><a href="${attr(linkHref(link))}">${escapeHtml(linkLabel(link))}</a>${link.title && link.key ? ` <span class="key">${escapeHtml(link.key)}</span>` : ''}</li>`)
+              .join('')}
+          </ul>
+        </section>`,
+        )
+        .join('');
+    const related = topic.related.map(slug => topics.find(other => other.slug === slug)).filter(Boolean);
+    const cards = topic.presentations.map(item => presentationCard({ item, up, vocabulary, collections, topics, inFolder: false })).join('');
+    const body = `
+      <p class="crumb"><a href="${up}">All folders</a> / <a href="${up}${TOPICS}/">Topics</a> / ${escapeHtml(topic.title)}</p>
+      <div class="topic-head"><h1>${escapeHtml(topic.title)}</h1><span class="status">${escapeHtml(vocabulary['topic-status'][topic.status] ?? topic.status)}</span></div>
+      <p class="lede">${escapeHtml(topic.summary)}</p>${
+          topic.objective
+              ? `
+      <p class="meta">Roadmap objective: <code>${escapeHtml(topic.objective)}</code></p>`
+              : ''
+      }
+      <article class="prose">
+${marked.parse(topic.text, { async: false })}
+      </article>${
+          linkGroups
+              ? `
+      <h2 class="section">Links</h2>
+      <div class="links">${linkGroups}
+      </div>`
+              : ''
+      }
+      <h2 class="section">Material on this topic</h2>${
+          cards
+              ? `
+      <div class="grid">${cards}
+      </div>`
+              : `
+      <p class="empty">No presentation points at this topic yet. Add <code>topics: [${escapeHtml(topic.slug)}]</code> to a presentation.yaml.</p>`
+      }${
+          related.length
+              ? `
+      <h2 class="section">Related topics</h2>
+      <div class="grid">${related.map(other => topicCard({ topic: other, up, vocabulary })).join('')}
+      </div>`
+              : ''
+      }`;
+    return shell({ up, title: `${topic.title} · Chap presentations`, description: topic.summary, body });
 }

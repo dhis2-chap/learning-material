@@ -18,6 +18,7 @@ material/
   quiz/                        short checks before or after a session
   selling/                     why Chap: decks for decision makers and partners
   for-trainers/                demos for people preparing a session
+  topics/                      not a collection: one page per thing the team works on (see "Topics")
     <collection>/collection.yaml   title, description, order on the site
     <collection>/<slug>/presentation.yaml
 ```
@@ -36,12 +37,22 @@ Slugs are unique across all collections (they are package names and short links)
 | `delivery` | `live`, `self-paced` or both: self-paced needs slides that explain themselves without a presenter. |
 | `data` | `synthetic`, `chap` or `either` (the data switch is shown). |
 | `builds-on` | Slugs participants should have seen first. |
+| `topics` | Slugs from `material/topics/` the presentation is about. The topic page lists it. |
 | `title`, `label`, `summary`, `tags`, `port` | Shown on the site; `port` is set by `pnpm new`. |
 
 A role that is missing (say, nurses or climate officers) is added to `vocabulary.yaml` first, with a plain display
 name; never invent a value in `presentation.yaml` alone, `pnpm check` rejects it. When asked to tailor existing
 material to a new group, prefer reusing slides (`reuseSlides`) in a new presentation with that `audience` over
 widening an existing presentation's audience it does not really fit.
+
+### Topics
+
+A topic (`material/topics/<slug>/`) is a hub for one thing the team works on: `topic.yaml` holds the summary, status
+and links to Jira epics, slides, documents and code; `topic.md` the text (what it is, why it matters, where we are,
+how to contribute). When a presentation is about a topic, add its slug to `topics` in `presentation.yaml`; the topic
+page lists the presentation, so never list presentations in `topic.md`. When no topic fits and the presentation is
+about a change or subdomain the team works on, offer to create one with `pnpm new:topic <slug> --title "…"` and fill
+it from the sources (Jira, chap-first-brain), dating what you write under "Where we are".
 
 ## 1. Pin down the brief (ask only what you cannot infer)
 

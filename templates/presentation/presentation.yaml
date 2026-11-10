@@ -1,5 +1,5 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
-# material/vocabulary.yaml; the site filters on them.
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
 title: "__TITLE__"
 label: "__LABEL__"
 summary: "__SUMMARY__"
@@ -10,4 +10,5 @@ delivery: [live]
 data: either
 builds-on: []
 tags: []
+topics: []
 port: __PORT__

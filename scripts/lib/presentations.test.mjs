@@ -2,14 +2,17 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, listCollections, nextPort, SLUG } from './presentations.mjs';
+import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, linkHref, linkLabel, listCollections, listTopics, nextPort, SLUG } from './presentations.mjs';
 
 const vocabulary = {
     audience: { 'hmis-staff': 'HMIS staff', trainer: 'Trainers' },
     level: { intro: 'Introductory' },
     delivery: { live: 'Presented live' },
     data: { synthetic: 'Synthetic data' },
+    'topic-status': { active: 'Active' },
+    'link-kind': { 'jira-epic': 'Jira epics', doc: 'Documents' },
 };
+const topic = (slug, extra = {}) => ({ slug, path: `topics/${slug}`, title: 'T', summary: 'S', status: 'active', text: '## What it is\n', links: [], related: [], ...extra });
 const valid = (slug, extra = {}) => ({
     slug, path: `c/${slug}`, title: 'T', label: 'L', summary: 'S', audience: ['trainer'], level: 'intro',
     duration: 30, delivery: ['live'], data: 'synthetic', port: 5191, ...extra,
@@ -63,6 +66,45 @@ describe('presentation metadata', () => {
     });
 });
 
+describe('topic metadata', () => {
+    it('accepts topics that use the vocabulary, and material that points at them', () => {
+        const topics = [topic('a', { links: [{ kind: 'jira-epic', key: 'CLIM-1' }, { kind: 'doc', url: 'https://x', title: 'X' }] }), topic('b', { related: ['a'] })];
+        expect(checkMetadata([{ presentations: [valid('p', { topics: ['a', 'b'] })] }], vocabulary, topics)).toEqual([]);
+    });
+
+    it('names each problem with its file', () => {
+        const topics = [
+            topic('a', { status: 'hot', text: '', related: ['a', 'zzz'], links: [{ kind: 'jira-epic', key: 'nope' }, { kind: 'doc' }, { kind: 'song', url: 'https://x' }] }),
+        ];
+        const problems = checkMetadata([{ slug: 'topics', presentations: [valid('p', { topics: ['zzz'] })] }], vocabulary, topics);
+        expect(problems).toEqual(expect.arrayContaining([
+            'c/p/presentation.yaml: topics "zzz" is not a folder in material/topics',
+            '"topics" is reserved for topics: it cannot be a collection or a presentation slug',
+            'topics/a/topic.yaml: status "hot" is not in vocabulary.yaml',
+            'topics/a/topic.md: needs the text (what it is, why it matters, where we are, how to contribute)',
+            'topics/a/topic.yaml: related lists the topic itself',
+            'topics/a/topic.yaml: related "zzz" is not a topic',
+            'topics/a/topic.yaml: links[0]: a jira-epic link needs a key such as CLIM-1234',
+            'topics/a/topic.yaml: links[1]: a doc link needs a url',
+            'topics/a/topic.yaml: links[2]: kind "song" is not in vocabulary.yaml',
+        ]));
+    });
+
+    it('needs the topic vocabulary before any topic', () => {
+        expect(checkMetadata([{ presentations: [] }], { audience: {}, level: {}, delivery: {}, data: {} }, [topic('a')])).toEqual([
+            'vocabulary.yaml needs topic-status and link-kind before topics can be used',
+        ]);
+    });
+
+    it('resolves Jira links from their key and names links by title, key or url', () => {
+        expect(linkHref({ kind: 'jira-epic', key: 'CLIM-7' })).toBe('https://dhis2.atlassian.net/browse/CLIM-7');
+        expect(linkHref({ kind: 'doc', url: 'https://x' })).toBe('https://x');
+        expect(linkLabel({ kind: 'jira-epic', key: 'CLIM-7', title: 'Seven' })).toBe('Seven');
+        expect(linkLabel({ kind: 'jira-epic', key: 'CLIM-7' })).toBe('CLIM-7');
+        expect(linkLabel({ kind: 'doc', url: 'https://x' })).toBe('https://x');
+    });
+});
+
 describe('collections on disk', () => {
     let root;
     afterAll(() => root && rm(root, { recursive: true, force: true }));
@@ -88,5 +130,21 @@ describe('collections on disk', () => {
         expect(collections[0].presentations.map(item => item.path)).toEqual(['a-first/session-2', 'a-first/session-10']);
         expect(collections[0].presentations[0].name).toBe('@learning-material/session-2');
         expect(collections.vocabulary.audience.trainer).toBe('Trainers');
+        expect(collections.topics).toEqual([]);
+    });
+
+    it('reads topics with their text and the presentations that point at them', async () => {
+        await put('material/vocabulary.yaml', "audience: { trainer: Trainers }\nlevel: { intro: Intro }\ndelivery: { live: Live }\ndata: { synthetic: Synthetic }\ntopic-status: { active: Active }\nlink-kind: { jira-epic: Jira epics }\n");
+        await put('material/topics/flow/topic.yaml', 'title: Flow\nsummary: S\nstatus: active\nlinks:\n  - kind: jira-epic\n    key: CLIM-1\n');
+        await put('material/topics/flow/topic.md', '## What it is\n\nText.\n');
+        await put('material/topics/no-metadata/topic.md', 'ignored');
+        await put('material/a-first/session-2/presentation.yaml', "title: T\nlabel: L\nsummary: S\naudience: [trainer]\nlevel: intro\nduration: 30\ndelivery: [live]\ndata: synthetic\nport: 5191\ntopics: [flow]\n");
+
+        const collections = await listCollections(root);
+        expect(collections.topics.map(item => item.slug)).toEqual(['flow']);
+        expect(collections.topics[0].path).toBe('topics/flow');
+        expect(collections.topics[0].text).toContain('Text.');
+        expect(collections.topics[0].presentations.map(item => item.slug)).toEqual(['session-2']);
+        expect((await listTopics(root)).length).toBe(1);
     });
 });

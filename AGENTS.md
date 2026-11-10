@@ -11,13 +11,15 @@ level filters. It is mainly where the team finds material; everything on it is p
 | --- | --- |
 | `material/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
 | `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
-| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, ...), `src/slides.tsx` (the content), `src/main.tsx` |
+| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `topics`, ...), `src/slides.tsx` (the content), `src/main.tsx` |
+| `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code) and `topic.md` (what it is, why it matters, where we are, how to contribute). Served at `/topics/<slug>/` with the presentations whose `topics` name it |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
 | `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, and live answers from phones (`LivePoll`, codes `LIVE-…`). Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
 | `templates/presentation` | What `pnpm new` copies |
+| `templates/topic` | What `pnpm new:topic` copies |
 | `.claude/skills/new-presentation` | The skill for writing a tailored presentation |
 | `.claude/skills/live-responses` | The skill for live quizzes, polls and feedback answered from phones through a QR code |
 
@@ -27,6 +29,10 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Every presentation has a `presentation.yaml` that uses only values from `material/vocabulary.yaml`; `pnpm check`
   fails otherwise. Slugs are unique across collections. To tailor material to a new group of people, add the
   audience to the vocabulary, then tag the presentations that fit it.
+- A topic owns only its own text and links. Never list presentations in `topic.md`: set `topics: [<slug>]` on the
+  presentation instead, and the topic page lists it. Link what lives elsewhere (Jira epics, slides, documents, user
+  stories, code) from `topic.yaml`, Jira by key, the rest by url, each with a `kind` from `material/vocabulary.yaml`.
+  Date the statements in "Where we are" and keep facts about Chap sourced (chap-first-brain, Jira, the code).
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS; reuse
   slides from earlier presentations with `reuseSlides` (import `@learning-material/<slug>/slides`) instead of copying.
   When a view is useful to more than one presentation, move it into `packages/teaching`.
@@ -66,6 +72,7 @@ pnpm dev                     # every presentation with the overview, at :5190; p
                              # ("Edit text" in the deck saves slide text to the source)
 pnpm preview                 # build the whole site and serve it, with the overview page
 pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
+pnpm new:topic <slug> --title "…"                        # scaffold a topic in material/topics/
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to NREC (.github/workflows/deploy.yml)

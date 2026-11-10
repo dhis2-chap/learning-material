@@ -24,3 +24,21 @@ data:
   synthetic: Synthetic data
   chap: Chap Core data
   either: Synthetic or Chap Core data
+
+# Topics (material/topics/<slug>/topic.yaml) use these. A topic's status says how actively the team works on it.
+topic-status:
+  exploring: Exploring
+  active: Active
+  maintained: Maintained
+  parked: Parked
+
+# The kinds of link a topic can list, in the order they are shown. Jira kinds take a key, the rest a url.
+link-kind:
+  jira-epic: Jira epics
+  jira-issue: Jira issues
+  roadmap-idea: Roadmap ideas
+  slides: Slides and presentations
+  doc: Documents and notes
+  user-story: User stories
+  repo: Code
+  site: Websites

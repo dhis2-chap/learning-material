@@ -41,6 +41,10 @@ material/
       presentation.yaml        who it is for, level, duration, ...
       src/slides.tsx
   guides/  quiz/  selling/  for-trainers/
+  topics/
+    explainability/
+      topic.yaml               status, links to Jira epics, slides, documents, code
+      topic.md                 what it is, why it matters, where we are, how to contribute
 ```
 
 `presentation.yaml` says who a presentation is for, so the same material can be picked for different people:
@@ -56,6 +60,7 @@ delivery: [live]
 data: synthetic
 builds-on: []
 tags: [baselines, backtesting]
+topics: []            # slugs from material/topics/, see "Topics" below
 port: 5191
 ```
 
@@ -67,6 +72,25 @@ does not exist yet.
 
 The site serves a presentation at `/<collection>/<slug>/`, a collection at `/<collection>/`, and `/<slug>/` redirects
 to the presentation.
+
+### Topics
+
+A topic is a page for one thing the team works on, such as "Explainability" or "New Modeling App user flow": a short
+text (what it is, why it matters, where we are, how to contribute), links to the Jira epics, slides, documents and
+code about it, and the presentations on it. The site lists topics at `/topics/` and shows one at `/topics/<slug>/`.
+
+```
+material/topics/<slug>/
+  topic.yaml        title, summary, status, objective, related topics, links (Jira epics by key, the rest by url)
+  topic.md          the text
+```
+
+A topic owns nothing else: material points at it with `topics: [<slug>]` in `presentation.yaml`, and the topic page
+lists that material by reverse lookup. `status` and every link's `kind` come from `material/vocabulary.yaml`.
+
+```sh
+pnpm new:topic explainability --title "Explainability" --summary "One sentence"
+```
 
 Then edit `material/presentations/session-2/src/slides.tsx`, using:
 

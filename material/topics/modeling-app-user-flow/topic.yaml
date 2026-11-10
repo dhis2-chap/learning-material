@@ -1,0 +1,37 @@
+# A topic is a hub for one thing the team works on. It owns only this file and topic.md: presentations point at it
+# with `topics: [modeling-app-user-flow]` in their presentation.yaml, and the site lists them here. `links` is for
+# what lives elsewhere. `status` and each link's `kind` come from material/vocabulary.yaml; `pnpm check` rejects
+# other values.
+title: "New Modeling App user flow"
+summary: "A simpler flow through the Modeling App, built around what a user needs to do rather than one form per chap-core table."
+status: exploring
+objective: ch-obj-platform-maturity
+related: []
+links:
+  - kind: jira-epic
+    key: CLIM-1752
+    title: "Modeling App: simplify the flow around what users need to do, not the database tables (the main epic)"
+  - kind: jira-epic
+    key: CLIM-1619
+    title: "Full Chap ecosystem review, focusing on the workflow and UX: sets the Modeling App's boundaries with OCS, CAPS and chap-core"
+  - kind: jira-epic
+    key: CLIM-1694
+    title: "Chap frontend building blocks: one published component library and reference apps"
+  - kind: jira-epic
+    key: CLIM-772
+    title: "A Chap client SDK and CLI for driving chap-core through its APIs (the closest existing epic for the command-line path)"
+  - kind: jira-epic
+    key: CLIM-1704
+    title: "Capacity building round, November 2026: the webinar series where the feedback is collected"
+  - kind: doc
+    url: https://github.com/dhis2-chap/chap-first-brain/blob/main/Human-AI-collaboration/modeling-app-flow/README.md
+    title: "Diagram of today's flow next to the proposed one, with the meeting notes it came from (chap-first-brain, team access)"
+  - kind: user-story
+    url: https://github.com/dhis2-chap/user-stories/blob/main/modeling-app.yaml
+    title: "User stories for people using the Modeling App in a country"
+  - kind: repo
+    url: https://github.com/dhis2-chap/chap-frontend
+    title: "chap-frontend: the Modeling App"
+  - kind: repo
+    url: https://github.com/dhis2-chap/chap-core
+    title: "chap-core: the backend the app drives"

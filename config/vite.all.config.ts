@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ConfigEnv, Plugin, UserConfig } from 'vite';
-import { listCollections } from '../scripts/lib/presentations.mjs';
-import { renderPage } from '../scripts/lib/site-page.mjs';
+import { listCollections, TOPICS } from '../scripts/lib/presentations.mjs';
+import { renderPage, renderTopicPage, renderTopicsPage } from '../scripts/lib/site-page.mjs';
 import { presentationConfig } from './vite';
 
 /**
  * `pnpm dev` without a slug: every presentation in one dev server, at the same paths as the built site
- * (/presentations/<collection>/<slug>/), with the overview pages around them. The presentations live in `material/`,
- * so anything else under /presentations/ is served from there.
+ * (/presentations/<collection>/<slug>/), with the overview and topic pages around them. The presentations live in
+ * `material/`, so anything else under /presentations/ is served from there.
  */
 const repo = join(import.meta.dirname, '..');
 export const ALL_PORT = 5190;
@@ -28,11 +28,24 @@ const allPresentations = (): Plugin => ({
                 res.setHeader('Content-Type', 'image/svg+xml');
                 return res.end(await readFile(join(repo, 'packages/deck/src/assets/chap-icon.svg')));
             }
-            const page = /^\/presentations\/(?:([a-z0-9-]+)\/)?$/.exec(path);
+            const page = /^\/presentations\/(?:([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?)?$/.exec(path);
             const collections = page && (await listCollections(repo));
-            if (page && collections && (!page[1] || collections.some(collection => collection.slug === page[1]))) {
-                res.setHeader('Content-Type', 'text/html');
-                return res.end(renderPage({ collections, vocabulary: collections.vocabulary, depth: page[1] ? 1 : 0, only: page[1] }));
+            if (page && collections) {
+                const [, first, second] = page;
+                const { vocabulary } = collections;
+                const topic = first === TOPICS && second ? collections.topics.find(item => item.slug === second) : undefined;
+                const html =
+                    first === TOPICS && !second
+                        ? renderTopicsPage({ collections, vocabulary })
+                        : topic
+                          ? renderTopicPage({ collections, vocabulary, topic })
+                          : !second && (!first || collections.some(collection => collection.slug === first))
+                            ? renderPage({ collections, vocabulary, depth: first ? 1 : 0, only: first })
+                            : undefined;
+                if (html) {
+                    res.setHeader('Content-Type', 'text/html');
+                    return res.end(html);
+                }
             }
             if (path.startsWith('/presentations/')) req.url = `/material/${req.url!.slice('/presentations/'.length)}`;
             next();

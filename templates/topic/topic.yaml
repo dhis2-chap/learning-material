@@ -1,0 +1,18 @@
+# A topic is a hub for one thing the team works on. It owns only this file and topic.md: presentations point at it
+# with `topics: [__SLUG__]` in their presentation.yaml, and the site lists them here. `links` is for what lives
+# elsewhere. `status` and each link's `kind` come from material/vocabulary.yaml; `pnpm check` rejects other values.
+title: "__TITLE__"
+summary: "__SUMMARY__"
+status: exploring
+# objective: ch-obj-platform-maturity   # the Jira objective label it serves, if one fits
+related: []
+links: []
+# Jira kinds take a key, the rest a url; title is optional but makes the page readable:
+#  - kind: jira-epic
+#    key: CLIM-1234
+#    title: What the epic is about
+#  - kind: slides
+#    url: https://docs.google.com/presentation/...
+#    title: Workshop slides, March 2027
+#  - kind: repo
+#    url: https://github.com/dhis2-chap/chap-core
