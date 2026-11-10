@@ -89,7 +89,7 @@ Do not copy private material (names, partner details, unpublished results) into 
   browser with "Edit text" during `pnpm dev`. Keep them: never stash, reset or regenerate over them, and commit only
   the files you changed.
 - When asked to show something, serve the whole site (`pnpm dev`, port 5190) and give the URL under
-  `/presentations/<collection>/<slug>/`, not a single presentation's server. If the port is taken, say so and offer to
+  `/learning-material/<collection>/<slug>/`, not a single presentation's server. If the port is taken, say so and offer to
   stop the old server and start a new one; do not start a second one elsewhere.
 - `pnpm` may not be on PATH. `corepack pnpm …` works with no install (`packageManager` in package.json pins the version).
 
