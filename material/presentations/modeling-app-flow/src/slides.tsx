@@ -4,7 +4,7 @@ import { FlowLegend, ProposedFlow, TodayFlow } from './FlowDiagrams';
 
 const TITLE = 'The Modeling App: recent feedback and some ideas';
 const LABEL = 'Proposal';
-const PARTS = ['What we heard', 'A simpler flow in the Modeling App', 'Building blocks, user stories and the CLI'];
+const PARTS = ['Recent feedback on the Modeling App', 'A simpler flow in the Modeling App', 'Building blocks, user stories and the CLI'];
 
 const USER_STORIES = 'https://github.com/dhis2-chap/user-stories';
 const BLOCKS_GALLERY = 'https://blocks.edvinas.no';
@@ -135,19 +135,18 @@ export const presentation: Presentation = {
                     eyebrow="Ideas for feedback · 12 November 2026"
                     title={TITLE}
                     lede=".."
-                    parts={PARTS}
                 />
             ),
         },
 
         // Part 1: what we heard --------------------------------------------------------------------------------------
         {
-            title: 'What we heard',
+            title: 'Recent feedback on the Modeling App',
             part: 0,
             steps: HEARD.length - 1,
             content: ({ step }) => (
                 <>
-                    <Heading kicker="Feedback on the Modeling App" title="What we heard" lede="Our understanding of the feedback so far. Correct us if we got it wrong." />
+                    <Heading kicker="What we heard" title="Recent feedback on the Modeling App" lede="Our understanding of the feedback so far. Correct us if we got it wrong." />
                     <Points items={HEARD} step={step} />
                 </>
             ),
