@@ -6,7 +6,7 @@
     outline: 2px dashed var(--accent);
     outline-offset: 4px;
 }
-.edit-text-error {
+.edit-text-status {
     position: fixed;
     top: 64px;
     right: 24px;
@@ -20,4 +20,8 @@
     color: var(--text);
     font-size: 14px;
     box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
+.edit-text-saved {
+    border-left-color: var(--good);
+    background: var(--good-soft);
 }

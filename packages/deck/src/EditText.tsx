@@ -12,13 +12,13 @@ const caretAt = (x: number, y: number) => {
 
 /**
  * Development only (`pnpm dev`): "Edit text" lets you click a text on the slide and change it in place. Enter or
- * clicking elsewhere saves it to the source file, Esc cancels. The dev server does the writing (config/edit-text.ts);
+ * clicking elsewhere saves it to the source file (a message names the file), Esc cancels. The dev server does the writing (config/edit-text.ts);
  * built sites do not include this.
  */
 export const EditText = () => {
     // Saving reloads the page, so edit mode is kept for the tab.
     const [on, setOn] = useState(() => sessionStorage.getItem('edit-text') === 'on');
-    const [error, setError] = useState<string>();
+    const [status, setStatus] = useState<{ text: string; saved: boolean }>();
 
     useEffect(() => {
         sessionStorage.setItem('edit-text', on ? 'on' : 'off');
@@ -38,10 +38,10 @@ export const EditText = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ oldText, newText }),
             }).then(async response => {
-                // On success the dev server reloads the slide with the new text.
-                if (response.ok) return;
+                const result = await response.json();
+                if (response.ok) return setStatus({ text: `Saved in ${result.file}${result.count > 1 ? ` (${result.count} places)` : ''}`, saved: true });
                 node.data = oldText;
-                setError((await response.json()).error ?? 'Could not save.');
+                setStatus({ text: result.error ?? 'Could not save.', saved: false });
             });
         };
 
@@ -53,7 +53,7 @@ export const EditText = () => {
             stop(true);
             const caret = caretAt(event.clientX, event.clientY);
             if (!caret) return;
-            setError(undefined);
+            setStatus(undefined);
             editing = { node: caret.node, element: caret.element, oldText: caret.node.data };
             caret.element.setAttribute('contenteditable', 'plaintext-only');
             caret.element.setAttribute('data-editing', '');
@@ -84,10 +84,10 @@ export const EditText = () => {
     }, [on]);
 
     useEffect(() => {
-        if (!error) return;
-        const timer = setTimeout(() => setError(undefined), 6000);
+        if (!status) return;
+        const timer = setTimeout(() => setStatus(undefined), status.saved ? 3000 : 6000);
         return () => clearTimeout(timer);
-    }, [error]);
+    }, [status]);
 
     return (
         <>
@@ -100,7 +100,11 @@ export const EditText = () => {
             >
                 {on ? 'Done editing' : 'Edit text'}
             </button>
-            {error && <p className="edit-text-error" role="alert">{error}</p>}
+            {status && (
+                <p className={`edit-text-status${status.saved ? ' edit-text-saved' : ''}`} role={status.saved ? 'status' : 'alert'}>
+                    {status.text}
+                </p>
+            )}
         </>
     );
 };
