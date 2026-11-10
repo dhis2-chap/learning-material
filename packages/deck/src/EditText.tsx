@@ -47,9 +47,11 @@ export const EditText = () => {
 
         const onClick = (event: MouseEvent) => {
             if (!(event.target instanceof Element) || !event.target.closest('.stage')) return;
-            if (editing?.element.contains(event.target)) return; // moving the caret in the text being edited
             event.preventDefault();
             event.stopPropagation();
+            // A click in the text being edited only moves the caret. A click made by a key (space or Enter on a button
+            // around the text) is not a click elsewhere.
+            if (editing && (editing.element.contains(event.target) || event.detail === 0)) return;
             stop(true);
             const caret = caretAt(event.clientX, event.clientY);
             if (!caret) return;
@@ -61,24 +63,38 @@ export const EditText = () => {
             document.getSelection()?.collapse(caret.node, caret.offset);
         };
 
+        // While editing, keys only edit the text: the deck (arrows, F, N) and buttons around the text do not see them.
         const onKey = (event: KeyboardEvent) => {
-            if (!editing || (event.key !== 'Enter' && event.key !== 'Escape')) return;
-            event.preventDefault();
-            stop(event.key === 'Enter');
+            if (!editing) return;
+            event.stopPropagation();
+            if (event.type !== 'keydown') {
+                if (event.key === ' ') event.preventDefault(); // keyup of space would press a button around the text
+                return;
+            }
+            if (event.key === 'Enter' || event.key === 'Escape') {
+                event.preventDefault();
+                stop(event.key === 'Enter');
+            } else if (event.key === ' ') {
+                // Inside a button, space presses the button instead of typing.
+                event.preventDefault();
+                document.execCommand('insertText', false, ' ');
+            }
         };
         const onBlur = (event: FocusEvent) => {
-            if (event.target === editing?.element) stop(true);
+            if (event.target instanceof Node && editing && (event.target === editing.element || event.target.contains(editing.element))) stop(true);
         };
 
         document.body.classList.add('editing-text');
         document.addEventListener('click', onClick, true);
         document.addEventListener('keydown', onKey, true);
+        document.addEventListener('keyup', onKey, true);
         document.addEventListener('focusout', onBlur, true);
         return () => {
             stop(false);
             document.body.classList.remove('editing-text');
             document.removeEventListener('click', onClick, true);
             document.removeEventListener('keydown', onKey, true);
+            document.removeEventListener('keyup', onKey, true);
             document.removeEventListener('focusout', onBlur, true);
         };
     }, [on]);
