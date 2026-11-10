@@ -84,7 +84,6 @@ export const session1: Presentation = {
         {
             title: 'From modeling package to forecast',
             part: 0,
-            notes: '“Modeling package” is the new name. Chap and its documentation still say “model template” for the same thing; mention it once so people recognise it in the app.',
             content: () => (
                 <>
                     <Heading title="From modeling package to forecast" lede="“The model” can mean any of these four steps. Chap keeps them apart." />
@@ -118,7 +117,6 @@ export const session1: Presentation = {
         {
             title: 'Configuring and training',
             part: 0,
-            notes: 'People are often confused that they never “train” a mechanistic model. It was fitted to data before it reached them, often called calibration. That fitting is training.',
             content: () => (
                 <>
                     <Heading title="Two steps that are easy to miss" lede="Often you do not see them happen. They happen anyway." />
@@ -151,7 +149,6 @@ export const session1: Presentation = {
         {
             title: 'Four simple rules',
             part: 1,
-            notes: 'Do not call them baselines yet. Let the room see them as forecasting models first; the name comes in part 3.',
             content: () => (
                 <>
                     <Heading title="Four simple rules" lede="Each is a complete forecasting model. Each pays attention to different things." />
@@ -162,7 +159,6 @@ export const session1: Presentation = {
         {
             title: 'Demo: how they predict',
             part: 1,
-            notes: 'Start with seasonal median for May: read out the earlier Mays and the middle one. Then seasonal shift persistence for January: last month seen times the usual change. Then the naive model: one average, a narrow band. Ask: which one would you trust for next May?',
             content: () => (
                 <>
                     <Heading kicker="Demo" title="How do they actually predict?" lede="Pick a rule and a month. The numbers are the district’s own." />
@@ -205,7 +201,6 @@ export const session1: Presentation = {
         {
             title: 'Good and bad',
             part: 2,
-            notes: 'Ask the room to say what is wrong with each of the three red ones before reading the text.',
             content: () => (
                 <>
                     <Heading title="Good and bad" lede="Close is not enough, and neither is a wide band. Look at the line and the band together." />
@@ -280,7 +275,6 @@ export const session1: Presentation = {
         {
             title: 'Demo: a deterministic metric',
             part: 3,
-            notes: 'Drag the real value away from the middle line: MAE grows with the distance. Widen the band: MAE does not change. That is what “deterministic” means here.',
             content: () => (
                 <>
                     <Heading kicker="Demo" title="MAE: how far off was the middle line?" lede="One month, one forecast. Drag the real value, then change the band width." />
@@ -291,7 +285,6 @@ export const session1: Presentation = {
         {
             title: 'Demo: a probabilistic metric',
             part: 3,
-            notes: 'Set the real value to 120 and narrow the band: CRPS drops. Move it to 250 and narrow the band: CRPS rises. CRPS rewards being sure only when you are right.',
             content: () => (
                 <>
                     <Heading kicker="Demo" title="CRPS: how good was the whole forecast?" lede="Now the band matters. Being sure pays off only when you are right." />

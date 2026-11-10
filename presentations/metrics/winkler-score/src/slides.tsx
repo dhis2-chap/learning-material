@@ -32,7 +32,6 @@ export const presentation = metricGuide({
     },
     tryIt: {
         lede: 'Drag the real value outside the dark band and watch the penalty (red) grow. Then make the band narrower or wider.',
-        notes: 'Inside the band the curve is flat: the score is just the width. Outside it rises four times as steeply as the miss.',
     },
     backtest: {
         lede: 'Lower is better.',
@@ -52,7 +51,6 @@ export const presentation = metricGuide({
                 <ScaleComparison metric="winkler_score_25_75_log1p" />
             </>
         ),
-        notes: 'The two cards below show why Chap uses log(1 + cases): the same 50% miss scores about the same in a small and a large district.',
     },
     quiz: {
         question: 'Model A has a narrow middle band that often misses. Model B has a wide one that never misses. Which has the better Winkler score?',

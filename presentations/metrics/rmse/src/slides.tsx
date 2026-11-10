@@ -28,7 +28,6 @@ export const presentation = metricGuide({
     tryIt: {
         lede: 'Five ordinary months and one you control. Make the last miss bigger and compare the two numbers.',
         view: <MissesPlayground />,
-        notes: 'With the last miss at about 15, the two numbers are close (13 and 13). Push it to 200: MAE grows about three and a half times, RMSE about six times.',
     },
     backtest: {
         lede: 'Lower is better. RMSE is never below MAE; the bigger the gap, the more uneven the misses.',

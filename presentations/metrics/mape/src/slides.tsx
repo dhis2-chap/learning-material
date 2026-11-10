@@ -27,7 +27,6 @@ export const presentation = metricGuide({
     },
     tryIt: {
         lede: 'Drag the real value towards zero and watch the percentage climb. At zero, the month is left out.',
-        notes: 'The same 20 cases off is 10% at 200 cases and 100% at 20 cases. The curve shoots up near zero.',
     },
     backtest: {
         lede: 'Lower is better. In MAPE a quiet month counts as much as the peak month.',

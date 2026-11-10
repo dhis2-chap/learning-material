@@ -45,8 +45,10 @@ button {
 .deck {
     display: grid;
     grid-template-rows: 56px 4px minmax(0, 1fr) 60px;
+    grid-template-columns: minmax(0, 1fr); /* a wide top bar never makes the page wider */
     height: 100vh;
-    height: 100dvh;
+    height: calc(100dvh / var(--deck-zoom, 1));
+    zoom: var(--deck-zoom, 1);
 }
 .topbar {
     display: flex;
@@ -60,6 +62,7 @@ button {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0; /* when the top bar is full, the session title shortens first (…) */
     color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
@@ -68,6 +71,8 @@ button {
     height: 26px;
 }
 .brand-session {
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding-left: 10px;
     border-left: 1px solid var(--line);
     color: var(--muted);
@@ -75,6 +80,7 @@ button {
 }
 .parts {
     display: flex;
+    flex-shrink: 0;
     gap: 4px;
     margin: 0 auto;
 }
@@ -112,6 +118,7 @@ button {
     background: var(--accent);
 }
 .icon-button {
+    flex-shrink: 0;
     padding: 6px 12px;
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -135,6 +142,7 @@ button {
     padding: 24px;
 }
 .slide {
+    white-space: pre-line; /* a new line in a text (\n) shows as one */
     max-width: 1240px;
     min-height: 100%;
     margin: 0 auto;
@@ -734,6 +742,19 @@ td.off {
     margin: 0;
 }
 
+/* Wide screens (large monitors, projectors) show the whole deck larger, as browser zoom would. The deck's height is
+   divided by the same factor, so it still fits the window. */
+@media (min-width: 1500px) {
+    .deck {
+        --deck-zoom: 1.25;
+    }
+}
+@media (min-width: 1800px) {
+    .deck {
+        --deck-zoom: 1.5;
+    }
+}
+
 @media (max-width: 1100px) {
     .parts {
         display: none;
@@ -804,18 +825,7 @@ td.off {
     }
 }
 
-/* Speaker notes (N) and top bar actions. */
-.speaker-notes {
-    max-width: 1100px;
-    margin: 12px auto 0;
-    padding: 14px 18px;
-    border-left: 4px solid var(--accent);
-    border-radius: 6px;
-    background: var(--warn-soft);
-    font-size: 15px;
-    line-height: 1.5;
-    white-space: pre-line;
-}
+/* Top bar actions. */
 .topbar-actions {
     display: flex;
     align-items: center;

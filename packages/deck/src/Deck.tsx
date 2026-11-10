@@ -1,8 +1,9 @@
 import React, { useEffect, useState, type ReactNode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, type Root } from 'react-dom/client';
 import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
 import { PresentationSlug } from './context';
+import { EditText } from './EditText';
 import { slideHref, useSlideIndex } from './router';
 import type { Presentation } from './types';
 import './theme.css';
@@ -35,7 +36,6 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
     const slide = slides[current];
     const kind = slide.kind ?? 'content';
     const fullscreen = useIsFullscreen();
-    const [showNotes, setShowNotes] = useState(false);
     const go = (next: number) => {
         if (next >= 0 && next < slides.length) window.location.hash = slideHref(next);
     };
@@ -53,7 +53,6 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
             else if (event.key === 'Home') go(0);
             else if (event.key === 'End') go(slides.length - 1);
             else if (event.key === 'f' || event.key === 'F') toggleFullscreen();
-            else if (event.key === 'n' || event.key === 'N') setShowNotes(value => !value);
             else return;
             event.preventDefault();
         };
@@ -81,6 +80,7 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                     })}
                 </nav>
                 {actions}
+                {import.meta.env.DEV && <EditText />}
                 <button type="button" className="icon-button" onClick={toggleFullscreen} title="Full screen (F)">
                     {fullscreen ? 'Exit full screen' : 'Full screen'}
                 </button>
@@ -97,7 +97,6 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                 >
                     <PresentationSlug.Provider value={presentation.slug}>{slide.content()}</PresentationSlug.Provider>
                 </section>
-                {showNotes && slide.notes && <aside className="speaker-notes" aria-label="Speaker notes">{slide.notes}</aside>}
             </main>
             <footer className="controls">
                 <button type="button" className="nav-button" onClick={() => go(current - 1)} disabled={current === 0}>
@@ -105,7 +104,7 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                 </button>
                 <span className="counter">
                     {current + 1} / {slides.length}
-                    <span className="hint"> · ← → to move · F full screen · N notes</span>
+                    <span className="hint"> · ← → to move · F full screen</span>
                 </span>
                 <button type="button" className="nav-button nav-next" onClick={() => go(current + 1)} disabled={current === slides.length - 1}>
                     <span className="nav-label">{current < slides.length - 1 ? slides[current + 1].title : 'The end'}</span> →
@@ -127,7 +126,11 @@ export const renderPresentation = (
     presentation: Presentation,
     { wrap = deck => deck, actions }: { wrap?: (deck: ReactNode) => ReactNode; actions?: ReactNode } = {},
 ) => {
-    createRoot(document.getElementById('root')!).render(
+    // In development main.tsx runs again when the slides change (config/edit-text.ts). The root is kept on its element,
+    // so the same root renders again even when this module was reloaded too.
+    const container = document.getElementById('root') as HTMLElement & { reactRoot?: Root };
+    container.reactRoot ??= createRoot(container);
+    container.reactRoot.render(
         <React.StrictMode>
             <CssReset />
             <CssVariables theme spacers colors elevations />

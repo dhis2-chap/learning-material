@@ -35,11 +35,9 @@ export const presentation = metricGuide({
                 </Note>
             </>
         ),
-        notes: 'Ask the room: in your district, would being 17 cases off per month be good or bad? It depends on the size of the district, which is why we always compare with a baseline.',
     },
     tryIt: {
         lede: 'The orange dot is what happened. Drag it, then change the band width. Does MAE care about the band?',
-        notes: 'The curve below the line is a V: the score grows by one for every case off. Changing the band width does nothing to MAE.',
     },
     backtest: {
         lede: 'Lower is better. Twelve forecast months per year, from Session 1’s backtest.',
@@ -54,7 +52,6 @@ export const presentation = metricGuide({
         title: 'MAE does not see the band',
         lede: 'Make every band wider or narrower. MAE stays the same, while coverage moves a lot. Read MAE next to a band metric.',
         body: <BandStretch data={SYNTHETIC_DISTRICT} metrics={['mae', 'coverage_10_90']} />,
-        notes: 'Two models with the same MAE can be very different: one with an honest band, one that is far too sure of itself.',
     },
     quiz: {
         question: 'Two models both have an MAE of 12 cases. What do you know?',

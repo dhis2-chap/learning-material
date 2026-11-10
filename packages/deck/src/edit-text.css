@@ -1,0 +1,28 @@
+/* Editing slide text in place during `pnpm dev` (EditText.tsx). */
+.editing-text .stage {
+    cursor: text;
+}
+.editing-text-field {
+    white-space: pre-line; /* shows line breaks added with Shift+Enter */
+    outline: 2px dashed var(--accent);
+    outline-offset: 4px;
+}
+.edit-text-status {
+    position: fixed;
+    top: 64px;
+    right: 24px;
+    z-index: 10;
+    max-width: min(420px, calc(100vw - 48px));
+    margin: 0;
+    padding: 10px 14px;
+    border-left: 4px solid var(--bad);
+    border-radius: 6px;
+    background: var(--bad-soft);
+    color: var(--text);
+    font-size: 14px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
+.edit-text-saved {
+    border-left-color: var(--good);
+    background: var(--good-soft);
+}

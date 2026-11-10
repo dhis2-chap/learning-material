@@ -101,7 +101,6 @@ Then edit `presentations/<collection>/<slug>/presentation.yaml` (`level`, `durat
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
   `presentations/for-trainers/your-data`). Synthetic-only presentations drop `DataSourceProvider` and `DataSourceButton` from `main.tsx`.
 - Logic shared by two presentations goes to `packages/teaching` with a test. Never edit `vendor/chap-blocks`.
-- Add `notes` to slides with facilitation tips (shown with N).
 - Writing: plain words, one idea per slide, short sentences, numbers written the way a health officer says them.
 
 ## 5. Verify

@@ -74,7 +74,6 @@ export const presentation: Presentation = {
         {
             title: 'Six metrics, six questions',
             part: 0,
-            notes: 'Three read only the middle line, two read a band, one reads the whole forecast. Click a title to open its guide.',
             content: () => (
                 <>
                     <Heading title="Six metrics, six questions" lede="In the order Chap shows them by default. Lower is better for all but coverage." />
@@ -98,7 +97,6 @@ export const presentation: Presentation = {
         {
             title: 'Do they agree?',
             part: 1,
-            notes: 'Start with 2025. MAE and RMSE pick seasonal median by about one case; CRPS, Winkler and MAPE pick seasonal shift persistence. Then switch to 2024: every error metric picks persistence. Coverage picks global median in both years, because its band is widest.',
             content: () => (
                 <>
                     <Heading
@@ -136,7 +134,6 @@ export const presentation: Presentation = {
         {
             title: 'Stretch the band',
             part: 1,
-            notes: 'Pick seasonal median and drag the band wider. Coverage rises the whole way. CRPS and Winkler improve up to about 2× and then get worse. MAE never moves.',
             content: () => (
                 <>
                     <Heading title="Make every band wider or narrower" lede="The middle line stays put. Watch which metrics move, and where each one is best." />
@@ -170,7 +167,6 @@ export const presentation: Presentation = {
         {
             title: 'Better than the baseline?',
             part: 2,
-            notes: 'Pick seasonal median as the reference: persistence is better on most metrics in 2025, and much better in 2024. Pick global median: both seasonal baselines are far better. The same model can look good or bad depending on the reference.',
             content: () => (
                 <>
                     <Heading

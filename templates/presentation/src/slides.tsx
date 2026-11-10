@@ -54,7 +54,6 @@ export const presentation: Presentation = {
         {
             title: 'Two ideas',
             part: 0,
-            notes: 'Speaker notes go here. Press N during the presentation to show them.',
             content: () => (
                 <>
                     <Heading title="Two ideas" lede="One sentence that frames the slide." />
