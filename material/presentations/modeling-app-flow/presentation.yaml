@@ -1,6 +1,6 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
 # material/vocabulary.yaml; the site filters on them.
-title: "The Modeling App: what we heard, and what we propose"
+title: "The Modeling App: recent feedback and some ideas"
 label: "Proposal"
 summary: "Feedback on the Modeling App and four threads to address it: a simpler user flow, building blocks, user stories and a CLI path. Ideas for feedback."
 audience: [implementer, partner, data-scientist]
