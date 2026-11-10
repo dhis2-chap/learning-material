@@ -46,7 +46,7 @@ prefix. With Traefik and Docker labels, for example:
 ```yaml
 labels:
   - traefik.enable=true
-  - traefik.http.routers.chap-quiz.rule=Host(`chap-learning-materials.edvinas.no`) && PathPrefix(`/quiz-api`)
+  - traefik.http.routers.chap-quiz.rule=Host(`chap-sandbox.dhis2.org`) && PathPrefix(`/quiz-api`)
   - traefik.http.routers.chap-quiz.entrypoints=websecure
   - traefik.http.routers.chap-quiz.tls.certresolver=letsencrypt
   - traefik.http.services.chap-quiz.loadbalancer.server.port=8787
