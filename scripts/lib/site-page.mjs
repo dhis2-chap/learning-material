@@ -9,7 +9,7 @@ import { escapeHtml, linkHref, linkLabel, TOPICS } from './presentations.mjs';
 const attr = escapeHtml;
 
 const folderIcon = `<svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>`;
-const count = n => `${n} ${n === 1 ? 'presentation' : 'presentations'}`;
+const count = n => `${n} ${n === 1 ? 'item' : 'items'}`;
 
 const styles = `
       :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; }
@@ -25,13 +25,16 @@ const styles = `
       .crumb { margin: 0 0 10px; font-size: 15px; }
       .crumb a { color: var(--accent); }
       .lede { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 680px; line-height: 1.5; }
-      .find { display: grid; gap: 10px; margin: 0 0 28px; }
-      .search { width: 100%; max-width: 520px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--text); font: inherit; font-size: 16px; }
-      .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-      .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-      .filter-label { min-width: 52px; color: var(--muted); font-size: 14px; font-weight: 600; }
-      .filter button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
-      .filter button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: white; }
+      .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 32px; margin: 0 0 28px; }
+      .intro > div { flex: 1 1 340px; }
+      .intro .lede { margin: 0; }
+      .find { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; flex: 0 0 auto; padding-top: 6px; }
+      .search { width: 200px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--text); font: inherit; font-size: 15px; }
+      .search:focus, .filter:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .filter { padding: 8px 32px 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%235c6977' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center / 16px; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; appearance: none; -webkit-appearance: none; }
+      .filter[data-active='true'] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+      @media (min-width: 761px) { .find { flex-wrap: nowrap; } }
+      @media (max-width: 760px) { .find { justify-content: flex-start; } .search { width: 100%; } }
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
       .folder { display: block; padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; background: white; color: inherit; text-decoration: none; }
       .folder:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(13, 71, 161, 0.12); }
@@ -88,7 +91,7 @@ const shell = ({ up, title, description, body, script = '' }) => `<!doctype html
     <style>${styles}    </style>
   </head>
   <body>
-    <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> presentations</a></header>
+    <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> learning material</a></header>
     <main>${body}
     </main>${script}
   </body>
@@ -149,16 +152,15 @@ const finder = ({ listed, vocabulary, placeholder, hasFolders }) => {
         const options = Object.entries(vocabulary[key]).filter(([value]) => listed.some(item => [item[key]].flat().includes(value)));
         if (options.length < 2) return '';
         return `
-        <div class="filter" role="group" aria-label="${attr(label)}" data-filter="${key}">
-          <span class="filter-label">${escapeHtml(label)}</span>
-          <button type="button" data-value="" aria-pressed="true">${escapeHtml(everyone)}</button>${options
-              .map(([value, name]) => `<button type="button" data-value="${attr(value)}" aria-pressed="false">${escapeHtml(name)}</button>`)
+        <select class="filter" aria-label="${attr(label)}" data-filter="${key}">
+          <option value="">${escapeHtml(label)}: ${escapeHtml(everyone)}</option>${options
+              .map(([value, name]) => `<option value="${attr(value)}">${escapeHtml(label)}: ${escapeHtml(name)}</option>`)
               .join('')}
-        </div>`;
+        </select>`;
     };
     const html = `
       <div class="find"${listed.length ? '' : ' hidden'}>
-        <input class="search" type="search" placeholder="${attr(placeholder)}" aria-label="Search presentations" />${filter('audience', 'For', 'Everyone')}${filter('level', 'Level', 'Any level')}
+        <input class="search" type="search" placeholder="${attr(placeholder)}" aria-label="Search material" />${filter('audience', 'For', 'Everyone')}${filter('level', 'Level', 'Any level')}
       </div>`;
     const script = `
     <script>
@@ -169,10 +171,11 @@ const finder = ({ listed, vocabulary, placeholder, hasFolders }) => {
       const chosen = { audience: params.get('for') ?? '', level: params.get('level') ?? '' };
       search.value = params.get('q') ?? '';
       const apply = () => {
-        document.querySelectorAll('[data-filter]').forEach(group => {
-          const key = group.dataset.filter;
-          if (!group.querySelector('[data-value="' + CSS.escape(chosen[key]) + '"]')) chosen[key] = '';
-          group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.value === chosen[key])));
+        document.querySelectorAll('[data-filter]').forEach(select => {
+          const key = select.dataset.filter;
+          if (!select.querySelector('option[value="' + CSS.escape(chosen[key]) + '"]')) chosen[key] = '';
+          select.value = chosen[key];
+          select.dataset.active = String(chosen[key] !== '');
         });
         const words = search.value.toLowerCase().split(/\\s+/).filter(Boolean);
         const finding = words.length > 0 || chosen.audience !== '' || chosen.level !== '';
@@ -193,8 +196,8 @@ const finder = ({ listed, vocabulary, placeholder, hasFolders }) => {
         history.replaceState(null, '', next.size ? '?' + next : location.pathname);
       };
       search.addEventListener('input', apply);
-      document.querySelectorAll('[data-filter] button').forEach(button =>
-        button.addEventListener('click', () => { chosen[button.closest('[data-filter]').dataset.filter] = button.dataset.value; apply(); }));
+      document.querySelectorAll('[data-filter]').forEach(select =>
+        select.addEventListener('change', () => { chosen[select.dataset.filter] = select.value; apply(); }));
       apply();
     </script>`;
     return { html, script };
@@ -217,17 +220,21 @@ export function renderPage({ collections, vocabulary, depth, only }) {
             <p class="meta">${collection.presentations.length ? count(collection.presentations.length) : 'Empty for now'}</p>
           </a>`;
 
-    const find = finder({ listed, vocabulary, placeholder: folder ? `Search ${folder.title.toLowerCase()}` : 'Search all presentations', hasFolders: !folder });
-    const body = `${
-        folder
-            ? `
-      <p class="crumb"><a href="${up}">All folders</a> / ${escapeHtml(folder.title)}</p>
-      <h1>${escapeHtml(folder.title)}</h1>
-      <p class="lede">${escapeHtml(folder.description)}</p>`
-            : `
-      <h1>Chap presentations</h1>
-      <p class="lede">All Chap presentations and learning material, in one place. Everything here is public.</p>`
-    }${find.html}${
+    const find = finder({ listed, vocabulary, placeholder: folder ? `Search ${folder.title.toLowerCase()}` : 'Search all material', hasFolders: !folder });
+    const body = `
+      <div class="intro">
+        <div>${
+            folder
+                ? `
+          <p class="crumb"><a href="${up}">All folders</a> / ${escapeHtml(folder.title)}</p>
+          <h1>${escapeHtml(folder.title)}</h1>
+          <p class="lede">${escapeHtml(folder.description)}</p>`
+                : `
+          <h1>Chap learning material</h1>
+          <p class="lede">Presentations, guides, quizzes and topics about Chap, in one place. Everything here is public.</p>`
+        }
+        </div>${find.html}
+      </div>${
         folder
             ? ''
             : `
@@ -235,7 +242,7 @@ export function renderPage({ collections, vocabulary, depth, only }) {
           topics.length
               ? `
       <h2 class="section first" id="topics"><a href="${up}${TOPICS}/" style="color: inherit; text-decoration: none">Topics</a></h2>
-      <p class="lede">What the team is working on: each topic gathers the Jira epics, the documents and the material about one thing.</p>
+      <p class="lede">Some bigger topics the team is working on, where we are happy for contributions.</p>
       <div class="grid topics-grid">${topics.map(topic => topicCard({ topic, up, vocabulary })).join('')}
       </div>
       <h2 class="section">Material</h2>`
@@ -250,8 +257,8 @@ export function renderPage({ collections, vocabulary, depth, only }) {
       <p class="empty" hidden>${listed.length ? 'Nothing matches. Try another word or filter.' : 'Nothing here yet.'}</p>`;
     return shell({
         up,
-        title: folder ? `${folder.title} · Chap presentations` : 'Chap presentations',
-        description: folder?.description ?? 'Every Chap presentation and piece of learning material, in one place',
+        title: folder ? `${folder.title} · Chap learning material` : 'Chap learning material',
+        description: folder?.description ?? 'Every piece of Chap learning material, in one place',
         body,
         script: find.script,
     });
@@ -264,7 +271,7 @@ export function renderTopicsPage({ collections, vocabulary }) {
     const body = `
       <p class="crumb"><a href="${up}">All folders</a> / Topics</p>
       <h1>Topics</h1>
-      <p class="lede">What the team is working on. A topic gathers the presentations, Jira epics, documents and code about one thing, with a short text on where it stands and how to contribute.</p>${
+      <p class="lede">Some bigger topics the team is working on, where we are happy for contributions. A topic gathers the presentations, Jira epics, documents and code about one thing, with a short text on where it stands and how to contribute.</p>${
           topics.length
               ? `
       <div class="grid">${topics.map(topic => topicCard({ topic, up, vocabulary })).join('')}
@@ -272,7 +279,7 @@ export function renderTopicsPage({ collections, vocabulary }) {
               : `
       <p class="empty">No topics yet.</p>`
       }`;
-    return shell({ up, title: 'Topics · Chap presentations', description: 'What the Chap team is working on, one page per topic', body });
+    return shell({ up, title: 'Topics · Chap learning material', description: 'What the Chap team is working on, one page per topic', body });
 }
 
 /** One topic, at /topics/<slug>/: its links grouped by kind first, then its short text, then the material that points at it. */
@@ -331,5 +338,5 @@ ${marked.parse(topic.text, { async: false })}
       </div>`
               : ''
       }`;
-    return shell({ up, title: `${topic.title} · Chap presentations`, description: topic.summary, body });
+    return shell({ up, title: `${topic.title} · Chap learning material`, description: topic.summary, body });
 }
