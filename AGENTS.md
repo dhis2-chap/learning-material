@@ -37,6 +37,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Every view imports its own CSS (packages declare `sideEffects`, so a CSS import in a barrel `index.ts` is dropped).
 - Never put tokens in code, `.env` files that get committed, or `VITE_*` variables. Chap tokens are typed into the
   data switch (session storage) and live only in the browser session.
+- Facts about real Chap software come from its code, never from memory: a package's options and defaults from its
+  `MLproject` and `../chap-core/config/configured_models/`; how a baseline forecasts or makes samples from
+  `chap_core/models/builtin/`. When the deck reimplements a baseline, compare its output with chap-core's on the same data.
 - Use Chap's terminology (see "Knowledge" below). Plain English, short sentences, no jargon a district health
   officer would not know without explaining it.
 - Run `pnpm check` after a functional change. Test logic (data conversion, metrics, scripts), not markup.
