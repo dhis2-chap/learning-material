@@ -135,6 +135,7 @@ button {
     padding: 24px;
 }
 .slide {
+    white-space: pre-line; /* a new line in a text (\n) shows as one */
     max-width: 1240px;
     min-height: 100%;
     margin: 0 auto;

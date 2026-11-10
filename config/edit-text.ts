@@ -30,10 +30,11 @@ const quoteLiteral = (text: string, quote: string) => {
 };
 
 /**
- * JSX attribute strings have no escapes: a backslash is literal and the quote cannot appear. Text with the quote
- * becomes an expression, `title={"..."}`.
+ * JSX attribute strings have no escapes: a backslash is literal, and the quote or a new line cannot be written. Such
+ * text becomes an expression, `title={"..."}`.
  */
-const quoteAttribute = (text: string, quote: string) => (text.includes(quote) ? `{${JSON.stringify(text)}}` : `${quote}${text}${quote}`);
+const quoteAttribute = (text: string, quote: string) =>
+    text.includes(quote) || text.includes('\n') ? `{${JSON.stringify(text)}}` : `${quote}${text}${quote}`;
 
 /**
  * Replaces the JSX texts and plain string literals of one source file that read exactly `oldText` with `newText`.
@@ -56,7 +57,6 @@ export const replaceText = (source: string, oldText: string, newText: string, fi
         } else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
             const changed = node.text.replace(pattern(oldText), (_, before, after) => before + newText.trim() + after);
             if (changed !== node.text) {
-                if (newText.includes('\n')) throw new Error('This text cannot have a new line: it is a title or label, not text on the slide itself.');
                 const quote = node.getText()[0];
                 const text = ts.isJsxAttribute(node.parent) ? quoteAttribute(changed, quote) : quoteLiteral(changed, quote);
                 edits.push({ start: node.getStart(), end: node.getEnd(), text });

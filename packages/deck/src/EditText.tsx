@@ -37,7 +37,8 @@ export const EditText = () => {
             const newText = span.innerText.split('\n').map(line => line.replace(/\s+/g, ' ').trim()).join('\n').trim();
             span.replaceWith(node);
             node.data = oldText;
-            if (!save || !newText || newText === oldText.trim()) return;
+            if (!save || newText === oldText.trim()) return;
+            if (!newText) return setStatus({ text: 'A text cannot be emptied here. To remove it, change the code.', saved: false });
             // Keep the spaces around the text, such as between it and a bold word.
             node.data = oldText.replace(oldText.trim(), () => newText);
             const failed = (text: string) => {
