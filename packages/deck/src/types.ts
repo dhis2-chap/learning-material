@@ -7,11 +7,21 @@ export interface Slide {
     part?: number;
     /** `title` and `section` slides are centred dividers; `content` is the default. */
     kind?: 'title' | 'section' | 'content';
-    content: () => ReactNode;
+    /**
+     * How many times the arrow key reveals something more before moving to the next slide. The deck renders
+     * `content` with the current `step` (0 to `steps`); pass it to `Points` or `Reveal` to show items one by one.
+     */
+    steps?: number;
+    content: (state: SlideState) => ReactNode;
+}
+
+export interface SlideState {
+    /** The reveal step the deck is at, 0 at first. Always 0 for slides without `steps`. */
+    step: number;
 }
 
 export interface Presentation {
-    /** Folder name under `presentations/<collection>/`; the site serves it at `/<collection>/<slug>/` and `/<slug>/`. */
+    /** Folder name under `material/<collection>/`; the site serves it at `/<collection>/<slug>/` and `/<slug>/`. */
     slug: string;
     /** Shown next to the logo, e.g. `Session 1`. */
     label: string;

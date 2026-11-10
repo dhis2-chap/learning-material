@@ -1,6 +1,6 @@
 # quiz-api: saved answers for practice presentations
 
-Practice presentations (for example `capacity-building/session-1-practice`) send every answer to `/quiz-api/answers`
+Practice presentations (for example `presentations/session-1-practice`) send every answer to `/quiz-api/answers`
 on the same host. Trainers read the totals on `for-trainers/quiz-results`, which calls `/quiz-api/results` with a
 results key. This folder is the service behind those paths: plain Node 24, the built-in SQLite, no packages.
 

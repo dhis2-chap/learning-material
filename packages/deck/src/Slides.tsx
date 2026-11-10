@@ -60,3 +60,28 @@ export const Takeaways = ({ items }: { items: ReactNode[] }) => (
 export const Discussion = ({ items }: { items: ReactNode[] }) => (
     <ul className="discussion">{items.map((item, index) => <li key={index}>{item}</li>)}</ul>
 );
+
+/**
+ * Children shown one at a time: the first `step + 1` are visible, the rest keep their space but stay hidden, so the
+ * layout does not jump. Give the slide `steps: children.length - 1` and pass the deck's `step` through.
+ */
+export const Reveal = ({ step, children }: { step: number; children: ReactNode[] }) => (
+    <>
+        {children.map((child, index) => (
+            <div key={index} className={index <= step ? 'reveal' : 'reveal reveal-hidden'} aria-hidden={index > step || undefined}>
+                {child}
+            </div>
+        ))}
+    </>
+);
+
+/** Bullet points revealed one by one with the arrow keys. The slide needs `steps: items.length - 1`. */
+export const Points = ({ items, step }: { items: ReactNode[]; step: number }) => (
+    <ul className="points">
+        {items.map((item, index) => (
+            <li key={index} className={index <= step ? undefined : 'reveal-hidden'} aria-hidden={index > step || undefined}>
+                {item}
+            </li>
+        ))}
+    </ul>
+);

@@ -18,7 +18,7 @@ const built = [];
 for (const collection of collections) {
     const ready = [];
     for (const presentation of collection.presentations) {
-        const dist = join(root, 'presentations', presentation.path, 'dist');
+        const dist = join(root, 'material', presentation.path, 'dist');
         if (!(await stat(dist).catch(() => null))?.isDirectory()) {
             console.warn(`skip ${presentation.path}: no dist (run pnpm build)`);
             continue;

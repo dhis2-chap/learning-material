@@ -1,0 +1,11 @@
+title: What is a model, and is it any good?
+label: Session 1
+summary: The stages of a model, baseline models, how to read an evaluation, and what a metric adds. A 45-minute webinar.
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intro
+duration: 45 # minutes
+delivery: [live]
+data: synthetic
+builds-on: []
+tags: [models, baselines, backtesting, evaluation, metrics, webinar]
+port: 5191

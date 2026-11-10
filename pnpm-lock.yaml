@@ -54,6 +54,316 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
 
+  material/for-trainers/quiz-results:
+    dependencies:
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/session-1-practice':
+        specifier: workspace:*
+        version: link:../../presentations/session-1-practice
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/for-trainers/your-data:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/session-1':
+        specifier: workspace:*
+        version: link:../../presentations/session-1
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/metrics/crps:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/metrics/mae:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/metrics/mape:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/metrics/metrics-together:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/metrics/rmse:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/metrics/winkler-score:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/presentations/session-1:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/metrics-together':
+        specifier: workspace:*
+        version: link:../../metrics/metrics-together
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
+  material/presentations/session-1-practice:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
+
   packages/data:
     dependencies:
       '@chap-blocks/api':
@@ -92,316 +402,6 @@ importers:
       react:
         specifier: ^18.3.1
         version: 18.3.1
-
-  presentations/capacity-building/session-1:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/metrics-together':
-        specifier: workspace:*
-        version: link:../../metrics/metrics-together
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/capacity-building/session-1-practice:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/for-trainers/quiz-results:
-    dependencies:
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/session-1-practice':
-        specifier: workspace:*
-        version: link:../../capacity-building/session-1-practice
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/for-trainers/your-data:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/session-1':
-        specifier: workspace:*
-        version: link:../../capacity-building/session-1
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/metrics/crps:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/metrics/mae:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/metrics/mape:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/metrics/metrics-together:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/metrics/rmse:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
-
-  presentations/metrics/winkler-score:
-    dependencies:
-      '@chap-blocks/ui':
-        specifier: workspace:*
-        version: link:../../../vendor/chap-blocks/packages/ui
-      '@learning-material/data':
-        specifier: workspace:*
-        version: link:../../../packages/data
-      '@learning-material/deck':
-        specifier: workspace:*
-        version: link:../../../packages/deck
-      '@learning-material/teaching':
-        specifier: workspace:*
-        version: link:../../../packages/teaching
-      '@tanstack/react-query':
-        specifier: ^4.42.0
-        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^4.7.0
-        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(yaml@2.9.1))
-      vite:
-        specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.20.5)(yaml@2.9.1)
 
   vendor/chap-blocks/packages/api: {}
 

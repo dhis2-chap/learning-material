@@ -1,0 +1,170 @@
+/* How samples are made: the four steps from the last month seen to a band of samples. */
+.sampling {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.sampling-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--muted);
+}
+.sampling-pick select {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+}
+.sampling-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.sampling-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.sampling-step {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--soft);
+}
+.sampling-number {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+.sampling-step > div {
+    min-width: 0;
+}
+.sampling-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.sampling-steps p {
+    margin: 0;
+}
+.sampling-steps p + p {
+    margin-top: 4px;
+}
+.sampling-steps .worked-values li {
+    padding: 3px 8px;
+    background: white;
+}
+.sampling-steps .worked-values small {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+.sampling-result {
+    background: var(--accent-soft) !important;
+}
+.dot-strip,
+.sample-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 4px;
+}
+.sample-dot {
+    fill: var(--accent);
+    fill-opacity: 0.45;
+}
+.sample-mark {
+    fill: white;
+    stroke: var(--observed);
+    stroke-width: 2;
+}
+.sample-band {
+    fill: #dbe7fb;
+}
+.sample-median {
+    stroke: var(--accent);
+    stroke-width: 3;
+}
+.sample-axis {
+    stroke: #a0adba;
+}
+.sample-grid {
+    stroke: var(--line);
+}
+.sample-tick {
+    fill: var(--muted);
+    font-size: 12px;
+}
+.sample-label {
+    fill: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+}
+.sample-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.sample-last {
+    fill: var(--observed);
+    stroke: white;
+    stroke-width: 2;
+}
+.sampling-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+.sampling-legend span::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 50%;
+    vertical-align: -1px;
+}
+.sampling-legend .legend-seen::before {
+    background: var(--observed);
+}
+.sampling-legend .legend-sample::before {
+    background: var(--accent);
+    opacity: 0.5;
+}
+.sampling-legend .legend-band::before {
+    border-radius: 2px;
+    background: #dbe7fb;
+}
+@media (max-width: 1100px) {
+    .sampling-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 760px) {
+    .sampling-steps {
+        font-size: 14px;
+    }
+}

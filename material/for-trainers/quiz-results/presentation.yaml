@@ -1,0 +1,13 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them.
+title: "Where people go wrong"
+label: "Quiz results"
+summary: "Where participants get practice questions wrong, per session. Needs the results key."
+audience: [trainer]
+level: intro
+duration: 10 # minutes
+delivery: [self-paced]
+data: synthetic
+builds-on: [session-1-practice]
+tags: [quiz, results, practice]
+port: 5194

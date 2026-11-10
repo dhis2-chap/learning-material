@@ -1,17 +1,17 @@
 # Chap presentations
 
 Interactive training and capacity-building presentations for Chap, built as small React apps from the
-chap-blocks UI. Presentations are grouped in collections (capacity building, guides, quizzes, ...): one presentation is one
-folder in `presentations/<collection>/`. The public site shows collections as folders, with search and audience and
+chap-blocks UI. Presentations are grouped in collections (presentations, guides, quizzes, ...): one presentation is one
+folder in `material/<collection>/`. The public site shows collections as folders, with search and audience and
 level filters. It is mainly where the team finds material; everything on it is public.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `presentations/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
-| `presentations/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
-| `presentations/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, ...), `src/slides.tsx` (the content), `src/main.tsx` |
+| `material/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
+| `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
+| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, ...), `src/slides.tsx` (the content), `src/main.tsx` |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
@@ -23,7 +23,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 ## Rules
 
 - Never edit `vendor/chap-blocks`. Change chap-blocks in its own repository, push, then `pnpm blocks:update`.
-- Every presentation has a `presentation.yaml` that uses only values from `presentations/vocabulary.yaml`; `pnpm check`
+- Every presentation has a `presentation.yaml` that uses only values from `material/vocabulary.yaml`; `pnpm check`
   fails otherwise. Slugs are unique across collections. To tailor material to a new group of people, add the
   audience to the vocabulary, then tag the presentations that fit it.
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS; reuse

@@ -23,7 +23,7 @@
   },
   "include": [
     "packages",
-    "presentations",
+    "material",
     "config",
     "api",
     "server",

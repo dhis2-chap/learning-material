@@ -4,7 +4,7 @@ import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
 import { PresentationSlug } from './context';
 import { EditText } from './EditText';
-import { slideHref, useSlideIndex } from './router';
+import { parseStep, slideHref, stepBack, stepForward, useSlideIndex, useSlideStep } from './router';
 import type { Presentation } from './types';
 import './theme.css';
 
@@ -30,15 +30,20 @@ const useIsFullscreen = () => {
  * A presentation: arrow keys or the buttons move between slides, and every slide has its own URL.
  * `actions` adds controls to the top bar, such as the data source switch.
  */
-export const Deck = ({ presentation, index, actions }: { presentation: Presentation; index: number; actions?: ReactNode }) => {
+export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { presentation: Presentation; index: number; step?: number; actions?: ReactNode }) => {
     const { slides, parts } = presentation;
     const current = Math.min(index, slides.length - 1);
     const slide = slides[current];
     const kind = slide.kind ?? 'content';
+    const steps = slide.steps ?? 0;
+    const step = Math.min(rawStep, steps);
     const fullscreen = useIsFullscreen();
-    const go = (next: number) => {
-        if (next >= 0 && next < slides.length) window.location.hash = slideHref(next);
+    const go = (next: number, nextStep = 0) => {
+        if (next >= 0 && next < slides.length) window.location.hash = slideHref(next, nextStep);
     };
+    const goTo = (target: [number, number] | null) => target && go(...target);
+    const forward = () => goTo(stepForward(current, step, steps, slides.length));
+    const back = () => goTo(stepBack(current, step, slides[current - 1]?.steps ?? 0));
 
     useEffect(() => {
         document.title = `${slide.title} · ${presentation.label} · Chap`;
@@ -48,8 +53,8 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             if (isTyping(event.target) || event.metaKey || event.ctrlKey || event.altKey) return;
-            if (event.key === 'ArrowRight' || event.key === 'PageDown') go(current + 1);
-            else if (event.key === 'ArrowLeft' || event.key === 'PageUp') go(current - 1);
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') forward();
+            else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp' || event.key === 'PageUp') back();
             else if (event.key === 'Home') go(0);
             else if (event.key === 'End') go(slides.length - 1);
             else if (event.key === 'f' || event.key === 'F') toggleFullscreen();
@@ -95,19 +100,24 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                     aria-roledescription="slide"
                     aria-label={`${current + 1} of ${slides.length}: ${slide.title}`}
                 >
-                    <PresentationSlug.Provider value={presentation.slug}>{slide.content()}</PresentationSlug.Provider>
+                    <PresentationSlug.Provider value={presentation.slug}>{slide.content({ step })}</PresentationSlug.Provider>
                 </section>
             </main>
             <footer className="controls">
-                <button type="button" className="nav-button" onClick={() => go(current - 1)} disabled={current === 0}>
+                <button type="button" className="nav-button" onClick={back} disabled={current === 0 && step === 0}>
                     ← <span className="nav-label">{current > 0 ? slides[current - 1].title : 'Back'}</span>
                 </button>
                 <span className="counter">
                     {current + 1} / {slides.length}
+                    {steps > 0 && (
+                        <span className="steps" aria-label={`Step ${step} of ${steps}`}>
+                            {Array.from({ length: steps }, (_, i) => <i key={i} className={i < step ? 'done' : undefined} />)}
+                        </span>
+                    )}
                     <span className="hint"> · ← → to move · F full screen</span>
                 </span>
-                <button type="button" className="nav-button nav-next" onClick={() => go(current + 1)} disabled={current === slides.length - 1}>
-                    <span className="nav-label">{current < slides.length - 1 ? slides[current + 1].title : 'The end'}</span> →
+                <button type="button" className="nav-button nav-next" onClick={forward} disabled={current === slides.length - 1 && step === steps}>
+                    <span className="nav-label">{step < steps ? 'Next point' : current < slides.length - 1 ? slides[current + 1].title : 'The end'}</span> →
                 </button>
             </footer>
         </div>
@@ -115,7 +125,7 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
 };
 
 const Routed = ({ presentation, actions }: { presentation: Presentation; actions?: ReactNode }) => (
-    <Deck presentation={presentation} index={useSlideIndex()} actions={actions} />
+    <Deck presentation={presentation} index={useSlideIndex()} step={useSlideStep()} actions={actions} />
 );
 
 /**

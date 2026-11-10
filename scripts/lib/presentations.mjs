@@ -7,14 +7,14 @@ export const FIRST_PORT = 5191;
 export const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /**
- * Presentations are grouped in collections: `presentations/<collection>/<slug>/`. A collection folder holds
+ * Presentations are grouped in collections: `material/<collection>/<slug>/`. A collection folder holds
  * `collection.yaml` (title, description, order) and one folder per presentation with `presentation.yaml`.
- * Slugs are unique across collections. Throws when any metadata breaks `presentations/vocabulary.yaml`.
+ * Slugs are unique across collections. Throws when any metadata breaks `material/vocabulary.yaml`.
  */
 export async function listCollections(root) {
-    const folder = join(root, 'presentations');
+    const folder = join(root, 'material');
     const vocabulary = await readYaml(join(folder, 'vocabulary.yaml'));
-    if (!vocabulary) throw new Error('presentations/vocabulary.yaml is missing');
+    if (!vocabulary) throw new Error('material/vocabulary.yaml is missing');
     const collections = [];
     for (const entry of await sortedFolders(folder)) {
         const meta = await readYaml(join(folder, entry, 'collection.yaml'));
