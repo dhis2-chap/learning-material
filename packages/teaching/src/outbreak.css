@@ -1,0 +1,37 @@
+/* Outbreak metrics: the modeling app's chart and table, tightened to fit one slide. */
+.outbreak-metrics {
+    gap: 10px;
+}
+.outbreak-metrics .outbreak-chart {
+    min-height: 0;
+}
+.outbreak-counts {
+    margin-left: auto;
+}
+
+.outbreak-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+}
+.outbreak-key-threshold {
+    height: 0;
+    border-top: 2px dashed #212934;
+}
+/* The band colour the modeling app uses for a one-level policy's alerts. */
+.outbreak-key-alert {
+    background: #fce2e2;
+    border: 1px solid #e53935;
+}
+.outbreak-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+.outbreak-pick select {
+    font: inherit;
+    font-weight: 400;
+    padding: 4px 8px;
+}

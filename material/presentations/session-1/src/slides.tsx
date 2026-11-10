@@ -11,6 +11,7 @@ import {
     MetricPlayground,
     MissesPlayground,
     ModelStages,
+    OutbreakMetricsDemo,
     ScaleComparison,
 } from '@learning-material/teaching';
 import { ALL_QUESTIONS, BASELINE_QUESTIONS, FEEDBACK_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from './questions';
@@ -458,6 +459,19 @@ export const session1: Presentation = {
                             </p>
                         </Card>
                     </Cards>
+                </>
+            ),
+        },
+        {
+            title: 'Outbreak metrics',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading
+                        title="Outbreak metrics: did it warn in time?"
+                        lede="One forecast, 6 months ahead, from March 2024: the start of the outbreak. Compare the baselines."
+                    />
+                    <OutbreakMetricsDemo data={data} />
                 </>
             ),
         },
