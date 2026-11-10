@@ -36,7 +36,6 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
     const slide = slides[current];
     const kind = slide.kind ?? 'content';
     const fullscreen = useIsFullscreen();
-    const [showNotes, setShowNotes] = useState(false);
     const go = (next: number) => {
         if (next >= 0 && next < slides.length) window.location.hash = slideHref(next);
     };
@@ -54,7 +53,6 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
             else if (event.key === 'Home') go(0);
             else if (event.key === 'End') go(slides.length - 1);
             else if (event.key === 'f' || event.key === 'F') toggleFullscreen();
-            else if (event.key === 'n' || event.key === 'N') setShowNotes(value => !value);
             else return;
             event.preventDefault();
         };
@@ -99,7 +97,6 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                 >
                     <PresentationSlug.Provider value={presentation.slug}>{slide.content()}</PresentationSlug.Provider>
                 </section>
-                {showNotes && slide.notes && <aside className="speaker-notes" aria-label="Speaker notes">{slide.notes}</aside>}
             </main>
             <footer className="controls">
                 <button type="button" className="nav-button" onClick={() => go(current - 1)} disabled={current === 0}>
@@ -107,7 +104,7 @@ export const Deck = ({ presentation, index, actions }: { presentation: Presentat
                 </button>
                 <span className="counter">
                     {current + 1} / {slides.length}
-                    <span className="hint"> · ← → to move · F full screen · N notes</span>
+                    <span className="hint"> · ← → to move · F full screen</span>
                 </span>
                 <button type="button" className="nav-button nav-next" onClick={() => go(current + 1)} disabled={current === slides.length - 1}>
                     <span className="nav-label">{current < slides.length - 1 ? slides[current + 1].title : 'The end'}</span> →

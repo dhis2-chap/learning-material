@@ -12,13 +12,13 @@ export interface MetricGuideContent {
     /** One sentence for the title slide. */
     lede: string;
     /** Slide 2: what it measures, with a worked example. */
-    idea: { title: string; lede: string; body: ReactNode; notes?: string };
+    idea: { title: string; lede: string; body: ReactNode };
     /** Slide 3: the interactive view (defaults to `MetricPlayground`). */
-    tryIt: { lede: string; view?: ReactNode; notes?: string };
+    tryIt: { lede: string; view?: ReactNode };
     /** Slide 4: the four baselines in both test years. */
-    backtest: { lede: string; note: ReactNode; notes?: string };
+    backtest: { lede: string; note: ReactNode };
     /** Slide 5: when the metric misleads. */
-    trap: { title: string; lede: string; body: ReactNode; notes?: string };
+    trap: { title: string; lede: string; body: ReactNode };
     quiz: { question: string; options: QuizOption[] };
     takeaways: ReactNode[];
 }
@@ -49,7 +49,6 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
             {
                 title: content.idea.title,
                 part: 0,
-                notes: content.idea.notes,
                 content: () => (
                     <>
                         <Heading kicker={metric.name} title={content.idea.title} lede={content.idea.lede} />
@@ -60,7 +59,6 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
             {
                 title: 'Try it',
                 part: 0,
-                notes: content.tryIt.notes,
                 content: () => (
                     <>
                         <Heading kicker="Try it" title={metric.question} lede={content.tryIt.lede} />
@@ -71,7 +69,6 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
             {
                 title: 'The four baselines',
                 part: 1,
-                notes: content.backtest.notes,
                 content: () => (
                     <>
                         <Heading kicker="In a backtest" title={`${metric.name} for the four baselines`} lede={content.backtest.lede} />
@@ -83,7 +80,6 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
             {
                 title: content.trap.title,
                 part: 1,
-                notes: content.trap.notes,
                 content: () => (
                     <>
                         <Heading kicker="Watch out" title={content.trap.title} lede={content.trap.lede} />

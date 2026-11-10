@@ -7,8 +7,6 @@ export interface Slide {
     part?: number;
     /** `title` and `section` slides are centred dividers; `content` is the default. */
     kind?: 'title' | 'section' | 'content';
-    /** Speaker notes. Not rendered on the slide; press N to show them. */
-    notes?: string;
     content: () => ReactNode;
 }
 

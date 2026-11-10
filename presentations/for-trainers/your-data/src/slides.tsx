@@ -86,7 +86,6 @@ export const presentation: Presentation = {
         {
             title: 'One baseline, your district',
             part: 0,
-            notes: 'Open the data button top right. Pick “A dataset in Chap Core”, list datasets and pick one. With several org units, choose the district the room knows best.',
             content: () => <ExplorerSlide />,
         },
         { title: 'All four baselines', part: 0, content: () => <GridSlide /> },

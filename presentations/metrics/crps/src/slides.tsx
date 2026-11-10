@@ -32,7 +32,6 @@ export const presentation = metricGuide({
     },
     tryIt: {
         lede: 'The score is lowest near the middle line. Change the band width: near the middle a narrow band wins; far away a wide one does.',
-        notes: 'Set the real value to 120 and narrow the band: the score drops. Move the real value to 250 and narrow the band: the score rises. CRPS rewards being sharp only when you are right.',
     },
     backtest: {
         lede: 'Lower is better. Chap lists CRPS (log1p) first among the headline metrics, so it decides the ranking first.',

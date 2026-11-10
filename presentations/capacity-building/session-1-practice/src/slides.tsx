@@ -45,7 +45,6 @@ export const presentation: Presentation = {
         },
         {
             title: 'Before you start',
-            notes: 'Hand out a session code per workshop, e.g. MW-2026-11, or share the link with ?session=MW-2026-11 at the end. Results are on the Quiz results page for trainers.',
             content: () => (
                 <>
                     <Heading kicker="Before you start" title="Your answers help us teach better" />
