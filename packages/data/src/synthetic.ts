@@ -69,3 +69,51 @@ export const SYNTHETIC_DATASET: PresentationDataset = {
 
 /** The cases of the bundled district, as slides draw them. */
 export const SYNTHETIC_DISTRICT: CaseSeries = seriesFromDataset(SYNTHETIC_DATASET);
+
+interface DistrictShape {
+    id: string;
+    name: string;
+    /** Cases in the quiet months at the start. */
+    level: number;
+    /** Extra cases at the seasonal peak. */
+    peak: number;
+    /** Month of the peak. */
+    peakMonth: number;
+    /** Year with an outbreak, and how much larger its season is. */
+    outbreak?: { year: number; factor: number };
+    /** People living in the district, the same every month. */
+    population: number;
+    seed: number;
+}
+
+/** A district's cases and its population, for metrics that divide by population (incidence). */
+export interface DistrictSeries extends CaseSeries {
+    population: number;
+}
+
+const buildShape = ({ id, name, level, peak, peakMonth, outbreak, population, seed }: DistrictShape): DistrictSeries => {
+    const random = seeded(seed);
+    const cases = nextMonths('201912', 72).map((period, index) => {
+        const year = Number(period.slice(0, 4));
+        const season = Math.max(0, Math.cos(((monthOf(period) - peakMonth) / 12) * 2 * Math.PI));
+        const growth = level * (1 + 0.04 * (index / 12));
+        const factor = outbreak && outbreak.year === year ? outbreak.factor : 1;
+        return { period, value: Math.round((growth + peak * season ** 2 * factor) * (0.8 + 0.4 * random())) };
+    });
+    return { id, name, cases, population };
+};
+
+/**
+ * Six made-up districts of one region, for slides that compare districts, such as ranking them by burden. Green
+ * Valley is the bundled district itself; the others differ in size, season, outbreak year and population. The
+ * populations make case counts and incidence order the districts differently: River Bend has many cases because many
+ * people live there, Hill Top few cases but many per person. Not real data.
+ */
+export const SYNTHETIC_REGION: DistrictSeries[] = [
+    { ...SYNTHETIC_DISTRICT, population: 120_000 },
+    buildShape({ id: 'river-bend', name: 'River Bend district', level: 70, peak: 160, peakMonth: 5, population: 400_000, seed: 11 }),
+    buildShape({ id: 'lakeside', name: 'Lakeside district', level: 30, peak: 120, peakMonth: 6, outbreak: { year: 2025, factor: 2 }, population: 60_000, seed: 12 }),
+    buildShape({ id: 'hill-top', name: 'Hill Top district', level: 15, peak: 40, peakMonth: 5, population: 20_000, seed: 13 }),
+    buildShape({ id: 'forest-edge', name: 'Forest Edge district', level: 35, peak: 90, peakMonth: 8, population: 80_000, seed: 14 }),
+    buildShape({ id: 'dry-plains', name: 'Dry Plains district', level: 50, peak: 25, peakMonth: 4, outbreak: { year: 2024, factor: 3 }, population: 150_000, seed: 15 }),
+];

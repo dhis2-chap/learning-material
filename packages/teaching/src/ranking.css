@@ -1,0 +1,46 @@
+/* Org unit ranking: forecast order against real order. */
+.rank-slope {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.rank-head {
+    fill: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+.rank-label {
+    fill: var(--ink);
+    font-size: 14px;
+}
+.ranking .segmented .segment {
+    padding: 3px 12px;
+}
+.rank-value {
+    fill: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.rank-line {
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+.rank-same {
+    stroke: var(--good);
+}
+.rank-near {
+    stroke: #d99a00;
+}
+.rank-far {
+    stroke: var(--bad);
+}
+.ranking-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+.ranking-pick select {
+    font: inherit;
+    font-weight: 400;
+    padding: 4px 8px;
+}
