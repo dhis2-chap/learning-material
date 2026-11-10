@@ -1,19 +1,20 @@
 // pnpm snapshot <collection>/<slug> [--dataset <id>] [--server master|stable|local|<url>] [--name <file>]
 // Saves one dataset from a Chap Core server (master by default) as JSON in the presentation's src/data/, through the
 // API, so slides can show real Chap data offline. Without --dataset it lists the server's datasets.
-// The token comes from CHAP_TOKEN in the shell, never from a file: `CHAP_TOKEN=… pnpm snapshot …`.
+// The token comes from CHAP_TOKEN, in the shell or in the repository's .env (never committed; see .env.example).
 import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chapServerUrl, listServerDatasets, takeSnapshot } from '../packages/data/src/snapshot.ts';
 
 const root = new URL('../', import.meta.url).pathname;
+if (await stat(join(root, '.env')).catch(() => null)) process.loadEnvFile(join(root, '.env'));
 const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: { dataset: { type: 'string' }, server: { type: 'string' }, name: { type: 'string' } },
 });
 const fail = (message: string) => {
-    console.error(`${message}\n\nUsage: CHAP_TOKEN=… pnpm snapshot <collection>/<slug> [--dataset <id>] [--server master|stable|local|<url>] [--name <file>]`);
+    console.error(`${message}\n\nUsage: pnpm snapshot <collection>/<slug> [--dataset <id>] [--server master|stable|local|<url>] [--name <file>]`);
     process.exit(1);
 };
 
@@ -24,7 +25,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(presentation) || !(await stat(join(folder, 
 }
 const server = chapServerUrl(values.server);
 const token = process.env.CHAP_TOKEN || undefined;
-if (!token) console.warn('No CHAP_TOKEN set; servers that need one answer 401.');
+if (!token) console.warn('No CHAP_TOKEN in the shell or .env (see .env.example); servers that need one answer 401.');
 
 if (!values.dataset) {
     const datasets = await listServerDatasets(fetch, server, token).catch(error => fail(String(error.message)));

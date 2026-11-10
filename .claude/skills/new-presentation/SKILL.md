@@ -63,8 +63,8 @@ it from the sources (Jira, chap-first-brain), dating what you write under "Where
 - **Outcome**: 2–4 things participants can *do* afterwards ("read a backtest", not "understand evaluation").
 - **Length and setting**: minutes; presented live, or self-paced from a link.
 - **Data**: always from a Chap Core server, never made up. Which server (master on climate-demo by default, stable,
-  or a local Chap) and which dataset. Save it with `CHAP_TOKEN=… pnpm snapshot <collection>/<slug> --dataset <id>`
-  (without `--dataset` it lists them; ask the user for the token, never write it to a file) and pass it as `fallback`
+  or a local Chap) and which dataset. Save it with `pnpm snapshot <collection>/<slug> --dataset <id>`
+  (without `--dataset` it lists them; the token is `CHAP_TOKEN` in `.env`: if it is missing, ask the user to add it, never write it yourself) and pass it as `fallback`
   to `DataSourceProvider`; numbers named in slide text come from that snapshot. Synthetic data only when the user
   explicitly asks for it.
 - **Builds on**: which earlier presentation participants have seen. `pnpm dev` lists them by collection; read their

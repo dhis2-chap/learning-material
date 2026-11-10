@@ -1,3 +1,4 @@
+import type { ClientRequest } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { loadEnv, type ConfigEnv, type UserConfig, type UserConfigFnObject } from 'vite';
 import { chapServerUrl } from '../packages/data/src/snapshot.ts';
@@ -12,6 +13,8 @@ import { editTextPlugin } from './edit-text';
  * In development, /quiz-api goes to the answers service started with `pnpm quiz-api`, and slide text can be edited
  * in the browser (see `edit-text.ts`). With `--host`, the QR codes of live questions use this computer's wifi address.
  */
+const REPO = new URL('..', import.meta.url).pathname;
+
 type Interfaces = ReturnType<typeof networkInterfaces>;
 
 /** Virtual machines, containers and VPNs: their addresses are not reachable from a phone on the wifi. */
@@ -38,8 +41,17 @@ export const presentationConfig = ({ port, extend }: { port: number; extend?: Pa
     const config = chapAppConfig({ port, extend: { base: './', ...extend } }) as UserConfigFnObject;
     return (env: ConfigEnv) => {
         const resolved = config(env) as UserConfig;
-        const chapTarget = chapServerUrl(loadEnv(env.mode, process.cwd(), '').CHAP_PROXY_TARGET || undefined);
-        const chapApi = { ...(resolved.server?.proxy?.['/chap-api'] as object), target: chapTarget };
+        // The repository's .env, then the presentation's .env.local. The token is added here, on the dev server, so it
+        // never reaches the browser; a token typed into the data switch wins.
+        const chapEnv = { ...loadEnv(env.mode, REPO, ''), ...loadEnv(env.mode, process.cwd(), '') };
+        const chapApi = {
+            ...(resolved.server?.proxy?.['/chap-api'] as object),
+            target: chapServerUrl(chapEnv.CHAP_PROXY_TARGET || undefined),
+            configure: (server: { on: (event: 'proxyReq', listener: (request: ClientRequest) => void) => void }) =>
+                server.on('proxyReq', request => {
+                    if (chapEnv.CHAP_TOKEN && !request.getHeader('authorization')) request.setHeader('Authorization', `Bearer ${chapEnv.CHAP_TOKEN}`);
+                }),
+        };
         const proxy = { ...resolved.server?.proxy, '/chap-api': chapApi, '/quiz-api': { target: process.env.QUIZ_API_TARGET ?? 'http://127.0.0.1:8787', changeOrigin: true } };
         const define = { ...resolved.define, __LIVE_LAN_HOST__: JSON.stringify(env.command === 'serve' ? lanAddress() : null) };
         return { ...resolved, define, plugins: [...(resolved.plugins ?? []), editTextPlugin()], server: { ...resolved.server, proxy } };

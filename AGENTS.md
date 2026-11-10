@@ -44,7 +44,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Data in new material comes from an actual Chap Core server, never made up: Chap Core master
   (https://climate-demo.dhis2.org/chap/master) by default, stable (`/chap/stable`) or a local Chap if the user picks
   it. Save the dataset through the API with `pnpm snapshot <collection>/<slug> --dataset <id> [--server stable|local|<url>]`
-  (token in `CHAP_TOKEN`, run without `--dataset` to list) and pass the JSON as `fallback` to `DataSourceProvider`;
+  (token in `CHAP_TOKEN` in the repository's `.env`, see `.env.example`; run without `--dataset` to list) and pass the JSON as `fallback` to `DataSourceProvider`;
   slides can also load a live dataset through the data switch (`/chap-api`, master unless `CHAP_PROXY_TARGET` says
   otherwise). Write synthetic or invented numbers only when the user explicitly asks for them. Existing presentations
   keep their synthetic data (`SYNTHETIC_DISTRICT`). Slides that read `useCaseSeries()` / `useDataset()` must work for
@@ -52,7 +52,8 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Slide `content` is a render function called by the deck, not a component: never call hooks in it directly.
   Put hooks in a component and render `<MySlide />`.
 - Every view imports its own CSS (packages declare `sideEffects`, so a CSS import in a barrel `index.ts` is dropped).
-- Never put tokens in code, `.env` files that get committed, or `VITE_*` variables. Chap tokens are typed into the
+- Never put tokens in code, `.env` files that get committed, or `VITE_*` variables. The Chap token lives in each
+  person's uncommitted `.env` (`CHAP_TOKEN`), read only by `pnpm snapshot` and the dev proxy. In the browser, tokens are typed into the
   data switch (session storage) and live only in the browser session.
 - Facts about real Chap software come from its code, never from memory: a package's options and defaults from its
   `MLproject` and `../chap-core/config/configured_models/`; how a baseline forecasts or makes samples from
@@ -109,7 +110,7 @@ pnpm preview                 # build the whole site and serve it, with the overv
 pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
 pnpm new:topic <slug> --title "…"                        # scaffold a topic in material/topics/
 pnpm new:series <slug> --title "…" [--when "…"]        # scaffold a series in material/series/
-CHAP_TOKEN=… pnpm snapshot <collection>/<slug> [--dataset <id>] [--server master|stable|local|<url>]
+pnpm snapshot <collection>/<slug> [--dataset <id>] [--server master|stable|local|<url>]
                              # save a Chap dataset to src/data/ (lists datasets without --dataset)
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
