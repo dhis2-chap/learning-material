@@ -163,6 +163,7 @@ export const MetricPlayground = ({ metric: id, defaultObserved = 160 }: { metric
 // RMSE: one big miss.
 
 const STEADY_MISSES = [10, 15, 5, 20, 10];
+const BIGGEST_MISS = 200;
 
 /** Five ordinary misses and one you set: MAE moves a little, RMSE a lot. */
 export const MissesPlayground = () => {
@@ -170,7 +171,8 @@ export const MissesPlayground = () => {
     const misses = [...STEADY_MISSES, big];
     const mae = misses.reduce((sum, miss) => sum + miss, 0) / misses.length;
     const rmse = Math.sqrt(misses.reduce((sum, miss) => sum + miss * miss, 0) / misses.length);
-    const top = Math.max(...misses, 1);
+    // A fixed height, so the bars do not rescale while the slider moves.
+    const top = BIGGEST_MISS;
     return (
         <div className="split split-wide">
             <div className="split-main">
@@ -183,7 +185,7 @@ export const MissesPlayground = () => {
                     ))}
                 </div>
                 <p className="muted">Cases off in each of six forecast months. The last one is yours.</p>
-                <Slider label="Last month's miss" value={big} min={0} max={200} step={5} onChange={setBig} display={`${big} cases`} />
+                <Slider label="Last month's miss" value={big} min={0} max={BIGGEST_MISS} step={5} onChange={setBig} display={`${big} cases`} />
             </div>
             <div className="metric-column">
                 <div className="metric">
@@ -411,25 +413,89 @@ export const BandStretch = ({ data, metrics: ids }: { data: CaseSeries; metrics:
 const SMALL: Quantiles = { quantile_low: 12, quantile_mid_low: 16, median: 20, quantile_mid_high: 25, quantile_high: 30 };
 const LARGE: Quantiles = { quantile_low: 120, quantile_mid_low: 160, median: 200, quantile_mid_high: 250, quantile_high: 300 };
 
-/** The same forecast shape at two sizes, both 50% too low: equal on Chap's log scale, ten times apart in cases. */
+const SCALE_ROWS = [
+    { name: 'Small district', forecast: SMALL, observed: 30 },
+    { name: 'Large district', forecast: LARGE, observed: 300 },
+];
+
+const SCALES = [
+    {
+        key: 'cases',
+        title: 'Normal scale: cases',
+        transform: (value: number) => value,
+        ticks: [0, 100, 200, 300],
+        text: 'The large district’s miss looks ten times bigger, so it would decide any average.',
+    },
+    {
+        key: 'log',
+        title: 'Log scale: log(1 + cases)',
+        transform: Math.log1p,
+        ticks: [0, 10, 30, 100, 300],
+        text: 'Each step is “times 3” or so, not “plus 100”. Both misses are now the same size.',
+    },
+] as const;
+
+const SCALE_PLOT = { width: 440, left: 112, right: 16, rowHeight: 46, top: 8, axis: 26 };
+
+/** Both districts' forecasts on one scale: bands, middle line, and the real value. */
+const ScalePlot = ({ transform, ticks }: { transform: (value: number) => number; ticks: readonly number[] }) => {
+    const max = transform(ticks[ticks.length - 1]);
+    const plotWidth = SCALE_PLOT.width - SCALE_PLOT.left - SCALE_PLOT.right;
+    const xOf = (value: number) => SCALE_PLOT.left + (transform(value) / max) * plotWidth;
+    const height = SCALE_PLOT.top + SCALE_ROWS.length * SCALE_PLOT.rowHeight + SCALE_PLOT.axis;
+    const axisY = SCALE_PLOT.top + SCALE_ROWS.length * SCALE_PLOT.rowHeight;
+    return (
+        <svg className="scale-plot" viewBox={`0 0 ${SCALE_PLOT.width} ${height}`} role="img" aria-label="The two districts' forecasts and real values on this scale">
+            {SCALE_ROWS.map((row, index) => {
+                const y = SCALE_PLOT.top + index * SCALE_PLOT.rowHeight + SCALE_PLOT.rowHeight / 2;
+                const { forecast } = row;
+                return (
+                    <g key={row.name}>
+                        <text x={0} y={y + 5} className="scale-tick">{row.name}</text>
+                        <rect x={xOf(forecast.quantile_low)} y={y - 14} width={xOf(forecast.quantile_high) - xOf(forecast.quantile_low)} height={28} className="band-light" />
+                        <rect x={xOf(forecast.quantile_mid_low)} y={y - 14} width={xOf(forecast.quantile_mid_high) - xOf(forecast.quantile_mid_low)} height={28} className="band-dark" />
+                        <line x1={xOf(forecast.median)} x2={xOf(row.observed)} y1={y + 20} y2={y + 20} className="miss-line" />
+                        <line x1={xOf(forecast.median)} x2={xOf(forecast.median)} y1={y - 16} y2={y + 16} className="median-line" />
+                        <circle cx={xOf(row.observed)} cy={y} r={7} className="observed-dot" />
+                    </g>
+                );
+            })}
+            <line x1={SCALE_PLOT.left} x2={SCALE_PLOT.width - SCALE_PLOT.right} y1={axisY} y2={axisY} className="scale-axis" />
+            {ticks.map(tick => (
+                <text key={tick} x={xOf(tick)} y={axisY + 18} className="scale-tick" textAnchor="middle">{tick}</text>
+            ))}
+        </svg>
+    );
+};
+
+/**
+ * The same forecast shape at two sizes, both 50% too low, drawn on the normal and the log scale: ten times apart
+ * in cases, the same size on Chap's log scale. The scores under each plot are the metric on that scale.
+ */
 export const ScaleComparison = ({ metric: id }: { metric: MetricId }) => {
     const metric = metricById(id);
-    const rows = [
-        { name: 'Small district', forecast: SMALL, observed: 30 },
-        { name: 'Large district', forecast: LARGE, observed: 300 },
-    ];
+    const score = (scale: (typeof SCALES)[number]['key'], row: (typeof SCALE_ROWS)[number]) =>
+        scale === 'cases' ? Math.round(metric.onCases!(row.forecast, row.observed)).toString() : metric.format(metric.point(row.forecast, row.observed));
     return (
-        <div className="cards cards-2">
-            {rows.map(row => (
-                <div key={row.name} className="card">
-                    <h3>{row.name}</h3>
-                    <p>Middle line <strong>{row.forecast.median}</strong>, and <strong>{row.observed}</strong> happened: 50% more.</p>
-                    <p className="scale-scores">
-                        <span><strong>{metric.format(metric.point(row.forecast, row.observed))}</strong> {metric.name}</span>
-                        <span><strong>{Math.round(metric.onCases!(row.forecast, row.observed))}</strong> the same score in cases</span>
-                    </p>
-                </div>
-            ))}
+        <div className="stack">
+            <div className="cards cards-2">
+                {SCALES.map(scale => (
+                    <div key={scale.key} className="card">
+                        <h3>{scale.title}</h3>
+                        <ScalePlot transform={scale.transform} ticks={scale.ticks} />
+                        <p className="scale-scores">
+                            {SCALE_ROWS.map(row => (
+                                <span key={row.name}>{row.name}: <strong>{score(scale.key, row)}</strong> {metric.name}</span>
+                            ))}
+                        </p>
+                        <p className="muted">{scale.text}</p>
+                    </div>
+                ))}
+            </div>
+            <p className="legend-line">
+                <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line <span className="key key-observed" /> real value.
+                Small district: forecast 20, real 30. Large district: forecast 200, real 300.
+            </p>
         </div>
     );
 };

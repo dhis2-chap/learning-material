@@ -3,8 +3,9 @@ import { Fragment, useState } from 'react';
 import {
     DEFAULT_REGRESSION_CHOICES,
     EXAMPLES,
+    LAG_CHOICES,
     MODE_LABELS,
-    PENALTIES,
+    PRECISION_CHOICES,
     REGRESSION_COVARIATES,
     STAGES,
     exampleById,
@@ -68,7 +69,7 @@ export const ModelStages = ({ initialExample = 'regression' }: { initialExample?
                             </div>
                             <p className="stage-line">{stage.line}</p>
                             {exampleId === 'regression' && stage.key === 'package' ? (
-                                <OpenChoices choices={choices} onCovariate={toggleCovariate} onPenalty={penalty => setChoices(current => ({ ...current, penalty }))} />
+                                <OpenChoices choices={choices} onCovariate={toggleCovariate} onChange={change => setChoices(current => ({ ...current, ...change }))} />
                             ) : (
                                 <Fill fill={fills[stage.key]} />
                             )}
@@ -101,15 +102,38 @@ const Fill = ({ fill }: { fill: StageFill }) => (
     </>
 );
 
-/** The flexible regression package's open choices, as clickable chips. */
+/** A row of mutually exclusive options, e.g. how many months back. */
+const Segmented = <T extends number,>({ label, values, value, format, onPick }: {
+    label: string; values: readonly T[]; value: T; format: (value: T) => string; onPick: (value: T) => void;
+}) => (
+    <div className="stage-option">
+        <span className="stage-option-label">{label}</span>
+        <div className="segmented stage-segmented" role="radiogroup" aria-label={label}>
+            {values.map(item => (
+                <button
+                    key={item}
+                    type="button"
+                    role="radio"
+                    aria-checked={value === item}
+                    className={value === item ? 'segment segment-on' : 'segment'}
+                    onClick={() => onPick(item)}
+                >
+                    {format(item)}
+                </button>
+            ))}
+        </div>
+    </div>
+);
+
+/** `ewars_template`'s open choices, as clickable chips: its covariates and its three user options. */
 const OpenChoices = ({
     choices,
     onCovariate,
-    onPenalty,
+    onChange,
 }: {
     choices: RegressionChoices;
     onCovariate: (key: CovariateKey) => void;
-    onPenalty: (penalty: RegressionChoices['penalty']) => void;
+    onChange: (change: Partial<RegressionChoices>) => void;
 }) => (
     <>
         <p className="stage-headline">
@@ -129,19 +153,23 @@ const OpenChoices = ({
                 </button>
             ))}
         </div>
-        <div className="segmented stage-penalty" role="radiogroup" aria-label="How to fit">
-            {PENALTIES.map(penalty => (
-                <button
-                    key={penalty.key}
-                    type="button"
-                    role="radio"
-                    aria-checked={choices.penalty === penalty.key}
-                    className={choices.penalty === penalty.key ? 'segment segment-on' : 'segment'}
-                    onClick={() => onPenalty(penalty.key)}
-                >
-                    {penalty.label}
-                </button>
-            ))}
+        <Segmented label="Months back (n_lags)" values={LAG_CHOICES} value={choices.nLags as (typeof LAG_CHOICES)[number]} format={String} onPick={nLags => onChange({ nLags })} />
+        <Segmented
+            label="Precision"
+            values={PRECISION_CHOICES.map(item => item.value)}
+            value={choices.precision}
+            format={String}
+            onPick={precision => onChange({ precision })}
+        />
+        <div className="stage-chips">
+            <button
+                type="button"
+                aria-pressed={choices.regionSeasonal}
+                className={choices.regionSeasonal ? 'chip chip-on stage-choice' : 'chip stage-choice'}
+                onClick={() => onChange({ regionSeasonal: !choices.regionSeasonal })}
+            >
+                Season per district
+            </button>
         </div>
     </>
 );

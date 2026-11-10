@@ -41,10 +41,8 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]) =>
         ),
     }));
 
-/** Comparing with the baseline and the risk of many evaluations, as the metrics collection explains them. */
-const [againstBaseline, bestOfMany] = ['Better than the baseline?', 'The best of many'].map(
-    title => reuseSlides(metricsTogether.slides.filter(slide => slide.title === title), 2)[0],
-);
+/** Comparing with the baseline, as the metrics collection explains it. */
+const [againstBaseline] = reuseSlides(metricsTogether.slides.filter(slide => slide.title === 'Better than the baseline?'), 2);
 
 /**
  * Session 1 of the webinar series, 45 minutes live. The presenter drives the "Demo" slides; participants watch,
@@ -142,26 +140,28 @@ export const session1: Presentation = {
             steps: 4,
             content: ({ step }) => (
                 <>
-                    <Heading title="“The model” means different things to different people" lede="Chap keeps the stages apart, and names each one." />
+                    <Heading
+                        title="“The model” means different things to different people"
+                        lede="Start from the one that makes the forecast, then step back. Chap keeps the stages apart, and names each one."
+                    />
                     <Points
                         step={step}
                         items={[
                             <>
-                                <strong>Modeling package</strong>: the model’s code, with choices still open. Which climate variables to use, and
-                                settings such as which kind of penalty to fit with. It cannot forecast yet.
-                                <p className="muted">Chap’s screens still call this a <em>model template</em>.</p>
-                            </>,
-                            <>
-                                <strong>Configured model</strong>: the package with every choice made. Rainfall and temperature, lasso penalty. This is
-                                what gets trained, and what an evaluation score belongs to.
-                            </>,
-                            <>
-                                <strong>Trained model</strong>: the configured model after it has learned from your historical data. This is what
+                                <strong>Trained model</strong>: what most people picture. It has learned from your historical data, and it is what
                                 actually makes the forecast. It is tied to that data: new data, new training.
                             </>,
                             <>
-                                Most people picture the last one, ready to forecast. In this series, “model” on its own means a configured model, and
-                                we say which stage we mean whenever it matters.
+                                <strong>Configured model</strong>: one step back, before training. Every choice is made: rainfall and temperature,
+                                looked at up to 3 months back. This is what gets trained, and what an evaluation score belongs to.
+                            </>,
+                            <>
+                                <strong>Modeling package</strong>: one more step back. The model’s code, with those choices still open. It cannot
+                                forecast yet.
+                                <p className="muted">Chap’s screens still call this a <em>model template</em>.</p>
+                            </>,
+                            <>
+                                In this series, “model” on its own means a configured model, and we say which stage we mean whenever it matters.
                             </>,
                         ]}
                     />
@@ -169,8 +169,8 @@ export const session1: Presentation = {
                         <Callout>
                             <p>
                                 <strong>Configuring a model</strong> means choosing its <strong>covariates</strong> (which climate and other variables it
-                                uses) and its <strong>hyperparameters</strong> (the settings the package leaves open, such as the penalty). How much
-                                history it is trained on is a property of the dataset, not of the model.
+                                uses) and its <strong>hyperparameters</strong> (the settings the package leaves open, such as how many months back it
+                                looks). How much history it is trained on is a property of the dataset, not of the model.
                             </p>
                         </Callout>
                     </div>
@@ -329,7 +329,7 @@ export const session1: Presentation = {
                 <>
                     <Heading title="Why compare with a baseline at all?" lede="A score on its own tells you almost nothing." />
                     <Cards columns={2}>
-                        <Card title="Alone, a model cannot be judged">
+                        <Card title="Alone, it is hard to judge a model">
                             <p>
                                 “Off by 40 cases on average”: is that good? It depends on how hard the district is to forecast. If a simple rule is
                                 off by 30, the model is not worth the extra data, effort and trust.
@@ -418,16 +418,16 @@ export const session1: Presentation = {
             ),
         },
         {
-            title: 'CRPS or log-CRPS',
+            title: 'Normal scale or log scale',
             part: 2,
             content: () => (
                 <>
                     <Heading
-                        title="Why Chap scores on log(1 + cases)"
-                        lede="Both districts were 50% too low. In cases, the large district counts ten times as much. On the log scale they count the same."
+                        title="The difference between the normal and the log scale"
+                        lede="One small and one large district, both 50% too low. Chap scores on the log scale, log(1 + cases)."
                     />
                     <ScaleComparison metric="crps_log1p" />
-                    <Note>So log-CRPS can be averaged fairly over many districts. It has no unit: read it against the baseline’s score on the same data.</Note>
+                    <Note>On the log scale every district counts the same, so scores can be averaged fairly. The score has no unit: read it against the baseline’s score on the same data.</Note>
                 </>
             ),
         },
@@ -461,7 +461,6 @@ export const session1: Presentation = {
                 </>
             ),
         },
-        bestOfMany,
         ...quizSlides(2, 'Metrics', METRIC_QUESTIONS),
 
         // Close ---------------------------------------------------------------------------------------------------
@@ -475,9 +474,8 @@ export const session1: Presentation = {
                         items={[
                             <>A <strong>modeling package</strong> becomes a <strong>configured model</strong>, then a <strong>trained model</strong>. Some steps happen automatically, or before you get it.</>,
                             <>Read an evaluation plot by the <strong>line and the band together</strong>: close, and honest about how unsure it is.</>,
-                            <><strong>Baseline models</strong> are pen-and-paper rules Chap runs every time. They still give a band. A model must beat them.</>,
+                            <><strong>Baseline models</strong> are pen-and-paper rules Chap runs every time. They still give a band. A model should beat them.</>,
                             <><strong>Metrics</strong> make many plots comparable. Prefer probabilistic ones such as CRPS, and read them as “better or worse than the baseline”.</>,
-                            <>Picking the <strong>best of many</strong> evaluations flatters the winner.</>,
                         ]}
                     />
                 </>

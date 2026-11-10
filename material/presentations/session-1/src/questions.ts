@@ -93,21 +93,21 @@ export const BASELINE_QUESTIONS: QuizQuestion[] = [
         ],
     },
     {
-        id: 's1-base-2',
-        question: 'A new model is off by 35 cases a month, on average. The baselines are not shown. What can you say?',
+        id: 's1-base-4',
+        question: 'On the same months, a new model is off by 35 cases on average. Seasonal median, a pen-and-paper rule, is off by 30. What does that tell you?',
         options: [
             {
-                label: 'It is good: 35 is a small number',
-                explanation: '35 is small in a big district and large in a small one. A score only means something next to a baseline on the same periods.',
-            },
-            {
-                label: 'Nothing yet: compare it with the baselines on the same periods',
+                label: 'The new model is worse than a simple rule',
                 correct: true,
-                explanation: 'A score means nothing alone. The model earns its place by beating the simple rules with what they lack: climate data and patterns across districts.',
+                explanation: 'Lower is better, and 35 is more than 30. The model needs more data and effort, and still does worse than the rule.',
             },
             {
-                label: 'It is bad: a good model is never off by more than 10',
-                explanation: 'There is no fixed number for “good”. What counts is doing better than the simple rules on the same data.',
+                label: 'The new model is good: 35 is a small number',
+                explanation: 'Whether 35 is small depends on the district. Next to the baseline’s 30, it is worse.',
+            },
+            {
+                label: 'Nothing: you cannot compare a model with a baseline',
+                explanation: 'Comparing on the same months is exactly what baselines are for.',
             },
         ],
     },

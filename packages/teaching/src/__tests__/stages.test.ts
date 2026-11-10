@@ -6,6 +6,7 @@ import {
     regressionConfigurationName,
     regressionConfiguredModel,
     stageFills,
+    type RegressionChoices,
 } from '../stages';
 
 describe('regression configured model', () => {
@@ -15,19 +16,19 @@ describe('regression configured model', () => {
     });
 
     it('names other choices after what was chosen', () => {
-        expect(regressionConfiguredModel({ covariates: ['rainfall'], penalty: 'lasso' }).name).toBe('ewars_template:rain_only');
-        expect(regressionConfiguredModel({ covariates: ['rainfall'], penalty: 'ridge' }).name).toBe('ewars_template:rain_only_ridge');
-        expect(regressionConfiguredModel({ covariates: [], penalty: 'lasso' }).name).toBe('ewars_template:no_climate');
-        expect(regressionConfiguredModel({ covariates: ['relative_humidity', 'rainfall', 'mean_temperature'], penalty: 'lasso' }).name).toBe(
-            'ewars_template:rain_temp_humidity',
-        );
+        const with_ = (change: Partial<RegressionChoices>) => regressionConfiguredModel({ ...DEFAULT_REGRESSION_CHOICES, ...change }).name;
+        expect(with_({ covariates: ['rainfall'] })).toBe('ewars_template:rain_only');
+        expect(with_({ covariates: [] })).toBe('ewars_template:no_climate');
+        expect(with_({ covariates: ['relative_humidity', 'rainfall', 'mean_temperature'] })).toBe('ewars_template:rain_temp_humidity');
+        expect(with_({ nLags: 2 })).toBe('ewars_template:lag2');
+        expect(with_({ covariates: ['rainfall'], precision: 0.01, regionSeasonal: true })).toBe('ewars_template:rain_only_precision0.01_district_seasons');
     });
 
-    it('stores the choices the way chap-core does', () => {
-        const stored = regressionConfiguredModel({ covariates: ['mean_temperature', 'rainfall'], penalty: 'ridge' });
+    it('stores the choices the way chap-core does, with ewars_template\'s own user options', () => {
+        const stored = regressionConfiguredModel({ ...DEFAULT_REGRESSION_CHOICES, covariates: ['mean_temperature', 'rainfall'] });
         expect(stored.model_template).toBe('ewars_template');
         expect(stored.additional_continuous_covariates).toEqual(['rainfall', 'mean_temperature']);
-        expect(stored.user_option_values).toEqual({ penalty: 'ridge' });
+        expect(stored.user_option_values).toEqual({ n_lags: 3, precision: 1, region_seasonal: false });
     });
 });
 
@@ -44,9 +45,9 @@ describe('stage fills', () => {
     });
 
     it('shows the regression choices in the configured model', () => {
-        const fills = stageFills('regression', { covariates: ['rainfall'], penalty: 'lasso' });
+        const fills = stageFills('regression', { ...DEFAULT_REGRESSION_CHOICES, covariates: ['rainfall'] });
         expect(fills.configured.headline).toBe('ewars_template:rain_only');
-        expect(fills.configured.chips).toEqual(['Rainfall', 'Lasso']);
+        expect(fills.configured.chips).toEqual(['Rainfall', '3 mo. back', 'Precision 1', 'Shared season']);
         expect(fills.configured.detail).toContain('rainfall');
         expect(fills.trained.detail).toContain('rainfall');
     });

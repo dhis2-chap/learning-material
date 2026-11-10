@@ -109,11 +109,17 @@
     padding: 4px 11px;
     font-size: 13px;
 }
-.model-stages .stage-penalty {
-    margin-top: 4px;
+.model-stages .stage-option {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
-.model-stages .stage-penalty .segment {
-    padding: 4px 11px;
+.model-stages .stage-option-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+.model-stages .stage-segmented .segment {
+    padding: 3px 10px;
     font-size: 13px;
 }
 .stage-aside {

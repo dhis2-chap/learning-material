@@ -194,7 +194,7 @@ export const ReadingEvaluationPlot = ({ data, baseline = 'seasonal_shift_persist
 
 export const GALLERY: { baseline: BaselineId; testYear: string; title: string; text: string; good: boolean }[] = [
     { baseline: 'seasonal_shift_persistence', testYear: '2025', title: 'Close and honest', good: true, text: 'The blue follows the orange, and most orange points sit inside the band.' },
-    { baseline: 'persistence', testYear: '2025', title: 'A step behind', good: false, text: 'It carries the last month forward, so it only rises after cases have risen, and falls after they have fallen.' },
+    { baseline: 'persistence', testYear: '2025', title: 'A step behind', good: false, text: 'It carries the last month forward: the blue is flat for the three months of each forecast, so it only rises after cases have risen.' },
     { baseline: 'global_median', testYear: '2025', title: 'Honest, but vague', good: false, text: 'The band catches the truth only because it is very wide. Hard to act on.' },
     { baseline: 'seasonal_median', testYear: '2024', title: 'Misses the outbreak', good: false, text: 'It expects a usual year, so it stays low while cases rise.' },
 ];

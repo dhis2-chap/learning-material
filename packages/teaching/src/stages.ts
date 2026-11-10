@@ -79,8 +79,6 @@ export const FORECAST_YEAR = '2025';
 
 /* The flexible regression package: its open choices, and how a set of choices becomes a configured model. */
 
-export type Penalty = 'lasso' | 'ridge';
-
 export const REGRESSION_COVARIATES = [
     { key: 'rainfall', label: 'Rainfall', short: 'rain' },
     { key: 'mean_temperature', label: 'Temperature', short: 'temp' },
@@ -89,18 +87,32 @@ export const REGRESSION_COVARIATES = [
 
 export type CovariateKey = (typeof REGRESSION_COVARIATES)[number]['key'];
 
-export const PENALTIES: { key: Penalty; label: string; help: string }[] = [
-    { key: 'lasso', label: 'Lasso', help: 'keeps only the strongest effects' },
-    { key: 'ridge', label: 'Ridge', help: 'keeps every effect, but small' },
+/**
+ * `ewars_template`'s own user options (its MLproject): `n_lags`, how many months back each climate variable is
+ * looked at; `precision`, the prior on the climate effects, which pulls them towards zero (higher pulls harder);
+ * `region_seasonal`, a season shape of its own for every district.
+ */
+export const LAG_CHOICES = [1, 2, 3, 6] as const;
+export const PRECISION_CHOICES: { value: number; help: string }[] = [
+    { value: 0.01, help: 'climate effects barely held back' },
+    { value: 1, help: 'climate effects held back a little' },
+    { value: 10, help: 'climate effects held back strongly' },
 ];
 
 export interface RegressionChoices {
     covariates: CovariateKey[];
-    penalty: Penalty;
+    nLags: number;
+    precision: number;
+    regionSeasonal: boolean;
 }
 
-/** As in chap-core's default configuration of `ewars_template`: rainfall and temperature. */
-export const DEFAULT_REGRESSION_CHOICES: RegressionChoices = { covariates: ['rainfall', 'mean_temperature'], penalty: 'lasso' };
+/** As in chap-core's default configuration of `ewars_template` (`config/configured_models/default.yaml`). */
+export const DEFAULT_REGRESSION_CHOICES: RegressionChoices = {
+    covariates: ['rainfall', 'mean_temperature'],
+    nLags: 3,
+    precision: 1,
+    regionSeasonal: false,
+};
 
 const REGRESSION_TEMPLATE: Template = {
     name: 'ewars_template',
@@ -118,23 +130,30 @@ const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.l
 
 /** `default` when the choices are the package's defaults; otherwise a short name made from the choices. */
 export const regressionConfigurationName = (choices: RegressionChoices): string => {
-    if (sameSet(choices.covariates, DEFAULT_REGRESSION_CHOICES.covariates) && choices.penalty === DEFAULT_REGRESSION_CHOICES.penalty) {
-        return 'default';
+    const defaults = DEFAULT_REGRESSION_CHOICES;
+    const sameData = sameSet(choices.covariates, defaults.covariates);
+    const parts: string[] = [];
+    if (!sameData) {
+        const chosen = REGRESSION_COVARIATES.filter(covariate => choices.covariates.includes(covariate.key)).map(covariate => covariate.short);
+        parts.push(chosen.length === 0 ? 'no_climate' : chosen.length === 1 ? `${chosen[0]}_only` : chosen.join('_'));
     }
-    const chosen = REGRESSION_COVARIATES.filter(covariate => choices.covariates.includes(covariate.key)).map(covariate => covariate.short);
-    const data = chosen.length === 0 ? 'no_climate' : chosen.length === 1 ? `${chosen[0]}_only` : chosen.join('_');
-    return choices.penalty === 'lasso' ? data : `${data}_${choices.penalty}`;
+    if (choices.nLags !== defaults.nLags) parts.push(`lag${choices.nLags}`);
+    if (choices.precision !== defaults.precision) parts.push(`precision${choices.precision}`);
+    if (choices.regionSeasonal !== defaults.regionSeasonal) parts.push('district_seasons');
+    return parts.length === 0 ? 'default' : parts.join('_');
 };
 
 /** The configured model as chap-core would store it. */
 export const regressionConfiguredModel = (choices: RegressionChoices) => ({
     name: configuredModelName(REGRESSION_TEMPLATE, regressionConfigurationName(choices)),
     model_template: REGRESSION_TEMPLATE.name,
-    user_option_values: { penalty: choices.penalty },
+    user_option_values: { n_lags: choices.nLags, precision: choices.precision, region_seasonal: choices.regionSeasonal },
     additional_continuous_covariates: REGRESSION_COVARIATES.filter(covariate => choices.covariates.includes(covariate.key)).map(
         covariate => covariate.key,
     ),
 });
+
+export const monthsBack = (nLags: number) => (nLags === 1 ? '1 month back' : `up to ${nLags} months back`);
 
 const covariateLabels = (choices: RegressionChoices) =>
     REGRESSION_COVARIATES.filter(covariate => choices.covariates.includes(covariate.key)).map(covariate => covariate.label.toLowerCase());
@@ -143,33 +162,37 @@ const list = (items: string[]) => (items.length <= 1 ? items.join('') : `${items
 
 const regressionStages = (choices: RegressionChoices): Record<StageKey, StageFill> => {
     const labels = covariateLabels(choices);
-    const penalty = PENALTIES.find(item => item.key === choices.penalty) ?? PENALTIES[0];
+    const precision = PRECISION_CHOICES.find(item => item.value === choices.precision);
     const configured = regressionConfiguredModel(choices);
+    const climate = labels.length > 0;
     return {
         package: {
             mode: 'you',
             headline: 'ewars_template',
             code: true,
-            detail: 'Open choices: which climate data to use, and lasso or ridge fitting.',
-            chips: [...REGRESSION_COVARIATES.map(covariate => `${covariate.label}?`), 'Lasso or ridge?'],
+            detail: 'Open choices: which climate data, how many months back, how hard to hold effects back, and one season or one per district.',
         },
         configured: {
             mode: 'you',
             headline: configured.name,
             code: true,
             detail:
-                (labels.length === 0 ? 'Uses no climate data, only past cases. ' : `Uses ${list(labels)}. `) +
-                `${penalty.label} fitting ${penalty.help}.`,
-            chips: [...labels.map(label => label[0].toUpperCase() + label.slice(1)), penalty.label],
+                (climate ? `Uses ${list(labels)}, ${monthsBack(choices.nLags)}. ` : 'Uses no climate data, only past cases. ') +
+                (climate && precision ? `Precision ${choices.precision}: ${precision.help}. ` : '') +
+                (choices.regionSeasonal ? 'Each district gets its own season.' : 'One season shape for all districts.'),
+            chips: [
+                ...labels.map(label => label[0].toUpperCase() + label.slice(1)),
+                ...(climate ? [`${choices.nLags} mo. back`, `Precision ${choices.precision}`] : []),
+                choices.regionSeasonal ? 'Season per district' : 'Shared season',
+            ],
             aside: configured.name === 'ewars_template' ? 'The default choices keep the package name.' : undefined,
         },
         trained: {
             mode: 'chap',
             headline: `Fitted on ${TRAINING_YEARS}`,
-            detail:
-                labels.length === 0
-                    ? 'Learned how cases in one month follow the months before.'
-                    : `Learned one number per input: how much cases change after ${list(labels)}.`,
+            detail: climate
+                ? `Learned how cases follow ${list(labels)} in the months before, and the usual season.`
+                : 'Learned the usual season, and how cases in one month follow the months before.',
         },
         forecast: {
             mode: 'chap',

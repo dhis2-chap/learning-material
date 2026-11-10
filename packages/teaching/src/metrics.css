@@ -228,3 +228,18 @@
         grid-row: 2;
     }
 }
+
+/* Normal and log scale, side by side. */
+.scale-plot {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.scale-axis {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.scale-tick {
+    fill: var(--muted);
+    font-size: 13px;
+}
