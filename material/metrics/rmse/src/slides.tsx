@@ -39,18 +39,18 @@ export const presentation = metricGuide({
         ),
     },
     trap: {
-        title: 'RMSE and MAE can disagree',
-        lede: 'In the normal year, MAE puts global median ahead of the naive model. RMSE puts the naive model ahead.',
+        title: 'RMSE and MAE can tell different stories',
+        lede: 'In the outbreak year, MAE puts global median well ahead of persistence. RMSE calls it nearly a tie.',
         body: (
             <>
                 <Cards columns={2}>
-                    <Card title="MAE, 2025">
-                        <p>Global median <strong>30</strong> · naive model <strong>33</strong> cases</p>
+                    <Card title="MAE, 2024">
+                        <p>Global median <strong>52</strong> · persistence <strong>67</strong> cases</p>
                         <p>Global median is closer in most months.</p>
                     </Card>
-                    <Card title="RMSE, 2025">
-                        <p>Global median <strong>49</strong> · naive model <strong>41</strong> cases</p>
-                        <p>But when global median misses, it misses by more.</p>
+                    <Card title="RMSE, 2024">
+                        <p>Global median <strong>88</strong> · persistence <strong>90</strong> cases</p>
+                        <p>But when global median misses, it misses by much more: the outbreak peak.</p>
                     </Card>
                 </Cards>
                 <Note>

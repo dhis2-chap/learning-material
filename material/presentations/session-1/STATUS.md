@@ -32,6 +32,19 @@ section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everythin
   `packages/teaching/src/evaluation.css`), the chart takes 1.8 of 2.8 parts of the middle, and its height is 340px
   (was 280). The slide still scrolls slightly at 720px, as before, because the forecast box in the right column
   sits at the fold.
+- Vault check (2026-11-10, branch `fix/persistence-baseline`): the fourth baseline was wrong. chap-core's built-in
+  baselines are seasonal shift persistence, seasonal median, global median and **persistence**; the "naive model"
+  (`chap_core/predictor/naive_estimator.py`) is a legacy estimator, not a baseline. `baselines.ts` now implements
+  persistence after `chap_core/models/builtin/persistence.py` (last value as median, spread from centred log
+  differences over the same horizon, widening with the horizon) and the naive model is gone everywhere: the worked
+  example, the "Good and bad" gallery (tile "A step behind", persistence on 2025), quiz `s1-base-3`, the RMSE
+  presentation's trap slide (now global median vs persistence on 2024: MAE 52 vs 67, RMSE 88 vs 90) and the
+  metrics-together coverage sentence (persistence ties global median on 2025 coverage, 83%).
+- Same branch: the trained model is what makes the forecast (slide 5, stages demo, new quiz `s1-term-4`); the
+  mechanistic / "calibration" point on slide 7 and quiz `s1-term-2` are removed (the word came from the Nov 9 running
+  notes: "calibration is training"); "See it in Chap" is gone from the last slide. Still mentioning mechanistic
+  models: the "Transmission model" example package in the stages demo (`stages.ts`), and the practice set's question
+  about calibrating a mechanistic model. Decide whether those go too.
 - Terminology: the deck deliberately proposes "modeling package" even though the vault still says "model template".
   No need to flag it again.
 
@@ -54,9 +67,9 @@ New views in `packages/teaching` (each with a pure `.ts` module and vitest tests
 | `HowSamplesAreMade` | `SamplingViews.tsx`, `sampling.ts` | How seasonal shift persistence turns the last month into 100 samples and a band, following chap-core's built-in exactly (ratios, `SAMPLE_LEVELS`, clamp at 0) |
 | `ChapEvaluationPlot` | `ChapEvaluationPlot.tsx`, `chapEvaluation.ts` | The modeling app's own `ComparisonPlot` (chap-blocks) on the synthetic backtest, with a plain-English legend. Chart height is forced to 250px in `chap-evaluation.css` to fit a slide |
 
-The sampling agent compared `packages/teaching/src/baselines.ts` with chap-core's built-ins: no material
-differences for any of the four baselines (only quantile-interpolation and single-location simplifications), so
-the numbers quoted in the metrics presentations are unchanged.
+`packages/teaching/src/baselines.ts` follows chap-core's four built-in baselines (only quantile-interpolation and
+single-location simplifications). The numbers quoted in the metrics presentations are checked by
+`packages/teaching/src/__tests__/metrics.test.ts`.
 
 Deck features added in `packages/deck`:
 

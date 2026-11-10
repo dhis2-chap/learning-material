@@ -16,8 +16,8 @@ export interface Stage {
 
 export const STAGES: Stage[] = [
     { key: 'package', title: 'Modeling package', line: 'The model’s code, with choices still open.' },
-    { key: 'configured', title: 'Configured model', line: 'Every choice made. This is what Chap trains and uses.' },
-    { key: 'trained', title: 'Trained model', line: 'The configured model after learning from past data.' },
+    { key: 'configured', title: 'Configured model', line: 'Every choice made. This is what Chap trains, and what a score belongs to.' },
+    { key: 'trained', title: 'Trained model', line: 'The configured model after learning from past data. This is what makes the forecast.' },
     { key: 'forecast', title: 'Forecast', line: 'Many samples, shown as a band. Not one number.' },
 ];
 

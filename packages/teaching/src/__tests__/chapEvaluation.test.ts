@@ -47,8 +47,8 @@ describe('toChapEvaluation', () => {
     });
 
     it('returns null for an unknown test year or too little data', () => {
-        expect(toChapEvaluation(SYNTHETIC_DISTRICT, 'naive_model', '1999')).toBeNull();
+        expect(toChapEvaluation(SYNTHETIC_DISTRICT, 'persistence', '1999')).toBeNull();
         const short = { ...SYNTHETIC_DISTRICT, cases: SYNTHETIC_DISTRICT.cases.slice(-6) };
-        expect(toChapEvaluation(short, 'naive_model', '2025')).toBeNull();
+        expect(toChapEvaluation(short, 'persistence', '2025')).toBeNull();
     });
 });

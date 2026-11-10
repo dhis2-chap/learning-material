@@ -165,11 +165,11 @@ describe('statements in the metrics presentations', () => {
         expect(Math.round(value('2024', 'global_median', 'mae'))).toBe(52);
         expect(Math.round(value('2024', 'seasonal_shift_persistence', 'rmse'))).toBe(19);
         expect(Math.round(value('2024', 'seasonal_shift_persistence', 'mae'))).toBe(15);
-        expect([30, 33, 49, 41]).toEqual([
-            Math.round(value('2025', 'global_median', 'mae')),
-            Math.round(value('2025', 'naive_model', 'mae')),
-            Math.round(value('2025', 'global_median', 'rmse')),
-            Math.round(value('2025', 'naive_model', 'rmse')),
+        expect([52, 67, 88, 90]).toEqual([
+            Math.round(value('2024', 'global_median', 'mae')),
+            Math.round(value('2024', 'persistence', 'mae')),
+            Math.round(value('2024', 'global_median', 'rmse')),
+            Math.round(value('2024', 'persistence', 'rmse')),
         ]);
     });
 
@@ -179,11 +179,11 @@ describe('statements in the metrics presentations', () => {
         expect(Math.round(value('2025', 'seasonal_median', 'mape'))).toBe(13);
     });
 
-    it('coverage: global median has the best coverage in 2025 (83%) with about three times the error', () => {
+    it('coverage: global median has the best coverage in 2025 (83%, tied with persistence) with about three times the error', () => {
         const coverage = BASELINES.map(baseline => value('2025', baseline.id, 'coverage_10_90'));
         expect(Math.round(value('2025', 'global_median', 'coverage_10_90') * 100)).toBe(83);
         expect(Math.max(...coverage)).toBe(value('2025', 'global_median', 'coverage_10_90'));
-        expect(coverage.filter(share => share < 0.8).length).toBeGreaterThanOrEqual(3);
+        expect(coverage.filter(share => share < 0.8).length).toBeGreaterThanOrEqual(2);
         const ratio = value('2025', 'global_median', 'mae') / value('2025', 'seasonal_shift_persistence', 'mae');
         expect(ratio).toBeGreaterThan(2.7);
         expect(ratio).toBeLessThan(3.4);
@@ -197,10 +197,11 @@ describe('statements in the metrics presentations', () => {
         expect(value('2025', 'seasonal_shift_persistence', 'coverage_10_90')).toBeGreaterThan(value('2025', 'seasonal_median', 'coverage_10_90'));
     });
 
-    it('together: in 2025 MAE and RMSE pick seasonal median; CRPS, Winkler and MAPE pick persistence; coverage picks global median in both years', () => {
+    it('together: in 2025 MAE and RMSE pick seasonal median; CRPS, Winkler and MAPE pick seasonal shift persistence; coverage picks global median in 2024 and ties it with persistence in 2025', () => {
         expect(winner('2025', 'rmse')).toEqual(['seasonal_median']);
         for (const metric of ['crps_log1p', 'winkler_score_25_75_log1p', 'mape'] as const) expect(winner('2025', metric)).toEqual(['seasonal_shift_persistence']);
-        for (const year of ['2024', '2025']) expect(winner(year, 'coverage_10_90')).toEqual(['global_median']);
+        expect(winner('2024', 'coverage_10_90')).toEqual(['global_median']);
+        expect(winner('2025', 'coverage_10_90')).toEqual(['global_median', 'persistence']);
     });
 
     it('together: seasonal median catches 42% in 2025, and persistence beats it on 3 of the 5 error metrics', () => {

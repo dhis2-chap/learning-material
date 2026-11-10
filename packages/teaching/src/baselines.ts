@@ -2,9 +2,8 @@ import type { QuantileKey } from '@chap-blocks/ui';
 import { monthOf, type MonthlyCases } from '@learning-material/data';
 
 /**
- * TypeScript versions of the baseline models in chap-core (`chap_core/models/builtin/*` and
- * `chap_core/predictor/naive_estimator.py`), for one location and monthly data. chap-core draws 100 samples per
- * period; here we go straight to the five quantiles the charts draw.
+ * TypeScript versions of the four baseline models in chap-core (`chap_core/models/builtin/*`), for one location and
+ * monthly data. chap-core draws 100 samples per period; here we go straight to the five quantiles the charts draw.
  */
 
 export type Quantiles = Record<QuantileKey, number>;
@@ -49,7 +48,7 @@ export const poissonQuantile = (mean: number, level: number) => {
 /** Training data in, one forecast per future period out. */
 export type Forecaster = (training: MonthlyCases[], futurePeriods: string[]) => Quantiles[];
 
-export type BaselineId = 'seasonal_shift_persistence' | 'seasonal_median' | 'global_median' | 'naive_model';
+export type BaselineId = 'seasonal_shift_persistence' | 'seasonal_median' | 'global_median' | 'persistence';
 
 export interface Baseline {
     id: BaselineId;
@@ -67,13 +66,36 @@ export interface Baseline {
 
 const values = (training: MonthlyCases[]) => training.map(point => point.value);
 
-const naiveModel: Forecaster = (training, futurePeriods) => {
-    const all = values(training);
-    const mean = all.reduce((sum, value) => sum + value, 0) / all.length;
-    const forecast = Object.fromEntries(
-        Object.entries(QUANTILE_LEVELS).map(([key, level]) => [key, poissonQuantile(mean, level)]),
-    ) as Quantiles;
-    return futurePeriods.map(() => forecast);
+/** Differences log(y_t + 1) − log(y_{t−h} + 1) over every t, for one horizon h. */
+export const logDifferences = (training: MonthlyCases[], horizon: number) => {
+    const differences: number[] = [];
+    for (let t = horizon; t < training.length; t += 1) {
+        differences.push(Math.log(training[t].value + 1) - Math.log(training[t - horizon].value + 1));
+    }
+    return differences;
+};
+
+/**
+ * The centred differences for a horizon: the horizon's own if it has at least two, else the longest shorter horizon
+ * that has, else none. Centring on the median keeps the forecast's median at exactly the last value.
+ */
+export const centredDifferences = (training: MonthlyCases[], horizon: number): number[] => {
+    for (let shorter = horizon; shorter > 0; shorter -= 1) {
+        const differences = logDifferences(training, shorter);
+        if (differences.length > 1) {
+            const middle = quantile(differences, 0.5);
+            return differences.map(difference => difference - middle);
+        }
+    }
+    return [0];
+};
+
+const persistence: Forecaster = (training, futurePeriods) => {
+    const maxHorizon = Math.min(12, training.length - 1);
+    const last = training[training.length - 1].value;
+    return futurePeriods.map((_, index) =>
+        quantilesOf(centredDifferences(training, Math.min(index + 1, maxHorizon)), difference => Math.max((last + 1) * Math.exp(difference) - 1, 0)),
+    );
 };
 
 const globalMedian: Forecaster = (training, futurePeriods) => {
@@ -164,13 +186,13 @@ export const BASELINES: Baseline[] = [
         forecast: globalMedian,
     },
     {
-        id: 'naive_model',
+        id: 'persistence',
         season: false,
-        recent: false,
-        name: 'Naive model',
-        rule: 'Take the average month, and allow for the random ups and downs of counting cases.',
-        note: 'The oldest and simplest model in Chap, kept for testing. A flat line with a narrow band.',
-        forecast: naiveModel,
+        recent: true,
+        name: 'Persistence',
+        rule: 'Forecast the last month we saw, unchanged. Allow for how much cases have changed over the same number of months before.',
+        note: 'Follows the current level but ignores the season, so it is always a step behind when cases rise or fall.',
+        forecast: persistence,
     },
 ];
 

@@ -121,7 +121,7 @@ export const presentation: Presentation = {
                             <p>CRPS and Winkler also score the band. Seasonal median’s band was too narrow: only 42% of real values inside.</p>
                         </Card>
                         <Card title="Coverage alone">
-                            <p>Coverage rewards a wide band, so it picks global median, the least useful forecast of the four.</p>
+                            <p>Coverage rewards a wide band, so it picks global median and persistence, the two forecasts that ignore the season.</p>
                         </Card>
                     </Cards>
                     <Note>

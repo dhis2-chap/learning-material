@@ -21,7 +21,6 @@ const SUMMARY = 'The stages of a model, baseline models, how to read an evaluati
 const SITE = '../../';
 /** The hands-on follow-up: the same tools to click through, with questions whose answers are saved. */
 const PRACTICE = '../session-1-practice/';
-const BENCHMARKS = 'https://modeling.edvinas.no/#/evaluate/benchmarks';
 
 export const PARTS = ['What is a model?', 'Baseline models', 'Metrics'];
 
@@ -131,20 +130,20 @@ export const session1: Presentation = {
                         items={[
                             <>
                                 <strong>Modeling package</strong>: the model’s code, with choices still open. Which climate variables to use, and
-                                settings such as how hard to penalise weak effects. It cannot forecast yet.
+                                settings such as which kind of penalty to fit with. It cannot forecast yet.
                                 <p className="muted">Chap’s screens still call this a <em>model template</em>.</p>
                             </>,
                             <>
                                 <strong>Configured model</strong>: the package with every choice made. Rainfall and temperature, lasso penalty. This is
-                                what gets trained, and what makes the forecast.
+                                what gets trained, and what an evaluation score belongs to.
                             </>,
                             <>
-                                <strong>Trained model</strong>: the configured model after it has learned from your historical data. It is tied to that
-                                data: new data, new training.
+                                <strong>Trained model</strong>: the configured model after it has learned from your historical data. This is what
+                                actually makes the forecast. It is tied to that data: new data, new training.
                             </>,
                             <>
-                                Most people picture the last one, ready to predict. In this series, “model” on its own means a configured model, and we
-                                say which stage we mean whenever it matters.
+                                Most people picture the last one, ready to forecast. In this series, “model” on its own means a configured model, and
+                                we say which stage we mean whenever it matters.
                             </>,
                         ]}
                     />
@@ -173,7 +172,7 @@ export const session1: Presentation = {
         {
             title: 'The steps you do not see',
             part: 0,
-            steps: 3,
+            steps: 2,
             content: ({ step }) => (
                 <>
                     <Heading title="The steps you do not see" lede="Often you never configure or train anything. The steps happen anyway." />
@@ -187,10 +186,6 @@ export const session1: Presentation = {
                             <>
                                 <strong>Training can hide inside predicting.</strong> Some packages train every time they forecast, as one step. You never
                                 press “train”, but the model still learned from your data first.
-                            </>,
-                            <>
-                                <strong>“But I never trained it.”</strong> A mechanistic model, built on how the disease spreads, was fitted to data before
-                                you got it. People call that calibration. It is training, done earlier, by someone else.
                             </>,
                             <>
                                 <strong>So why have packages at all?</strong> The developer cannot know your districts, data and questions. A package is a
@@ -282,8 +277,7 @@ export const session1: Presentation = {
                         </Card>
                         <Card title="What real models add">
                             <p>
-                                Climate data such as rainfall and temperature, with their delays. Patterns learned across many districts. For
-                                mechanistic models, how the disease spreads.
+                                Climate data such as rainfall and temperature, with their delays. Patterns learned across many districts.
                             </p>
                         </Card>
                         <Card title="Comparison models">
@@ -488,10 +482,6 @@ export const session1: Presentation = {
                         <p>
                             <strong>Practise on your own:</strong> the <a href={PRACTICE}>Session 1 practice</a> lets you try these tools and
                             answer a few questions. Your trainer may give you a session code.
-                        </p>
-                        <p>
-                            <strong>See it in Chap:</strong> the <a href={BENCHMARKS} target="_blank" rel="noreferrer">benchmarks</a> in the modeling
-                            workspace compare every model with the baselines.
                         </p>
                         <p>
                             <strong>Next week:</strong> the full evaluation flow, and what can go wrong.
