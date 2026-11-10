@@ -1,36 +1,23 @@
-/* Editing slide text during `pnpm dev` (EditText.tsx). */
+/* Editing slide text in place during `pnpm dev` (EditText.tsx). */
 .editing-text .stage {
     cursor: text;
 }
-.edit-text-panel {
-    position: fixed;
-    right: 24px;
-    bottom: 76px;
-    z-index: 10;
-    width: min(480px, calc(100vw - 48px));
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: white;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
-    font-size: 14px;
-}
-.edit-text-panel p {
-    margin: 0;
-    color: var(--muted);
-}
-.edit-text-panel textarea {
-    width: 100%;
-    font: inherit;
-}
-.edit-text-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
+.editing-text [data-editing] {
+    outline: 2px dashed var(--accent);
+    outline-offset: 4px;
 }
 .edit-text-error {
-    margin-right: auto;
-    color: var(--bad);
+    position: fixed;
+    top: 64px;
+    right: 24px;
+    z-index: 10;
+    max-width: min(420px, calc(100vw - 48px));
+    margin: 0;
+    padding: 10px 14px;
+    border-left: 4px solid var(--bad);
+    border-radius: 6px;
+    background: var(--bad-soft);
+    color: var(--text);
+    font-size: 14px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
 }
