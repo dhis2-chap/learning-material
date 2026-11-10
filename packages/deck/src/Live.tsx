@@ -174,7 +174,7 @@ export const LivePoll = ({ question }: { question: LiveQuestion }) => {
                     </ul>
                 )}
                 <div className="live-status">
-                    <span className="live-dot" aria-hidden="true" />
+                    <span className={`live-dot ${offline ? 'offline' : ''}`} aria-hidden="true" />
                     <span>{offline ? 'Cannot reach the answers service.' : peopleText(result?.participants ?? 0)}</span>
                     {isQuiz && (
                         <button type="button" className="button" onClick={() => setRevealed(!revealed)}>
@@ -390,8 +390,14 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                     <PhoneQuestion key={question.id} question={question} sent={sent[question.id]} onSend={send(question)} />
                 ) : (
                     <section className="phone-question phone-waiting" aria-live="polite">
-                        <span className="live-dot" aria-hidden="true" />
-                        <p>{current.loaded ? 'Waiting for the next question. Keep this page open: it changes by itself.' : 'Connecting…'}</p>
+                        <span className={`live-dot ${current.offline ? 'offline' : ''}`} aria-hidden="true" />
+                        <p>
+                            {current.offline
+                                ? 'Cannot reach the answers service. This page keeps trying.'
+                                : current.loaded
+                                  ? 'Waiting for the next question. Keep this page open: it changes by itself.'
+                                  : 'Connecting…'}
+                        </p>
                     </section>
                 )}
                 {released.length > 0 && (
@@ -414,7 +420,7 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                         </button>
                     </nav>
                 )}
-                {current.offline && <p className="phone-status">Cannot reach the answers service. Check your connection; this page keeps trying.</p>}
+                {current.offline && question && <p className="phone-status">Cannot reach the answers service. Check your connection; this page keeps trying.</p>}
                 <p className="phone-note">Anonymous: no name is saved, only a random number for this phone and your answers.</p>
             </main>
         </div>
