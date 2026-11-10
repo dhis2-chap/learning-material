@@ -2,7 +2,7 @@ import './results.css';
 import { useEffect, useState } from 'react';
 import { QUIZ_API, type QuizQuestion } from '@learning-material/deck';
 import { ALL_QUESTIONS as SESSION_1_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_1_FEEDBACK } from '@learning-material/session-1/questions';
-import { ALL_QUESTIONS as SESSION_1_QUESTIONS, OPEN_QUESTION as SESSION_1_OPEN } from '@learning-material/session-1-practice/questions';
+import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
 
 /**
  * Presentations whose answers are saved: practice sets, and live sessions (their sessions are the LIVE-… codes).

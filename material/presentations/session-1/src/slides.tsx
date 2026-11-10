@@ -1,5 +1,5 @@
 import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
-import { SYNTHETIC_DISTRICT } from '@learning-material/data';
+import { SYNTHETIC_DISTRICT, SYNTHETIC_REGION } from '@learning-material/data';
 import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
     BacktestGallery,
@@ -11,6 +11,8 @@ import {
     MetricPlayground,
     MissesPlayground,
     ModelStages,
+    OrgUnitRankingDemo,
+    OutbreakMetricsDemo,
     ScaleComparison,
 } from '@learning-material/teaching';
 import { ALL_QUESTIONS, BASELINE_QUESTIONS, FEEDBACK_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from './questions';
@@ -458,6 +460,32 @@ export const session1: Presentation = {
                             </p>
                         </Card>
                     </Cards>
+                </>
+            ),
+        },
+        {
+            title: 'Outbreak metrics',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading
+                        title="Outbreak metrics: did it warn in time?"
+                        lede="One forecast, 6 months ahead, from March 2024: the start of the outbreak. Compare the baselines."
+                    />
+                    <OutbreakMetricsDemo data={data} />
+                </>
+            ),
+        },
+        {
+            title: 'Ranking org units',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading
+                        title="Ranking org units: which districts first?"
+                        lede="Six made-up districts. Did the forecast put them in the right order of cases per person, to decide where help goes first?"
+                    />
+                    <OrgUnitRankingDemo districts={SYNTHETIC_REGION} />
                 </>
             ),
         },

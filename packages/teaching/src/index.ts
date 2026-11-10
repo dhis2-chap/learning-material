@@ -18,3 +18,5 @@ export { useChoices } from './store';
 export * from './ModelStages';
 export * from './ChapEvaluationPlot';
 export * from './SamplingViews';
+export * from './OutbreakViews';
+export * from './RankingViews';

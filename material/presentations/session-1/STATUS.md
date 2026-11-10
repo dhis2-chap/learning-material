@@ -104,9 +104,9 @@ Deck features added in `packages/deck`:
 
 1. ~~Save the quiz answers.~~ Done: the live quizzes save through the answers service and show on
    `for-trainers/quiz-results`. The service must run next to the site for that (see `server/quiz-api/README.md`).
-2. **Practice set.** `material/presentations/session-1-practice` still covers the old Session 1 (configure a
-   model, four baselines, test a baseline). Align its parts and questions with the new deck; the new views
-   (`ModelStages`, `HowSamplesAreMade`, `ChapEvaluationPlot`) can be reused there.
+2. ~~**Practice set.**~~ Done 2026-11-10: `session-1-practice` now follows the deck's three parts with its demos
+   (`ModelStages`, `HowRulesPredict`, `HowSamplesAreMade`, `BacktestGallery`, `MetricPlayground`) and twelve
+   questions; the retired questions keep their text in `RETIRED_QUESTIONS` so saved answers still read.
 3. **Doc's own todos** that the slides answer with our wording, to confirm with the team: why packages exist
    (slide "The steps you do not see", last point), why samples are needed (slide "A baseline still has to give a
    band", lede), why metrics rather than plots (slide "What a metric is").
