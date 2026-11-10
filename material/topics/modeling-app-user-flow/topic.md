@@ -1,7 +1,7 @@
 ## What it is
 
 A proposal to replace the Modeling App's chain of one form per chap-core table with two jobs: one setup screen (what
-to predict, which covariates from which source, which model templates to try), an automatic job that configures,
+to predict, which covariates from which source, which modeling packages to try), an automatic job that configures,
 tunes and backtests every model, and a review screen where someone promotes the best model to a prediction setup.
 Status, decisions and open questions live in the main epic, [CLIM-1752](https://dhis2.atlassian.net/browse/CLIM-1752).
 
