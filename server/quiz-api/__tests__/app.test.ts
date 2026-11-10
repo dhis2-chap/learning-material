@@ -18,9 +18,9 @@ const answer = (overrides: Record<string, unknown> = {}) => ({
 let server: Server | undefined;
 afterEach(() => server?.close());
 
-const start = async (resultsKey?: string) => {
+const start = async (resultsKey?: string, answersPerMinute = 5) => {
     const db = openDatabase(':memory:');
-    server = createServer(createApp({ db, resultsKey, answersPerMinute: 5 }));
+    server = createServer(createApp({ db, resultsKey, answersPerMinute }));
     await new Promise<void>(resolve => server!.listen(0, '127.0.0.1', resolve));
     const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/quiz-api`;
     const post = (body: unknown) => fetch(`${base}/answers`, { method: 'POST', body: JSON.stringify(body) });
@@ -129,7 +129,7 @@ describe('the service', () => {
     });
 
     it('lets only the presenter who opened a live room move it to the next question', async () => {
-        const { base } = await start();
+        const { base } = await start(undefined, 100);
         const open = (body: Record<string, unknown>) => fetch(`${base}/open`, { method: 'POST', body: JSON.stringify(body) });
         const current = async () => (await (await fetch(`${base}/current?presentation=demo&session=LIVE-ABC123`)).json()).question;
         const presenter = { presentation: 'demo', session: 'LIVE-ABC123', key: 'k'.repeat(24) };
@@ -140,8 +140,11 @@ describe('the service', () => {
         expect((await open({ ...presenter, presentation: 'other', question: 'q-2' })).status).toBe(403);
         expect((await open({ ...presenter, session: 'MW-2026-11', question: 'q-2' })).status).toBe(400);
         expect(await current()).toBe('q-1');
+        expect((await open({ ...presenter, question: 'q-2' })).status).toBe(201);
         expect((await open({ ...presenter, question: null })).status).toBe(201);
         expect(await current()).toBeNull();
+        const { released } = await (await fetch(`${base}/current?presentation=demo&session=LIVE-ABC123`)).json();
+        expect(released.sort()).toEqual(['q-1', 'q-2']);
     });
 
     it('switches results off without a key, and limits answers per minute', async () => {

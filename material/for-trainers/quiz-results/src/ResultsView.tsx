@@ -1,11 +1,27 @@
 import './results.css';
 import { useEffect, useState } from 'react';
 import { QUIZ_API, type QuizQuestion } from '@learning-material/deck';
+import { ALL_QUESTIONS as SESSION_1_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_1_FEEDBACK } from '@learning-material/session-1/questions';
 import { ALL_QUESTIONS as SESSION_1_QUESTIONS, OPEN_QUESTION as SESSION_1_OPEN } from '@learning-material/session-1-practice/questions';
 
-/** Practice presentations whose answers are saved. Add a new one here with its questions. */
+/**
+ * Presentations whose answers are saved: practice sets, and live sessions (their sessions are the LIVE-… codes).
+ * Add a new one here with its questions. Live polls have no right answer; they show as a question without one.
+ */
 const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open: { id: string; question: string }[] }[] = [
     { slug: 'session-1-practice', title: 'Session 1 · Practice', questions: SESSION_1_QUESTIONS, open: [SESSION_1_OPEN] },
+    {
+        slug: 'session-1',
+        title: 'Session 1 · Live',
+        questions: [
+            ...SESSION_1_LIVE_QUIZ,
+            ...SESSION_1_FEEDBACK.filter(item => item.options).map(item => ({
+                ...item,
+                options: item.options!.map(option => ({ explanation: '', ...option })),
+            })),
+        ],
+        open: SESSION_1_FEEDBACK.filter(item => !item.options),
+    },
 ];
 
 /** What /quiz-api/results returns (server/quiz-api/app.ts, `Results`). */
@@ -103,6 +119,7 @@ const KeyForm = ({ onKey }: { onKey: (key: string) => void }) => {
 
 const QuestionCard = ({ question, result }: { question: QuizQuestion; result?: QuestionResult }) => {
     const answered = result?.participants ?? 0;
+    const isPoll = !question.options.some(option => option.correct);
     const firstTotal = result?.firstPicks.reduce((sum, item) => sum + item.count, 0) ?? 0;
     const retries = (result?.allPicks.reduce((sum, item) => sum + item.count, 0) ?? 0) - firstTotal;
     return (
@@ -110,8 +127,8 @@ const QuestionCard = ({ question, result }: { question: QuizQuestion; result?: Q
             <header>
                 <p className="result-question">{question.question}</p>
                 <p className="result-score">
-                    <strong>{percent(result?.firstRight ?? 0, firstTotal)}</strong> right first time
-                    <span className="muted"> · {answered} answered</span>
+                    {!isPoll && <><strong>{percent(result?.firstRight ?? 0, firstTotal)}</strong> right first time · </>}
+                    <span className="muted">{answered} answered</span>
                 </p>
             </header>
             <ul className="result-options">
@@ -157,6 +174,7 @@ export const ResultsView = () => {
     const results = state.status === 'done' ? state.results : null;
     const byId = new Map(results?.questions.map(item => [item.question, item]));
     const share = (question: QuizQuestion) => {
+        if (!question.options.some(option => option.correct)) return 3; // polls after the quiz questions
         const result = byId.get(question.id);
         const total = result?.firstPicks.reduce((sum, item) => sum + item.count, 0) ?? 0;
         return total ? (result!.firstRight / total) : 2; // unanswered last
@@ -168,7 +186,7 @@ export const ResultsView = () => {
             <div className="toolbar">
                 <div className="results-filters">
                     <label className="field">
-                        <span className="field-label">Practice</span>
+                        <span className="field-label">Presentation</span>
                         <select value={presentation} onChange={event => { setPresentation(event.target.value); setSession(''); }}>
                             {PRACTICES.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
                         </select>

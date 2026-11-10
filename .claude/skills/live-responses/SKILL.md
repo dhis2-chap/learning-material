@@ -6,8 +6,8 @@ description: Add live quizzes, polls or feedback questions to a Chap presentatio
 # Live questions answered from phones
 
 A live question is a slide with the question, the answers as they come in, and a QR code. People scan it once and
-keep the page open: their phone shows only the question the presenter is on, and switches when the presenter moves to
-the next live slide. Everything is anonymous and goes to the insert-only answers service (`server/quiz-api`).
+keep the page open: their phone shows the question the presenter is on (marked "Live now"), and switches when the
+presenter moves to the next live slide. Previous and Next on the phone go through the questions shown so far. Everything is anonymous and goes to the insert-only answers service (`server/quiz-api`).
 
 Read first: `packages/deck/src/Live.tsx` (the blocks), `server/quiz-api/README.md` (the service), and
 `material/presentations/session-1/src/slides.tsx` (a full example: join slide, live quizzes, feedback at the end).
@@ -52,7 +52,9 @@ People can change their pick or send a new text; each person's latest answer cou
 
 4. **A join slide early on** with `LiveJoin` (a large QR code; phones show "waiting" there), so people are connected
    before the first question. Put it in a `split` next to a short `Heading` and a `Note` that answers are anonymous.
-5. Run `pnpm check`.
+5. **Add it to the results page** (`material/for-trainers/quiz-results/src/ResultsView.tsx`, `PRACTICES`) so the
+   answers can be read afterwards, per live code. Polls (no `correct` option) need `explanation: ''` on their options.
+6. Run `pnpm check`.
 
 `LivePoll` and `LiveJoin` use hooks, and they are components, so they can go straight into slide `content`.
 
@@ -72,7 +74,7 @@ People can change their pick or send a new text; each person's latest answer cou
 - `LivePoll` posts `/quiz-api/open` with the question when shown; `LiveJoin` posts it with `null` (waiting). The first
   open registers the key's hash for the code; only that key can move the room later.
 - Phones (`?live=LIVE-…`, rendered by `renderPresentation` instead of the deck) poll `/quiz-api/current` every two
-  seconds and post answers to `/quiz-api/answers` with the live code as the session.
+  seconds (the current question and every question shown so far) and post answers to `/quiz-api/answers` with the live code as the session.
 - The presenter's slide polls `/quiz-api/live` for totals. Only `LIVE-` codes can be read without the results key;
   practice answers stay private.
 - The service only inserts rows (`answers`, `rooms`, `opened`). Keep it that way: no update or delete endpoints.

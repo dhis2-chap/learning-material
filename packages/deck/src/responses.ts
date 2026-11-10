@@ -226,13 +226,21 @@ export const openLiveQuestion = (presentation: string, question: string | null) 
     }
 };
 
-/** The question the presenter shows now, or null while waiting. `undefined` when the service cannot be reached. */
-export const fetchCurrentQuestion = async (presentation: string, session: string): Promise<string | null | undefined> => {
+export interface LiveCurrent {
+    /** The question on the presenter's screen, or null while they wait. */
+    question: string | null;
+    /** Every question shown so far in this room. */
+    released: string[];
+}
+
+/** What the presenter shows now. `undefined` when the service cannot be reached. */
+export const fetchCurrentQuestion = async (presentation: string, session: string): Promise<LiveCurrent | undefined> => {
     try {
         const params = new URLSearchParams({ presentation, session });
         const response = await fetch(`${QUIZ_API}/current?${params}`, { cache: 'no-store' });
         if (!response.ok) return undefined;
-        return ((await response.json()) as { question: string | null }).question;
+        const body = (await response.json()) as Partial<LiveCurrent>;
+        return { question: body.question ?? null, released: body.released ?? [] };
     } catch {
         return undefined;
     }

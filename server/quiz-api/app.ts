@@ -214,12 +214,18 @@ export const parseOpen = (body: unknown) => {
     return { presentation, session, key, question };
 };
 
-/** The question the presenter showed last in a live session; `question` is null while they wait or before they start. */
+/**
+ * The question the presenter shows now (null while they wait or before they start), and every question shown so far
+ * in this live session, so phones can go back to earlier ones.
+ */
 export const readCurrent = (db: DatabaseSync, presentation: string, session: string) => {
     const row = db
         .prepare('SELECT question, received_at AS openedAt FROM opened WHERE presentation = ? AND session = ? ORDER BY id DESC LIMIT 1')
         .get(presentation, session) as { question: string | null; openedAt: string } | undefined;
-    return { question: row?.question ?? null, openedAt: row?.openedAt ?? null };
+    const released = db
+        .prepare('SELECT DISTINCT question FROM opened WHERE presentation = ? AND session = ? AND question IS NOT NULL')
+        .all(presentation, session) as { question: string }[];
+    return { question: row?.question ?? null, openedAt: row?.openedAt ?? null, released: released.map(item => item.question) };
 };
 
 const send = (res: ServerResponse, status: number, body: unknown) => {

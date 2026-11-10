@@ -66,7 +66,8 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
   Only codes starting with `LIVE-` are served.
 - `POST /quiz-api/open`: `{ presentation, session: "LIVE-…", key, question }` from the presenter's browser; `question`
   null means "waiting". `403` when the code belongs to another key.
-- `GET /quiz-api/current?presentation=<slug>&session=LIVE-…`: `{ question, openedAt }`, what phones show now.
+- `GET /quiz-api/current?presentation=<slug>&session=LIVE-…`: `{ question, openedAt, released }`: what phones show now, and every
+  question shown so far (phones can go back to those).
 - `GET /quiz-api/health`.
 
 To export everything: `sqlite3 answers.db -csv -header "SELECT * FROM answers" > answers.csv`.

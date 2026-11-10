@@ -289,14 +289,19 @@ const PhoneQuestion = ({
 
 /** Asks the service every two seconds which question the presenter shows. */
 const useCurrentQuestion = (presentation: string, code: string) => {
-    const [current, setCurrent] = useState<{ question: string | null; offline: boolean; loaded: boolean }>({ question: null, offline: false, loaded: false });
+    const [current, setCurrent] = useState<{ question: string | null; released: string[]; offline: boolean; loaded: boolean }>({
+        question: null,
+        released: [],
+        offline: false,
+        loaded: false,
+    });
     useEffect(() => {
         let stopped = false;
         const load = async () => {
             if (document.visibilityState === 'hidden') return;
-            const question = await fetchCurrentQuestion(presentation, code);
+            const next = await fetchCurrentQuestion(presentation, code);
             if (stopped) return;
-            setCurrent(previous => (question === undefined ? { ...previous, offline: true, loaded: true } : { question, offline: false, loaded: true }));
+            setCurrent(previous => (next === undefined ? { ...previous, offline: true, loaded: true } : { ...next, offline: false, loaded: true }));
         };
         void load();
         const timer = window.setInterval(load, 2000);
@@ -311,15 +316,28 @@ const useCurrentQuestion = (presentation: string, code: string) => {
 };
 
 /**
- * What a participant sees after scanning the QR code (`?live=LIVE-…`): the question on the presenter's screen, and
- * nothing else. When the presenter moves to the next live question, the phone follows. Rendered by
- * `renderPresentation` instead of the deck.
+ * What a participant sees after scanning the QR code (`?live=LIVE-…`): the question on the presenter's screen. When
+ * the presenter moves to the next live question, the phone follows. Previous and Next go through the questions shown
+ * so far, to answer one that was missed. Rendered by `renderPresentation` instead of the deck.
  */
 export const LiveRespond = ({ presentation, code }: { presentation: Presentation; code: string }) => {
     const key = sentKey(presentation.slug, code);
     const [sent, setSent] = useState(() => readSent(key));
     const current = useCurrentQuestion(presentation.slug, code);
-    const question = (presentation.live ?? []).find(item => item.id === current.question);
+    /** A question picked with Previous or Next; null follows the presenter. */
+    const [viewing, setViewing] = useState<string | null>(null);
+    const all = presentation.live ?? [];
+    // In the order of the presentation, not the order the presenter happened to show them.
+    const released = all.filter(item => current.released.includes(item.id));
+    const shownId = viewing ?? current.question;
+    const question = all.find(item => item.id === shownId);
+    const position = question ? released.indexOf(question) : released.length;
+    const isLive = question !== undefined && question.id === current.question;
+    const go = (target?: LiveQuestion) => target && setViewing(target.id === current.question ? null : target.id);
+    // Once the presenter reaches the question this phone is on, follow the presenter again.
+    useEffect(() => {
+        if (viewing && viewing === current.question) setViewing(null);
+    }, [viewing, current.question]);
 
     useEffect(() => {
         document.title = `Answer · ${presentation.label} · Chap`;
@@ -357,6 +375,26 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                 <span className="phone-code">{code}</span>
             </header>
             <main className="phone-main">
+                {released.length > 0 && (
+                    <nav className="phone-nav" aria-label="Questions">
+                        <button type="button" className="button" disabled={position <= 0} onClick={() => go(released[position - 1])}>
+                            ← Previous
+                        </button>
+                        {question && current.question && !isLive ? (
+                            <button type="button" className="link-button" onClick={() => setViewing(null)}>
+                                Back to live
+                            </button>
+                        ) : (
+                            <span className="phone-nav-label">
+                                {isLive && <span className="live-badge">Live now</span>}
+                                {question ? `${position + 1} of ${released.length}` : 'Waiting'}
+                            </span>
+                        )}
+                        <button type="button" className="button" disabled={position >= released.length - 1} onClick={() => go(released[position + 1])}>
+                            Next →
+                        </button>
+                    </nav>
+                )}
                 {question ? (
                     // Keyed, so a new question starts with an empty text box.
                     <PhoneQuestion key={question.id} question={question} sent={sent[question.id]} onSend={send(question)} />

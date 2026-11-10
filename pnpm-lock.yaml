@@ -59,6 +59,9 @@ importers:
       '@learning-material/deck':
         specifier: workspace:*
         version: link:../../../packages/deck
+      '@learning-material/session-1':
+        specifier: workspace:*
+        version: link:../../presentations/session-1
       '@learning-material/session-1-practice':
         specifier: workspace:*
         version: link:../../presentations/session-1-practice
