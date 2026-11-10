@@ -153,22 +153,25 @@ export const presentation: Presentation = {
         {
             title: 'How we want to address it',
             part: 0,
-            content: () => (
+            steps: 3,
+            content: ({ step }) => (
                 <>
                     <Heading kicker="Four threads" title="How we want to address it" lede="Each is a suggestion, and each is work in progress." />
                     <Cards columns={2}>
-                        <Card title="A simpler user flow in the Modeling App">
-                            <p>Organise the app around what people need to do, not around the database tables. Details on the next slides.</p>
-                        </Card>
-                        <Card title="Building blocks for the Modeling App and other apps">
-                            <p>A repository of components that can be used to tailor apps and user interfaces to different use cases.</p>
-                        </Card>
-                        <Card title="Refined user stories">
-                            <p>Who uses Chap and what they need to do, written down in one place that anyone can contribute to.</p>
-                        </Card>
-                        <Card title="Changes to working with the command line">
-                            <p>A clear path for modelers who tune and evaluate in the CLI, without losing the link to what the app shows.</p>
-                        </Card>
+                        <Reveal step={step}>
+                            <Card title="A simpler user flow in the Modeling App">
+                                <p>Organise the app around what people need to do, not around the database tables. Details on the next slides.</p>
+                            </Card>
+                            <Card title="Building blocks for the Modeling App and other apps">
+                                <p>A repository of components that can be used to tailor apps and user interfaces to different use cases.</p>
+                            </Card>
+                            <Card title="Refined user stories">
+                                <p>Who uses Chap and what they need to do, written down in one place that anyone can contribute to.</p>
+                            </Card>
+                            <Card title="Changes to working with the command line">
+                                <p>A clear path for modelers who tune and evaluate in the CLI, without losing the link to what the app shows.</p>
+                            </Card>
+                        </Reveal>
                     </Cards>
                 </>
             ),

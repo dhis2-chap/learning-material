@@ -212,3 +212,8 @@
     margin-bottom: 4px;
     font-size: 11px;
 }
+
+/* Cards revealed one by one: the reveal wrapper is the grid cell, so the card fills it. */
+.cards > .reveal {
+    display: grid;
+}
