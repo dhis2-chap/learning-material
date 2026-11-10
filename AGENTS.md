@@ -58,7 +58,8 @@ Do not copy private material (names, partner details, unpublished results) into 
 
 ```sh
 pnpm install                 # also links vendor/chap-blocks packages
-pnpm dev                     # list presentations by collection; pnpm dev <slug> starts one ("Edit text" saves slide text to the source)
+pnpm dev                     # every presentation with the overview, at :5190; pnpm dev <slug> starts one
+                             # ("Edit text" in the deck saves slide text to the source)
 pnpm preview                 # build the whole site and serve it, with the overview page
 pnpm new <collection>/<slug> --title "…" --audience a,b   # scaffold; a new collection is created
 pnpm check                   # typecheck, lint, tests, build every presentation and the site

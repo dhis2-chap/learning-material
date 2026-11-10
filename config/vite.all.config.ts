@@ -1,0 +1,42 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import type { ConfigEnv, Plugin, UserConfig } from 'vite';
+import { listCollections } from '../scripts/lib/presentations.mjs';
+import { renderPage } from '../scripts/lib/site-page.mjs';
+import { presentationConfig } from './vite';
+
+/**
+ * `pnpm dev` without a slug: every presentation in one dev server, at the same paths as the built site
+ * (/presentations/<collection>/<slug>/), with the overview pages around them.
+ */
+const repo = join(import.meta.dirname, '..');
+export const ALL_PORT = 5190;
+
+const allPresentations = (): Plugin => ({
+    name: 'learning-material:all-presentations',
+    // Each index.html loads /src/main.tsx, which is relative to its own folder when one presentation is the root.
+    transformIndexHtml: { order: 'pre', handler: html => html.replace('src="/src/main.tsx"', 'src="./src/main.tsx"') },
+    configureServer(server) {
+        server.middlewares.use(async (req, res, next) => {
+            const path = req.url?.split('?')[0] ?? '';
+            if (path === '/') {
+                res.writeHead(302, { Location: '/presentations/' });
+                return res.end();
+            }
+            if (path === '/presentations/chap-icon.svg') {
+                res.setHeader('Content-Type', 'image/svg+xml');
+                return res.end(await readFile(join(repo, 'packages/deck/src/assets/chap-icon.svg')));
+            }
+            const page = /^\/presentations\/(?:([a-z0-9-]+)\/)?$/.exec(path);
+            const collections = page && (await listCollections(repo));
+            if (!page || !collections || (page[1] && !collections.some(collection => collection.slug === page[1]))) return next();
+            res.setHeader('Content-Type', 'text/html');
+            res.end(renderPage({ collections, vocabulary: collections.vocabulary, depth: page[1] ? 1 : 0, only: page[1] }));
+        });
+    },
+});
+
+export default (env: ConfigEnv): UserConfig => {
+    const config = presentationConfig({ port: ALL_PORT })(env);
+    return { ...config, root: repo, appType: 'mpa', plugins: [...(config.plugins ?? []), allPresentations()] };
+};
