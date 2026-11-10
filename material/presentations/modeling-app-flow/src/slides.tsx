@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { Callout, Card, Cards, Discussion, Heading, Note, Points, Reveal, TitleSlide, type Presentation } from '@learning-material/deck';
 import { FlowLegend, ProposedFlow, TodayFlow } from './FlowDiagrams';
 
-const TITLE = 'The Modeling App: what we heard, and what we propose';
+const TITLE = 'The Modeling App: recent feedback and some ideas';
 const LABEL = 'Proposal';
 const PARTS = ['What we heard', 'A simpler flow in the Modeling App', 'Building blocks, user stories and the CLI'];
 
@@ -134,7 +134,7 @@ export const presentation: Presentation = {
                 <TitleSlide
                     eyebrow="Ideas for feedback · 12 November 2026"
                     title={TITLE}
-                    lede="About 15 minutes of slides and 5 minutes of discussion. Nothing here is decided: we want your feedback."
+                    lede=".."
                     parts={PARTS}
                 />
             ),
