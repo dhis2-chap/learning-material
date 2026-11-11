@@ -321,7 +321,7 @@ export function renderTopicsPage({ collections, vocabulary }) {
     const body = `
       <p class="crumb"><a href="${up}">All folders</a> / Topics</p>
       <h1>Topics</h1>
-      <p class="lede">Some bigger topics the team is working on, where we are happy for contributions. A topic gathers the presentations, Jira epics, documents and code about one thing, with a short text on where it stands and how to contribute.</p>${
+      <p class="lede">Some bigger topics the team is working on, where we are happy for contributions.</p>${
           topics.length
               ? `
       <div class="grid">${topics.map(topic => topicCard({ topic, up, vocabulary })).join('')}
