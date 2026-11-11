@@ -64,28 +64,6 @@ export const session1: Presentation = {
             content: () => <TitleSlide eyebrow="Chap webinar · Session 1" title={TITLE} lede={SUMMARY} parts={PARTS} />,
         },
         {
-            title: 'What you will be able to do',
-            steps: 3,
-            content: ({ step }) => (
-                <>
-                    <Heading kicker="Today" title="By the end of this session you can…" />
-                    <Goals
-                        step={step}
-                        items={[
-                            <>Tell a <strong>modeling package</strong>, a <strong>configured model</strong> and a <strong>trained model</strong> apart, and say which one makes the forecast.</>,
-                            <>Read and understand Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
-                            <>Know what a <strong>baseline model</strong> is, how it forecasts next month, and why and how they can be used when evaluating a model.</>,
-                            <>Explain what a <strong>metric</strong> adds to a plot, and read a metric score <strong>against the baseline</strong>.</>,
-                        ]}
-                    />
-                    <Note>
-                        All numbers come from one made-up district, <strong>{data.name}</strong>, with six years of monthly cases (2020–2025).
-                        The pattern is like malaria: a rainy-season peak around May, and a large outbreak in 2024.
-                    </Note>
-                </>
-            ),
-        },
-        {
             title: 'How these sessions work',
             steps: 2,
             content: ({ step }) => (
@@ -95,32 +73,51 @@ export const session1: Presentation = {
                         step={step}
                         items={[
                             <>
-                                <strong>Every week</strong>: 45 minutes, live. We show, you ask. Next week builds on today, so questions now save
-                                time later.
+                                <strong>Every week</strong>: 60 minutes, live: about 45 minutes of presentation, then 15 minutes for discussion and questions. Each session builds on the previous.
                             </>,
                             <>
-                                <strong>Everything is online</strong>: these slides, and all other material, live on <a href={SITE}>the Chap learning site</a>.
-                                Every chart there is interactive: open it later and click through it yourself.
+                                <strong>Everything is online</strong>: these slides, and all other material, live on <a href={SITE}>the Chap learning site</a>. You can go back and go through the previous sessions.
                             </>,
                             <>
-                                <strong>Try it after</strong>: each session has a <a href={PRACTICE}>practice set</a>: the same tools, a few questions,
-                                about 20 minutes. Your answers tell us what to explain better.
+                                <strong>Practice at home</strong>: each session has a <a href={PRACTICE}>practice set</a>: some interactive tools, a few questions, takes about 30 minutes to do. We recommend everyone to do this "home work" before the next week.
                             </>,
                         ]}
                     />
                 </>
             ),
         },
+        {
+            title: 'What you will be able to do',
+            steps: 3,
+            content: ({ step }) => (
+                <>
+                    <Heading kicker="Today" title="By the end of this session you will…" />
+                    <Goals
+                        step={step}
+                        items={[
+                            <>Understand the concepts <strong>modeling package</strong>, <strong>configured model</strong> and <strong>trained model</strong> .</>,
+                            <>Read and understand Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
+                            <>Understand <strong>baseline models</strong> , how they forecasts, and why and how they can be used when evaluating a model.</>,
+                            <>Undestand what a <strong>metric</strong> adds to an evaluation plot, and know how to read a metric score <strong>against the baseline</strong>.</>,
+                        ]}
+                    />
+                    <Note>
+                        Examples we present come from one made-up district, <strong>{data.name}</strong>, with six years of monthly cases (2020–2025).
+                        The pattern is like malaria: a rainy-season peak around May, and a large outbreak in 2024.
+                    </Note>
+                </>
+            ),
+        },
 
         {
-            title: 'Answer from your phone',
+            title: 'There will be quizes!',
             content: () => (
                 <div className="live-join-slide">
                     <div>
                         <Heading
                             kicker="Before we start"
-                            title="Answer from your phone"
-                            lede="Scan the code now and keep the page open. During the session you answer short questions there, and we all see the totals."
+                            title="There will be quizes!"
+                            lede="Scan the code now and keep the page open. During the session you answer short questions there."
                         />
                         <Note>Anonymous: no name is saved. On a laptop, open the link we paste in the chat.</Note>
                     </div>
