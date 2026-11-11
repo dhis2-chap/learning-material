@@ -30,7 +30,7 @@ const CHANGES = [
     </>,
     <>
         <strong>Chap does the wiring, with CAPS and the Open Climate Service supplying the data.</strong> It configures every package with the chosen covariates, builds the dataset, tunes (HPO or
-        the defaults), backtests, and notifies when results are ready. Configuring a model by hand is rarely a good use of a person’s time.
+        the defaults), backtests, and notifies when results are ready.
     </>,
     <>
         <strong>Data comes through the Open Climate Service and CAPS.</strong> The setup screen lists what the services on the instance
