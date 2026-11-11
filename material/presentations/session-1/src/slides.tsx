@@ -95,10 +95,10 @@ export const session1: Presentation = {
                     <Goals
                         step={step}
                         items={[
-                            <>Understand the concepts <strong>modeling package</strong>, <strong>configured model</strong> and <strong>trained model</strong> .</>,
+                            <>Understand the concepts <strong>modeling package</strong>, <strong>configured model</strong> and <strong>trained model</strong>.</>,
                             <>Read and understand Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
-                            <>Understand <strong>baseline models</strong> , how they forecasts, and why and how they can be used when evaluating a model.</>,
-                            <>Undestand what a <strong>metric</strong> adds to an evaluation plot, and know how to read a metric score <strong>against the baseline</strong>.</>,
+                            <>Understand <strong>baseline models</strong>, how they forecast, and why and how they can be used when evaluating a model.</>,
+                            <>Understand what a <strong>metric</strong> adds to an evaluation plot, and know how to read a metric score <strong>against the baseline</strong>.</>,
                         ]}
                     />
                     <Note>
@@ -110,13 +110,13 @@ export const session1: Presentation = {
         },
 
         {
-            title: 'There will be quizes!',
+            title: 'There will be quizzes!',
             content: () => (
                 <div className="live-join-slide">
                     <div>
                         <Heading
                             kicker="Before we start"
-                            title="There will be quizes!"
+                            title="There will be quizzes!"
                             lede="Scan the code now and keep the page open. During the session you answer short questions there."
                         />
                         <Note>Anonymous: no name is saved. On a laptop, open the link we paste in the chat.</Note>
