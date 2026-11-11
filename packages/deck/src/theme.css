@@ -154,6 +154,10 @@ button {
     line-height: 1.55;
     animation: enter 0.2s ease-out;
 }
+.slide-fit {
+    display: flow-root; /* keeps the first and last margins inside, so they shrink with the rest */
+    width: 100%; /* zoomed by the deck when the content is taller than the slide (useFitToStage) */
+}
 @keyframes enter {
     from {
         opacity: 0;
@@ -789,14 +793,15 @@ td.off {
     margin: 0;
 }
 
-/* Wide screens (large monitors, projectors) show the whole deck larger, as browser zoom would. The deck's height is
-   divided by the same factor, so it still fits the window. */
-@media (min-width: 1500px) {
+/* Large screens (monitors, projectors) show the whole deck larger, as browser zoom would. The deck's height is
+   divided by the same factor, so it still fits the window. Only when the window is tall enough too: a wide laptop
+   window would otherwise leave too little height for the slide. */
+@media (min-width: 1500px) and (min-height: 1000px) {
     .deck {
         --deck-zoom: 1.25;
     }
 }
-@media (min-width: 1800px) {
+@media (min-width: 1800px) and (min-height: 1150px) {
     .deck {
         --deck-zoom: 1.5;
     }

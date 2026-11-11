@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type ReactNode } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
@@ -29,6 +29,60 @@ const useIsFullscreen = () => {
     return fullscreen;
 };
 
+/** Below this width the deck is read on a phone, where scrolling is better than tiny text. */
+const FIT_MIN_WIDTH = 761;
+const FIT_MARGIN = 4;
+const MIN_ZOOM = 0.5;
+
+/**
+ * Shrinks a slide's content when it is taller than the space for it, so a slide never scrolls. Measured again when the
+ * window or the content changes size (a step revealed, a chart drawn).
+ */
+const useFitToStage = (key: unknown) => {
+    const ref = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+        const content = ref.current;
+        const slide = content?.parentElement;
+        const stage = slide?.parentElement;
+        if (!content || !slide || !stage) return;
+        let frame = 0;
+        const fit = () => {
+            content.style.zoom = '1';
+            if (window.innerWidth < FIT_MIN_WIDTH) return;
+            const box = getComputedStyle(slide);
+            const room = stage.clientHeight
+                - parseFloat(getComputedStyle(stage).paddingTop) - parseFloat(getComputedStyle(stage).paddingBottom)
+                - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom);
+            // A narrower zoom gives the content more width, which can change its height (a picture that scales
+            // with the width), so measure again a few times. The margin keeps rounding from adding a scroll bar.
+            let zoom = 1;
+            for (let attempt = 0; attempt < 4; attempt += 1) {
+                const needed = content.scrollHeight * zoom;
+                if (needed <= room - FIT_MARGIN) break;
+                zoom = Math.max(MIN_ZOOM, zoom * (room - FIT_MARGIN) / needed);
+                content.style.zoom = String(zoom);
+                if (zoom === MIN_ZOOM) break;
+            }
+        };
+        const schedule = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(fit);
+        };
+        fit();
+        const observer = new ResizeObserver(schedule);
+        observer.observe(stage);
+        for (const child of Array.from(content.children)) observer.observe(child);
+        const mutations = new MutationObserver(schedule);
+        mutations.observe(content, { childList: true, subtree: true });
+        return () => {
+            cancelAnimationFrame(frame);
+            observer.disconnect();
+            mutations.disconnect();
+        };
+    }, [key]);
+    return ref;
+};
+
 /**
  * A presentation: arrow keys or the buttons move between slides, and every slide has its own URL.
  * `actions` adds controls to the top bar, such as the data source switch.
@@ -43,6 +97,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
     const fullscreen = useIsFullscreen();
     const [pen, setPen] = useState(false);
     const [penClears, setPenClears] = useState(0);
+    const fitRef = useFitToStage(`${current}:${step}`);
     const go = (next: number, nextStep = 0) => {
         if (next >= 0 && next < slides.length) window.location.hash = slideHref(next, nextStep);
     };
@@ -118,7 +173,9 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                     aria-roledescription="slide"
                     aria-label={`${current + 1} of ${slides.length}: ${slide.title}`}
                 >
-                    <PresentationSlug.Provider value={presentation.slug}>{slide.content({ step })}</PresentationSlug.Provider>
+                    <div ref={fitRef} className="slide-fit">
+                        <PresentationSlug.Provider value={presentation.slug}>{slide.content({ step })}</PresentationSlug.Provider>
+                    </div>
                 </section>
             </main>
             <footer className="controls">
