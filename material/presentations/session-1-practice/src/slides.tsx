@@ -103,6 +103,23 @@ export const presentation: Presentation = {
         questionSlide(0, 'How many configured models?', QUESTIONS.howManyConfigured),
         questionSlide(0, 'Trained without pressing train', QUESTIONS.trainedInsidePredict),
 
+        {
+            title: 'Try it: good and bad forecasts',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Try it"
+                        title="Good and bad forecasts in a backtest"
+                        lede="Each panel is a forecast tested on months the model never saw. Read the line and the band together: close, and honest about how unsure it is."
+                    />
+                    <BacktestGallery data={data} />
+                </>
+            ),
+        },
+        questionSlide(0, 'What can the model see?', QUESTIONS.whatModelSees),
+        questionSlide(0, 'A narrow band', QUESTIONS.narrowBand),
+
         // Part 2: baseline models -------------------------------------------------------------------------------
         {
             title: 'Part 2: Baseline models',
@@ -142,23 +159,6 @@ export const presentation: Presentation = {
         },
         questionSlide(1, 'Why a band?', QUESTIONS.baselineBand),
         questionSlide(1, 'Baseline or comparison model?', QUESTIONS.comparisonModel),
-        {
-            title: 'Try it: good and bad forecasts',
-            part: 1,
-            content: () => (
-                <>
-                    <Heading
-                        kicker="Try it"
-                        title="Good and bad forecasts in a backtest"
-                        lede="Each panel is a forecast tested on months the model never saw. Read the line and the band together: close, and honest about how unsure it is."
-                    />
-                    <BacktestGallery data={data} />
-                </>
-            ),
-        },
-        questionSlide(1, 'What can the model see?', QUESTIONS.whatModelSees),
-        questionSlide(1, 'A narrow band', QUESTIONS.narrowBand),
-
         // Part 3: metrics ---------------------------------------------------------------------------------------
         {
             title: 'Part 3: Metrics',

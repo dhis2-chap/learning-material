@@ -19,6 +19,15 @@ section "Suggested flow in the webinar, first thursday", Nov 9 entry). Everythin
 - The hosted site stays at `/presentations/`; the repo folder is `material/`. In dev,
   `config/vite.all.config.ts` rewrites `/presentations/…` to `material/…`.
 
+## Latest changes (2026-11-11)
+
+- The backtest slides ("How a backtest works", "Reading the evaluation plot", "Good and bad") moved from Part 2 to
+  the end of Part 1, before its questions, so the deck shows how a model is tested before the baselines. The goals on
+  slide 2 follow the new order, and the evaluation plot's lede names seasonal shift persistence as a baseline model.
+  The practice set moved "Try it: good and bad forecasts" and its two questions to Part 1 the same way.
+- Slide 5 and the practice no longer say a configured model "looks N months back": how far back the data goes is
+  not part of the configured model.
+
 ## Latest changes (2026-11-10, after the rewrite)
 
 Newest first. `git log --oneline 6091dd7..main -- material/presentations/session-1 packages/deck packages/teaching` shows them all.

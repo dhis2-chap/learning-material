@@ -73,8 +73,8 @@ export const session1: Presentation = {
                         step={step}
                         items={[
                             <>Tell a <strong>modeling package</strong>, a <strong>configured model</strong> and a <strong>trained model</strong> apart, and say which one makes the forecast.</>,
-                            <>Know what a <strong>baseline model</strong> is, how it forecasts next month, and why and how they can be used when evaluating a model.</>,
                             <>Read and understand Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
+                            <>Know what a <strong>baseline model</strong> is, how it forecasts next month, and why and how they can be used when evaluating a model.</>,
                             <>Explain what a <strong>metric</strong> adds to a plot, and read a metric score <strong>against the baseline</strong>.</>,
                         ]}
                     />
@@ -216,6 +216,43 @@ export const session1: Presentation = {
                 </>
             ),
         },
+        {
+            title: 'How a backtest works',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading
+                        title="How Chap tests a model: the backtest"
+                        lede="Pretend it is an earlier date. Hide what came after, forecast it, then compare with what was really reported."
+                    />
+                    <BacktestTimeline year="2025" />
+                    <Note>The model never sees the months it is tested on. Repeating from several starting points shows whether it is good in general, not lucky once.</Note>
+                </>
+            ),
+        },
+        {
+            title: 'Reading the evaluation plot',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading
+                        title="Reading the evaluation plot"
+                        lede="This is the plot Chap shows for every evaluation. Here a simple baseline model, seasonal shift persistence, tested on 2025."
+                    />
+                    <ChapEvaluationPlot data={data} />
+                </>
+            ),
+        },
+        {
+            title: 'Good and bad',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading title="Good and bad" lede="Close is not enough, and neither is a wide band. Read the line and the band together." />
+                    <BacktestGallery data={data} />
+                </>
+            ),
+        },
         ...quizSlides(0, 'The stages of a model', TERMINOLOGY_QUESTIONS),
 
         // Part 2 --------------------------------------------------------------------------------------------------
@@ -242,43 +279,6 @@ export const session1: Presentation = {
                 <>
                     <Heading kicker="Demo" title="How do they actually predict?" lede="Pick a rule and a month. The numbers are the district’s own." />
                     <HowRulesPredict data={data} />
-                </>
-            ),
-        },
-        {
-            title: 'How a backtest works',
-            part: 1,
-            content: () => (
-                <>
-                    <Heading
-                        title="How Chap tests a model: the backtest"
-                        lede="Pretend it is an earlier date. Hide what came after, forecast it, then compare with what was really reported."
-                    />
-                    <BacktestTimeline year="2025" />
-                    <Note>The model never sees the months it is tested on. Repeating from several starting points shows whether it is good in general, not lucky once.</Note>
-                </>
-            ),
-        },
-        {
-            title: 'Reading the evaluation plot',
-            part: 1,
-            content: () => (
-                <>
-                    <Heading
-                        title="Reading the evaluation plot"
-                        lede="This is the plot Chap shows for every evaluation. Seasonal shift persistence, tested on 2025."
-                    />
-                    <ChapEvaluationPlot data={data} />
-                </>
-            ),
-        },
-        {
-            title: 'Good and bad',
-            part: 1,
-            content: () => (
-                <>
-                    <Heading title="Good and bad" lede="Close is not enough, and neither is a wide band. Read the line and the band together." />
-                    <BacktestGallery data={data} />
                 </>
             ),
         },
