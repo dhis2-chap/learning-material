@@ -329,7 +329,7 @@ export function renderTopicsPage({ collections, vocabulary }) {
               : `
       <p class="empty">No topics yet.</p>`
       }`;
-    return shell({ up, title: 'Topics · Chap learning material', description: 'What the Chap team is working on, one page per topic', body });
+    return shell({ up, title: 'Topics · Chap learning material', description: 'What the Chap team is working on', body });
 }
 
 /** One topic, at /topics/<slug>/: its links grouped by kind first, then its short text, then the material that points at it. */
@@ -391,7 +391,7 @@ export function renderSeriesListPage({ collections }) {
               : `
       <p class="empty">No series yet.</p>`
       }`;
-    return shell({ up, title: 'Series · Chap learning material', description: 'Webinar series and workshops about Chap, one page each', body });
+    return shell({ up, title: 'Series · Chap learning material', description: 'Webinar series and workshops about Chap', body });
 }
 
 /**
