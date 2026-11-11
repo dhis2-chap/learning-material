@@ -310,8 +310,8 @@ export const presentation: Presentation = {
                     />
                     <Callout>
                         <p>
-                            Browse the blocks in the gallery: <a href={BLOCKS_GALLERY}>{BLOCKS_GALLERY.replace('https://', '')}</a>. A suggestion for how
-                            to set things up, not a decision.
+                            Browse the blocks in the gallery: <a href={BLOCKS_GALLERY}>{BLOCKS_GALLERY.replace('https://', '')}</a>. This is an early
+                            draft of how it could be set up, and we would like to hear what you think.
                         </p>
                     </Callout>
                 </>
