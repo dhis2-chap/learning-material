@@ -10,7 +10,7 @@ import type { LiveQuestion, QuizQuestion } from '@learning-material/deck';
 export const TERMINOLOGY_QUESTIONS: QuizQuestion[] = [
     {
         id: 's1-term-1',
-        question: 'You open the EWARS modeling package in Chap and keep every default setting. What do you have now?',
+        question: 'You run an evaluation with the EWARS model in Chap using its default configuration. What did you run the evaluation on?',
         options: [
             {
                 label: 'Still a modeling package: you changed nothing',

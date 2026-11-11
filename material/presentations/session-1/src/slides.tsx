@@ -171,8 +171,7 @@ export const session1: Presentation = {
                         <Callout>
                             <p>
                                 <strong>Configuring a model</strong> means choosing its <strong>covariates</strong> (which climate and other variables it
-                                uses) and its <strong>hyperparameters</strong> (the settings the package leaves open, such as the penalty in a regression
-                                package). How much history it is trained on is a property of the dataset, not of the model.
+                                uses) and its <strong>hyperparameters</strong> (the settings the package leaves open, such as the penalty in a regression package).
                             </p>
                         </Callout>
                     </div>
@@ -208,7 +207,7 @@ export const session1: Presentation = {
                                 press “train”, but the model still learned from your data first.
                             </>,
                             <>
-                                <strong>So why have packages at all?</strong> The developer cannot know your districts, data and questions. A package is a
+                                <strong>So why have modeling packages at all?</strong> The developer cannot know your districts, data and questions. A package is a
                                 flexible starting point; the configuration tailors it to your case.
                             </>,
                         ]}
@@ -333,8 +332,7 @@ export const session1: Presentation = {
                     <Cards columns={2}>
                         <Card title="Alone, it is hard to judge a model">
                             <p>
-                                “Off by 40 cases on average”: is that good? It depends on how hard the district is to forecast. If a simple rule is
-                                off by 30, the model is not worth the extra data, effort and trust.
+                                “Off by 40 cases on average”: is that good? It depends on how hard the district is to forecast. If a simple rule is off by 30, the model may not be worth the extra data, effort and trust.
                             </p>
                         </Card>
                         <Card title="Plots stop working at scale">
