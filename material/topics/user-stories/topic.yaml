@@ -8,9 +8,24 @@ summary: "Who uses Chap and the climate data tools, and what each of them needs 
 status: active
 related: [modeling-app-user-flow]
 links:
+  - kind: jira-epic
+    key: CLIM-1780
+    title: "Documentation round driven by user stories: every story has a clear path through the docs (the main epic)"
+  - kind: jira-issue
+    key: CLIM-1844
+    title: "Collect earlier user-story work and sources"
+  - kind: jira-issue
+    key: CLIM-1846
+    title: "Brainstorm candidate user stories in a small group, with AI"
+  - kind: jira-issue
+    key: CLIM-1845
+    title: "Climate data team reviews the climate user stories"
   - kind: jira-issue
     key: CLIM-1491
-    title: "Review of the user stories with the team"
+    title: "Land the final set of user stories: agreed readers and done_when on every current story"
+  - kind: jira-issue
+    key: CLIM-1456
+    title: "Review all documentation against the user stories and improve it by hand"
   - kind: user-story
     url: https://github.com/dhis2-chap/user-stories
     title: "dhis2-chap/user-stories: the stories, one YAML file per domain, and how to propose one"

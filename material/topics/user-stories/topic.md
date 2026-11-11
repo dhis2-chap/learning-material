@@ -7,8 +7,9 @@ Material reads them from there each time it opens.
 
 ## Where we are
 
-As of November 2026 the team is reviewing the stories (CLIM-1491). Some were drafted from the docs and meeting notes
-and have not been agreed yet.
+As of 11 November 2026 the stories are being finalised, step 1 of
+[CLIM-1780](https://dhis2.atlassian.net/browse/CLIM-1780); the final set is landed in CLIM-1491. Some are drafts not yet
+agreed. Step 2 walks each story through the docs (CLIM-1456).
 
 ## How to contribute
 
