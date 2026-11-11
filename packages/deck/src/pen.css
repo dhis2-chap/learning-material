@@ -4,7 +4,11 @@
     z-index: 1000;
     width: 100vw;
     height: 100vh;
-    cursor: crosshair;
+    /* A red dot the size of the line, with a white rim so it shows on dark parts of a slide too. */
+    cursor:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='8' fill='rgba(229,57,53,0.75)' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='rgba(0,0,0,0.25)' stroke-width='1'/%3E%3C/svg%3E")
+            12 12,
+        crosshair;
     touch-action: none;
 }
 
