@@ -1,0 +1,22 @@
+# A topic is a hub for one thing the team works on. It owns only this file and topic.md: presentations point at it
+# with `topics: [explainability]` in their presentation.yaml, and the site lists them here. `links` is for what lives
+# elsewhere, and it is shown first: the Jira epic is where status, decisions and open questions live, so keep topic.md
+# short. `status` and each link's `kind` come from material/vocabulary.yaml; `pnpm check` rejects other values, and
+# links to private places (vocabulary `private-links`). Images for topic.md go in assets/ next to this file.
+title: "Explainability"
+summary: "Showing why a model makes the forecast it makes, so the people who use it can judge and trust it. A new topic the team is starting to work on."
+status: exploring
+related: []
+links:
+  - kind: jira-issue
+    key: CLIM-198
+    title: "Add a model explainability (report) endpoint to models in chapkit"
+  - kind: jira-issue
+    key: CLIM-993
+    title: "Make the explainability extras (stumpy, pyts, fastdtw) optional again"
+  - kind: jira-epic
+    key: CLIM-557
+    title: "Model-agnostic explainability (closed): earlier work"
+  - kind: jira-epic
+    key: CLIM-936
+    title: "Explainability visualization examples with SHAP, LIME and counterfactuals (done): earlier work"
