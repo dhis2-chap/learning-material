@@ -29,7 +29,7 @@ const CHANGES = [
         packages to try. Another looks at the ranked results and promotes a model to predictions. They can be the same person.
     </>,
     <>
-        <strong>Chap does the wiring.</strong> It configures every package with the chosen covariates, builds the dataset, tunes (HPO or
+        <strong>Chap does the wiring, with CAPS and the Open Climate Service supplying the data.</strong> It configures every package with the chosen covariates, builds the dataset, tunes (HPO or
         the defaults), backtests, and notifies when results are ready. Configuring a model by hand is rarely a good use of a person’s time.
     </>,
     <>
