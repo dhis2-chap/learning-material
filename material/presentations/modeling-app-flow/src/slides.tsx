@@ -193,7 +193,7 @@ export const presentation: Presentation = {
             steps: 3,
             content: ({ step }) => (
                 <>
-                    <Heading kicker="Four threads" title="How we want to address it" lede="Each is a suggestion based on internal discussions. We very much want feedback and to develop the changes with you." />
+                    <Heading kicker="Four threads" title="How we want to address it" lede="We have some suggestions based on internal discussions. We would like your feedback, and to develop the changes together with you." />
                     <Cards columns={2}>
                         <Reveal step={step}>
                             <Card title="A simpler user flow in the Modeling App">
