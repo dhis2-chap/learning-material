@@ -5,6 +5,7 @@ import chapIcon from './assets/chap-icon.svg';
 import { PresentationSlug } from './context';
 import { EditText } from './EditText';
 import { LiveRespond } from './Live';
+import { Pen } from './Pen';
 import { liveCodeFromUrl } from './responses';
 import { parseStep, slideHref, stepBack, stepForward, useSlideIndex, useSlideStep } from './router';
 import type { Presentation } from './types';
@@ -40,6 +41,8 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
     const steps = slide.steps ?? 0;
     const step = Math.min(rawStep, steps);
     const fullscreen = useIsFullscreen();
+    const [pen, setPen] = useState(false);
+    const [penClears, setPenClears] = useState(0);
     const go = (next: number, nextStep = 0) => {
         if (next >= 0 && next < slides.length) window.location.hash = slideHref(next, nextStep);
     };
@@ -60,6 +63,9 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
             else if (event.key === 'Home') go(0);
             else if (event.key === 'End') go(slides.length - 1);
             else if (event.key === 'f' || event.key === 'F') toggleFullscreen();
+            else if (event.key === 'p' || event.key === 'P') setPen(on => !on);
+            else if (pen && (event.key === 'c' || event.key === 'C')) setPenClears(count => count + 1);
+            else if (pen && event.key === 'Escape') setPen(false);
             else return;
             event.preventDefault();
         };
@@ -68,7 +74,8 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
     });
 
     return (
-        <div className={`deck deck-${kind}`}>
+        <div className={`deck deck-${kind}${pen ? ' deck-pen' : ''}`}>
+            {pen && <Pen clearKey={current} clearCount={penClears} />}
             <header className="topbar">
                 <a href="../" className="brand" title="All presentations">
                     <img className="chap-mark" src={chapIcon} alt="" />
@@ -88,6 +95,15 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                 </nav>
                 {actions}
                 {import.meta.env.DEV && <EditText />}
+                <button
+                    type="button"
+                    className="icon-button"
+                    onClick={() => setPen(on => !on)}
+                    aria-pressed={pen}
+                    title="Draw on the slide (P). C clears, Esc stops. Nothing is saved."
+                >
+                    Pen
+                </button>
                 <button type="button" className="icon-button" onClick={toggleFullscreen} title="Full screen (F)">
                     {fullscreen ? 'Exit full screen' : 'Full screen'}
                 </button>
@@ -116,7 +132,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                             {Array.from({ length: steps }, (_, i) => <i key={i} className={i < step ? 'done' : undefined} />)}
                         </span>
                     )}
-                    <span className="hint"> · ← → to move · F full screen</span>
+                    <span className="hint"> · ← → to move · F full screen · P pen</span>
                 </span>
                 <button type="button" className="nav-button nav-next" onClick={forward} disabled={current === slides.length - 1 && step === steps}>
                     <span className="nav-label">{step < steps ? 'Next point' : current < slides.length - 1 ? slides[current + 1].title : 'The end'}</span> →

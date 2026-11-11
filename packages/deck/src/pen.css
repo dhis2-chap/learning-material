@@ -1,0 +1,21 @@
+.pen-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.icon-button[aria-pressed='true'] {
+    border-color: #e5262b;
+    color: #e5262b;
+}
+
+/* The top bar and the buttons below stay clickable while the pen is on. */
+.deck-pen .topbar,
+.deck-pen .controls {
+    position: relative;
+    z-index: 1001;
+}
