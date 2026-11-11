@@ -1,10 +1,9 @@
 ## Session 1, 12 November 2026
 
-**What is a model, and is it any good?** What a model is in Chap, from modeling package to configured model to
-trained model. The baseline models every forecast has to beat, how to read an evaluation, and what a metric adds.
+**What is a model, and is it any good?** We look at what a model is in Chap, compare forecasts with simple baseline
+models, and show how to read an evaluation.
 
-No earlier session needed. After the webinar, try the practice set: the demos from the session to do on your own,
-with a question after each.
+After the webinar you can try the examples from the session yourself in the practice set.
 
 {{material session-1, session-1-practice}}
 
