@@ -203,7 +203,7 @@ export const presentation: Presentation = {
                                 <p>A repository of components that can be used to tailor apps and user interfaces to different use cases.</p>
                             </Card>
                             <Card title="Refined user stories">
-                                <p>Who uses Chap and what they need to do, written down in one place that anyone can contribute to.</p>
+                                <p>A list of who uses Chap and what they need to do. Anyone can suggest new ones.</p>
                             </Card>
                             <Card title="Changes to working with the command line">
                                 <p>A clear path for modelers who tune and evaluate in the CLI, without losing the link to what the app shows.</p>
