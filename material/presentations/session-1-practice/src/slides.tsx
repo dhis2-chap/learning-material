@@ -29,16 +29,16 @@ const questionSlide = (part: number, title: string, question: QuizQuestion) => (
 export const presentation: Presentation = {
     slug: 'session-1-practice',
     label: 'Session 1 · Practice',
-    title: 'Practise what you saw',
+    title: 'Practice after the session',
     parts: PARTS,
     slides: [
         {
-            title: 'Practise what you saw',
+            title: 'Practice after the session',
             kind: 'title',
             content: () => (
                 <div className="title-slide">
                     <p className="eyebrow">Session 1 · Practice</p>
-                    <h1>Practise what you saw</h1>
+                    <h1>Practice after the session</h1>
                     <p className="title-lede">The demos from Session 1, for you to try alone, with a question after each. About 20 minutes.</p>
                     <ol className="title-parts">
                         {PARTS.map((part, index) => (
