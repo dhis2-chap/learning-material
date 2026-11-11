@@ -21,6 +21,10 @@ const HEARD = [
     <>
         <strong>Some modelers would often want to use the Chap command line.</strong> And it is unclear how to do that efficiently and correctly today.
     </>,
+    <>
+        <strong>The terms are confusing.</strong> Model template, configured model and trained model are often misunderstood or mixed
+        up.
+    </>,
 ];
 
 const CHANGES = [
