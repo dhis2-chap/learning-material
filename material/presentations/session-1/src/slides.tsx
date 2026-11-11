@@ -18,7 +18,7 @@ import {
 import { ALL_QUESTIONS, BASELINE_QUESTIONS, FEEDBACK_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from './questions';
 
 const data = SYNTHETIC_DISTRICT;
-const TITLE = 'What is a model, and is it any good?';
+const TITLE = 'Models, baseline models and metrics';
 const SUMMARY = 'The stages of a model, baseline models, how to read an evaluation, and what a metric adds.';
 const SITE = '../../';
 /** The hands-on follow-up: the same tools to click through, with questions whose answers are saved. */

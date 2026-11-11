@@ -1,6 +1,6 @@
 ## Session 1, 12 November 2026
 
-**What is a model, and is it any good?** We look at what a model is in Chap, compare forecasts with simple baseline
+**Models, baseline models and metrics** We look at what a model is in Chap, compare forecasts with simple baseline
 models, and show how to read an evaluation.
 
 After the webinar you can try the examples from the session yourself in the practice set.
