@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { DEFAULT_DHIS2_CALENDAR, getNextPeriodIds } from '@chap-blocks/core';
 import type { DataSetWithObservations } from '@chap-blocks/api';
 import { featureNames, seriesFromDataset, toPresentationDataset } from '../format';
 import { listChapDatasets, loadChapDataset, type DatasetReader } from '../chap';
@@ -31,6 +32,16 @@ describe('periods', () => {
     it('counts months across several years', () => {
         const periods = nextMonths('201912', 36);
         expect([periods[0], periods[12], periods[35]]).toEqual(['202001', '202101', '202212']);
+    });
+
+    it('gives the same months as the chap-blocks period engine', () => {
+        let current = '202310';
+        const expected = Array.from({ length: 15 }, () => ([current] = getNextPeriodIds({ periodId: current, count: 1, calendar: DEFAULT_DHIS2_CALENDAR }), current));
+        expect(nextMonths('202310', 15)).toEqual(expected);
+    });
+
+    it('gives nothing for no months', () => {
+        expect(nextMonths('202412', 0)).toEqual([]);
     });
 });
 

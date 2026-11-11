@@ -1,16 +1,18 @@
-import { DEFAULT_DHIS2_CALENDAR, getNextPeriodIds } from '@chap-blocks/core';
 import { observationsFromSeries, seriesFromDataset, type CaseSeries, type PresentationDataset } from './format';
 
-/** Monthly period ids after `periodId`, e.g. `nextMonths('202412', 2)` → `['202501', '202502']`. */
+/**
+ * Monthly period ids after `periodId`, e.g. `nextMonths('202412', 2)` → `['202501', '202502']`. Gregorian months
+ * only, counted by hand as the Modeling App does (`getNextPeriods` in chap-frontend): chap-blocks' `getNextPeriodIds`
+ * builds a labelled period in every calendar for each step, which took about 3 seconds for the synthetic data at
+ * page load.
+ */
 export const nextMonths = (periodId: string, count: number) => {
-    // One step at a time: for more than a year of steps, getNextPeriodIds starts at periodId itself.
-    const periods: string[] = [];
-    let current = periodId;
-    for (let index = 0; index < count; index += 1) {
-        [current] = getNextPeriodIds({ periodId: current, count: 1, calendar: DEFAULT_DHIS2_CALENDAR });
-        periods.push(current);
-    }
-    return periods;
+    if (!/^\d{6}$/.test(periodId)) throw new Error(`Not a monthly period id: ${periodId}`);
+    const start = Number(periodId.slice(0, 4)) * 12 + Number(periodId.slice(4, 6)) - 1;
+    return Array.from({ length: Math.max(0, count) }, (_, index) => {
+        const month = start + index + 1;
+        return `${Math.floor(month / 12)}${String((month % 12) + 1).padStart(2, '0')}`;
+    });
 };
 
 export const monthOf = (periodId: string) => Number(periodId.slice(4, 6));
