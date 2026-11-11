@@ -3,9 +3,10 @@
 // browser: on the root, searching or filtering swaps the folders for a flat list of matches across every collection.
 // `?q=<text>&for=<audience>&level=<level>` in the URL preselects them, so a filtered view can be shared as a link.
 // `renderTopicsPage` lists the topics and `renderTopicPage` shows one: its text, its links and the material on it.
-// `renderSeriesListPage` lists the series and `renderSeriesPage` shows one: its links and its presentations in order.
+// `renderSeriesListPage` lists the series and `renderSeriesPage` shows one: its links, then its text with the material
+// as cards where the text puts it.
 import { marked } from 'marked';
-import { escapeHtml, linkHref, linkLabel, SERIES, TOPICS } from './presentations.mjs';
+import { escapeHtml, linkHref, linkLabel, SERIES, seriesOf, TOPICS } from './presentations.mjs';
 
 const attr = escapeHtml;
 
@@ -71,6 +72,16 @@ const styles = `
       .prose a { color: var(--accent); }
       .prose code { padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); font-size: 0.92em; }
       .prose img { max-width: 100%; }
+      .series-text { max-width: 760px; line-height: 1.55; }
+      .series-text h2 { margin: 40px 0 6px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink); font-size: 24px; }
+      .series-text h2:first-child { margin-top: 28px; }
+      .series-text h3 { margin: 20px 0 6px; color: var(--ink); font-size: 18px; }
+      .series-text p, .series-text li { margin: 0 0 10px; }
+      .series-text ul, .series-text ol { padding-left: 22px; }
+      .series-text a { color: var(--accent); }
+      .series-text code { padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); font-size: 0.92em; }
+      .series-text img { max-width: 100%; }
+      .series-material { margin: 14px 0 8px; }
       .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
       .links section { padding: 18px 22px; border: 1px solid var(--line); border-radius: 10px; background: white; }
       .links h3 { margin: 0 0 10px; color: var(--ink); font-size: 16px; }
@@ -101,8 +112,8 @@ const shell = ({ up, title, description, body, script = '' }) => `<!doctype html
 </html>
 `;
 
-/** One presentation as a card. `inFolder` drops the collection name from the label. */
-const presentationCard = ({ item, up, vocabulary, collections, topics, inFolder }) => {
+/** One presentation as a card. `inFolder` drops the collection name from the label; `onSeries` drops that series' chip. */
+const presentationCard = ({ item, up, vocabulary, collections, topics, inFolder, onSeries }) => {
     const all = collections.flatMap(collection => collection.presentations);
     const hrefOf = other => `${up}${other.path}/`;
     const collection = collections.find(other => other.slug === item.collection);
@@ -115,7 +126,7 @@ const presentationCard = ({ item, up, vocabulary, collections, topics, inFolder 
     const audience = item.audience.map(value => vocabulary.audience[value]);
     const before = (item['builds-on'] ?? []).map(slug => all.find(other => other.slug === slug)).filter(Boolean);
     const onTopics = (item.topics ?? []).map(slug => topics.find(topic => topic.slug === slug)).filter(Boolean);
-    const inSeries = (item.series ?? []).map(slug => (collections.series ?? []).find(series => series.slug === slug)).filter(Boolean);
+    const inSeries = seriesOf(item, collections.series).filter(series => series.slug !== onSeries);
     const searchText = [item.title, item.label, item.summary, item.slug, collection?.title, ...audience, ...(item.tags ?? []), ...onTopics.map(topic => topic.title), ...inSeries.map(series => series.title)]
         .join(' ')
         .toLowerCase();
@@ -145,7 +156,7 @@ const seriesCard = ({ series, up }) => `
             <h2>${escapeHtml(series.title)}</h2>${series.when ? `
             <p class="when">${escapeHtml(series.when)}</p>` : ''}
             <p>${escapeHtml(series.summary)}</p>
-            <p class="meta">${series.entries.length ? count(series.entries.length) : 'Nothing listed yet'}</p>
+            <p class="meta">${series.presentations.length ? count(series.presentations.length) : 'Nothing listed yet'}</p>
           </a>`;
 
 /** A topic's or a series' links, grouped by kind in the vocabulary's order. */
@@ -383,19 +394,26 @@ export function renderSeriesListPage({ collections }) {
     return shell({ up, title: 'Series · Chap learning material', description: 'Webinar series and workshops about Chap, one page each', body });
 }
 
-/** One series, at /series/<slug>/: when it runs, its links, then its presentations in label order. */
+/**
+ * One series, at /series/<slug>/: when it runs and its links, then its text (series.md) with the material as cards
+ * where a `{{material slug, slug}}` line puts it. Material that was not built is left out.
+ */
 export function renderSeriesPage({ collections, vocabulary, series }) {
     const up = '../../';
     const topics = collections.topics ?? [];
     const groups = linkGroups(series.links, vocabulary);
-    const itemCard = item => `
-          <article class="card">
-            <p class="label">${escapeHtml(vocabulary['link-kind']?.[item.kind] ?? item.kind)}${item.label ? ` · ${escapeHtml(item.label)}` : ''}</p>
-            <h3><a href="${attr(linkHref(item))}">${escapeHtml(item.title)}</a></h3>${item.summary ? `
-            <p>${escapeHtml(item.summary)}</p>` : ''}
-          </article>`;
-    const cards = series.entries
-        .map(entry => (entry.kind === 'presentation' ? presentationCard({ item: entry.item, up, vocabulary, collections, topics, inFolder: false }) : itemCard(entry.item)))
+    const card = item => presentationCard({ item, up, vocabulary, collections, topics, inFolder: false, onSeries: series.slug });
+    const content = series.parts
+        .map(part => {
+            if (part.kind === 'markdown') return `
+      <div class="series-text">
+${marked.parse(part.text, { async: false })}
+      </div>`;
+            const cards = part.slugs.map(slug => series.presentations.find(item => item.slug === slug)).filter(Boolean).map(card).join('');
+            return cards ? `
+      <div class="grid series-material">${cards}
+      </div>` : '';
+        })
         .join('');
     const body = `
       <p class="crumb"><a href="${up}">All folders</a> / <a href="${up}${SERIES}/">Series</a> / ${escapeHtml(series.title)}</p>
@@ -407,14 +425,10 @@ export function renderSeriesPage({ collections, vocabulary, series }) {
       <div class="links">${groups}
       </div>`
               : ''
-      }
-      <h2 class="section">In this series</h2>${
-          cards
-              ? `
-      <div class="grid">${cards}
-      </div>`
-              : `
-      <p class="empty">Nothing listed yet. Add <code>series: [${escapeHtml(series.slug)}]</code> to a presentation.yaml, or an item to series.yaml.</p>`
+      }${
+          content ||
+          `
+      <p class="empty">Nothing here yet. Write series.md, with <code>{{material &lt;slug&gt;}}</code> where the material goes.</p>`
       }`;
     return shell({ up, title: `${series.title} · Chap learning material`, description: series.summary, body });
 }

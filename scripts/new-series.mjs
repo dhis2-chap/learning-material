@@ -1,6 +1,6 @@
 // pnpm new:series <slug> --title "..." [--summary "..."] [--when "..."]
-// Copies templates/series to material/series/<slug> and fills in the names. Then add `series: [<slug>]` to the
-// presentation.yaml of each presentation in it.
+// Copies templates/series to material/series/<slug> and fills in the names. Then write series.md: a heading per
+// session, a few lines on it, and {{material <slug>}} where its material goes.
 import { cp, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -42,5 +42,6 @@ console.log(`Created material/${SERIES}/${slug}.
 
 Next:
   edit material/${SERIES}/${slug}/series.yaml (when it runs, links such as the sign-up page)
-  add "series: [${slug}]" to the presentation.yaml of each presentation in it
+  write material/${SERIES}/${slug}/series.md (a heading per session with its date, a few lines on it,
+    and a line {{material <slug>, <slug>}} where its slides and exercises go)
   pnpm check`);

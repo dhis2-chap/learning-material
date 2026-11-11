@@ -13,7 +13,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
 | `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `topics`, `series`, ...), `src/slides.tsx` (the content), `src/main.tsx`, `src/chap-data.ts` and `src/data/chap.json` (what it takes from Chap) |
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
-| `material/series/<slug>/` | One series, a group of material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links, `items` for material not built here). Served at `/series/<slug>/`, listing the presentations whose `series` name it and the items, in label order |
+| `material/series/<slug>/` | One series, material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links) and `series.md`, the page, written by hand: a heading per session with its date, a few lines, what to do first, and `{{material <slug>, <slug>}}` where its cards go. Served at `/series/<slug>/` |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader, saved Chap data (`defineChapData`, `readChapData`) and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
@@ -31,8 +31,10 @@ level filters. It is mainly where the team finds material; everything on it is p
   fails otherwise. Slugs are unique across collections. To tailor material to a new group of people, add the
   audience to the vocabulary, then tag the presentations that fit it.
 - A topic owns only its own short text, links and `assets/`. Never list presentations in `topic.md`: set
-  `topics: [<slug>]` on the presentation instead, and the topic page lists it. A series works the same way with
-  `series: [<slug>]`, from any collection; only material that is not built here goes in its `items`. Link what lives elsewhere (Jira epics,
+  `topics: [<slug>]` on the presentation instead, and the topic page lists it. A series is the
+  opposite: its `series.md` lists its material with `{{material <slug>}}` lines, in order, and a presentation does
+  not name its series. Write session headings as "Session 1, 12 November 2026" and use only dates and times the user
+  gave; "Topic to be announced" until a session is decided. Link what lives elsewhere (Jira epics,
   slides, documents, user stories, code) from `topic.yaml`, Jira by key, the rest by url, each with a `kind` from
   `material/vocabulary.yaml`. Keep `topic.md` under about 150 words and date "Where we are": status, decisions and
   open questions belong in the Jira epic, so the page does not go stale. Links go only to places the site's readers can

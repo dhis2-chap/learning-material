@@ -12,5 +12,4 @@ data: synthetic
 builds-on: []
 tags: [user stories, readers, docs, contributing]
 topics: [user-stories]
-series: []
 port: 5309

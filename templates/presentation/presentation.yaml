@@ -1,6 +1,6 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
-# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about,
-# `series` the series (material/series/) it is part of.
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
 title: "__TITLE__"
 label: "__LABEL__"
 summary: "__SUMMARY__"
@@ -15,5 +15,4 @@ data: either
 builds-on: []
 tags: []
 topics: []
-series: []
 port: __PORT__

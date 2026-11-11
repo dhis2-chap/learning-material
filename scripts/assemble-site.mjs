@@ -1,7 +1,7 @@
 // Combines every presentation build into site/<collection>/<slug>/ and writes the pages around them:
 // site/index.html (every collection as a folder, with search), site/<collection>/index.html (one folder),
 // site/topics/index.html (every topic), site/topics/<slug>/index.html (one topic with its links and material),
-// site/series/index.html (every series) and site/series/<slug>/index.html (one series with its presentations in order).
+// site/series/index.html (every series) and site/series/<slug>/index.html (one series: its text with the material in it).
 // site/<slug>/ redirects to the presentation, so short links (and links from before collections) keep working.
 // The folder is plain static files: NREC nginx serves it, and any static host would work.
 import { copyFile, cp, mkdir, rm, stat, writeFile } from 'node:fs/promises';
@@ -59,6 +59,8 @@ await writeFile(join(site, SERIES, 'index.html'), renderSeriesListPage({ collect
 for (const item of built.series) {
     await mkdir(join(site, item.path), { recursive: true });
     await writeFile(join(site, item.path, 'index.html'), renderSeriesPage({ collections: built, vocabulary, series: item }));
+    const assets = join(root, 'material', item.path, 'assets');
+    if ((await stat(assets).catch(() => null))?.isDirectory()) await cp(assets, join(site, item.path, 'assets'), { recursive: true });
     console.log(`site/${item.path}`);
 }
 

@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, linkHref, linkLabel, listCollections, listSeries, listTopics, nextPort, SLUG } from './presentations.mjs';
+import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, linkHref, linkLabel, listCollections, listSeries, listTopics, nextPort, seriesOf, SLUG, splitSeriesText } from './presentations.mjs';
 
 const vocabulary = {
     audience: { 'hmis-staff': 'HMIS staff', trainer: 'Trainers' },
@@ -14,7 +14,7 @@ const vocabulary = {
     'private-links': ['github.com/dhis2-chap/chap-first-brain'],
 };
 const topic = (slug, extra = {}) => ({ slug, path: `topics/${slug}`, title: 'T', summary: 'S', status: 'active', text: '## What it is\n', links: [], related: [], ...extra });
-const series = (slug, extra = {}) => ({ slug, path: `series/${slug}`, title: 'T', summary: 'S', links: [], items: [], presentations: [], entries: [], ...extra });
+const series = (slug, extra = {}) => ({ slug, path: `series/${slug}`, title: 'T', summary: 'S', links: [], text: '## Session 1\n', presentations: [], ...extra });
 const valid = (slug, extra = {}) => ({
     slug, path: `c/${slug}`, title: 'T', label: 'L', summary: 'S', audience: ['trainer'], level: 'intro',
     duration: 30, delivery: ['live'], data: 'synthetic', port: 5191, ...extra,
@@ -126,30 +126,60 @@ describe('topic metadata', () => {
 });
 
 describe('series metadata', () => {
-    it('accepts a series with links and items, and material from any collection in it', () => {
-        const all = [series('w', { when: 'Weekly', links: [{ kind: 'jira-epic', key: 'CLIM-1' }], items: [{ label: 'Session 1 exercises', title: 'Ex', kind: 'doc', url: 'https://x' }] })];
-        const collections = [{ presentations: [valid('p', { series: ['w'] })] }, { presentations: [valid('q', { port: 5192, series: ['w'] })] }];
+    it('accepts a series whose text shows material from any collection', () => {
+        const all = [series('w', { when: 'Thursdays', links: [{ kind: 'jira-epic', key: 'CLIM-1' }], text: '## Session 1, 12 November 2026\n\n{{material p, q}}\n\n## Session 2\n\nSee [the notes](https://example.org).\n' })];
+        const collections = [{ presentations: [valid('p')] }, { presentations: [valid('q', { port: 5192 })] }];
         expect(checkMetadata(collections, vocabulary, [], all)).toEqual([]);
     });
 
-    it('names each problem with its file', () => {
-        const all = [series('w', { title: '', when: 3, links: [{ kind: 'doc' }], items: [{ kind: 'doc', url: 'https://x' }, 'nope', { title: 'Hidden', kind: 'doc', url: 'https://github.com/dhis2-chap/chap-first-brain/x' }] })];
-        const problems = checkMetadata([{ slug: 'series', presentations: [valid('p', { series: ['zzz'] })] }], vocabulary, [], all);
+    it('names each problem with its file and line', () => {
+        const text = 'Intro\n{{material p, zzz}}\n{{material p}}\n{{material}}\n{{agenda p}}\nSee [notes](https://github.com/dhis2-chap/chap-first-brain/x.md).\n';
+        const all = [series('w', { title: '', when: 3, items: [], links: [{ kind: 'doc' }], text })];
+        const problems = checkMetadata([{ slug: 'series', presentations: [valid('p', { series: ['w'] })] }], vocabulary, [], all);
         expect(problems).toEqual(expect.arrayContaining([
-            'c/p/presentation.yaml: series "zzz" is not a folder in material/series',
+            'c/p/presentation.yaml: remove series. A series lists its material in material/series/<slug>/series.md, with a line {{material p}}',
             '"series" is reserved for series: it cannot be a collection or a presentation slug',
             'series/w/series.yaml: needs title',
-            'series/w/series.yaml: when is text, e.g. "Weekly from 13 November 2026"',
+            'series/w/series.yaml: when is text, e.g. "Thursdays 13:00–14:00 Oslo time, from 12 November 2026"',
+            'series/w/series.yaml: items are gone. Put material from elsewhere in series.md as a Markdown link, where it belongs in the series',
             'series/w/series.yaml: links[0]: a doc link needs a url',
-            'series/w/series.yaml: items[0]: needs title',
-            'series/w/series.yaml: items[1]: needs title, kind and url',
-            'series/w/series.yaml: items[2]: github.com/dhis2-chap/chap-first-brain is private, readers of the site cannot open it. Copy what they need into the presentations or leave it out',
+            'series/w/series.md:2: "zzz" is not a presentation',
+            'series/w/series.md:3: "p" is shown twice in this series',
+            'series/w/series.md:4: {{material}} needs at least one presentation slug',
+            'series/w/series.md:5: unknown block {{agenda}}. The only block is {{material <slug>, <slug>}}, on a line of its own',
+            'series/w/series.md: links to github.com/dhis2-chap/chap-first-brain, which is private: readers of the site cannot open it. Copy what they need into series/w/assets/ or leave it out',
         ]));
+        expect(checkMetadata([{ presentations: [valid('p', { series: [] })] }], vocabulary, [], [])).toEqual([]);
     });
 
-    it('needs the link vocabulary before a series can have links or items', () => {
-        expect(checkMetadata([{ presentations: [] }], { audience: {}, level: {}, delivery: {}, data: {} }, [], [series('w', { items: [{ title: 'X', kind: 'doc', url: 'https://x' }] })])).toEqual([
-            'series/w/series.yaml: vocabulary.yaml needs link-kind before a series can have links or items',
+    it('needs the page text', () => {
+        expect(checkMetadata([{ presentations: [] }], vocabulary, [], [series('w', { text: ' \n' })])).toEqual([
+            'series/w/series.md: needs the page: a heading per session with its date, a few lines on it, and {{material <slug>}} where its material goes',
+        ]);
+    });
+
+    it('splits the text into Markdown and material, in order', () => {
+        expect(splitSeriesText('## Session 1\n\nText.\n\n  {{ material a, b }}\n## Session 2\n{{material c}}')).toEqual([
+            { kind: 'markdown', text: '## Session 1\n\nText.\n' },
+            { kind: 'material', slugs: ['a', 'b'] },
+            { kind: 'markdown', text: '## Session 2' },
+            { kind: 'material', slugs: ['c'] },
+        ]);
+        expect(splitSeriesText('Inline {{material a}} is text.')).toEqual([{ kind: 'markdown', text: 'Inline {{material a}} is text.' }]);
+    });
+
+    it('finds the series a presentation is in', () => {
+        const all = [series('w', { presentations: [{ slug: 'p' }] }), series('v')];
+        expect(seriesOf({ slug: 'p' }, all).map(item => item.slug)).toEqual(['w']);
+        expect(seriesOf({ slug: 'q' }, all)).toEqual([]);
+    });
+});
+
+describe('topic text', () => {
+    it('rejects Markdown links to private places', () => {
+        const topics = [topic('a', { text: '## What it is\n\n[Diagram](https://github.com/dhis2-chap/chap-first-brain/x.png)\n' })];
+        expect(checkMetadata([{ presentations: [] }], vocabulary, topics)).toEqual([
+            'topics/a/topic.md: links to github.com/dhis2-chap/chap-first-brain, which is private: readers of the site cannot open it. Copy what they need into topics/a/assets/ or leave it out',
         ]);
     });
 });
@@ -198,20 +228,19 @@ describe('collections on disk', () => {
         expect((await listTopics(root)).length).toBe(1);
     });
 
-    it('reads series with their presentations and items in label order', async () => {
-        await put('material/vocabulary.yaml', "audience: { trainer: Trainers }\nlevel: { intro: Intro }\ndelivery: { live: Live }\ndata: { synthetic: Synthetic }\ntopic-status: { active: Active }\nlink-kind: { jira-epic: Jira epics, doc: Documents }\n");
-        await put('material/series/w/series.yaml', 'title: W\nsummary: S\nwhen: Weekly\nitems:\n  - label: Session 1 exercises\n    title: Ex\n    kind: doc\n    url: https://x\n');
+    it('reads series with their text and the presentations it shows, in the order it shows them', async () => {
+        await put('material/series/w/series.yaml', 'title: W\nsummary: S\nwhen: Thursdays\n');
+        await put('material/series/w/series.md', '## Session 1\n\n{{material session-10, session-2}}\n\n## Session 2\n\nTo be announced.\n');
         await put('material/series/no-metadata/readme.txt', '');
-        const yaml = (label, port) => `title: T\nlabel: ${label}\nsummary: S\naudience: [trainer]\nlevel: intro\nduration: 30\ndelivery: [live]\ndata: synthetic\nport: ${port}\nseries: [w]\n`;
+        const yaml = (label, port) => `title: T\nlabel: ${label}\nsummary: S\naudience: [trainer]\nlevel: intro\nduration: 30\ndelivery: [live]\ndata: synthetic\nport: ${port}\n`;
         await put('material/a-first/session-2/presentation.yaml', yaml('Session 2', 5191));
         await put('material/a-first/session-10/presentation.yaml', yaml('Session 10', 5192));
-        await put('material/b-second/quiz-1/presentation.yaml', yaml('Session 1 · Quiz', 5193));
 
         const collections = await listCollections(root);
         expect(collections.series.map(item => item.slug)).toEqual(['w']);
         expect(collections.series[0].path).toBe('series/w');
-        expect(collections.series[0].presentations.map(item => item.slug)).toEqual(['quiz-1', 'session-2', 'session-10']);
-        expect(collections.series[0].entries.map(entry => entry.item.label)).toEqual(['Session 1 · Quiz', 'Session 1 exercises', 'Session 2', 'Session 10']);
+        expect(collections.series[0].presentations.map(item => item.slug)).toEqual(['session-10', 'session-2']);
+        expect(collections.series[0].parts.map(part => part.kind)).toEqual(['markdown', 'material', 'markdown']);
         expect((await listSeries(root)).length).toBe(1);
     });
 });

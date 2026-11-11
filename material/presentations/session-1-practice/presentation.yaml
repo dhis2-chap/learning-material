@@ -11,4 +11,3 @@ data: synthetic
 builds-on: [session-1]
 tags: [models, baselines, backtesting, metrics, quiz, practice]
 port: 5193
-series: [autumn-2026-webinars]

@@ -47,7 +47,8 @@ material/
       topic.md                 short text: what it is, where we are, how to contribute
   series/
     autumn-2026-webinars/
-      series.yaml              title, when it runs, links, items that are not built here
+      series.yaml              title, when it runs, links
+      series.md                the page: a heading per session, a few lines, {{material <slug>}} for its slides
 ```
 
 `presentation.yaml` says who a presentation is for, so the same material can be picked for different people:
@@ -64,7 +65,6 @@ data: synthetic
 builds-on: []
 tags: [baselines, backtesting]
 topics: []            # slugs from material/topics/, see "Topics" below
-series: []            # slugs from material/series/, see "Series" below
 port: 5191
 ```
 
@@ -100,22 +100,36 @@ pnpm new:topic explainability --title "Explainability" --summary "One sentence"
 
 ### Series
 
-A series is a group of material taken together: a webinar series, a workshop, a course. The site lists series at
-`/series/` and shows one at `/series/<slug>/`, with everything in it in label order ("Session 1", "Session 1 ·
-Practice", "Session 2", ...).
+A series is material taken together: a webinar series, a workshop, a course. The site lists series at `/series/` and
+shows one at `/series/<slug>/`. A series page is written by hand, since the order, the dates and what to do first
+are what it is for:
 
 ```
 material/series/<slug>/
-  series.yaml       title, summary, when it runs, links (sign-up page, Jira epic), items
+  series.yaml       title, summary, when it runs, links for the whole series (sign-up page, Jira epic)
+  series.md         the page
+  assets/           images the page shows (optional)
 ```
 
-Anything built here joins a series with `series: [<slug>]` in its `presentation.yaml`, whatever its collection: a
-session, its practice set, a quiz, a guide. Material that is not built here (a document, a dataset, a recording) goes
-in `items` in `series.yaml`, each with a `label` for the order, a `title`, a `kind` from `material/vocabulary.yaml` and
-a `url`. Links to `private-links` are rejected, as for topics.
+`series.md` is Markdown with one extra: a line `{{material <slug>, <slug>}}` shows those presentations as cards at
+that place, from any collection. For example:
+
+```markdown
+## Session 1, 12 November 2026
+
+**What is a model, and is it any good?** Two or three sentences on the session.
+
+No earlier session needed. Afterwards, try the practice set.
+
+{{material session-1, session-1-practice}}
+```
+
+Unlike a topic, a series owns its list: a presentation does not say which series it is in, and the cards show the
+series chip from what `series.md` lists. `pnpm check` fails on a slug that is not a presentation, one shown twice,
+and links to `private-links`. Material from elsewhere (a recording, a document) is a plain Markdown link.
 
 ```sh
-pnpm new:series autumn-2026-webinars --title "Autumn 2026 Webinar Series" --when "Weekly from 13 November 2026"
+pnpm new:series autumn-2026-webinars --title "Autumn 2026 Webinar Series" --when "Thursdays 13:00–14:00 Oslo time, from 12 November 2026"
 ```
 
 Then edit `material/presentations/session-2/src/slides.tsx`, using:

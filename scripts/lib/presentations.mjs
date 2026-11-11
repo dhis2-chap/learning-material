@@ -76,12 +76,41 @@ export async function listTopics(root, presentations = []) {
     return topics;
 }
 
+/** A line in series.md that shows material from this repo as cards: `{{material session-1, session-1-practice}}`. */
+export const MATERIAL_LINE = /^[ \t]*\{\{\s*material\b([^}]*)\}\}[ \t]*$/;
+const ANY_BLOCK = /^[ \t]*\{\{\s*([^\s}]*)/;
+
 /**
- * A series is a group of presentations taken together, such as a webinar series or a workshop. `material/series/<slug>/`
- * holds `series.yaml` (title, summary, when it runs, links such as a sign-up page or the Jira epic, and `items`:
- * material that is not built here, such as a document, a dataset or a recording). Like a topic it owns nothing else:
- * a presentation from any collection joins it with `series: [slug]` in its presentation.yaml. The series page lists
- * its presentations and items together in label order ("Session 1", "Session 1 exercises", "Session 2", ...).
+ * Splits a series' text into Markdown and material blocks, in order. A material block is a line of its own,
+ * `{{material slug, slug}}`, and stands where the series page shows those presentations as cards.
+ */
+export function splitSeriesText(text) {
+    const parts = [];
+    let markdown = [];
+    const flush = () => {
+        if (markdown.join('').trim()) parts.push({ kind: 'markdown', text: markdown.join('\n') });
+        markdown = [];
+    };
+    for (const line of text.split('\n')) {
+        const match = MATERIAL_LINE.exec(line);
+        if (!match) {
+            markdown.push(line);
+            continue;
+        }
+        flush();
+        parts.push({ kind: 'material', slugs: match[1].split(',').map(slug => slug.trim()).filter(Boolean) });
+    }
+    flush();
+    return parts;
+}
+
+/**
+ * A series is material taken together, such as a webinar series or a workshop. `material/series/<slug>/` holds
+ * `series.yaml` (title, summary, when it runs, links such as a sign-up page or the Jira epic), `series.md` (the page:
+ * a heading per session with its date, a few lines on it, what to have done first) and, if needed, `assets/`.
+ * Unlike a topic, a series owns its list: `series.md` says what is in it, and in which order, with lines such as
+ * `{{material session-1, session-1-practice}}` where the cards go. Material from elsewhere (a recording, a
+ * document) is a plain Markdown link in the text.
  */
 export async function listSeries(root, presentations = []) {
     const folder = join(root, 'material', SERIES);
@@ -89,26 +118,26 @@ export async function listSeries(root, presentations = []) {
     for (const slug of await sortedFolders(folder)) {
         const meta = await readYaml(join(folder, slug, 'series.yaml'));
         if (!meta) continue;
-        const members = presentations
-            .filter(item => (item.series ?? []).includes(slug))
-            .sort((a, b) => compareNames(String(a.label), String(b.label)) || compareNames(a.path, b.path));
-        const items = Array.isArray(meta.items) ? meta.items.filter(item => item && typeof item === 'object') : [];
+        const text = (await readText(join(folder, slug, 'series.md'))) ?? '';
+        const parts = splitSeriesText(text);
+        const named = parts.filter(part => part.kind === 'material').flatMap(part => part.slugs);
         series.push({
             ...meta,
             slug,
             path: `${SERIES}/${slug}`,
+            text,
+            parts,
             links: meta.links ?? [],
-            items: meta.items ?? [],
-            presentations: members,
-            // What the series page lists, in order: presentations built here and items from elsewhere, by label.
-            entries: [...members.map(item => ({ kind: 'presentation', item })), ...items.map(item => ({ kind: 'item', item }))].sort(
-                (a, b) => compareNames(String(a.item.label ?? ''), String(b.item.label ?? '')) || compareNames(String(a.item.path ?? a.item.url ?? ''), String(b.item.path ?? b.item.url ?? '')),
-            ),
+            // The presentations the text shows, in the order it shows them.
+            presentations: [...new Set(named)].map(name => presentations.find(item => item.slug === name)).filter(Boolean),
         });
     }
     series.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || compareNames(a.slug, b.slug));
     return series;
 }
+
+/** The series a presentation is in: the ones whose text shows it. */
+export const seriesOf = (item, series = []) => series.filter(entry => entry.presentations.some(other => other.slug === item.slug));
 
 /** Where a topic link goes: Jira links are written as keys, everything else as a URL. */
 export const linkHref = link => (link.kind?.startsWith('jira-') ? `${JIRA_BROWSE}${link.key}` : link.url);
@@ -136,6 +165,17 @@ function checkLinks(at, links, vocabulary, copyTo) {
     return problems;
 }
 
+/** Markdown links in a topic's or a series' text that point at private places, one line per link. */
+function checkTextLinks(at, text, vocabulary, copyTo) {
+    const problems = [];
+    for (const [, url] of text.matchAll(/\]\(\s*<?(https?:\/\/[^)\s>]+)/g)) {
+        const bare = url.replace(/^https?:\/\//, '');
+        const closed = (vocabulary['private-links'] ?? []).find(prefix => bare.startsWith(prefix));
+        if (closed) problems.push(`${at}: links to ${closed}, which is private: readers of the site cannot open it. Copy what they need into ${copyTo} or leave it out`);
+    }
+    return problems;
+}
+
 /**
  * New material takes its data from Chap (`src/chap-data.ts`). Material that does not, or says `data: synthetic`,
  * needs `custom-data` in presentation.yaml: what data, why, and who cleared it, so a reviewer checks it before
@@ -155,7 +195,6 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
     const problems = [];
     const all = collections.flatMap(collection => collection.presentations);
     const topicSlugs = new Set(topics.map(topic => topic.slug));
-    const seriesSlugs = new Set(series.map(item => item.slug));
     const slugs = new Set();
     for (const item of all) {
         const at = `${item.path}/presentation.yaml`;
@@ -174,8 +213,9 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
         if (item.tags !== undefined && !Array.isArray(item.tags)) problems.push(`${at}: tags is a list`);
         if (item.topics !== undefined && !Array.isArray(item.topics)) problems.push(`${at}: topics is a list`);
         else for (const slug of item.topics ?? []) if (!topicSlugs.has(slug)) problems.push(`${at}: topics "${slug}" is not a folder in material/${TOPICS}`);
-        if (item.series !== undefined && !Array.isArray(item.series)) problems.push(`${at}: series is a list`);
-        else for (const slug of item.series ?? []) if (!seriesSlugs.has(slug)) problems.push(`${at}: series "${slug}" is not a folder in material/${SERIES}`);
+        if (Array.isArray(item.series) ? item.series.length : item.series !== undefined) {
+            problems.push(`${at}: remove series. A series lists its material in material/${SERIES}/<slug>/series.md, with a line {{material ${item.slug}}}`);
+        }
         problems.push(...checkCustomData(at, item, vocabulary));
     }
     const ports = all.map(item => item.port);
@@ -189,21 +229,30 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
     }
     for (const item of series) {
         const at = `${item.path}/series.yaml`;
+        const page = `${item.path}/series.md`;
         for (const key of ['title', 'summary']) if (typeof item[key] !== 'string' || !item[key].trim()) problems.push(`${at}: needs ${key}`);
-        if (item.when !== undefined && typeof item.when !== 'string') problems.push(`${at}: when is text, e.g. "Weekly from 13 November 2026"`);
-        if ((item.links.length || (Array.isArray(item.items) && item.items.length)) && !vocabulary['link-kind']) {
-            problems.push(`${at}: vocabulary.yaml needs link-kind before a series can have links or items`);
-            continue;
-        }
-        problems.push(...checkLinks(at, item.links, vocabulary, 'the presentations'));
-        if (!Array.isArray(item.items)) problems.push(`${at}: items is a list`);
-        else item.items.forEach((entry, index) => {
-            const here = `${at}: items[${index}]`;
-            if (!entry || typeof entry !== 'object') return problems.push(`${here}: needs title, kind and url`);
-            if (typeof entry.title !== 'string' || !entry.title.trim()) problems.push(`${here}: needs title`);
-            if (entry.label !== undefined && typeof entry.label !== 'string') problems.push(`${here}: label is text, e.g. "Session 1 exercises"`);
-            if (entry.summary !== undefined && typeof entry.summary !== 'string') problems.push(`${here}: summary is text`);
-            problems.push(...checkLinks(at, [entry], vocabulary, 'the presentations').map(problem => problem.replace(`${at}: links[0]`, here)));
+        if (item.when !== undefined && typeof item.when !== 'string') problems.push(`${at}: when is text, e.g. "Thursdays 13:00–14:00 Oslo time, from 12 November 2026"`);
+        if (item.items !== undefined) problems.push(`${at}: items are gone. Put material from elsewhere in series.md as a Markdown link, where it belongs in the series`);
+        if (item.links.length && !vocabulary['link-kind']) problems.push(`${at}: vocabulary.yaml needs link-kind before a series can have links`);
+        else problems.push(...checkLinks(at, item.links, vocabulary, `${item.path}/assets/`));
+        if (!item.text.trim()) problems.push(`${page}: needs the page: a heading per session with its date, a few lines on it, and {{material <slug>}} where its material goes`);
+        problems.push(...checkTextLinks(page, item.text, vocabulary, `${item.path}/assets/`));
+        const seen = new Set();
+        item.text.split('\n').forEach((line, index) => {
+            const here = `${page}:${index + 1}`;
+            const match = MATERIAL_LINE.exec(line);
+            if (!match) {
+                const block = ANY_BLOCK.exec(line);
+                if (block) problems.push(`${here}: unknown block {{${block[1]}}}. The only block is {{material <slug>, <slug>}}, on a line of its own`);
+                return;
+            }
+            const slugs = match[1].split(',').map(slug => slug.trim()).filter(Boolean);
+            if (!slugs.length) problems.push(`${here}: {{material}} needs at least one presentation slug`);
+            for (const slug of slugs) {
+                if (!all.some(other => other.slug === slug)) problems.push(`${here}: "${slug}" is not a presentation`);
+                else if (seen.has(slug)) problems.push(`${here}: "${slug}" is shown twice in this series`);
+                seen.add(slug);
+            }
         });
     }
     if (topics.length && !(vocabulary['topic-status'] && vocabulary['link-kind'])) {
@@ -221,6 +270,7 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
             else if (!topicSlugs.has(slug)) problems.push(`${at}: related "${slug}" is not a topic`);
         }
         problems.push(...checkLinks(at, topic.links, vocabulary, `${topic.path}/assets/`));
+        problems.push(...checkTextLinks(`${topic.path}/topic.md`, topic.text, vocabulary, `${topic.path}/assets/`));
     }
     return problems;
 }
