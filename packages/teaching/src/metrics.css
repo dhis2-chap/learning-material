@@ -51,7 +51,7 @@
     stroke-width: 3;
 }
 .miss-line {
-    stroke: var(--observed);
+    stroke: var(--bad);
     stroke-width: 4;
     stroke-linecap: round;
 }
@@ -140,7 +140,7 @@
     background: #a0adba;
 }
 .miss-bar-big {
-    background: var(--observed);
+    background: var(--bad);
 }
 .miss-label {
     font-variant-numeric: tabular-nums;
