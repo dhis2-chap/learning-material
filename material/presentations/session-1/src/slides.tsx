@@ -160,7 +160,7 @@ export const session1: Presentation = {
                                 <p className="muted">Chap’s screens still call this a <em>model template</em>.</p>
                             </>,
                             <>
-                                In this series, “model” on its own means a configured model, and we say which stage we mean whenever it matters.
+                                In this webinar series, “model” on its own means a configured model, but we say which stage we mean whenever it matters.
                             </>,
                         ]}
                     />
