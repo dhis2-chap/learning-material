@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 import { Callout, Card, Cards, Discussion, Heading, Note, Points, Reveal, TitleSlide, type Presentation } from '@learning-material/deck';
+import { SYNTHETIC_DISTRICT } from '@learning-material/data';
+import { ChapEvaluationPlot } from '@learning-material/teaching';
 import { FlowLegend, ProposedFlow, TodayFlow } from './FlowDiagrams';
 import mockupSetupTop from './mockups/mockup-1a-setup.png';
 import mockupSetupBottom from './mockups/mockup-1b-setup.png';
@@ -314,6 +316,20 @@ export const presentation: Presentation = {
                             draft of how it could be set up, and we would like to hear what you think.
                         </p>
                     </Callout>
+                </>
+            ),
+        },
+        {
+            title: 'Example: an evaluation plot',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Building blocks"
+                        title="Example: an evaluation plot"
+                        lede="The evaluation plot from the blocks, here with example data: a simple baseline model tested on a made-up district."
+                    />
+                    <ChapEvaluationPlot data={SYNTHETIC_DISTRICT} legend={false} />
                 </>
             ),
         },
