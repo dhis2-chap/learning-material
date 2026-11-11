@@ -154,8 +154,8 @@ export const session1: Presentation = {
                                 actually makes the forecast. It is tied to that data: new data, new training.
                             </>,
                             <>
-                                <strong>Configured model</strong>: one step back, before training. Every choice is made: rainfall and temperature,
-                                looked at up to 3 months back. This is what gets trained, and what an evaluation score belongs to.
+                                <strong>Configured model</strong>: one step back, before training. Every choice is made, for example rainfall and temperature
+                                as covariates. This is what gets trained, and what an evaluation score belongs to.
                             </>,
                             <>
                                 <strong>Modeling package</strong>: one more step back. The model’s code, with those choices still open. It cannot
@@ -171,8 +171,8 @@ export const session1: Presentation = {
                         <Callout>
                             <p>
                                 <strong>Configuring a model</strong> means choosing its <strong>covariates</strong> (which climate and other variables it
-                                uses) and its <strong>hyperparameters</strong> (the settings the package leaves open, such as how many months back it
-                                looks). How much history it is trained on is a property of the dataset, not of the model.
+                                uses) and its <strong>hyperparameters</strong> (the settings the package leaves open, such as the penalty in a regression
+                                package). How much history it is trained on is a property of the dataset, not of the model.
                             </p>
                         </Callout>
                     </div>
