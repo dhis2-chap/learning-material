@@ -343,8 +343,8 @@ export const presentation: Presentation = {
                     </Cards>
                     <Callout>
                         <p>
-                            These two are the two jobs in the proposed flow. Are they the right readers, and what is missing? Suggest a story or a
-                            change at <a href={USER_STORIES}>github.com/dhis2-chap/user-stories</a>.
+                            These two are the two jobs in the proposed flow. The stories are early drafts: anyone is welcome to look through them and
+                            suggest new stories or changes at <a href={USER_STORIES}>github.com/dhis2-chap/user-stories</a>.
                         </p>
                     </Callout>
                 </>
@@ -384,7 +384,7 @@ export const presentation: Presentation = {
                     <Discussion
                         items={[
                             <>Does the two-job flow fit how work is done where you are? Who would the two people be?</>,
-                            <>Are the user stories the right readers, and which stories are missing?</>,
+                            <>The user stories are early drafts. Anyone is welcome to look through them and suggest new stories or changes.</>,
                             <>Would you build your own app or screen on the blocks, and what would it need?</>,
                             <>Does the CLI path serve the modelers you know?</>,
                         ]}
