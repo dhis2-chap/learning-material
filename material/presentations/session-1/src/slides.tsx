@@ -7,6 +7,7 @@ import {
     BacktestGallery,
     BacktestTimeline,
     BaselineRules,
+    CapacitySlider,
     ChapEvaluationPlot,
     GALLERY,
     HowRulesPredict,
@@ -213,6 +214,21 @@ export const session1: Presentation = {
                             </>,
                         ]}
                     />
+                </>
+            ),
+        },
+        {
+            title: 'Demo: model capacity',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading
+                        kicker="Demo"
+                        title="How many past months should the model use?"
+                        lede="Each forecast is made 3 months ahead from the months before. Move the slider and compare the fit on the training years with the forecasts for the year the model never saw."
+                    />
+                    <CapacitySlider data={data} />
+                    <Note>A small model made for this session, not one of Chap’s, on the synthetic {data.name}.</Note>
                 </>
             ),
         },

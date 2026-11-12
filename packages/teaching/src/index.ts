@@ -20,3 +20,5 @@ export * from './ChapEvaluationPlot';
 export * from './SamplingViews';
 export * from './OutbreakViews';
 export * from './RankingViews';
+export * from './capacity';
+export * from './CapacityViews';

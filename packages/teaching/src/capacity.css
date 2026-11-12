@@ -1,0 +1,176 @@
+/* The model capacity slider: fit on the training years, forecasts for the held-out year, and the two error curves. */
+.capacity {
+    display: grid;
+    gap: 10px;
+}
+.capacity-chart,
+.capacity-curve {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.capacity-heldout {
+    fill: var(--soft);
+}
+.capacity-grid {
+    stroke: var(--line);
+}
+.capacity-tick {
+    fill: var(--muted);
+    font-size: 12px;
+}
+.capacity-label {
+    fill: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+}
+.capacity-split {
+    stroke: var(--ink);
+    stroke-dasharray: 4 3;
+}
+.capacity-median {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.capacity-train .capacity-band-wide {
+    fill: #e6e1f2;
+}
+.capacity-train .capacity-band-mid {
+    fill: #cbc1e6;
+}
+.capacity-train .capacity-median {
+    stroke: #6a4fb0;
+}
+.capacity-test .capacity-band-wide {
+    fill: #c4dcf2;
+}
+.capacity-test .capacity-band-mid {
+    fill: #8fb8e8;
+}
+.capacity-test .capacity-median {
+    stroke: #004bbd;
+}
+.capacity-actual {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.capacity-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 13px;
+}
+.capacity-legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.capacity-legend .swatch {
+    display: inline-block;
+    width: 18px;
+    height: 10px;
+    border-radius: 2px;
+}
+.capacity-swatch-actual {
+    background: var(--observed);
+}
+.capacity-swatch-train {
+    background: #6a4fb0;
+}
+.capacity-swatch-test {
+    background: #004bbd;
+}
+.capacity-swatch-band {
+    background: linear-gradient(90deg, #cbc1e6 50%, #c4dcf2 50%);
+}
+.capacity-body {
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(220px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.capacity-side {
+    display: grid;
+    gap: 6px;
+}
+.capacity-side-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.capacity-numbers {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+}
+.capacity-numbers div {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+}
+.capacity-numbers dt {
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--ink);
+}
+.capacity-numbers dd {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+.capacity-value-train,
+.capacity-numbers dt.capacity-value-train {
+    color: #6a4fb0;
+    fill: #6a4fb0;
+}
+.capacity-value-test,
+.capacity-numbers dt.capacity-value-test {
+    color: #004bbd;
+    fill: #004bbd;
+}
+.capacity-curve-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+.capacity-curve-train,
+.capacity-curve-test {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+.capacity-curve-train {
+    stroke: #6a4fb0;
+}
+.capacity-curve-test {
+    stroke: #004bbd;
+}
+.capacity-dot-train {
+    fill: #6a4fb0;
+    stroke: white;
+    stroke-width: 2;
+}
+.capacity-dot-test {
+    fill: #004bbd;
+    stroke: white;
+    stroke-width: 2;
+}
+.capacity-best {
+    stroke: var(--good);
+    stroke-dasharray: 3 3;
+}
+@media (max-width: 760px) {
+    .capacity-body {
+        grid-template-columns: 1fr;
+    }
+}
