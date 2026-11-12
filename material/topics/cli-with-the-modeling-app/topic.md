@@ -7,10 +7,11 @@ of what it was tuned on. The app can then check that an evaluation does not over
 
 ## Where we are
 
-As of November 2026 this is a sketch, not a decision, made for a meeting on 12 November 2026. Open questions: the
-format of the split metadata, what to do on overlap, and configs made by hand. There is no dedicated Jira epic yet.
+As of November 2026 this is a sketch, not a decision, made for a meeting on 12 November 2026. An exploratory spike,
+[CLIM-1873](https://dhis2.atlassian.net/browse/CLIM-1873), looks at this and other possible paths and keeps the
+options open.
 
 ## How to contribute
 
-- Does this path serve the modelers you know? Comment on the epics linked above.
+- Does this path serve the modelers you know? Comment on [CLIM-1873](https://dhis2.atlassian.net/browse/CLIM-1873).
 - Code: chap-core, linked above.

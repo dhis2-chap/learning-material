@@ -10,8 +10,11 @@ objective: ch-obj-platform-maturity
 related: [modeling-app-user-flow]
 links:
   - kind: jira-epic
+    key: CLIM-1873
+    title: "Spike: how modelers can combine the Chap command line with the Modeling App (the main epic)"
+  - kind: jira-epic
     key: CLIM-772
-    title: "A Chap client SDK and CLI for driving chap-core through its APIs (the closest existing epic)"
+    title: "A Chap client SDK and CLI for driving chap-core through its APIs"
   - kind: jira-epic
     key: CLIM-1349
     title: "Improve the model developer experience, for example chap init so chap eval runs without options"
