@@ -192,29 +192,6 @@ export const METRIC_QUESTIONS: QuizQuestion[] = [
             },
         ],
     },
-    {
-        id: 's1-metric-3',
-        question: 'A model has a skill ratio of 0.2 against the baseline. What does that mean?',
-        options: [
-            {
-                label: 'Its score is 20% better than the baseline’s',
-                correct: true,
-                explanation: 'The skill ratio is 1 minus the model’s score divided by the baseline’s. 0.2 means 20% better; below 0 means worse.',
-            },
-            {
-                label: 'Its score is 20% worse than the baseline’s',
-                explanation: 'Worse than the baseline gives a negative skill ratio. A positive 0.2 means better.',
-            },
-            {
-                label: 'It was right 20% of the time',
-                explanation: 'The skill ratio compares scores, not hits. How often the real value fell inside the band is coverage.',
-            },
-            {
-                label: 'Its CRPS is 0.2',
-                explanation: 'The skill ratio is not a score on its own. It says how a score compares with the baseline’s score.',
-            },
-        ],
-    },
 ];
 
 export const ALL_QUESTIONS: QuizQuestion[] = [...TERMINOLOGY_QUESTIONS, ...BASELINE_QUESTIONS, ...METRIC_QUESTIONS];
