@@ -71,8 +71,8 @@ export const TERMINOLOGY_QUESTIONS: QuizQuestion[] = [
         question: 'The blue line is very close to what happened. Is this a good forecast?',
         options: [
             {
-                label: 'Yes: the line is close to the orange, so it is good',
-                explanation: 'Close is not enough. Most orange points fall outside the light band, so the forecast is more certain than it should be.',
+                label: 'Yes: the line is close to the orange, and the band covers what happened',
+                explanation: 'The line is close, but the band does not cover it: most orange points sit just outside the light band, so the forecast is more certain than it should be.',
             },
             {
                 label: 'Not quite: the band is too narrow, so most real values fall outside it',
