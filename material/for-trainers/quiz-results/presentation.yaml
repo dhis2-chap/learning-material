@@ -2,6 +2,7 @@
 # material/vocabulary.yaml; the site filters on them.
 title: "Where people go wrong"
 label: "Quiz results"
+kind: tool
 summary: "Where participants get practice questions wrong, per session. Needs the results key."
 audience: [trainer]
 level: intro

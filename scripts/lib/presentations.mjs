@@ -209,6 +209,7 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
             else for (const value of values) if (!(value in vocabulary[key])) problems.push(`${at}: ${key} "${value}" is not in vocabulary.yaml`);
         }
         for (const key of ['level', 'data']) if (!(item[key] in vocabulary[key])) problems.push(`${at}: ${key} "${item[key]}" is not in vocabulary.yaml`);
+        if (item.kind !== undefined && !(item.kind in (vocabulary.kind ?? {}))) problems.push(`${at}: kind "${item.kind}" is not in vocabulary.yaml`);
         for (const slug of item['builds-on'] ?? []) if (!all.some(other => other.slug === slug)) problems.push(`${at}: builds-on "${slug}" is not a presentation`);
         if (item.tags !== undefined && !Array.isArray(item.tags)) problems.push(`${at}: tags is a list`);
         if (item.topics !== undefined && !Array.isArray(item.topics)) problems.push(`${at}: topics is a list`);

@@ -2,6 +2,7 @@
 # material/vocabulary.yaml; the site filters on them.
 title: "Practice after the session"
 label: "Session 1 · Practice"
+kind: practice
 summary: "The demos from Session 1 to try alone, with a question after each: the stages of a model, the four baselines, and the metrics. Your answers help us improve the training."
 audience: [district-health-officer, hmis-staff, epidemiologist]
 level: intro

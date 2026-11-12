@@ -9,6 +9,7 @@ const vocabulary = {
     level: { intro: 'Introductory' },
     delivery: { live: 'Presented live' },
     data: { synthetic: 'Synthetic data' },
+    kind: { slides: 'Slides', practice: 'Practice' },
     'topic-status': { active: 'Active' },
     'link-kind': { 'jira-epic': 'Jira epics', doc: 'Documents' },
     'private-links': ['github.com/dhis2-chap/chap-first-brain'],
@@ -45,6 +46,13 @@ describe('presentation scripts', () => {
 describe('presentation metadata', () => {
     it('accepts metadata that uses the vocabulary', () => {
         expect(checkMetadata([{ presentations: [valid('a'), valid('b', { port: 5192, 'builds-on': ['a'] })] }], vocabulary)).toEqual([]);
+    });
+
+    it('takes a kind from the vocabulary, or none for slides', () => {
+        expect(checkMetadata([{ presentations: [valid('a', { kind: 'practice' }), valid('b', { port: 5192 })] }], vocabulary)).toEqual([]);
+        expect(checkMetadata([{ presentations: [valid('a', { kind: 'exercise' })] }], vocabulary)).toEqual([
+            'c/a/presentation.yaml: kind "exercise" is not in vocabulary.yaml',
+        ]);
     });
 
     it('names each problem with its file', () => {

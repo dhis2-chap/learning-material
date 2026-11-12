@@ -11,6 +11,13 @@ audience:
   trainer: Trainers
   implementer: Implementers and HISP groups
 
+# What a piece of material is. The card shows it as an icon and a word; practice stands out. Leave `kind` out for slides.
+kind:
+  slides: Slides
+  practice: Practice
+  guide: Guide
+  tool: Tool
+
 level:
   intro: Introductory
   intermediate: Intermediate

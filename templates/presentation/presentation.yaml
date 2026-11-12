@@ -3,6 +3,7 @@
 # A series lists its material itself, in material/series/<slug>/series.md.
 title: "__TITLE__"
 label: "__LABEL__"
+# kind: practice # or guide, tool; leave out for slides
 summary: "__SUMMARY__"
 audience: [__AUDIENCE__]
 level: intro

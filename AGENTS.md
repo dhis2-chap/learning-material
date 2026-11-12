@@ -9,9 +9,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 
 | Path | What it is |
 | --- | --- |
-| `material/vocabulary.yaml` | The allowed audiences, levels, delivery modes and data sources. Add a value here before using it |
+| `material/vocabulary.yaml` | The allowed audiences, levels, kinds (slides, practice, guide, tool), delivery modes and data sources. Add a value here before using it |
 | `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
-| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `topics`, `series`, ...), `src/slides.tsx` (the content), `src/main.tsx`, `src/chap-data.ts` and `src/data/chap.json` (what it takes from Chap) |
+| `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `kind`, `topics`, ...), `src/slides.tsx` (the content), `src/main.tsx`, `src/chap-data.ts` and `src/data/chap.json` (what it takes from Chap) |
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
 | `material/series/<slug>/` | One series, material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links) and `series.md`, the page, written by hand: a heading per session with its date, a few lines, what to do first, and `{{material <slug>, <slug>}}` where its cards go. Served at `/series/<slug>/` |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, ...), `theme.css`, `reuseSlides`, `createSharedState` |

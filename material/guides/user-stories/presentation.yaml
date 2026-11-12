@@ -3,6 +3,7 @@
 # `series` the series (material/series/) it is part of.
 title: "User stories"
 label: "Guide"
+kind: guide
 summary: "Who uses Chap and the climate data tools, and what each of them needs to be able to do, read live from the user-stories repository. Propose a new story from the page."
 audience: [trainer, partner, data-scientist, ministry-lead, hmis-staff]
 level: intro

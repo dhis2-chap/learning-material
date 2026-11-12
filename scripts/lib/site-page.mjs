@@ -14,7 +14,7 @@ const folderIcon = `<svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="tr
 const count = n => `${n} ${n === 1 ? 'item' : 'items'}`;
 
 const styles = `
-      :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; }
+      :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; --practice: #1a7f4b; --practice-soft: #f3faf6; }
       * { box-sizing: border-box; }
       body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: #e9eef3; }
       header { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: white; border-bottom: 1px solid var(--line); color: var(--ink); }
@@ -52,8 +52,13 @@ const styles = `
       .card .meta a, .card .topics a { position: relative; z-index: 1; }
       .card .meta a { color: var(--accent); }
       .label { color: var(--accent); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+      .card .label { display: flex; align-items: center; gap: 8px; }
+      .kind-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .card .summary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .card.kind-practice { border-top: 4px solid var(--practice); background: var(--practice-soft); }
+      .card.kind-practice .label { color: var(--practice); }
+      .card.kind-practice:hover { border-color: var(--practice); }
       .label .in { color: var(--muted); }
-      .for { font-weight: 600; color: var(--ink); }
       .meta { color: var(--muted); font-size: 14px; }
       .tags, .topics { display: flex; flex-wrap: wrap; gap: 6px; }
       .tags span { padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
@@ -112,42 +117,46 @@ const shell = ({ up, title, description, body, script = '' }) => `<!doctype html
 </html>
 `;
 
-/** One presentation as a card. `inFolder` drops the collection name from the label; `onSeries` drops that series' chip. */
-const presentationCard = ({ item, up, vocabulary, collections, topics, inFolder, onSeries }) => {
-    const all = collections.flatMap(collection => collection.presentations);
+/** Line icons for each `kind` in the vocabulary, drawn on a 24-unit grid. */
+const KIND_ICONS = {
+    slides: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
+    practice: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    guide: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+    tool: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+};
+const kindIcon = kind => `<svg class="kind-icon" viewBox="0 0 24 24" aria-hidden="true">${KIND_ICONS[kind] ?? KIND_ICONS.slides}</svg>`;
+
+/** Short words for the card; the vocabulary's longer names stay in the filters. */
+const SHORT_DELIVERY = { live: 'Live', 'self-paced': 'Self-paced' };
+
+/**
+ * A presentation's card: what it is (icon and kind), its label, title and summary, one line with length and how it is
+ * run, and the series and topics it belongs to (`onSeries` leaves out the chip of the series page it is on).
+ * Audience, level and tags stay out of sight: the filter and the search use them.
+ */
+const presentationCard = ({ item, up, vocabulary, collections, topics, onSeries }) => {
     const hrefOf = other => `${up}${other.path}/`;
     const collection = collections.find(other => other.slug === item.collection);
-    const meta = [
-        vocabulary.level[item.level],
-        `${item.duration} min`,
-        item.delivery.map((value, index) => (index ? vocabulary.delivery[value].toLowerCase() : vocabulary.delivery[value])).join(' or '),
-        vocabulary.data[item.data],
-    ];
+    const kind = item.kind ?? 'slides';
+    const kindName = vocabulary.kind?.[kind] ?? 'Slides';
+    const meta = [kindName, `${item.duration} min`, item.delivery.map((value, index) => { const word = SHORT_DELIVERY[value] ?? vocabulary.delivery[value]; return index ? word.toLowerCase() : word; }).join(' or ')];
     const audience = item.audience.map(value => vocabulary.audience[value]);
-    const before = (item['builds-on'] ?? []).map(slug => all.find(other => other.slug === slug)).filter(Boolean);
     const onTopics = (item.topics ?? []).map(slug => topics.find(topic => topic.slug === slug)).filter(Boolean);
     const inSeries = seriesOf(item, collections.series).filter(series => series.slug !== onSeries);
-    const searchText = [item.title, item.label, item.summary, item.slug, collection?.title, ...audience, ...(item.tags ?? []), ...onTopics.map(topic => topic.title), ...inSeries.map(series => series.title)]
+    const searchText = [item.title, item.label, item.summary, item.slug, kindName, collection?.title, ...audience, ...(item.tags ?? []), ...onTopics.map(topic => topic.title), ...inSeries.map(series => series.title)]
         .join(' ')
         .toLowerCase();
     return `
-          <article class="card" data-audience="${attr(item.audience.join(' '))}" data-level="${attr(item.level)}" data-search="${attr(searchText)}">
-            <p class="label">${inFolder ? '' : `<span class="in">${escapeHtml(collection?.title ?? '')}</span> · `}${escapeHtml(item.label)}</p>
+          <article class="card kind-${attr(kind)}" data-audience="${attr(item.audience.join(' '))}" data-level="${attr(item.level)}" data-search="${attr(searchText)}">
+            <p class="label">${kindIcon(kind)}<span>${escapeHtml(item.label)}</span></p>
             <h3><a href="${attr(hrefOf(item))}">${escapeHtml(item.title)}</a></h3>
-            <p>${escapeHtml(item.summary)}</p>
-            <p class="for">For ${audience.map(escapeHtml).join(', ')}</p>
+            <p class="summary">${escapeHtml(item.summary)}</p>
             <p class="meta">${meta.filter(Boolean).map(escapeHtml).join(' · ')}</p>${
-                before.length
-                    ? `
-            <p class="meta">After ${before.map(other => `<a href="${attr(hrefOf(other))}">${escapeHtml(other.label)}: ${escapeHtml(other.title)}</a>`).join(', ')}</p>`
-                    : ''
-            }${
                 onTopics.length || inSeries.length
                     ? `
             <p class="topics">${inSeries.map(series => `<a class="in-series" href="${attr(`${up}${series.path}/`)}">${escapeHtml(series.title)}</a>`).join('')}${onTopics.map(topic => `<a href="${attr(`${up}${topic.path}/`)}">${escapeHtml(topic.title)}</a>`).join('')}</p>`
                     : ''
-            }${(item.tags ?? []).length ? `
-            <p class="tags">${item.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</p>` : ''}
+            }
           </article>`;
 };
 
@@ -252,7 +261,7 @@ export function renderPage({ collections, vocabulary, depth, only }) {
     const folder = only ? collections.find(collection => collection.slug === only) : undefined;
     const all = collections.flatMap(collection => collection.presentations);
     const listed = folder ? folder.presentations : all;
-    const card = item => presentationCard({ item, up, vocabulary, collections, topics, inFolder: Boolean(folder) });
+    const card = item => presentationCard({ item, up, vocabulary, collections, topics });
 
     const folderCard = collection => `
           <a class="folder" href="${attr(`${up}${collection.slug}/`)}">
@@ -338,7 +347,7 @@ export function renderTopicPage({ collections, vocabulary, topic }) {
     const topics = collections.topics ?? [];
     const groups = linkGroups(topic.links, vocabulary);
     const related = topic.related.map(slug => topics.find(other => other.slug === slug)).filter(Boolean);
-    const cards = topic.presentations.map(item => presentationCard({ item, up, vocabulary, collections, topics, inFolder: false })).join('');
+    const cards = topic.presentations.map(item => presentationCard({ item, up, vocabulary, collections, topics })).join('');
     const body = `
       <p class="crumb"><a href="${up}">All folders</a> / <a href="${up}${TOPICS}/">Topics</a> / ${escapeHtml(topic.title)}</p>
       <div class="topic-head"><h1>${escapeHtml(topic.title)}</h1><span class="status">${escapeHtml(vocabulary['topic-status'][topic.status] ?? topic.status)}</span></div>
@@ -402,7 +411,7 @@ export function renderSeriesPage({ collections, vocabulary, series }) {
     const up = '../../';
     const topics = collections.topics ?? [];
     const groups = linkGroups(series.links, vocabulary);
-    const card = item => presentationCard({ item, up, vocabulary, collections, topics, inFolder: false, onSeries: series.slug });
+    const card = item => presentationCard({ item, up, vocabulary, collections, topics, onSeries: series.slug });
     const content = series.parts
         .map(part => {
             if (part.kind === 'markdown') return `
