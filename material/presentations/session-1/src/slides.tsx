@@ -73,7 +73,7 @@ export const session1: Presentation = {
                         step={step}
                         items={[
                             <>
-                                <strong>Every week</strong>: 60 minutes, live: about 45 minutes of presentation, then 15 minutes for discussion and questions. Each session builds on the previous.
+                                <strong>Every Thursday</strong>, probably 4–5 more times: 60 minutes, live: about 45 minutes of presentation, then 15 minutes for discussion and questions. Each session builds on the previous.
                             </>,
                             <>
                                 <strong>Everything is online</strong>: these slides, and all other material, live on <a href={SITE}>the Chap learning site</a>. You can go back and go through the previous sessions.
