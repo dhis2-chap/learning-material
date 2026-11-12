@@ -68,3 +68,15 @@ export const TEST_YEARS: TestYear[] = [
     { year: '2025', label: '2025 · a normal year', splits: ['202501', '202504', '202507', '202510'] },
     { year: '2024', label: '2024 · an outbreak year', splits: ['202401', '202404', '202407', '202410'] },
 ];
+
+/**
+ * A round top for a shared y axis: the highest value rounded to its leading digit (409 → 400, 272 → 300). Down when
+ * that cuts off under 5%, so one tall point does not push the axis a whole step up; the chart's own rounding to a tick
+ * would otherwise take 430 to 600.
+ */
+export const roundAxisMax = (highest: number) => {
+    if (!(highest > 0)) return 1;
+    const unit = 10 ** Math.floor(Math.log10(highest));
+    const down = Math.floor(highest / unit) * unit;
+    return highest - down <= highest * 0.05 ? down : Math.ceil(highest / unit) * unit;
+};

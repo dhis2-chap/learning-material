@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BASELINES, baselineById, poissonQuantile, quantile } from '../baselines';
-import { BACKTEST_HORIZON, TEST_YEARS, backtest, coverage80, meanAbsoluteError, meanBandWidth, toResultPlotData } from '../backtest';
+import { BACKTEST_HORIZON, TEST_YEARS, backtest, coverage80, meanAbsoluteError, meanBandWidth, roundAxisMax, toResultPlotData } from '../backtest';
 import { SYNTHETIC_DISTRICT, nextMonths, type MonthlyCases } from '@learning-material/data';
 import { configuredModelName, defaultConfiguration, TEMPLATES, toConfiguredModel } from '../templates';
 
@@ -167,5 +167,16 @@ describe('comparisons on the bundled data', () => {
 
     it('persistence lags the season (gallery: a step behind)', () => {
         expect(score('persistence', '2025').mae).toBeGreaterThan(score('seasonal_shift_persistence', '2025').mae * 1.5);
+    });
+});
+
+describe('roundAxisMax', () => {
+    it('rounds to the leading digit, down when that cuts off under 5%', () => {
+        expect(roundAxisMax(409)).toBe(400);
+        expect(roundAxisMax(430)).toBe(500);
+        expect(roundAxisMax(272)).toBe(300);
+        expect(roundAxisMax(1040)).toBe(1000);
+        expect(roundAxisMax(8)).toBe(8);
+        expect(roundAxisMax(0)).toBe(1);
     });
 });

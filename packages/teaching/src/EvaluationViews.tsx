@@ -3,7 +3,7 @@ import './evaluation.css';
 import { useMemo, useState } from 'react';
 import { ResultPlot, UncertaintyAreaChart, getPeriodNameFromId, type PredictionOrgUnitSeries } from '@chap-blocks/ui';
 import { nextMonths, type CaseSeries } from '@learning-material/data';
-import { BACKTEST_HORIZON, TEST_YEARS, backtest, coverage80, meanAbsoluteError, toResultPlotData, type BacktestPoint } from './backtest';
+import { BACKTEST_HORIZON, TEST_YEARS, backtest, coverage80, meanAbsoluteError, roundAxisMax, toResultPlotData, type BacktestPoint } from './backtest';
 import { baselineById, type BaselineId } from './baselines';
 import { BaselineList, Uses } from './BaselineViews';
 import { explainForecast, type Explanation } from './explain';
@@ -220,8 +220,8 @@ export const BacktestGallery = ({ data, step, chartHeight = 150 }: { data: CaseS
         }),
         [data],
     );
-    const maxY = Math.ceil(
-        Math.max(...tiles.flatMap(tile => [...tile.points.map(point => point.forecast.quantile_high), ...(tile.series.actualCases ?? []).map(point => point.value ?? 0)])) * 1.05,
+    const maxY = roundAxisMax(
+        Math.max(...tiles.flatMap(tile => [...tile.points.map(point => point.forecast.quantile_high), ...(tile.series.actualCases ?? []).map(point => point.value ?? 0)])),
     );
     return (
         <div className="tile-grid">

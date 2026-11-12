@@ -113,7 +113,7 @@ export const presentation: Presentation = {
                         title="Good and bad forecasts in a backtest"
                         lede="Each panel is a forecast tested on months the model never saw. Read the line and the band together: close, and honest about how unsure it is."
                     />
-                    <BacktestGallery data={data} />
+                    <BacktestGallery data={data} chartHeight={300} />
                 </>
             ),
         },
