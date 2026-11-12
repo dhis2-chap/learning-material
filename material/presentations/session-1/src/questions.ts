@@ -65,6 +65,26 @@ export const TERMINOLOGY_QUESTIONS: QuizQuestion[] = [
             },
         ],
     },
+    {
+        // Asked next to a chart: seasonal median tested on 2025 (the slide draws it).
+        id: 's1-eval-plot-1',
+        question: 'The blue line is very close to what happened. Is this a good forecast?',
+        options: [
+            {
+                label: 'Yes: the line is close to the orange, so it is good',
+                explanation: 'Close is not enough. Most orange points fall outside the light band, so the forecast is more certain than it should be.',
+            },
+            {
+                label: 'Not quite: the band is too narrow, so most real values fall outside it',
+                correct: true,
+                explanation: 'Only about 4 in 10 real values are inside the light band. The line is close, but the forecast claims more certainty than it has.',
+            },
+            {
+                label: 'No: it is a step behind, and only rises after cases have risen',
+                explanation: 'The line rises with the cases, not after them. The problem is the band, not the timing.',
+            },
+        ],
+    },
 ];
 
 /** Part 2: baselines. Pen-and-paper rules that every model must beat. */

@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { ALL_QUESTIONS, BASELINE_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from '../questions';
 
 describe('session 1 questions', () => {
-    it('come in three sets of three', () => {
-        expect(TERMINOLOGY_QUESTIONS).toHaveLength(3);
+    it('come in sets of four, three and three (part 1 ends with a question about a chart)', () => {
+        expect(TERMINOLOGY_QUESTIONS).toHaveLength(4);
         expect(BASELINE_QUESTIONS).toHaveLength(3);
         expect(METRIC_QUESTIONS).toHaveLength(3);
-        expect(ALL_QUESTIONS).toHaveLength(9);
+        expect(ALL_QUESTIONS).toHaveLength(10);
     });
 
     it('have unique ids the answers service accepts', () => {

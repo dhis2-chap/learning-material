@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react';
 import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT, SYNTHETIC_REGION } from '@learning-material/data';
 import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
+    BacktestChart,
     BacktestGallery,
     BacktestTimeline,
     BaselineRules,
@@ -32,14 +34,14 @@ const Section = ({ part, title, question }: { part: number; title: string; quest
 );
 
 /** One question per slide, answered on phones through the QR code; the totals update as people answer. */
-const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]) =>
+const quizSlides = (part: number, kicker: string, questions: QuizQuestion[], figures: Record<string, ReactNode> = {}) =>
     questions.map((question, index) => ({
         title: `${kicker}: question ${index + 1}`,
         part,
         content: () => (
             <>
                 <Heading kicker="Check" title={`${kicker}: question ${index + 1} of ${questions.length}`} />
-                <LivePoll question={question} />
+                <LivePoll question={question} figure={figures[question.id]} />
             </>
         ),
     }));
@@ -252,7 +254,9 @@ export const session1: Presentation = {
                 </>
             ),
         },
-        ...quizSlides(0, 'The stages of a model', TERMINOLOGY_QUESTIONS),
+        ...quizSlides(0, 'Part 1', TERMINOLOGY_QUESTIONS, {
+            's1-eval-plot-1': <BacktestChart data={data} baseline="seasonal_median" testYear="2025" chartHeight={300} />,
+        }),
 
         // Part 2 --------------------------------------------------------------------------------------------------
         {

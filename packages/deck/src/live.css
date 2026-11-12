@@ -405,3 +405,8 @@
 .phone-status:empty {
     display: none;
 }
+
+/* A chart or picture a live question asks about, between the question and the bars. */
+.live-figure {
+    margin: 0 0 14px;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { encode } from 'uqr';
 import chapIcon from './assets/chap-icon.svg';
 import { usePresentationSlug } from './context';
@@ -131,8 +131,9 @@ const peopleText = (count: number) => (count === 1 ? '1 answer' : `${count} answ
  * A poll shows a bar per option; a quiz (an option marked `correct`) keeps the answer hidden until "Show the answer".
  * A question without options collects short texts, newest first. Add every live question to `Presentation.live`
  * too, so the phone page can show it. Showing the slide switches every phone in the room to this question.
+ * `figure` (a chart, a picture) shows under the question on the presenter's screen only; phones show the text.
  */
-export const LivePoll = ({ question }: { question: LiveQuestion }) => {
+export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?: ReactNode }) => {
     const presentation = usePresentationSlug() ?? '';
     const code = usePresenterCode(presentation);
     const { result, offline } = useLiveResult(presentation, code, question.id);
@@ -150,6 +151,7 @@ export const LivePoll = ({ question }: { question: LiveQuestion }) => {
         <div className="live">
             <div className="live-main">
                 <p className="quiz-question">{question.question}</p>
+                {figure && <div className="live-figure">{figure}</div>}
                 {options.length > 0 ? (
                     <ol className="live-bars">
                         {options.map((option, index) => {

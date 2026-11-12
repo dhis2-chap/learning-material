@@ -208,6 +208,17 @@ const toSeries = (data: CaseSeries, points: BacktestPoint[], testYear: string): 
 });
 
 /** Four backtests on one scale: one good, three that fail in different ways. */
+/** One backtest as a chart with no title or verdict, for a question that asks people to judge it. */
+export const BacktestChart = ({ data, baseline, testYear, chartHeight = 220 }: { data: CaseSeries; baseline: BaselineId; testYear: string; chartHeight?: number }) => {
+    const { series, maxY } = useMemo(() => {
+        const points = backtestFor(data, baseline, testYear);
+        const shown = toSeries(data, points, testYear);
+        const highest = Math.max(...points.map(point => point.forecast.quantile_high), ...(shown.actualCases ?? []).map(point => point.value ?? 0));
+        return { series: shown, maxY: roundAxisMax(highest) };
+    }, [data, baseline, testYear]);
+    return <UncertaintyAreaChart variant="tile" series={series} predictionTargetName="Cases" maxY={maxY} chartHeight={chartHeight} />;
+};
+
 /**
  * The four examples of good and bad forecasts. With `step`, only the tiles up to that index show (the others keep their
  * space). `chartHeight` is each chart's height in pixels.
