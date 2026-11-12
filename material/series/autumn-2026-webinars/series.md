@@ -9,7 +9,11 @@ After the webinar you can try the examples from the session yourself in the prac
 
 ## Session 2, 19 November 2026
 
-Topic to be announced.
+**Comparing models** A rough plan, not final yet. We go deeper into model benchmarking: how to evaluate several
+models side by side, and how to use metrics and baseline models to decide which models are worth taking further. We
+also look at the dangers of evaluating many models, such as a model beating the baseline by chance.
+
+Builds on Session 1.
 
 ## Session 3, 26 November 2026
 
