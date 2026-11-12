@@ -208,7 +208,8 @@ const toSeries = (data: CaseSeries, points: BacktestPoint[], testYear: string): 
 });
 
 /** Four backtests on one scale: one good, three that fail in different ways. */
-export const BacktestGallery = ({ data }: { data: CaseSeries }) => {
+/** The four examples of good and bad forecasts. With `step`, only the tiles up to that index show (the others keep their space). */
+export const BacktestGallery = ({ data, step }: { data: CaseSeries; step?: number }) => {
     const tiles = useMemo(
         () => GALLERY.map(item => {
             const points = backtestFor(data, item.baseline, item.testYear);
@@ -221,8 +222,14 @@ export const BacktestGallery = ({ data }: { data: CaseSeries }) => {
     );
     return (
         <div className="tile-grid">
-            {tiles.map(tile => (
-                <article key={tile.title} className={tile.good ? 'tile gallery-tile gallery-good' : 'tile gallery-tile gallery-bad'}>
+            {tiles.map((tile, index) => {
+                const hidden = step !== undefined && index > step;
+                return (
+                <article
+                    key={tile.title}
+                    className={`tile gallery-tile ${tile.good ? 'gallery-good' : 'gallery-bad'}${hidden ? ' reveal-hidden' : ''}`}
+                    aria-hidden={hidden || undefined}
+                >
                     <header>
                         <h3>{tile.title}</h3>
                         <span className="muted">{baselineById(tile.baseline).name}, {tile.testYear}</span>
@@ -231,7 +238,8 @@ export const BacktestGallery = ({ data }: { data: CaseSeries }) => {
                     <p>{tile.text}</p>
                     <p className="muted">{cases(tile.mae)} cases off on average · {Math.round(tile.coverage * 100)}% inside the light band</p>
                 </article>
-            ))}
+                );
+            })}
         </div>
     );
 };

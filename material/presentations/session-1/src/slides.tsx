@@ -6,6 +6,7 @@ import {
     BacktestTimeline,
     BaselineRules,
     ChapEvaluationPlot,
+    GALLERY,
     HowRulesPredict,
     HowSamplesAreMade,
     MetricPlayground,
@@ -73,7 +74,7 @@ export const session1: Presentation = {
                         step={step}
                         items={[
                             <>
-                                <strong>Every Thursday</strong>, probably 4–5 more times: 60 minutes, live: about 45 minutes of presentation, then 15 minutes for discussion and questions. Each session builds on the previous.
+                                <strong>Every Thursday</strong>, probably 4–5 sessions: 60 minutes, live: about 45 minutes of presentation, then 15 minutes for discussion and questions. Each session builds on the previous.
                             </>,
                             <>
                                 <strong>Everything is online</strong>: these slides, and all other material, live on <a href={SITE}>the Chap learning site</a>. You can go back and go through the previous sessions.
@@ -243,10 +244,11 @@ export const session1: Presentation = {
         {
             title: 'Good and bad',
             part: 0,
-            content: () => (
+            steps: GALLERY.length - 1,
+            content: ({ step }) => (
                 <>
                     <Heading title="Good and bad" lede="Close is not enough, and neither is a wide band. Read the line and the band together." />
-                    <BacktestGallery data={data} />
+                    <BacktestGallery data={data} step={step} />
                 </>
             ),
         },
