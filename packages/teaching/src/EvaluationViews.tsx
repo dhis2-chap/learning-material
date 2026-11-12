@@ -208,8 +208,11 @@ const toSeries = (data: CaseSeries, points: BacktestPoint[], testYear: string): 
 });
 
 /** Four backtests on one scale: one good, three that fail in different ways. */
-/** The four examples of good and bad forecasts. With `step`, only the tiles up to that index show (the others keep their space). */
-export const BacktestGallery = ({ data, step }: { data: CaseSeries; step?: number }) => {
+/**
+ * The four examples of good and bad forecasts. With `step`, only the tiles up to that index show (the others keep their
+ * space). `chartHeight` is each chart's height in pixels.
+ */
+export const BacktestGallery = ({ data, step, chartHeight = 150 }: { data: CaseSeries; step?: number; chartHeight?: number }) => {
     const tiles = useMemo(
         () => GALLERY.map(item => {
             const points = backtestFor(data, item.baseline, item.testYear);
@@ -234,7 +237,7 @@ export const BacktestGallery = ({ data, step }: { data: CaseSeries; step?: numbe
                         <h3>{tile.title}</h3>
                         <span className="muted">{baselineById(tile.baseline).name}, {tile.testYear}</span>
                     </header>
-                    <UncertaintyAreaChart variant="tile" series={tile.series} predictionTargetName="Cases" maxY={maxY} chartHeight={150} />
+                    <UncertaintyAreaChart variant="tile" series={tile.series} predictionTargetName="Cases" maxY={maxY} chartHeight={chartHeight} />
                     <p>{tile.text}</p>
                     <p className="muted">{cases(tile.mae)} cases off on average · {Math.round(tile.coverage * 100)}% inside the light band</p>
                 </article>

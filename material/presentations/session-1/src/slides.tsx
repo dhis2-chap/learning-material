@@ -248,7 +248,7 @@ export const session1: Presentation = {
             content: ({ step }) => (
                 <>
                     <Heading title="Good and bad" lede="Close is not enough, and neither is a wide band. Read the line and the band together." />
-                    <BacktestGallery data={data} step={step} />
+                    <BacktestGallery data={data} step={step} chartHeight={300} />
                 </>
             ),
         },
