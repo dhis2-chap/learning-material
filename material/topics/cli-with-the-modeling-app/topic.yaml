@@ -1,0 +1,26 @@
+# A topic is a hub for one thing the team works on. It owns only this file and topic.md: presentations point at it
+# with `topics: [cli-with-the-modeling-app]` in their presentation.yaml, and the site lists them here. `links` is for
+# what lives elsewhere, and it is shown first: the Jira epic is where status, decisions and open questions live, so keep
+# topic.md short. `status` and each link's `kind` come from material/vocabulary.yaml; `pnpm check` rejects other
+# values, and links to private places (vocabulary `private-links`). Images for topic.md go in assets/ next to this file.
+title: "Working with the CLI alongside the Modeling App"
+summary: "A clear path for modelers who tune and evaluate models with the Chap command line, without losing the link to what the Modeling App shows."
+status: exploring
+objective: ch-obj-platform-maturity
+related: [modeling-app-user-flow]
+links:
+  - kind: jira-epic
+    key: CLIM-772
+    title: "A Chap client SDK and CLI for driving chap-core through its APIs (the closest existing epic)"
+  - kind: jira-epic
+    key: CLIM-1349
+    title: "Improve the model developer experience, for example chap init so chap eval runs without options"
+  - kind: jira-issue
+    key: CLIM-135
+    title: "A better user interface for models with hyperparameter tuning"
+  - kind: jira-issue
+    key: CLIM-1185
+    title: "chap eval --model-configuration-yaml does not check option values against the model's declared options"
+  - kind: repo
+    url: https://github.com/dhis2-chap/chap-core
+    title: "chap-core: the chap command line and the backend the Modeling App drives"
