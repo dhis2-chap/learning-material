@@ -10,7 +10,7 @@ export const QUESTIONS = {
     // Part 1: what is a model? ---------------------------------------------------------------------------------
     packageOrConfigured: {
         id: 'package-or-configured',
-        question: 'A colleague takes the EWARS modeling package, chooses rainfall only and calls it “rain2”. What is ewars_template:rain2?',
+        question: 'A colleague takes the EWARS modeling package, decides that it should only use rainfall as a covariate and calls it “rain2”. What is ewars_template:rain2?',
         options: [
             { label: 'A modeling package', explanation: 'The modeling package is ewars_template, with the choices still open. rain2 has them made.' },
             { label: 'A configured model', correct: true, explanation: 'Every choice is filled in, so Chap can train, test and run it.' },
