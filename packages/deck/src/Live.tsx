@@ -5,6 +5,7 @@ import { usePresentationSlug } from './context';
 import {
     fetchCurrentQuestion,
     fetchLive,
+    JOINED_QUESTION,
     joinUrl,
     openLiveQuestion,
     resetPresenterCode,
@@ -206,6 +207,34 @@ export const LiveJoin = () => {
     return <JoinPanel presentation={presentation} large />;
 };
 
+/** How many dots the counter draws before it shows the rest as "+N". */
+const MAX_DOTS = 60;
+
+/**
+ * How many phones have opened the live page in this room, as a big number and one dot per person; new dots pop in.
+ * Put it next to `LiveJoin`. Each phone counts once, from when it opens the page.
+ */
+export const LiveJoinedCount = () => {
+    const presentation = usePresentationSlug() ?? '';
+    const code = usePresenterCode(presentation);
+    const { result, offline } = useLiveResult(presentation, code, JOINED_QUESTION);
+    const count = result?.participants ?? 0;
+    const dots = Math.min(count, MAX_DOTS);
+    return (
+        <div className="live-joined" aria-live="polite">
+            <p className="live-joined-number">
+                <span key={count} className={count ? 'live-joined-bump' : undefined}>{count}</span>
+                <span className="live-joined-label">{count === 1 ? 'person connected' : 'people connected'}</span>
+            </p>
+            <div className="live-joined-dots" aria-hidden="true">
+                {Array.from({ length: dots }, (_, index) => <span key={index} className="live-joined-dot" />)}
+                {count > MAX_DOTS && <span className="live-joined-more">+{count - MAX_DOTS}</span>}
+            </div>
+            {offline && <p className="live-joined-offline">Cannot reach the answers service.</p>}
+        </div>
+    );
+};
+
 // The participant's phone ------------------------------------------------------------------------------------
 
 interface Sent {
@@ -352,6 +381,24 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
     useEffect(() => {
         document.title = `Answer · ${presentation.label} · Chap`;
     }, [presentation.label]);
+
+    // Count this phone on the join slide: one "joined" answer per room, sent again only if it did not arrive.
+    useEffect(() => {
+        const joinedKey = `chap-learning:live-joined:${presentation.slug}:${code}`;
+        try {
+            if (window.localStorage.getItem(joinedKey)) return;
+        } catch {
+            // No storage: send anyway; the slide counts each phone once.
+        }
+        void sendLive({ presentation: presentation.slug, session: code, question: JOINED_QUESTION, attempt: 1, choice: 0 }).then(ok => {
+            if (!ok) return;
+            try {
+                window.localStorage.setItem(joinedKey, '1');
+            } catch {
+                // Private windows may refuse storage.
+            }
+        });
+    }, [presentation.slug, code]);
 
     const send = (question: LiveQuestion) => async (answer: { choice?: number; text?: string }) => {
         const attempts = (sent[question.id]?.attempts ?? 0) + 1;

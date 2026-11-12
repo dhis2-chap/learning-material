@@ -7,6 +7,13 @@ import { useSyncExternalStore } from 'react';
  */
 export const QUIZ_API = '/quiz-api';
 
+/**
+ * A phone that opens the live page sends one answer to this question id, so the join slide can count the people
+ * connected with the same `/live` totals as any question. The results page only shows the questions it knows, so this
+ * one never appears there.
+ */
+export const JOINED_QUESTION = 'joined';
+
 const PARTICIPANT_KEY = 'chap-learning:participant';
 const SESSION_KEY = 'chap-learning:session';
 const answersKey = (presentation: string) => `chap-learning:answers:${presentation}`;

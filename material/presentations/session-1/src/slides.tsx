@@ -1,4 +1,4 @@
-import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT, SYNTHETIC_REGION } from '@learning-material/data';
 import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
@@ -96,8 +96,8 @@ export const session1: Presentation = {
                         step={step}
                         items={[
                             <>Understand the concepts <strong>modeling package</strong>, <strong>configured model</strong> and <strong>trained model</strong>.</>,
-                            <>Read and understand Chap’s <strong>evaluation plot</strong>: the lines, the band, and how the forecast compares with what really happened.</>,
-                            <>Understand <strong>baseline models</strong>, how they forecast, and why and how they can be used when evaluating a model.</>,
+                            <>Read and understand Chap’s <strong>evaluation plot</strong>and understand how the plots can be used to do model evaluation.</>,
+                            <>Understand <strong>baseline models</strong>, how they forecast, why they are useful and how they can be used when evaluating a model.</>,
                             <>Understand what a <strong>metric</strong> adds to an evaluation plot, and know how to read a metric score <strong>against the baseline</strong>.</>,
                         ]}
                     />
@@ -120,6 +120,7 @@ export const session1: Presentation = {
                             lede="Scan the code now and keep the page open. During the session you answer short questions there."
                         />
                         <Note>Anonymous: no name is saved. On a laptop, open the link we paste in the chat.</Note>
+                        <LiveJoinedCount />
                     </div>
                     <LiveJoin />
                 </div>
@@ -141,7 +142,7 @@ export const session1: Presentation = {
                 <>
                     <Heading
                         title="“The model” means different things to different people"
-                        lede="Start from the one that makes the forecast, then step back. Chap keeps the stages apart, and names each one."
+                        lede="The concepts we use in Chap:"
                     />
                     <Points
                         step={step}
