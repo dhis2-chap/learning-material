@@ -44,8 +44,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS. Put slides from
   the library in with `reuseSlides([latestForecast], part)` (import `@learning-material/slides`), and slides from
   earlier presentations by title with `takeSlides(session1, ['Take home'], part)` (import `{ presentation as
-  session1 }` from `@learning-material/<slug>/slides`), instead of copying. In `pnpm dev`, "Reuse slide" copies that
-  code for the slide shown. Every `slides.tsx` exports `presentation`; a slide with a `LivePoll` lists its question in
+  session1 }` from `@learning-material/<slug>/slides` and add `"@learning-material/<slug>": "workspace:*"` to
+  `package.json`), instead of copying. Copy each title exactly from the `title:` of the slide object in that
+  `slides.tsx`; a wrong one fails with the list of titles it has. Every `slides.tsx` exports `presentation`; a slide with a `LivePoll` lists its question in
   its own `live`, so the question comes with it. `takeSlides` fails on a title that is gone, and `pnpm check` names a
   `@learning-material/<slug>` import missing from `package.json`. A slide that more
   than one presentation wants goes into `packages/slides`: it reads its data with `useChapData()`, never from a closure

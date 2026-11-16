@@ -1,8 +1,8 @@
 import { Card, Cards, Goals, Heading, Quiz, reuseSlides, SectionSlide, Takeaways, TitleSlide, type Presentation } from '@learning-material/deck';
 import { latestForecast } from '@learning-material/slides';
 // Slides from the library (packages/slides) show this presentation's own Chap snapshot; put them in with
-// reuseSlides([...], part). To build on an earlier presentation, take its slides by title, e.g. as a recap ("Reuse
-// slide" in `pnpm dev` copies this for the slide shown, with the package.json line it needs):
+// reuseSlides([...], part). To build on an earlier presentation, take its slides by their exact title, e.g. as a
+// recap (and add "@learning-material/session-1": "workspace:*" to package.json):
 // import { presentation as session1 } from '@learning-material/session-1/slides';
 // ...takeSlides(session1, ['Take home'], 0)
 // A slide of your own that reads data is a component, so it can use hooks (useChapData, useDataset, useCaseSeries).

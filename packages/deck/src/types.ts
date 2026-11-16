@@ -45,7 +45,7 @@ export const reuseSlides = (slides: Slide[], part: number | undefined): Slide[] 
 /**
  * The slides of another presentation with these titles, in the order given, renumbered into `part` of this one:
  * `...takeSlides(session1, ['Three baselines', 'Take home'], 1)`. Fails when a title is not there, so a renamed slide
- * breaks the build instead of quietly dropping out. In `pnpm dev`, "Reuse slide" copies this line for the slide shown.
+ * breaks the build instead of quietly dropping out.
  */
 export const takeSlides = (from: Presentation, titles: string[], part: number | undefined): Slide[] =>
     reuseSlides(titles.map(title => {

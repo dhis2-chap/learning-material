@@ -113,9 +113,10 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
 - Charts from `@chap-blocks/ui` (`UncertaintyAreaChart`, `ResultPlot`) and views from `@learning-material/teaching`.
 - Slides from the library (`packages/slides`, browse them at `for-trainers/slide-library`): import by name from
   `@learning-material/slides`, `reuseSlides([latestForecast], part)`. They show this presentation's own snapshot.
-- Reuse earlier slides: open the old deck in `pnpm dev`, press "Reuse slide" on each slide you want and paste the
-  code: a `"@learning-material/<old>": "workspace:*"` dependency, `import { presentation as old } from
-  '@learning-material/<old>/slides'` and `...takeSlides(old, ['Its title'], part)`. Text slides come as they are; a
+- Reuse earlier slides: read the old `material/<collection>/<old>/src/slides.tsx`, copy the exact `title:` of each
+  slide you want, add `"@learning-material/<old>": "workspace:*"` to `package.json` (`pnpm install`), import
+  `{ presentation as old } from '@learning-material/<old>/slides'` and put `...takeSlides(old, ['Its title'], part)`
+  in the slide list. A title that is not there fails with the titles the deck has. Text slides come as they are; a
   slide that draws data keeps the data of the presentation it came from, so check that it is Chap data.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
