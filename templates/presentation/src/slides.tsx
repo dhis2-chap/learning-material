@@ -1,29 +1,15 @@
-import { Card, Cards, Goals, Heading, Note, Quiz, SectionSlide, Takeaways, TitleSlide, type Presentation } from '@learning-material/deck';
-import { useCaseSeries, useDataset } from '@learning-material/data';
-import { BaselineExplorer } from '@learning-material/teaching';
-// To build on an earlier presentation, import its slides and reuse them, e.g. as a recap:
+import { Card, Cards, Goals, Heading, Quiz, reuseSlides, SectionSlide, Takeaways, TitleSlide, type Presentation } from '@learning-material/deck';
+import { latestForecast } from '@learning-material/slides';
+// Slides from the library (packages/slides) show this presentation's own Chap snapshot; put them in with
+// reuseSlides([...], part). To build on an earlier presentation, import its slides the same way, e.g. as a recap:
 // import { session1 } from '@learning-material/session-1/slides';
-// import { reuseSlides } from '@learning-material/deck';
 // ...reuseSlides(session1.slides.slice(-2), 0)
+// A slide of your own that reads data is a component, so it can use hooks (useChapData, useDataset, useCaseSeries).
 
 const TITLE = '__TITLE__';
 const LABEL = '__LABEL__';
 const SUMMARY = '__SUMMARY__';
 const PARTS = ['Part one', 'Part two'];
-
-/** Slides that read data are components, so they can use hooks. */
-const DataSlide = () => {
-    const dataset = useDataset();
-    const series = useCaseSeries();
-    if (series.cases.length < 13)
-        return <Note>{series.name || 'This org unit'} has fewer than 13 monthly values in {dataset.name}. Pick another org unit or dataset.</Note>;
-    return (
-        <>
-            <Heading title={`Cases in ${series.name}`} lede={`From ${dataset.source === 'chap' ? 'Chap Core' : 'the synthetic example'}: ${dataset.name}.`} />
-            <BaselineExplorer data={series} />
-        </>
-    );
-};
 
 export const presentation: Presentation = {
     slug: '__SLUG__',
@@ -70,7 +56,7 @@ export const presentation: Presentation = {
             part: 1,
             content: () => <SectionSlide part={1} of={PARTS.length} title={PARTS[1]} question="The question this part answers?" />,
         },
-        { title: 'Look at the data', part: 1, content: () => <DataSlide /> },
+        ...reuseSlides([latestForecast], 1),
         {
             title: 'Quick check',
             part: 1,

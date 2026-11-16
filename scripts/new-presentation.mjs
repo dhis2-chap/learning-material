@@ -81,12 +81,16 @@ const fillAll = async folder => {
     }
 };
 await fillAll(target);
+// Every new presentation starts from the same data: its own copy of the shared snapshot in packages/data.
+await cp(join(root, 'packages/data/src/data/chap.json'), join(target, 'src/data/chap.json'));
 
 console.log(`Created material/${collection}/${slug} (dev port ${port}).
 
 Next:
   pnpm install
-  pnpm snapshot ${collection}/${slug}   (saves the Chap data in src/chap-data.ts; needs CHAP_TOKEN in .env)
   pnpm dev ${slug}
   edit material/${collection}/${slug}/presentation.yaml (level, duration, delivery, data, builds-on, tags)
-  edit material/${collection}/${slug}/src/slides.tsx, and src/chap-data.ts for the data its slides show`);
+  edit material/${collection}/${slug}/src/slides.tsx, and src/chap-data.ts for the data its slides show
+
+src/data/chap.json is a copy of the shared Chap snapshot. After adding a request to src/chap-data.ts:
+  pnpm snapshot ${collection}/${slug}   (needs CHAP_TOKEN in .env)`);

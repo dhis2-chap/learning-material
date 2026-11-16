@@ -32,8 +32,12 @@ export async function listCollections(root) {
             const metadata = await readYaml(join(folder, entry, slug, 'presentation.yaml'));
             if (!metadata) continue;
             const manifest = await readJson(join(folder, entry, slug, 'package.json'));
-            const chapData = existsSync(join(folder, entry, slug, 'src/chap-data.ts'));
-            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name, chapData });
+            const src = join(folder, entry, slug, 'src');
+            const chapData = existsSync(join(src, 'chap-data.ts'));
+            // Where its numbers come from: a snapshot saved from a Chap server, and any import of the made-up data.
+            const chapSaved = Boolean((await readJson(join(src, 'data/chap.json')))?.taken?.server);
+            const synthetic = await usesSynthetic(src);
+            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name, chapData, chapSaved, synthetic });
         }
         collections.push({ slug: entry, title: meta.title ?? entry, description: meta.description ?? '', order: meta.order, presentations });
     }
@@ -177,17 +181,32 @@ function checkTextLinks(at, text, vocabulary, copyTo) {
 }
 
 /**
- * New material takes its data from Chap (`src/chap-data.ts`). Material that does not, or says `data: synthetic`,
- * needs `custom-data` in presentation.yaml: what data, why, and who cleared it, so a reviewer checks it before
- * approving. Material made before the rule is listed in vocabulary.yaml under `before-chap-data`.
+ * New material takes its data from Chap: `src/chap-data.ts` (the shared CHAP_REQUESTS from packages/data, its own
+ * requests, or both) and its own snapshot of them in `src/data/chap.json`, saved from a Chap server. It does not use
+ * the made-up `SYNTHETIC_*` data. Material that does needs `custom-data` in presentation.yaml: what data, why, and who
+ * cleared it, so a reviewer checks it before approving. Material made before the rule is listed in vocabulary.yaml
+ * under `before-chap-data`.
  */
 function checkCustomData(at, item, vocabulary) {
     const before = vocabulary['before-chap-data'];
     if (!Array.isArray(before) || before.includes(item.slug)) return [];
     const custom = typeof item['custom-data'] === 'string' && item['custom-data'].trim();
     if (custom) return [];
-    const why = !item.chapData ? 'has no src/chap-data.ts' : item.data === 'synthetic' ? 'says data: synthetic' : null;
+    const why = !item.chapData ? 'has no src/chap-data.ts'
+        : !item.chapSaved ? 'has no Chap snapshot in src/data/chap.json (run pnpm snapshot <collection>/<slug>)'
+        : item.data === 'synthetic' ? 'says data: synthetic'
+        : item.synthetic ? 'uses the made-up SYNTHETIC_* data'
+        : null;
     return why ? [`${at}: ${why}. Take the data from Chap, or add custom-data: "<what data, why, who cleared it>" once the user has cleared it`] : [];
+}
+
+/** True when a source file under `folder` imports the made-up data (`SYNTHETIC_DISTRICT`, `SYNTHETIC_REGION`, ...). */
+async function usesSynthetic(folder) {
+    for (const entry of await readdir(folder, { withFileTypes: true, recursive: true }).catch(() => [])) {
+        if (!entry.isFile() || !/\.tsx?$/.test(entry.name)) continue;
+        if (/\bSYNTHETIC_[A-Z]+\b/.test((await readText(join(entry.parentPath ?? entry.path, entry.name))) ?? '')) return true;
+    }
+    return false;
 }
 
 /** What is wrong with the metadata, one line per problem. */

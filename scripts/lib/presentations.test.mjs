@@ -75,9 +75,13 @@ describe('presentation metadata', () => {
         const rule = { ...vocabulary, data: { ...vocabulary.data, either: 'Either' }, 'before-chap-data': ['old'] };
         const check = item => checkMetadata([{ presentations: [item] }], rule);
         expect(check(valid('old'))).toEqual([]);
-        expect(check(valid('new', { chapData: true, data: 'either' }))).toEqual([]);
+        const fromChap = { chapData: true, chapSaved: true, data: 'either' };
+        expect(check(valid('new', fromChap))).toEqual([]);
         expect(check(valid('new'))).toEqual([expect.stringContaining('c/new/presentation.yaml: has no src/chap-data.ts')]);
-        expect(check(valid('new', { chapData: true }))).toEqual([expect.stringContaining('says data: synthetic')]);
+        expect(check(valid('new', { ...fromChap, chapSaved: false }))).toEqual([expect.stringContaining('has no Chap snapshot')]);
+        expect(check(valid('new', { ...fromChap, data: 'synthetic' }))).toEqual([expect.stringContaining('says data: synthetic')]);
+        expect(check(valid('new', { ...fromChap, synthetic: true }))).toEqual([expect.stringContaining('made-up SYNTHETIC_* data')]);
+        expect(check(valid('new', { synthetic: true, 'custom-data': 'Made-up district for a quiz, cleared with the trainer team' }))).toEqual([]);
         expect(check(valid('new', { 'custom-data': 'Invented numbers for a quiz, cleared with the trainer team' }))).toEqual([]);
         expect(check(valid('new', { 'custom-data': ' ' }))).toHaveLength(1);
     });

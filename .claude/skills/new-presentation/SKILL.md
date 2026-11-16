@@ -63,8 +63,9 @@ it from the sources (Jira, chap-first-brain), dating what you write under "Where
 - **Outcome**: 2–4 things participants can *do* afterwards ("read a backtest", not "understand evaluation").
 - **Length and setting**: minutes; presented live, or self-paced from a link.
 - **Data**: always from a Chap Core server, never made up; follow "Chap data" in `AGENTS.md`. Run `pnpm snapshot` to
-  see what the server has and pick the data that shows each slide's point best (default: prediction setup 2 on
-  master, province `XKGgynPS1WZ`). Synthetic data only when the user explicitly asks for it.
+  see what the server has and pick the data that shows each slide's point best (default: the shared dataset,
+  `CHAP_REQUESTS`: prediction setup 2 on master, province `XKGgynPS1WZ`, which `pnpm new` already copies in).
+  Synthetic data only when the user explicitly asks for it.
 - **Builds on**: which earlier presentation participants have seen. `pnpm dev` lists them by collection; read their
   `src/slides.tsx`. This becomes `builds-on`.
 
@@ -110,6 +111,8 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
   the room answer quizzes and feedback from their phones through a QR code (see the `live-responses` skill). Existing CSS classes in `packages/deck/src/theme.css`
   (`flow`, `versus`, `split`, `chips`, `segmented`, `tile-grid`) before new CSS.
 - Charts from `@chap-blocks/ui` (`UncertaintyAreaChart`, `ResultPlot`) and views from `@learning-material/teaching`.
+- Slides from the library (`packages/slides`, browse them at `for-trainers/slide-library`): import by name from
+  `@learning-material/slides`, `reuseSlides([latestForecast], part)`. They show this presentation's own snapshot.
 - Reuse earlier slides: add `"@learning-material/<old>": "workspace:*"`, import `<old>/slides`, `reuseSlides(...)`.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see

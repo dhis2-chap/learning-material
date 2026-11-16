@@ -1,0 +1,21 @@
+/* Styles for the slide library. Tables follow the scoreboard in packages/teaching. */
+.chap-slide-chart {
+    min-height: 360px;
+}
+.chap-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+.chap-table th,
+.chap-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+.chap-table td {
+    font-variant-numeric: tabular-nums;
+}
+.chap-table tbody tr[aria-current='true'] {
+    background: var(--accent-soft);
+}

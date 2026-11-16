@@ -1,0 +1,19 @@
+{
+  "name": "@learning-material/slides",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chap-blocks/ui": "workspace:*",
+    "@learning-material/data": "workspace:*",
+    "@learning-material/deck": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  }
+}

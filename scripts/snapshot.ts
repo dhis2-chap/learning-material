@@ -1,4 +1,5 @@
 // pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
+// pnpm snapshot data: the shared dataset in packages/data (CHAP_REQUESTS), read by the slide library.
 // Runs the requests in the presentation's src/chap-data.ts against a Chap Core server (CHAP_PROXY_TARGET in .env, master by default), through the
 // generated Chap client, and saves what they return to src/data/chap.json. Slides read that file, so they show real
 // Chap data offline and the file holds only what the slides use. `pnpm snapshot` alone shows what the server has: datasets, their backtests, and the prediction setups.
@@ -66,16 +67,20 @@ if (!presentation) {
     process.exit(0);
 }
 
-const source = join(root, 'material', presentation, 'src/chap-data.ts');
-if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(presentation) || !existsSync(source)) fail(`material/${presentation}/src/chap-data.ts not found.`);
-const file = join(root, 'material', presentation, 'src/data/chap.json');
+// `data` is the shared dataset in packages/data; anything else is one presentation's own requests.
+const shared = presentation === 'data';
+const folder = shared ? join(root, 'packages/data/src') : join(root, 'material', presentation, 'src');
+const source = join(folder, shared ? 'chapRequests.ts' : 'chap-data.ts');
+if (!shared && (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(presentation) || !existsSync(source))) fail(`material/${presentation}/src/chap-data.ts not found.`);
+const file = join(folder, 'data/chap.json');
 // chap-data.ts reads the file it is about to fill; give it an empty one the first time (SNAPSHOT_RUNNING lets it load).
 if (!existsSync(file)) {
-    await mkdir(join(root, 'material', presentation, 'src/data'), { recursive: true });
+    await mkdir(join(folder, 'data'), { recursive: true });
     await writeFile(file, '{"taken":null,"data":{}}\n');
 }
 (globalThis as Record<string, unknown>)[SNAPSHOT_RUNNING] = true;
-const { requests } = (await import(pathToFileURL(source).href)) as { requests: ChapRequests };
+const module = (await import(pathToFileURL(source).href)) as { requests?: ChapRequests; CHAP_REQUESTS?: ChapRequests };
+const requests = (shared ? module.CHAP_REQUESTS : module.requests) as ChapRequests;
 const saved = await takeChapData(chap, requests, server).catch(error => fail(reason(error)));
 const text = `${JSON.stringify(saved)}\n`;
 await writeFile(file, text);
