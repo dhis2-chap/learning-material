@@ -4,6 +4,7 @@ import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
 import { PresentationSlug } from './context';
 import { EditText } from './EditText';
+import { ReuseSlide } from './ReuseSlide';
 import { LiveRespond } from './Live';
 import { Pen } from './Pen';
 import { liveCodeFromUrl } from './responses';
@@ -150,6 +151,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                 </nav>
                 {actions}
                 {import.meta.env.DEV && <EditText />}
+                {import.meta.env.DEV && <ReuseSlide presentation={presentation} slide={slide} />}
                 <button
                     type="button"
                     className="icon-button"

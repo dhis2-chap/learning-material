@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseSlide, parseStep, slideHref, stepBack, stepForward } from '../router';
-import { reuseSlides, type Slide } from '../types';
+import { importName, reuseCode } from '../ReuseSlide';
+import { liveQuestions, reuseSlides, takeSlides, type Presentation, type Slide } from '../types';
 
 describe('router', () => {
     it('parses the slide number from the hash', () => {
@@ -37,5 +38,41 @@ describe('reuseSlides', () => {
         ];
         const reused = reuseSlides(slides, 0);
         expect(reused.map(slide => [slide.part, slide.kind])).toEqual([[0, 'section'], [0, undefined]]);
+    });
+});
+
+describe('taking slides from another presentation', () => {
+    const question = { id: 'q1', question: 'Which?' };
+    const from: Presentation = {
+        slug: 'old', label: 'Old', title: 'Old', parts: ['A'],
+        slides: [
+            { title: 'Start', kind: 'title', content: () => null },
+            { title: 'Poll', part: 0, live: [question], content: () => null },
+            { title: 'End', part: 0, content: () => null },
+        ],
+    };
+
+    it('takes slides by title, in the order asked, into a part of this presentation', () => {
+        expect(takeSlides(from, ['End', 'Start'], 2).map(slide => [slide.title, slide.part, slide.kind])).toEqual([['End', 2, undefined], ['Start', 2, 'section']]);
+    });
+
+    it('fails on a title that is not there, naming the ones that are', () => {
+        expect(() => takeSlides(from, ['Missing'], 0)).toThrow('Old (old) has no slide "Missing". Its slides: "Start", "Poll", "End"');
+    });
+
+    it('brings the live questions of a taken slide, each once', () => {
+        const into: Presentation = { slug: 'new', label: 'New', title: 'New', parts: ['A'], live: [question], slides: takeSlides(from, ['Poll'], 0) };
+        expect(liveQuestions(into)).toEqual([question]);
+        expect(liveQuestions({ ...into, live: undefined })).toEqual([question]);
+    });
+});
+
+describe('the reuse code', () => {
+    it('imports a presentation under its slug in camel case and quotes the title', () => {
+        expect(importName('metrics-together')).toBe('metricsTogether');
+        expect(importName('session-1')).toBe('session1');
+        const code = reuseCode({ slug: 'session-1', label: 'Session 1', title: 'S', parts: [], slides: [] }, { title: "What's a model?", content: () => null });
+        expect(code).toContain(`import { presentation as session1 } from '@learning-material/session-1/slides';`);
+        expect(code).toContain(`...takeSlides(session1, ['What\\'s a model?'], 0),`);
     });
 });

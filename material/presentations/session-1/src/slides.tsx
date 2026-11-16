@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, reuseSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, takeSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT, SYNTHETIC_REGION } from '@learning-material/data';
 import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
@@ -39,6 +39,7 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[], fig
     questions.map((question, index) => ({
         title: `${kicker}: question ${index + 1}`,
         part,
+        live: [question],
         content: () => (
             <>
                 <Heading kicker="Check" title={`${kicker}: question ${index + 1} of ${questions.length}`} />
@@ -48,7 +49,7 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[], fig
     }));
 
 /** Comparing with the baseline, as the metrics collection explains it. */
-const [againstBaseline] = reuseSlides(metricsTogether.slides.filter(slide => slide.title === 'Better than the baseline?'), 2);
+const [againstBaseline] = takeSlides(metricsTogether, ['Better than the baseline?'], 2);
 
 /**
  * Session 1 of the webinar series, 45 minutes live. The presenter drives the "Demo" slides; participants watch,
@@ -564,3 +565,6 @@ export const session1: Presentation = {
         },
     ],
 };
+
+/** Under the name every presentation exports its slides by, so other presentations can take them the same way. */
+export const presentation = session1;

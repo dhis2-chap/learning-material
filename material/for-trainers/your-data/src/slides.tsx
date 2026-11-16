@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Card, Cards, Heading, Note, reuseSlides, SectionSlide, Takeaways, TitleSlide, type Presentation } from '@learning-material/deck';
+import { Card, Cards, Heading, Note, takeSlides, SectionSlide, Takeaways, TitleSlide, type Presentation } from '@learning-material/deck';
 import { useCaseSeries, useDataset } from '@learning-material/data';
 import { session1 } from '@learning-material/session-1/slides';
 import { BaselineExplorer, BaselineGrid } from '@learning-material/teaching';
@@ -47,7 +47,7 @@ const GridSlide = () => (
 );
 
 /** Session 1's summary, reused as-is: later presentations build on earlier ones instead of copying them. */
-const recap = reuseSlides(session1.slides.filter(slide => slide.title === 'Take home'), 1);
+const recap = takeSlides(session1, ['Take home'], 1);
 
 export const presentation: Presentation = {
     slug: 'your-data',
@@ -106,7 +106,7 @@ export const presentation: Presentation = {
                         items={[
                             <>Run <code>pnpm new my-session --title "…"</code>, or ask Claude to use the <code>new-presentation</code> skill.</>,
                             <>Use the shared slide blocks and teaching blocks, so every session looks the same.</>,
-                            <>Import slides from an earlier session with <code>reuseSlides</code> instead of copying them.</>,
+                            <>Take slides from an earlier session with <code>takeSlides</code> instead of copying them.</>,
                             <>Keep the synthetic example for slides whose text names specific numbers.</>,
                         ]}
                     />

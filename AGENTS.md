@@ -14,7 +14,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `kind`, `topics`, ...), `src/slides.tsx` (the content), `src/main.tsx`, `src/chap-data.ts` and `src/data/chap.json` (what it takes from Chap) |
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
 | `material/series/<slug>/` | One series, material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links) and `series.md`, the page, written by hand: a heading per session with its date, a few lines, what to do first, and `{{material <slug>, <slug>}}` where its cards go. Served at `/series/<slug>/` |
-| `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, `LiveJoinedCount`, ...), `theme.css`, `reuseSlides`, `createSharedState` |
+| `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, `LiveJoinedCount`, ...), `theme.css`, `takeSlides` and `reuseSlides`, `createSharedState` |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader, saved Chap data (`defineChapData`, `readChapData`), the shared Chap dataset (`CHAP_REQUESTS`, its snapshot in `src/data/chap.json`, `ChapDataProvider`, `useChapData`) and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/slides` | The slide library: stand-alone slides (`latestForecast`, `backtestAgainstActual`, `modelsByCrps`, `alertsRaised`, ...) that show the Chap data saved with the presentation they are in. Browse them at `for-trainers/slide-library` |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
@@ -43,7 +43,11 @@ level filters. It is mainly where the team finds material; everything on it is p
   from the vault is copied into `assets/` if it can be public, with no personal names, else left out.
 - Build on what exists. Use the deck blocks and `theme.css` classes before writing new markup or CSS. Put slides from
   the library in with `reuseSlides([latestForecast], part)` (import `@learning-material/slides`), and slides from
-  earlier presentations the same way (import `@learning-material/<slug>/slides`), instead of copying. A slide that more
+  earlier presentations by title with `takeSlides(session1, ['Take home'], part)` (import `{ presentation as
+  session1 }` from `@learning-material/<slug>/slides`), instead of copying. In `pnpm dev`, "Reuse slide" copies that
+  code for the slide shown. Every `slides.tsx` exports `presentation`; a slide with a `LivePoll` lists its question in
+  its own `live`, so the question comes with it. `takeSlides` fails on a title that is gone, and `pnpm check` names a
+  `@learning-material/<slug>` import missing from `package.json`. A slide that more
   than one presentation wants goes into `packages/slides`: it reads its data with `useChapData()`, never from a closure
   or `SYNTHETIC_*`, so it shows the snapshot of the presentation it is in. A view (no title, no slide text) used by
   more than one presentation goes into `packages/teaching`.

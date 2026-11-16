@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, linkHref, linkLabel, listCollections, listSeries, listTopics, nextPort, seriesOf, SLUG, splitSeriesText } from './presentations.mjs';
+import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, linkHref, linkLabel, listCollections, listSeries, listTopics, nextPort, packagesImported, seriesOf, SLUG, splitSeriesText, withoutComments } from './presentations.mjs';
 
 const vocabulary = {
     audience: { 'hmis-staff': 'HMIS staff', trainer: 'Trainers' },
@@ -84,6 +84,22 @@ describe('presentation metadata', () => {
         expect(check(valid('new', { synthetic: true, 'custom-data': 'Made-up district for a quiz, cleared with the trainer team' }))).toEqual([]);
         expect(check(valid('new', { 'custom-data': 'Invented numbers for a quiz, cleared with the trainer team' }))).toEqual([]);
         expect(check(valid('new', { 'custom-data': ' ' }))).toHaveLength(1);
+    });
+
+    it('names a package of this repository that a presentation imports without listing it', () => {
+        expect(checkMetadata([{ presentations: [valid('a', { undeclared: ['@learning-material/session-1'] })] }], vocabulary))
+            .toEqual([expect.stringContaining('c/a/package.json: src imports @learning-material/session-1 but does not list it')]);
+    });
+
+    it('finds imports of this repository in code, not in comments', () => {
+        const code = withoutComments([
+            `import { presentation as old } from '@learning-material/old/slides';`,
+            `// import { presentation as session1 } from '@learning-material/session-1/slides';`,
+            `/* import { x } from '@learning-material/hidden'; */`,
+            `import '@learning-material/styles';`,
+            `const later = import('@learning-material/later');`,
+        ].join('\n'));
+        expect(packagesImported(code)).toEqual(['@learning-material/old', '@learning-material/styles', '@learning-material/later']);
     });
 
     it('escapes template values for YAML files as JSON strings', () => {

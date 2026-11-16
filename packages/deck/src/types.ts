@@ -13,6 +13,11 @@ export interface Slide {
      * `content` with the current `step` (0 to `steps`); pass it to `Points` or `Reveal` to show items one by one.
      */
     steps?: number;
+    /**
+     * Live questions this slide shows (`LivePoll`). They travel with the slide when another presentation takes it,
+     * and the phone page lists them with `Presentation.live`.
+     */
+    live?: LiveQuestion[];
     content: (state: SlideState) => ReactNode;
 }
 
@@ -36,3 +41,21 @@ export interface Presentation {
 /** Slides from another presentation, renumbered into `part` of this one. Use it to recap or extend a previous session. */
 export const reuseSlides = (slides: Slide[], part: number | undefined): Slide[] =>
     slides.map(slide => ({ ...slide, part, kind: slide.kind === 'title' ? 'section' : slide.kind }));
+
+/**
+ * The slides of another presentation with these titles, in the order given, renumbered into `part` of this one:
+ * `...takeSlides(session1, ['Three baselines', 'Take home'], 1)`. Fails when a title is not there, so a renamed slide
+ * breaks the build instead of quietly dropping out. In `pnpm dev`, "Reuse slide" copies this line for the slide shown.
+ */
+export const takeSlides = (from: Presentation, titles: string[], part: number | undefined): Slide[] =>
+    reuseSlides(titles.map(title => {
+        const slide = from.slides.find(item => item.title === title);
+        if (!slide) throw new Error(`${from.label} (${from.slug}) has no slide "${title}". Its slides: ${from.slides.map(item => `"${item.title}"`).join(', ')}`);
+        return slide;
+    }), part);
+
+/** Every live question of a presentation: its own `live` list, then those its slides carry, each once. */
+export const liveQuestions = (presentation: Presentation): LiveQuestion[] => {
+    const all = [...(presentation.live ?? []), ...presentation.slides.flatMap(slide => slide.live ?? [])];
+    return all.filter((question, index) => all.findIndex(item => item.id === question.id) === index);
+};

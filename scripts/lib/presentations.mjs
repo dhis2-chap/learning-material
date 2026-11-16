@@ -36,8 +36,11 @@ export async function listCollections(root) {
             const chapData = existsSync(join(src, 'chap-data.ts'));
             // Where its numbers come from: a snapshot saved from a Chap server, and any import of the made-up data.
             const chapSaved = Boolean((await readJson(join(src, 'data/chap.json')))?.taken?.server);
-            const synthetic = await usesSynthetic(src);
-            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name, chapData, chapSaved, synthetic });
+            const { synthetic, imports } = await scanSource(src);
+            // Packages of this repository it imports without listing them in package.json, so they would not resolve.
+            const declared = { ...manifest?.dependencies, ...manifest?.devDependencies };
+            const undeclared = imports.filter(name => !(name in declared));
+            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name, chapData, chapSaved, synthetic, undeclared });
         }
         collections.push({ slug: entry, title: meta.title ?? entry, description: meta.description ?? '', order: meta.order, presentations });
     }
@@ -200,14 +203,29 @@ function checkCustomData(at, item, vocabulary) {
     return why ? [`${at}: ${why}. Take the data from Chap, or add custom-data: "<what data, why, who cleared it>" once the user has cleared it`] : [];
 }
 
-/** True when a source file under `folder` imports the made-up data (`SYNTHETIC_DISTRICT`, `SYNTHETIC_REGION`, ...). */
-async function usesSynthetic(folder) {
+/**
+ * What the source files under `folder` use: the made-up data (`SYNTHETIC_DISTRICT`, `SYNTHETIC_REGION`, ...), and the
+ * packages of this repository they import (`@learning-material/<name>`), each once.
+ */
+async function scanSource(folder) {
+    let synthetic = false;
+    const imports = new Set();
     for (const entry of await readdir(folder, { withFileTypes: true, recursive: true }).catch(() => [])) {
-        if (!entry.isFile() || !/\.tsx?$/.test(entry.name)) continue;
-        if (/\bSYNTHETIC_[A-Z]+\b/.test((await readText(join(entry.parentPath ?? entry.path, entry.name))) ?? '')) return true;
+        const folderPath = entry.parentPath ?? entry.path;
+        if (!entry.isFile() || !/\.tsx?$/.test(entry.name) || /\.test\.tsx?$/.test(entry.name) || /__tests__/.test(folderPath)) continue;
+        const code = withoutComments((await readText(join(folderPath, entry.name))) ?? '');
+        if (/\bSYNTHETIC_[A-Z]+\b/.test(code)) synthetic = true;
+        for (const name of packagesImported(code)) imports.add(name);
     }
-    return false;
+    return { synthetic, imports: [...imports].sort() };
 }
+
+/** Source without its comments, so an example in a comment is not taken for code. */
+export const withoutComments = text => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+
+/** The packages of this repository a source imports: `import ... from`, `export ... from`, `import '...'` and `import('...')`. */
+export const packagesImported = code =>
+    [...code.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"](@learning-material\/[a-z0-9-]+)/g)].map(([, name]) => name);
 
 /** What is wrong with the metadata, one line per problem. */
 export function checkMetadata(collections, vocabulary, topics = [], series = []) {
@@ -237,6 +255,7 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
             problems.push(`${at}: remove series. A series lists its material in material/${SERIES}/<slug>/series.md, with a line {{material ${item.slug}}}`);
         }
         problems.push(...checkCustomData(at, item, vocabulary));
+        for (const name of item.undeclared ?? []) problems.push(`${item.path}/package.json: src imports ${name} but does not list it. Add "${name}": "workspace:*" to dependencies and run pnpm install`);
     }
     const ports = all.map(item => item.port);
     for (const port of new Set(ports.filter((port, index) => ports.indexOf(port) !== index))) problems.push(`dev port ${port} is used twice`);

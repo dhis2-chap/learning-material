@@ -13,7 +13,7 @@ import {
     usePresenterCode,
     type LiveResult,
 } from './responses';
-import type { Presentation } from './types';
+import { liveQuestions, type Presentation } from './types';
 import './live.css';
 
 /**
@@ -357,7 +357,7 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
     const current = useCurrentQuestion(presentation.slug, code);
     /** A question picked with Previous or Next; null follows the presenter. */
     const [viewing, setViewing] = useState<string | null>(null);
-    const all = presentation.live ?? [];
+    const all = liveQuestions(presentation);
     // In the order of the presentation, not the order the presenter happened to show them.
     const released = all.filter(item => current.released.includes(item.id));
     const shownId = viewing ?? current.question;

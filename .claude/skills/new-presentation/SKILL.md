@@ -42,7 +42,7 @@ Slugs are unique across all collections (they are package names and short links)
 
 A role that is missing (say, nurses or climate officers) is added to `vocabulary.yaml` first, with a plain display
 name; never invent a value in `presentation.yaml` alone, `pnpm check` rejects it. When asked to tailor existing
-material to a new group, prefer reusing slides (`reuseSlides`) in a new presentation with that `audience` over
+material to a new group, prefer reusing slides (`takeSlides`) in a new presentation with that `audience` over
 widening an existing presentation's audience it does not really fit.
 
 ### Topics
@@ -101,7 +101,7 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
 - By collection: presentations sessions follow the pattern in section 3 and are numbered by `label`
   ("Session 2"). Guides explain one concept and nothing else, in 3–8 slides, self-paced (`delivery: [self-paced]`),
   with one interactive slide; name the slug after the concept (`guides/naive-baseline`) and label them "Guide" so
-  sessions can link to or `reuseSlides` them. When a session explains a concept a guide already covers, reuse the
+  sessions can link to or `takeSlides` them. When a session explains a concept a guide already covers, reuse the
   guide's slides instead of writing new ones. Quizzes are mostly `Quiz` slides with a short recap and a closing discussion, 10–20 minutes. Selling
   decks lead with the problem and what Chap changes for the audience, show one live chart, avoid technical detail
   and unpublished results, and end with a concrete next step.
@@ -113,7 +113,10 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
 - Charts from `@chap-blocks/ui` (`UncertaintyAreaChart`, `ResultPlot`) and views from `@learning-material/teaching`.
 - Slides from the library (`packages/slides`, browse them at `for-trainers/slide-library`): import by name from
   `@learning-material/slides`, `reuseSlides([latestForecast], part)`. They show this presentation's own snapshot.
-- Reuse earlier slides: add `"@learning-material/<old>": "workspace:*"`, import `<old>/slides`, `reuseSlides(...)`.
+- Reuse earlier slides: open the old deck in `pnpm dev`, press "Reuse slide" on each slide you want and paste the
+  code: a `"@learning-material/<old>": "workspace:*"` dependency, `import { presentation as old } from
+  '@learning-material/<old>/slides'` and `...takeSlides(old, ['Its title'], part)`. Text slides come as they are; a
+  slide that draws data keeps the data of the presentation it came from, so check that it is Chap data.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
   `material/for-trainers/your-data`; setup 2 is weekly). Anything else from Chap (metrics, forecasts, predictions,
