@@ -7,7 +7,7 @@ audience: [epidemiologist, data-scientist, hmis-staff]
 level: intermediate
 duration: 30 # minutes
 delivery: [live, self-paced]
-data: synthetic
+data: chap
 builds-on: [session-1]
 tags: [skill, comparison, baselines]
 port: 5307

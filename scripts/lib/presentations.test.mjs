@@ -1,8 +1,9 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
-import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, linkHref, linkLabel, listCollections, listSeries, listTopics, nextPort, packagesImported, seriesOf, SLUG, splitSeriesText, withoutComments } from './presentations.mjs';
+import { checkMetadata, escaperFor, escapeHtml, escapeJson, escapeTs, fill, FIRST_PORT, linkHref, linkLabel, listCollections, listSeries, listTopics, nextPort, packagesImported, providerWithoutFallback, seriesOf, SLUG, splitSeriesText, withoutComments } from './presentations.mjs';
 
 const vocabulary = {
     audience: { 'hmis-staff': 'HMIS staff', trainer: 'Trainers' },
@@ -81,9 +82,31 @@ describe('presentation metadata', () => {
         expect(check(valid('new', { ...fromChap, chapSaved: false }))).toEqual([expect.stringContaining('has no Chap snapshot')]);
         expect(check(valid('new', { ...fromChap, data: 'synthetic' }))).toEqual([expect.stringContaining('says data: synthetic')]);
         expect(check(valid('new', { ...fromChap, synthetic: true }))).toEqual([expect.stringContaining('made-up SYNTHETIC_* data')]);
+        expect(check(valid('new', { ...fromChap, noFallback: true }))).toEqual([expect.stringContaining('without fallback')]);
         expect(check(valid('new', { synthetic: true, 'custom-data': 'Made-up district for a quiz, cleared with the trainer team' }))).toEqual([]);
         expect(check(valid('new', { 'custom-data': 'Invented numbers for a quiz, cleared with the trainer team' }))).toEqual([]);
         expect(check(valid('new', { 'custom-data': ' ' }))).toHaveLength(1);
+    });
+
+    it('finds a DataSourceProvider with no fallback, which shows the made-up dataset', () => {
+        expect(providerWithoutFallback('wrap: deck => <DataSourceProvider>{deck}</DataSourceProvider>')).toBe(true);
+        expect(providerWithoutFallback('<DataSourceProvider fallback={chap.data.dataset}>{deck}</DataSourceProvider>')).toBe(false);
+        expect(providerWithoutFallback('<ChapDataProvider data={chap.data}>{deck}</ChapDataProvider>')).toBe(false);
+    });
+
+    // The check reads only a presentation's own src, so the shared packages it builds on must not bring the made-up data
+    // in behind it: a view takes its data from the presentation instead.
+    it('keeps the made-up SYNTHETIC_* data out of the shared slide, view and deck packages', async () => {
+        const root = fileURLToPath(new URL('../../packages/', import.meta.url));
+        const users = [];
+        for (const name of ['deck', 'slides', 'teaching']) {
+            for (const entry of await readdir(join(root, name, 'src'), { withFileTypes: true, recursive: true })) {
+                const folder = entry.parentPath ?? entry.path;
+                if (!entry.isFile() || !/\.tsx?$/.test(entry.name) || /__tests__/.test(folder)) continue;
+                if (/\bSYNTHETIC_[A-Z]+\b/.test(withoutComments(await readFile(join(folder, entry.name), 'utf8')))) users.push(join(name, entry.name));
+            }
+        }
+        expect(users).toEqual([]);
     });
 
     it('names a package of this repository that a presentation imports without listing it', () => {

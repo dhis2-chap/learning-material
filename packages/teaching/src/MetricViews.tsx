@@ -98,7 +98,10 @@ const ScoreCurve = ({ forecast, observed, metric }: { forecast: Quantiles; obser
     );
 };
 
-const explain = (metric: Metric, forecast: Quantiles, observed: number): ReactNode => {
+/** The period a forecast covers, as the slides name it: the made-up district is monthly, Chap's data on master weekly. */
+export type PeriodUnit = 'month' | 'week';
+
+const explain = (metric: Metric, forecast: Quantiles, observed: number, unit: PeriodUnit): ReactNode => {
     const miss = Math.round(Math.abs(observed - forecast.median));
     switch (metric.id) {
         case 'mae':
@@ -106,12 +109,12 @@ const explain = (metric: Metric, forecast: Quantiles, observed: number): ReactNo
             return <>The middle line said <strong>{forecast.median}</strong>; <strong>{observed}</strong> happened. That is <strong>{miss} cases</strong> off. The band does not matter.</>;
         case 'mape':
             return observed === 0
-                ? <>Zero cases happened, so there is nothing to take a percentage of. Chap <strong>leaves this month out</strong> of MAPE.</>
+                ? <>Zero cases happened, so there is nothing to take a percentage of. Chap <strong>leaves this {unit} out</strong> of MAPE.</>
                 : <><strong>{miss}</strong> cases off out of <strong>{observed}</strong> that happened: <strong>{Math.round((miss / observed) * 100)}%</strong>.</>;
         case 'coverage_10_90':
             return observed >= forecast.quantile_low && observed <= forecast.quantile_high
-                ? <>Inside the light band ({Math.round(forecast.quantile_low)}–{Math.round(forecast.quantile_high)}): this month <strong>counts as a hit</strong>.</>
-                : <>Outside the light band ({Math.round(forecast.quantile_low)}–{Math.round(forecast.quantile_high)}): this month <strong>counts as a miss</strong>.</>;
+                ? <>Inside the light band ({Math.round(forecast.quantile_low)}–{Math.round(forecast.quantile_high)}): this {unit} <strong>counts as a hit</strong>.</>
+                : <>Outside the light band ({Math.round(forecast.quantile_low)}–{Math.round(forecast.quantile_high)}): this {unit} <strong>counts as a miss</strong>.</>;
         case 'winkler_score_25_75_log1p': {
             const parts = winklerParts(Math.log1p(forecast.quantile_mid_low), Math.log1p(forecast.quantile_mid_high), Math.log1p(observed), 0.5);
             return <>Width of the dark band: <strong>{parts.width.toFixed(2)}</strong>. {parts.penalty > 0
@@ -123,8 +126,8 @@ const explain = (metric: Metric, forecast: Quantiles, observed: number): ReactNo
     }
 };
 
-/** Drag the real value (and the band width) and watch one metric score a single forecast month. */
-export const MetricPlayground = ({ metric: id, defaultObserved = 160 }: { metric: MetricId; defaultObserved?: number }) => {
+/** Drag the real value (and the band width) and watch one metric score a single forecast month (or week). */
+export const MetricPlayground = ({ metric: id, defaultObserved = 160, unit = 'month' }: { metric: MetricId; defaultObserved?: number; unit?: PeriodUnit }) => {
     const metric = metricById(id);
     const [observed, setObserved] = useState(defaultObserved);
     const [factor, setFactor] = useState(1);
@@ -141,8 +144,8 @@ export const MetricPlayground = ({ metric: id, defaultObserved = 160 }: { metric
             <div className="metric-column">
                 <div className="metric">
                     <span className="metric-value">{Number.isFinite(value) ? (metric.goal === 'target' ? (value ? 'Hit' : 'Miss') : metric.format(value)) : 'Left out'}</span>
-                    <span className="metric-label">{metric.name} for this month</span>
-                    <p>{explain(metric, forecast, observed)}</p>
+                    <span className="metric-label">{metric.name} for this {unit}</span>
+                    <p>{explain(metric, forecast, observed, unit)}</p>
                 </div>
                 {metric.onCases && (
                     <div className="metric">
@@ -166,7 +169,7 @@ const STEADY_MISSES = [10, 15, 5, 20, 10];
 const BIGGEST_MISS = 200;
 
 /** Five ordinary misses and one you set: MAE moves a little, RMSE a lot. */
-export const MissesPlayground = () => {
+export const MissesPlayground = ({ unit = 'month' }: { unit?: PeriodUnit }) => {
     const [big, setBig] = useState(80);
     const misses = [...STEADY_MISSES, big];
     const mae = misses.reduce((sum, miss) => sum + miss, 0) / misses.length;
@@ -176,7 +179,7 @@ export const MissesPlayground = () => {
     return (
         <div className="split split-wide">
             <div className="split-main">
-                <div className="misses" role="img" aria-label="How many cases each month was off">
+                <div className="misses" role="img" aria-label={`How many cases each ${unit} was off`}>
                     {misses.map((miss, index) => (
                         <div key={index} className="miss-column">
                             <span className={index === misses.length - 1 ? 'miss-bar miss-bar-big' : 'miss-bar'} style={{ height: `${(miss / top) * 100}%` }} />
@@ -184,8 +187,8 @@ export const MissesPlayground = () => {
                         </div>
                     ))}
                 </div>
-                <p className="muted">Cases off in each of six forecast months. The last one is yours.</p>
-                <Slider label="Last month's miss" value={big} min={0} max={BIGGEST_MISS} step={5} onChange={setBig} display={`${big} cases`} />
+                <p className="muted">Cases off in each of six forecast {unit}s. The last one is yours.</p>
+                <Slider label={`Last ${unit}'s miss`} value={big} min={0} max={BIGGEST_MISS} step={5} onChange={setBig} display={`${big} cases`} />
             </div>
             <div className="metric-column">
                 <div className="metric">

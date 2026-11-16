@@ -36,11 +36,11 @@ export async function listCollections(root) {
             const chapData = existsSync(join(src, 'chap-data.ts'));
             // Where its numbers come from: a snapshot saved from a Chap server, and any import of the made-up data.
             const chapSaved = Boolean((await readJson(join(src, 'data/chap.json')))?.taken?.server);
-            const { synthetic, imports } = await scanSource(src);
+            const { synthetic, noFallback, imports } = await scanSource(src);
             // Packages of this repository it imports without listing them in package.json, so they would not resolve.
             const declared = { ...manifest?.dependencies, ...manifest?.devDependencies };
             const undeclared = imports.filter(name => !(name in declared));
-            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name, chapData, chapSaved, synthetic, undeclared });
+            presentations.push({ ...metadata, slug, collection: entry, path: `${entry}/${slug}`, name: manifest?.name, chapData, chapSaved, synthetic, noFallback, undeclared });
         }
         collections.push({ slug: entry, title: meta.title ?? entry, description: meta.description ?? '', order: meta.order, presentations });
     }
@@ -199,26 +199,34 @@ function checkCustomData(at, item, vocabulary) {
         : !item.chapSaved ? 'has no Chap snapshot in src/data/chap.json (run pnpm snapshot <collection>/<slug>)'
         : item.data === 'synthetic' ? 'says data: synthetic'
         : item.synthetic ? 'uses the made-up SYNTHETIC_* data'
+        : item.noFallback ? 'renders <DataSourceProvider> without fallback, so its slides show the made-up SYNTHETIC_DATASET (pass fallback={chap.data.dataset})'
         : null;
     return why ? [`${at}: ${why}. Take the data from Chap, or add custom-data: "<what data, why, who cleared it>" once the user has cleared it`] : [];
 }
 
 /**
- * What the source files under `folder` use: the made-up data (`SYNTHETIC_DISTRICT`, `SYNTHETIC_REGION`, ...), and the
- * packages of this repository they import (`@learning-material/<name>`), each once.
+ * What the source files under `folder` use: the made-up data (`SYNTHETIC_DISTRICT`, `SYNTHETIC_REGION`, ...), a
+ * `<DataSourceProvider>` with no `fallback` (it then falls back to the made-up dataset), and the packages of this
+ * repository they import (`@learning-material/<name>`), each once.
  */
 async function scanSource(folder) {
     let synthetic = false;
+    let noFallback = false;
     const imports = new Set();
     for (const entry of await readdir(folder, { withFileTypes: true, recursive: true }).catch(() => [])) {
         const folderPath = entry.parentPath ?? entry.path;
         if (!entry.isFile() || !/\.tsx?$/.test(entry.name) || /\.test\.tsx?$/.test(entry.name) || /__tests__/.test(folderPath)) continue;
         const code = withoutComments((await readText(join(folderPath, entry.name))) ?? '');
         if (/\bSYNTHETIC_[A-Z]+\b/.test(code)) synthetic = true;
+        if (providerWithoutFallback(code)) noFallback = true;
         for (const name of packagesImported(code)) imports.add(name);
     }
-    return { synthetic, imports: [...imports].sort() };
+    return { synthetic, noFallback, imports: [...imports].sort() };
 }
+
+/** Whether a source renders `<DataSourceProvider>` without a `fallback`, which then shows the made-up dataset. */
+export const providerWithoutFallback = code =>
+    [...code.matchAll(/<DataSourceProvider\b([^>]*)>/g)].some(([, props]) => !/\bfallback\s*=/.test(props));
 
 /** Source without its comments, so an example in a comment is not taken for code. */
 export const withoutComments = text => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');

@@ -1,5 +1,14 @@
 import { Card, Cards, Note } from '@learning-material/deck';
-import { ScaleComparison, metricGuide } from '@learning-material/teaching';
+import { ScaleComparison, chapScore, formatChapScore, metricGuide } from '@learning-material/teaching';
+import { chap } from './chap-data';
+
+const backtests = chap.data.backtestScores;
+const ARIMA = 'mstl_arima:laos_weekly';
+const MULTISTEP = 'mstl_multistep_model:lao_weekly_ocs';
+const BASELINE = 'configurable_baseline_model:baseline';
+const POINT = 'configurable_baseline_model:point';
+const score = (model: string, id: Parameters<typeof chapScore>[2]) => formatChapScore(id, chapScore(backtests, model, id));
+const better = Math.round((1 - chapScore(backtests, ARIMA, 'crps_log1p') / chapScore(backtests, BASELINE, 'crps_log1p')) * 100);
 
 export const presentation = metricGuide({
     slug: 'crps',
@@ -23,13 +32,14 @@ export const presentation = metricGuide({
                     </Card>
                 </Cards>
                 <Note>
-                    A forecast with no band at all scores its plain miss: for one month, CRPS is then the same as MAE. Chap computes CRPS on{' '}
-                    <strong>log(1 + cases)</strong>, from 100 forecast samples. These slides use the five quantiles drawn on the chart, so
-                    the numbers are close to Chap’s, not identical.
+                    A forecast with no band at all scores its plain miss: CRPS is then the same as MAE. Chap computes CRPS on{' '}
+                    <strong>log(1 + cases)</strong>, from the model’s forecast samples. The next slide uses the five quantiles drawn on
+                    the chart, so its numbers are close to Chap’s, not identical.
                 </Note>
             </>
         ),
     },
+    backtests,
     tryIt: {
         lede: 'The score is lowest near the middle line. Change the band width: near the middle a narrow band wins; far away a wide one does.',
     },
@@ -37,8 +47,9 @@ export const presentation = metricGuide({
         lede: 'Lower is better. Chap lists CRPS (log1p) first among the headline metrics, so it decides the ranking first.',
         note: (
             <>
-                Seasonal shift persistence scores best in both years. In the normal year MAE preferred seasonal median by one case, but
-                CRPS also sees the band: persistence’s band caught more of the real values.
+                {ARIMA} scores best ({score(ARIMA, 'crps_log1p')}), just ahead of {MULTISTEP} ({score(MULTISTEP, 'crps_log1p')}).
+                The point configuration has no band, so its CRPS on cases is its MAE: {score(POINT, 'crps')} and{' '}
+                {score(POINT, 'mae')}.
             </>
         ),
     },
@@ -49,24 +60,25 @@ export const presentation = metricGuide({
             <>
                 <ScaleComparison metric="crps_log1p" />
                 <Note>
-                    That is why scores can be averaged fairly over many districts. But “CRPS 0.14” is not 14 cases or 14%: compare it with
-                    the baseline’s CRPS on the same data.
+                    That is why scores can be averaged fairly over many districts. But “CRPS {score(ARIMA, 'crps_log1p')}” is not{' '}
+                    {Math.round(chapScore(backtests, ARIMA, 'crps_log1p') * 100)} cases or a percentage: compare it with the baseline’s CRPS
+                    on the same data.
                 </Note>
             </>
         ),
     },
     quiz: {
-        question: 'Your model has CRPS (log1p) 0.12. The baseline has 0.15 on the same backtest. What can you say?',
+        question: `One model scores CRPS (log1p) ${score(ARIMA, 'crps_log1p')}. The baseline, seasonal shift persistence, scores ${score(BASELINE, 'crps_log1p')} on the same data. Which is true?`,
         options: [
-            { label: 'The model is off by 12 cases on average.', explanation: 'No. CRPS (log1p) has no unit: it is not cases.' },
-            { label: 'The model scores 20% better than the baseline.', correct: true, explanation: 'Yes: 1 − 0.12 ÷ 0.15 = 0.2. That is how Chap compares a model with a baseline.' },
-            { label: 'The model is better in every district and month.', explanation: 'No. It is an average. The model can still lose in some districts or months: look at those too.' },
+            { label: 'The model is better than the baseline.', correct: true, explanation: `Yes. Lower is better, so ${score(ARIMA, 'crps_log1p')} beats ${score(BASELINE, 'crps_log1p')}: about ${better}% better.` },
+            { label: 'The baseline is better: its score is higher.', explanation: 'No. For CRPS, lower is better.' },
+            { label: `The model is ${Math.round(chapScore(backtests, ARIMA, 'crps_log1p') * 100)} cases off.`, explanation: 'No. CRPS (log1p) has no unit: it is not cases. Compare it with the baseline’s score instead.' },
         ],
     },
     takeaways: [
         <>CRPS scores the <strong>whole forecast</strong>: middle line and band together.</>,
         <>It rewards a forecast that is <strong>close and sharp</strong>, and punishes one that is sure and wrong.</>,
         <>Chap computes it on <strong>log(1 + cases)</strong>: no unit, and districts of any size count alike.</>,
-        <>Read it <strong>against the baseline</strong>: “20% better than the baseline”.</>,
+        <>Read it <strong>against the baseline</strong>: “{better}% better than the baseline”.</>,
     ],
 });

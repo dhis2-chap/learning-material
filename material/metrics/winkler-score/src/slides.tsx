@@ -1,6 +1,11 @@
 import { Card, Cards, Note } from '@learning-material/deck';
-import { SYNTHETIC_DISTRICT } from '@learning-material/data';
-import { BandStretch, ScaleComparison, metricGuide } from '@learning-material/teaching';
+import { ChapBandWidths, ScaleComparison, chapScore, formatChapScore, metricGuide } from '@learning-material/teaching';
+import { chap } from './chap-data';
+
+const backtests = chap.data.backtestScores;
+const ARIMA = 'mstl_arima:laos_weekly';
+const POINT = 'configurable_baseline_model:point';
+const score = (model: string) => formatChapScore('winkler_score_25_75_log1p', chapScore(backtests, model, 'winkler_score_25_75_log1p'));
 
 export const presentation = metricGuide({
     slug: 'winkler-score',
@@ -30,6 +35,7 @@ export const presentation = metricGuide({
             </>
         ),
     },
+    backtests,
     tryIt: {
         lede: 'Drag the real value outside the dark band and watch the penalty (red) grow. Then make the band narrower or wider.',
     },
@@ -37,17 +43,17 @@ export const presentation = metricGuide({
         lede: 'Lower is better.',
         note: (
             <>
-                Seasonal shift persistence has the lowest score in both years: its middle band is narrow, and the real values stay close
-                to it. The flat baselines pay for wide bands and big misses at the peak.
+                {ARIMA} has the lowest score, {score(ARIMA)}. The point configuration scores worst, {score(POINT)}: with no band, it
+                pays the penalty for almost every real value.
             </>
         ),
     },
     trap: {
         title: 'A balance, not a target',
-        lede: 'Too narrow and the penalties pile up; too wide and the width itself costs. Pick a baseline and find the width with the lowest score.',
+        lede: 'Too narrow and the penalties pile up; too wide and the width itself costs. Of four bands around the same middle line, the normal one scores best.',
         body: (
             <>
-                <BandStretch data={SYNTHETIC_DISTRICT} metrics={['winkler_score_25_75_log1p', 'coverage_10_90']} />
+                <ChapBandWidths backtests={backtests} metrics={['winkler_score_25_75_log1p', 'coverage_10_90']} />
                 <ScaleComparison metric="winkler_score_25_75_log1p" />
             </>
         ),
@@ -55,7 +61,7 @@ export const presentation = metricGuide({
     quiz: {
         question: 'Model A has a narrow middle band that often misses. Model B has a wide one that never misses. Which has the better Winkler score?',
         options: [
-            { label: 'Always B: it never misses.', explanation: 'Not always. B pays its full width every month. If A’s misses are small, A can still score better.' },
+            { label: 'Always B: it never misses.', explanation: 'Not always. B pays its full width every week. If A’s misses are small, A can still score better.' },
             { label: 'Always A: it is narrower.', explanation: 'Not always. Each miss costs A four times the distance. Big misses make A worse.' },
             { label: 'It depends on how far A’s misses are.', correct: true, explanation: 'Yes. The score weighs the width against the misses. That balance is the point of it.' },
         ],

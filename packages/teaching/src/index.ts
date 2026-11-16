@@ -12,6 +12,8 @@ export * from './BacktestViews';
 export * from './BaselineViews';
 export * from './EvaluationViews';
 export * from './MetricViews';
+export * from './chapScores';
+export * from './ChapMetricViews';
 export * from './MetricGuide';
 export * from './TemplatePlayground';
 export { useChoices } from './store';

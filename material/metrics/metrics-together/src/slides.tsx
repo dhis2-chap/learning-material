@@ -1,8 +1,24 @@
 import { Card, Cards, Discussion, Goals, Heading, Note, Quiz, SectionSlide, Takeaways, TitleSlide, type Presentation } from '@learning-material/deck';
-import { SYNTHETIC_DISTRICT } from '@learning-material/data';
-import { BandStretch, METRICS, MetricsScoreboard, SkillTable, type MetricId } from '@learning-material/teaching';
+import {
+    ChapBandWidths,
+    ChapMetricsScoreboard,
+    ChapSkillTable,
+    METRICS,
+    bestModel,
+    chapScore,
+    formatChapScore,
+    rankByChapScore,
+    type MetricId,
+} from '@learning-material/teaching';
+import { chap } from './chap-data';
 
-const data = SYNTHETIC_DISTRICT;
+const backtests = chap.data.backtestScores;
+const ARIMA = 'mstl_arima:laos_weekly';
+const MULTISTEP = 'mstl_multistep_model:lao_weekly_ocs';
+const BASELINE = 'configurable_baseline_model:baseline';
+const score = (model: string, id: Parameters<typeof chapScore>[2]) => formatChapScore(id, chapScore(backtests, model, id));
+/** How many configured models score better on CRPS (log1p) than the one with the best coverage. */
+const aheadOfWidest = rankByChapScore(backtests, 'crps_log1p').findIndex(item => item.model === bestModel(backtests, 'coverage_10_90'));
 const TITLE = 'Reading the metrics together';
 const PARTS = ['Six questions', 'When they disagree', 'Against the baseline'];
 
@@ -59,8 +75,8 @@ export const presentation: Presentation = {
                         ]}
                     />
                     <Note>
-                        All numbers come from {data.name}, the made-up district from Session 1, and its backtest of the four baselines. Each
-                        metric also has its own short guide in this folder.
+                        All scores come from Chap: {backtests.length} configured models backtested on the same simulated weekly dengue cases.
+                        Each metric also has its own short guide in this folder.
                     </Note>
                 </>
             ),
@@ -100,10 +116,10 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading
-                        title="All six, for the four baselines"
-                        lede="Switch the year. In the normal year they split; in the outbreak year the error metrics agree."
+                        title={`All six, for ${backtests.length} configured models`}
+                        lede={`Four of the six pick ${bestModel(backtests, 'crps_log1p')}. RMSE and coverage pick others.`}
                     />
-                    <MetricsScoreboard data={data} />
+                    <ChapMetricsScoreboard backtests={backtests} />
                 </>
             ),
         },
@@ -115,13 +131,23 @@ export const presentation: Presentation = {
                     <Heading title="They disagree because they ask different questions" />
                     <Cards>
                         <Card title="Middle line only">
-                            <p>MAE, RMSE and MAPE ignore the band. In 2025 seasonal median’s middle line was slightly closer, so they pick it.</p>
+                            <p>
+                                MAE, RMSE and MAPE ignore the band. {ARIMA}’s middle line is closer on average, but {MULTISTEP}’s biggest
+                                misses are a little smaller, so RMSE picks it.
+                            </p>
                         </Card>
                         <Card title="The band too">
-                            <p>CRPS and Winkler also score the band. Seasonal median’s band was too narrow: only 42% of real values inside.</p>
+                            <p>
+                                CRPS and Winkler also score the band. They pick {ARIMA}, though its band caught fewer real values (
+                                {score(ARIMA, 'coverage_10_90')}) than {MULTISTEP}’s ({score(MULTISTEP, 'coverage_10_90')}).
+                            </p>
                         </Card>
                         <Card title="Coverage alone">
-                            <p>Coverage rewards a wide band, so it picks global median and persistence, the two forecasts that ignore the season.</p>
+                            <p>
+                                Coverage rewards a wide band, so it picks {bestModel(backtests, 'coverage_10_90')} (
+                                {score(bestModel(backtests, 'coverage_10_90'), 'coverage_10_90')}). On CRPS, {aheadOfWidest} configured
+                                models score better.
+                            </p>
                         </Card>
                     </Cards>
                     <Note>
@@ -132,12 +158,12 @@ export const presentation: Presentation = {
             ),
         },
         {
-            title: 'Stretch the band',
+            title: 'Four band widths',
             part: 1,
             content: () => (
                 <>
-                    <Heading title="Make every band wider or narrower" lede="The middle line stays put. Watch which metrics move, and where each one is best." />
-                    <BandStretch data={data} metrics={['crps_log1p', 'winkler_score_25_75_log1p', 'coverage_10_90', 'mae']} />
+                    <Heading title="The same middle line with four band widths" lede="Four configurations of configurable_baseline_model in Chap. Watch which metrics move, and where each one is best." />
+                    <ChapBandWidths backtests={backtests} metrics={['crps_log1p', 'winkler_score_25_75_log1p', 'coverage_10_90', 'mae']} />
                 </>
             ),
         },
@@ -162,7 +188,7 @@ export const presentation: Presentation = {
             title: 'Part 3: Against the baseline',
             kind: 'section',
             part: 2,
-            content: () => <Section part={2} question="Is 0.14 good? Compared with what?" />,
+            content: () => <Section part={2} question={`Is ${score(ARIMA, 'crps_log1p')} good? Compared with what?`} />,
         },
         {
             title: 'Better than the baseline?',
@@ -173,7 +199,7 @@ export const presentation: Presentation = {
                         title="A score means nothing without a baseline"
                         lede="Chap shows how much better or worse a model scores than a baseline, in percent. Pick the reference."
                     />
-                    <SkillTable data={data} />
+                    <ChapSkillTable backtests={backtests} reference={BASELINE} />
                 </>
             ),
         },

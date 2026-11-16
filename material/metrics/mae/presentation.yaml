@@ -7,7 +7,7 @@ audience: [epidemiologist, data-scientist, hmis-staff, district-health-officer]
 level: intermediate
 duration: 10 # minutes
 delivery: [self-paced, live]
-data: synthetic
+data: chap
 builds-on: [session-1]
 tags: [point forecast, median]
 port: 5303

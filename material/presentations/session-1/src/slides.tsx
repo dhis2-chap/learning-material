@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, takeSlides, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Callout, Card, Cards, Discussion, Goals, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, SectionSlide, Takeaways, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT, SYNTHETIC_REGION } from '@learning-material/data';
-import { presentation as metricsTogether } from '@learning-material/metrics-together/slides';
 import {
     BacktestChart,
     BacktestGallery,
@@ -18,6 +17,7 @@ import {
     OrgUnitRankingDemo,
     OutbreakMetricsDemo,
     ScaleComparison,
+    SkillTable,
 } from '@learning-material/teaching';
 import { ALL_QUESTIONS, BASELINE_QUESTIONS, FEEDBACK_QUESTIONS, METRIC_QUESTIONS, TERMINOLOGY_QUESTIONS } from './questions';
 
@@ -48,8 +48,23 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[], fig
         ),
     }));
 
-/** Comparing with the baseline, as the metrics collection explains it. */
-const [againstBaseline] = takeSlides(metricsTogether, ['Better than the baseline?'], 2);
+/**
+ * Comparing with the baseline, on the made-up district's four baselines. The guide "Reading the metrics together" now
+ * shows the same comparison on Chap's own scores, so this session keeps its own copy of the slide.
+ */
+const againstBaseline: Presentation['slides'][number] = {
+    title: 'Better than the baseline?',
+    part: 2,
+    content: () => (
+        <>
+            <Heading
+                title="A score means nothing without a baseline"
+                lede="Chap shows how much better or worse a model scores than a baseline, in percent. Pick the reference."
+            />
+            <SkillTable data={data} />
+        </>
+    ),
+};
 
 /**
  * Session 1 of the webinar series, 45 minutes live. The presenter drives the "Demo" slides; participants watch,

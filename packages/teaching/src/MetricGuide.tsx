@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Heading, Quiz, type Presentation, type QuizOption } from '@learning-material/deck';
-import { SYNTHETIC_DISTRICT } from '@learning-material/data';
+import type { ChapBacktestScores } from '@learning-material/data';
+import { ChapMetricByModel } from './ChapMetricViews';
 import { metricById, type MetricId } from './metrics';
-import { MetricByBaseline, MetricPlayground } from './MetricViews';
+import { MetricPlayground } from './MetricViews';
 
 export interface MetricGuideContent {
     slug: string;
@@ -15,8 +16,10 @@ export interface MetricGuideContent {
     idea: { title: string; lede: string; body: ReactNode };
     /** Slide 3: the interactive view (defaults to `MetricPlayground`). */
     tryIt: { lede: string; view?: ReactNode };
-    /** Slide 4: the four baselines in both test years. */
+    /** Slide 4: Chap's scores for every backtest on one dataset, from the presentation's own snapshot. */
     backtest: { lede: string; note: ReactNode };
+    /** The presentation's saved Chap scores: `chap.data.backtestScores` (`METRIC_REQUESTS`). */
+    backtests: ChapBacktestScores[];
     /** Slide 5: when the metric misleads. */
     trap: { title: string; lede: string; body: ReactNode };
     quiz: { question: string; options: QuizOption[] };
@@ -62,17 +65,17 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
                 content: () => (
                     <>
                         <Heading kicker="Try it" title={metric.question} lede={content.tryIt.lede} />
-                        {content.tryIt.view ?? <MetricPlayground metric={content.metric} />}
+                        {content.tryIt.view ?? <MetricPlayground metric={content.metric} unit="week" />}
                     </>
                 ),
             },
             {
-                title: 'The four baselines',
+                title: 'Configured models compared',
                 part: 1,
                 content: () => (
                     <>
-                        <Heading kicker="In a backtest" title={`${metric.name} for the four baselines`} lede={content.backtest.lede} />
-                        <MetricByBaseline data={SYNTHETIC_DISTRICT} metric={content.metric} />
+                        <Heading kicker="In a backtest" title={`${metric.name} for ${content.backtests.length} configured models`} lede={content.backtest.lede} />
+                        <ChapMetricByModel backtests={content.backtests} metric={content.metric} />
                         <p className="note">{content.backtest.note}</p>
                     </>
                 ),
@@ -107,8 +110,8 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
                             {content.takeaways.map((item, index) => <li key={index}>{item}</li>)}
                         </ol>
                         <p className="muted">
-                            All numbers come from {SYNTHETIC_DISTRICT.name}, the made-up district from Session 1. The guide
-                            “Reading the metrics together” puts all six side by side.
+                            The scores come from backtests in Chap on simulated weekly dengue cases. The guide “Reading the
+                            metrics together” puts all six side by side.
                         </p>
                     </>
                 ),

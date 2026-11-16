@@ -1,5 +1,14 @@
 import { Card, Cards, Note } from '@learning-material/deck';
-import { MissesPlayground, metricGuide } from '@learning-material/teaching';
+import { MissesPlayground, chapScore, formatChapScore, metricGuide } from '@learning-material/teaching';
+import { chap } from './chap-data';
+
+const backtests = chap.data.backtestScores;
+const ARIMA = 'mstl_arima:laos_weekly';
+const MULTISTEP = 'mstl_multistep_model:lao_weekly_ocs';
+const score = (model: string, id: Parameters<typeof chapScore>[2]) => formatChapScore(id, chapScore(backtests, model, id));
+/** RMSE ÷ MAE for every backtest, lowest and highest. */
+const ratios = backtests.map(item => (item.metrics.rmse ?? Number.NaN) / (item.metrics.mae ?? Number.NaN)).filter(Number.isFinite);
+const [lowRatio, highRatio] = [Math.min(...ratios), Math.max(...ratios)].map(value => value.toFixed(1));
 
 export const presentation = metricGuide({
     slug: 'rmse',
@@ -12,45 +21,46 @@ export const presentation = metricGuide({
         body: (
             <>
                 <Cards columns={2}>
-                    <Card title="Four months off by 10, 10, 10 and 50">
+                    <Card title="Four weeks off by 10, 10, 10 and 50">
                         <p><strong>MAE:</strong> (10 + 10 + 10 + 50) ÷ 4 = <strong>20 cases</strong></p>
                         <p><strong>RMSE:</strong> √((100 + 100 + 100 + 2 500) ÷ 4) ≈ <strong>26 cases</strong></p>
                     </Card>
                     <Card title="Why squaring matters">
                         <p>A miss of 50 is five times a miss of 10, but its square is <strong>25 times</strong> as big.</p>
-                        <p>So RMSE grows fast when one month is far off, such as a missed outbreak peak.</p>
+                        <p>So RMSE grows fast when one week is far off, such as a missed outbreak peak.</p>
                     </Card>
                 </Cards>
                 <Note>Like MAE, Chap computes RMSE from the <strong>middle line</strong> (the median) of the forecast.</Note>
             </>
         ),
     },
+    backtests,
     tryIt: {
-        lede: 'Five ordinary months and one you control. Make the last miss bigger and compare the two numbers.',
-        view: <MissesPlayground />,
+        lede: 'Five ordinary weeks and one you control. Make the last miss bigger and compare the two numbers.',
+        view: <MissesPlayground unit="week" />,
     },
     backtest: {
         lede: 'Lower is better. RMSE is never below MAE; the bigger the gap, the more uneven the misses.',
         note: (
             <>
-                Global median, a flat line, misses the outbreak peak badly: in 2024 its RMSE is 88 cases against an MAE of 52.
-                Seasonal shift persistence keeps the two close, 19 and 15: its misses are even.
+                Here RMSE is {lowRatio} to {highRatio} times MAE for every configured model: a few forecasts, in some org units and
+                weeks, were missed by much more than the rest. {ARIMA}: MAE {score(ARIMA, 'mae')}, RMSE {score(ARIMA, 'rmse')}.
             </>
         ),
     },
     trap: {
         title: 'RMSE and MAE can tell different stories',
-        lede: 'In the outbreak year, MAE puts global median well ahead of persistence. RMSE calls it nearly a tie.',
+        lede: 'The two best models in this backtest are close. MAE puts one first, RMSE the other.',
         body: (
             <>
                 <Cards columns={2}>
-                    <Card title="MAE, 2024">
-                        <p>Global median <strong>52</strong> · persistence <strong>67</strong> cases</p>
-                        <p>Global median is closer in most months.</p>
+                    <Card title="MAE">
+                        <p>{ARIMA} <strong>{score(ARIMA, 'mae')}</strong> · {MULTISTEP} <strong>{score(MULTISTEP, 'mae')}</strong></p>
+                        <p>{ARIMA}’s middle line is a little closer on average.</p>
                     </Card>
-                    <Card title="RMSE, 2024">
-                        <p>Global median <strong>88</strong> · persistence <strong>90</strong> cases</p>
-                        <p>But when global median misses, it misses by much more: the outbreak peak.</p>
+                    <Card title="RMSE">
+                        <p>{ARIMA} <strong>{score(ARIMA, 'rmse')}</strong> · {MULTISTEP} <strong>{score(MULTISTEP, 'rmse')}</strong></p>
+                        <p>But {MULTISTEP}’s biggest misses weigh a little less.</p>
                     </Card>
                 </Cards>
                 <Note>
@@ -63,14 +73,14 @@ export const presentation = metricGuide({
     quiz: {
         question: 'A model’s RMSE is much bigger than its MAE. What does that tell you?',
         options: [
-            { label: 'A few months were missed by much more than the rest.', correct: true, explanation: 'Yes. Squaring makes the largest misses dominate, so a big gap means the misses were uneven.' },
+            { label: 'A few forecasts were missed by much more than the rest.', correct: true, explanation: 'Yes. Squaring makes the largest misses dominate, so a big gap means the misses were uneven.' },
             { label: 'The model always forecasts too high.', explanation: 'No. RMSE, like MAE, treats too high and too low the same. It says nothing about the direction.' },
             { label: 'The model’s band is too narrow.', explanation: 'No. RMSE reads only the middle line, not the band. Look at coverage for that.' },
         ],
     },
     takeaways: [
         <>RMSE is in cases, like MAE, but <strong>big misses count much more</strong>.</>,
-        <>It is never below MAE. A <strong>large gap</strong> between them means a few months were far off.</>,
+        <>It is never below MAE. A <strong>large gap</strong> between them means a few forecasts were far off.</>,
         <>RMSE and MAE can <strong>rank models differently</strong>. Decide which kind of error matters for the decision.</>,
         <>It reads only the middle line. Chap uses the median for it.</>,
     ],

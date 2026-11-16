@@ -128,3 +128,39 @@ export const CHAP_REQUESTS = defineChapData({
 
 /** What the shared requests return, as saved in a snapshot. */
 export type ChapSharedData = ChapDataOf<typeof CHAP_REQUESTS>;
+
+/**
+ * The six headline metrics Chap shows on every evaluation, by their `aggregateMetrics` id, and `crps` on cases, which
+ * the CRPS guide compares with MAE.
+ */
+export const CHAP_METRIC_IDS = ['crps_log1p', 'winkler_score_25_75_log1p', 'mae', 'rmse', 'mape', 'coverage_10_90', 'crps'] as const;
+export type ChapMetricId = (typeof CHAP_METRIC_IDS)[number];
+
+/**
+ * Chap's own scores for every backtest on the shared dataset: what the metric guides compare. A presentation takes them
+ * by spreading these into its `src/chap-data.ts`, as with `CHAP_REQUESTS`.
+ */
+export const METRIC_REQUESTS = defineChapData({
+    /** Each backtest on the setup's dataset: its configured model and options, how it was run, and its scores. */
+    backtestScores: async chap => {
+        const { datasetId } = await backtestOf(chap);
+        const backtests = await chap.backtests.getBacktestsV1CrudBacktestsGet(null, datasetId);
+        return backtests
+            .map(item => ({
+                id: item.id,
+                model: item.configuredModel?.name ?? item.modelId,
+                options: (item.configuredModel?.userOptionValues ?? {}) as Record<string, unknown>,
+                specificationId: item.specificationId,
+                dataset: item.dataset.name,
+                periodType: item.dataset.periodType ?? null,
+                orgUnits: item.orgUnits?.length ?? null,
+                splits: item.nSplits ?? null,
+                periods: item.nPeriods ?? null,
+                metrics: Object.fromEntries(CHAP_METRIC_IDS.map(id => [id, item.aggregateMetrics[id] ?? null])) as Record<ChapMetricId, number | null>,
+            }))
+            .sort((a, b) => (a.metrics.crps_log1p ?? Infinity) - (b.metrics.crps_log1p ?? Infinity));
+    },
+});
+
+/** One backtest's scores, as `METRIC_REQUESTS` saves them. */
+export type ChapBacktestScores = ChapDataOf<typeof METRIC_REQUESTS>['backtestScores'][number];
