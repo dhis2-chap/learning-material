@@ -1,0 +1,90 @@
+import './modelTerms.css';
+import { Fragment } from 'react';
+import { Heading, type Slide } from '@learning-material/deck';
+
+// The four stages from Session 1 ('One word, several things' and the ModelStages demo) as one static picture, for the
+// participant who asked for the model terms in a diagram. One example runs through it: Session 1's regression package
+// with rainfall and temperature as covariates.
+
+interface Stage {
+    term: string;
+    /** The step that leads to this stage, written under the arrow before it. */
+    action?: string;
+    what: string;
+    /** The running example; the forecast shows a small band instead. */
+    example?: string;
+}
+
+const STAGES: Stage[] = [
+    {
+        term: 'Modeling package',
+        what: 'The model’s code, with choices still open. It cannot forecast yet.',
+        example: 'A regression package',
+    },
+    {
+        term: 'Configured model',
+        action: 'configure',
+        what: 'Covariates and hyperparameters chosen.',
+        example: 'Rainfall and temperature as covariates',
+    },
+    {
+        term: 'Trained model',
+        action: 'train',
+        what: 'Has learned from historical data. This is what makes the forecast.',
+        example: 'Has learned how cases follow rainfall and temperature',
+    },
+    {
+        term: 'Forecast',
+        action: 'predict',
+        what: 'Cases ahead, as a band of likely values, not one number.',
+    },
+];
+
+/** A small forecast: a middle line inside a band that widens further ahead. Decoration only. */
+const Band = () => (
+    <svg className="terms-band" viewBox="0 0 120 40" aria-hidden="true">
+        <path d="M4 22 L40 19 L80 15 L116 12 L116 2 L80 7 L40 15 L4 20 Z M4 22 L40 19 L80 15 L116 12 L116 30 L80 24 L40 23 L4 24 Z" />
+        <polyline points="4,22 40,19 80,15 116,12" />
+    </svg>
+);
+
+/** Classes and aria for a part of the diagram that is not revealed yet: it keeps its space, so nothing jumps. */
+const reveal = (className: string, hide: boolean) => ({
+    className: hide ? `${className} reveal-hidden` : className,
+    'aria-hidden': hide || undefined,
+});
+
+const ModelTermsDiagram = ({ step }: { step: number }) => (
+    <div className="flow flow-4 model-terms">
+        {STAGES.map((stage, index) => (
+            <Fragment key={stage.term}>
+                {stage.action && (
+                    <div {...reveal('terms-arrow', index > step)}>
+                        <span className="flow-arrow">→</span>
+                        <span className="terms-action">{stage.action}</span>
+                    </div>
+                )}
+                <div {...reveal(`flow-step terms-step terms-step-${index}`, index > step)}>
+                    <p className="terms-term">{stage.term}</p>
+                    <p className="terms-what">{stage.what}</p>
+                    {stage.example ? <p className="terms-example">{stage.example}</p> : <Band />}
+                </div>
+            </Fragment>
+        ))}
+    </div>
+);
+
+export const modelTerms: Slide = {
+    title: 'The model terms in one picture',
+    part: 0,
+    steps: STAGES.length - 1,
+    content: ({ step }) => (
+        <>
+            <Heading kicker="Recap" title="The model terms in one picture" lede="Each step adds something. One example runs through it." />
+            <ModelTermsDiagram step={step} />
+            <p className="muted terms-note">
+                Chap’s screens still say <em>model template</em> for a modeling package.
+            </p>
+        </>
+    ),
+};

@@ -1,0 +1,96 @@
+/* 'Reading the bands': one big plot of an invented forecast in the colours of Chap's own plot (see teaching/evaluation.css). */
+.reading-bands {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.reading-bands-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.reading-bands-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.reading-bands-tick {
+    font-size: 15px;
+    fill: var(--muted);
+}
+.reading-bands-label {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+.reading-bands-split {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+}
+.reading-bands-wide {
+    fill: #c4dcf2;
+    transition: opacity 0.2s;
+}
+.reading-bands-mid {
+    fill: #9bbdff;
+    transition: opacity 0.2s;
+}
+.reading-bands-median {
+    fill: none;
+    stroke: #004bbd;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    transition: opacity 0.2s;
+}
+/* One possible value from the model. Outside the band: hollow, so it does not rely on colour alone. */
+.reading-bands-sample {
+    fill: #004bbd;
+    fill-opacity: 0.55;
+    stroke: #004bbd;
+    stroke-width: 1.5;
+    transition: fill-opacity 0.2s;
+}
+.reading-bands-sample-outside {
+    fill-opacity: 0;
+}
+.reading-bands-reported {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: opacity 0.2s;
+}
+/* A week where what was reported fell outside the band. */
+.reading-bands-miss {
+    fill: white;
+    stroke: var(--bad);
+    stroke-width: 4;
+    transition: opacity 0.2s;
+}
+.reading-bands-hidden {
+    opacity: 0;
+}
+.reading-bands .points {
+    gap: 8px;
+}
+.reading-bands .points li {
+    font-size: 19px;
+}
+/* How far the median was from what was reported, one stick per week. */
+.reading-bands-error {
+    stroke: var(--bad);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: opacity 0.2s;
+}
+.reading-bands-sample {
+    transition: opacity 0.2s, fill-opacity 0.2s;
+}
+/* The week a later slide zooms in on. */
+.reading-bands-highlight {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+}

@@ -1,0 +1,75 @@
+import './maeByHand.css';
+import { useMemo } from 'react';
+import { Heading, type Slide } from '@learning-material/deck';
+import { ForecastChart } from './forecastChart';
+import { bandsView } from './readingBands.data';
+import { maeOfWeeks, type MaeRow } from './maeByHand.compute';
+
+const TITLE = 'Working out MAE by hand';
+
+const decimal = (value: number) => value.toFixed(1);
+const count = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
+
+const RowsTable = ({ rows, step }: { rows: MaeRow[]; step: number }) => {
+    const hidden = step < 1 ? 'reveal-hidden' : undefined;
+    return (
+        <table className="mae-table">
+            <thead>
+                <tr>
+                    <th scope="col">Week</th>
+                    <th scope="col" className="num">Median</th>
+                    <th scope="col" className="num">Reported</th>
+                    <th scope="col" className={`num mae-error ${hidden ?? ''}`}>How far off</th>
+                </tr>
+            </thead>
+            <tbody>
+                {rows.map(row => (
+                    <tr key={row.period}>
+                        <th scope="row">{row.period}</th>
+                        <td className="num">{decimal(row.middle)}</td>
+                        <td className="num mae-reported">{count(row.reported)}</td>
+                        <td className={`num mae-error ${hidden ?? ''}`} aria-hidden={step < 1 || undefined}>{decimal(row.error)}</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    );
+};
+
+const MaeByHandSlide = ({ step }: { step: number }) => {
+    const view = useMemo(() => bandsView(), []);
+    const { rows, total, mae } = useMemo(() => maeOfWeeks(view.weeks), [view]);
+    const errors = rows.map(row => decimal(row.error));
+    const sum = errors.length > 4 ? `${errors.slice(0, 3).join(' + ')} + … + ${errors.at(-1)}` : errors.join(' + ');
+    return (
+        <>
+            <Heading
+                title={TITLE}
+                lede="The same forecast. Each week: how far was the median (blue) from what was reported (orange)?"
+            />
+            <div className="mae-layout">
+                <div>
+                    <ForecastChart view={view} show={{ median: true, reported: true, errors: step >= 1 }} width={700} height={235} splitLabels={false} />
+                    <div className={step < 2 ? 'mae-result reveal-hidden' : 'mae-result'} aria-hidden={step < 2 || undefined}>
+                        <div>
+                            <span className="mae-value">{decimal(mae)}</span>
+                            <span className="mae-label">MAE: mean absolute error, in cases</span>
+                        </div>
+                        <div>
+                            <p className="mae-sum">({sum}) ÷ {rows.length} = {decimal(total)} ÷ {rows.length} = <strong>{decimal(mae)}</strong></p>
+                            <p>On average, the median was <strong>{decimal(mae)} cases</strong> off. The band does not matter for MAE.</p>
+                        </div>
+                    </div>
+                </div>
+                <RowsTable rows={rows} step={step} />
+            </div>
+        </>
+    );
+};
+
+export const maeByHand: Slide = {
+    title: TITLE,
+    part: 0,
+    steps: 2,
+    content: ({ step }) => <MaeByHandSlide step={step} />,
+};

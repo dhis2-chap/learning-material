@@ -1,0 +1,23 @@
+/* CRPS: one week of the forecast zoomed in, every possible value with its distance to what was reported. */
+.crps-zoom {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.crps-stick {
+    stroke: var(--bad);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transition: opacity 0.2s;
+}
+.crps-reported {
+    stroke: var(--observed);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.crps-lines p {
+    margin: 0;
+}
+.crps-lines p + p {
+    margin-top: 2px;
+}

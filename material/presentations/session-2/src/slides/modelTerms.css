@@ -1,0 +1,75 @@
+/* The model terms diagram: theme.css's `.flow` and `.flow-step`, with a label under each arrow and the example in each card. */
+.model-terms {
+    margin-top: 28px;
+}
+.model-terms .terms-step {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 18px;
+}
+.model-terms .terms-step p {
+    margin: 0;
+}
+.model-terms .terms-term {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+}
+.model-terms .terms-what {
+    flex: 1;
+    line-height: 1.4;
+}
+.model-terms .terms-example {
+    padding: 6px 10px;
+    border: 1px dashed #a0adba;
+    border-radius: 6px;
+    background: white;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--muted);
+}
+.model-terms .terms-step-3 {
+    background: var(--accent-soft);
+    border-color: #c6d9f3;
+}
+.terms-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    gap: 2px;
+}
+.terms-action {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+}
+.terms-band {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+}
+.terms-band path {
+    fill: var(--accent);
+    opacity: 0.2;
+}
+.terms-band polyline {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+.terms-note {
+    margin: 20px 0 0;
+}
+
+@media (max-width: 760px) {
+    .model-terms .terms-step {
+        padding: 14px;
+    }
+    .model-terms .terms-term {
+        font-size: 18px;
+    }
+}

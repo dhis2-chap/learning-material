@@ -1,5 +1,10 @@
 import { Goals, Heading, Note, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
+import { crps } from './slides/crps';
+import { feedback } from './slides/feedback';
+import { maeByHand } from './slides/maeByHand';
+import { modelTerms } from './slides/modelTerms';
+import { readingBands } from './slides/readingBands';
 
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
 // for Session 2. Nothing is written yet. Replace a slide's placeholder when it gets its content.
@@ -65,11 +70,11 @@ export const presentation: Presentation = {
 
         // Part 1: recap, built from what participants asked us to explain better ------------------------------------
         section(0, 'What should we explain better from last week?'),
-        placeholder('What you asked us to explain better', 0, 'a short summary of the feedback from Session 1: metrics, the bands, plot or metric, overfitting, the model terms.'),
-        placeholder('The model terms in one picture', 0, 'a diagram: modeling package → configured model → trained model → forecast.'),
-        placeholder('Reading the bands', 0, 'one big evaluation plot to zoom into, with the real values as points, counting how many fall inside the band.'),
-        placeholder('Working out MAE by hand', 0, 'one district, one forecast: the error for each period, then the average.'),
-        placeholder('CRPS: MAE for a band', 0, 'the same example, now scoring the whole band instead of the middle line.'),
+        feedback,
+        modelTerms,
+        readingBands,
+        maeByHand,
+        crps,
         placeholder('Coverage', 0, 'what the 10–90% band promises, and how often the real value falls inside it.'),
         placeholder('Why we use the log scale', 0, 'a small and a large district side by side.'),
         placeholder('What a plot shows and what a metric shows', 0, 'plots show where and when a model fails but cannot be compared as one number; metrics can. Use both: metrics to compare, plots to understand.'),
