@@ -315,7 +315,7 @@ export const ForecastPairPlot = ({ rows, observed, log, upTo = 0 }: {
     const ticks = axisTicks(highest, log);
     const max = transform(ticks[ticks.length - 1]);
     // Rows with a note under the label need a wider label column.
-    const left = rows.some(row => row.note) ? 175 : PAIR_PLOT.left;
+    const left = rows.some(row => row.note) ? 205 : PAIR_PLOT.left;
     const plotWidth = PAIR_PLOT.width - left - PAIR_PLOT.right;
     const xOf = (value: number) => left + (transform(Math.max(0, value)) / max) * plotWidth;
     const axisY = PAIR_PLOT.top + rows.length * PAIR_PLOT.rowHeight;

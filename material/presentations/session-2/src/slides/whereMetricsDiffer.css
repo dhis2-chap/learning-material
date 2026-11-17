@@ -12,4 +12,4 @@
     cursor: pointer;
 }
 .mc-tabs button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.mc-error { color: var(--bad); }
+.mc-source { align-self: end; margin: 0; font-size: 13px; color: var(--muted); }

@@ -24,6 +24,8 @@ export interface MetricContrastEntry {
     shareB: number | null;
     shareDifference: number | null;
     forecast?: ForecastQuantiles | null;
+    /** The backtest split the forecast was made at: the first period of its forecast window. */
+    splitPeriod?: string;
 }
 
 export interface MetricContrast {
@@ -118,6 +120,54 @@ export const axisTicks = (max: number, log: boolean) => {
     return Array.from({ length: Math.ceil(max / step) + 1 }, (_, index) => index * step);
 };
 
+/** A forecast with its own value of each metric, from which a MetricContrast for any two of them is made. */
+export interface ForecastScores {
+    orgUnit: string;
+    period: string;
+    splitPeriod: string;
+    horizonDistance: number;
+    observed: number;
+    forecast: ForecastQuantiles;
+    /** Each metric's value for this forecast, by metric id (for RMSE, the absolute error before squaring). */
+    values: Record<string, number>;
+}
+
+/** Metrics aggregated as the root of the mean square: their part of the total is the square of the value. */
+const SQUARED_METRICS = new Set(['rmse']);
+
+/**
+ * What /v1/educational/metric-contrast returns, made from saved per-forecast values: each forecast's share of each
+ * metric's total, sorted with the largest difference in share first (chap_core/assessment/metric_contrast.py).
+ */
+export const contrastFromScores = (forecasts: ForecastScores[], metricA: string, metricB: string): MetricContrast => {
+    const termOf = (metric: string, forecast: ForecastScores) => {
+        const value = forecast.values[metric];
+        return SQUARED_METRICS.has(metric) ? value ** 2 : value;
+    };
+    const total = (metric: string) => forecasts.reduce((sum, forecast) => sum + Math.abs(termOf(metric, forecast)), 0);
+    const totalA = total(metricA);
+    const totalB = total(metricB);
+    const entries = forecasts.map(forecast => {
+        const shareA = totalA ? termOf(metricA, forecast) / totalA : null;
+        const shareB = totalB ? termOf(metricB, forecast) / totalB : null;
+        return {
+            orgUnit: forecast.orgUnit,
+            period: forecast.period,
+            splitPeriod: forecast.splitPeriod,
+            horizonDistance: forecast.horizonDistance,
+            observed: forecast.observed,
+            valueA: forecast.values[metricA],
+            valueB: forecast.values[metricB],
+            shareA,
+            shareB,
+            shareDifference: shareA === null || shareB === null ? null : shareB - shareA,
+            forecast: forecast.forecast,
+        };
+    });
+    entries.sort((a, b) => Math.abs(b.shareDifference ?? 0) - Math.abs(a.shareDifference ?? 0));
+    return { metricA, metricB, nForecasts: entries.length, entries };
+};
+
 export type ContrastGroupBy = 'orgUnit' | 'period' | 'split';
 
 /** The period n steps after (or before, for negative n) a monthly period, YYYYMM or YYYY-MM. Other periods are kept. */
@@ -132,7 +182,7 @@ export const shiftPeriod = (period: string, n: number) => {
 export const windowStart = (entry: { period: string; horizonDistance: number }) => shiftPeriod(entry.period, 1 - entry.horizonDistance);
 
 const groupKey = (entry: MetricContrastEntry, by: ContrastGroupBy) =>
-    by === 'split' ? `${entry.orgUnit} ${windowStart(entry)}` : entry[by];
+    by === 'split' ? `${entry.orgUnit} ${entry.splitPeriod ?? windowStart(entry)}` : entry[by];
 
 /** A group of forecasts (one org unit, one period, or one forecast window) with its total share of each metric. */
 export interface ContrastGroup {

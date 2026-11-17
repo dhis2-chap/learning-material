@@ -21,3 +21,29 @@
 .crps-lines p + p {
     margin-top: 2px;
 }
+/* The last step: move what was reported and watch which part of CRPS changes. */
+.crps-move {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    align-items: end;
+    margin-top: 8px;
+    font-size: 15px;
+}
+.crps-move label {
+    display: grid;
+    gap: 4px;
+}
+.crps-move input[type='range'] {
+    width: 100%;
+    accent-color: var(--observed);
+}
+.crps-move p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+.crps-changed {
+    color: var(--bad);
+}
