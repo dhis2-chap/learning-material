@@ -1,0 +1,46 @@
+/* Coverage: Chap's own coverage of the 80% band per backtest, as bars against the 80% it should reach. */
+.coverage-chap h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: var(--ink);
+}
+.coverage-rows {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 7px 10px;
+    align-items: center;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+.coverage-model {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+.coverage-track {
+    position: relative;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+}
+.coverage-bar {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+}
+/* The 80% the band promises. */
+.coverage-target {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 80%;
+    border-left: 2px dashed var(--ink);
+}
+.coverage-value {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+}
+.coverage-chap .muted {
+    margin: 10px 0 0;
+    font-size: 14px;
+}

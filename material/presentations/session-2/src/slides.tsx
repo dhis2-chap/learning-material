@@ -1,5 +1,6 @@
 import { Goals, Heading, Note, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
+import { coverage } from './slides/coverage';
 import { crps } from './slides/crps';
 import { feedback } from './slides/feedback';
 import { maeByHand } from './slides/maeByHand';
@@ -75,7 +76,7 @@ export const presentation: Presentation = {
         readingBands,
         maeByHand,
         crps,
-        placeholder('Coverage', 0, 'what the 10–90% band promises, and how often the real value falls inside it.'),
+        coverage,
         placeholder('Why we use the log scale', 0, 'a small and a large district side by side.'),
         placeholder('What a plot shows and what a metric shows', 0, 'plots show where and when a model fails but cannot be compared as one number; metrics can. Use both: metrics to compare, plots to understand.'),
         placeholder('Baseline models: a reminder', 0, 'what a baseline model is, and why a model should beat it.'),
