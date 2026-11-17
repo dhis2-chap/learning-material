@@ -1,6 +1,6 @@
-// The terms of Session 1 and the Session 2 recap, each with the definition the slides use. Plain data, so the same
-// list can feed a glossary page as well as the 'Glossary' slide. The wording follows the team's terminology and the
-// slides the terms come from; the metric facts are checked against chap-core.
+// The terms of the webinar sessions on models, evaluation and metrics, each with the definition the slides use. Plain
+// data: the glossary page shows it, and slides link to that page. The wording follows the team's terminology and the
+// slides the terms come from; the metric facts are checked against chap-core. Add a term here and it is on the page.
 
 export const GLOSSARY_GROUPS = ['Models', 'Evaluation', 'Metrics'] as const;
 
@@ -45,3 +45,6 @@ export const GLOSSARY: GlossaryTerm[] = [
     { group: 'Metrics', term: 'Coverage 10-90', definition: 'The share of reported values inside the 80% band. The goal is 80%, not 100%.' },
     { group: 'Metrics', term: 'Log scale', definition: 'Chap scores on log(1 + cases), so small and large districts count the same.' },
 ];
+
+/** A term's anchor on the glossary page: `#configured-model`. */
+export const termId = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

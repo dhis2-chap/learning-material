@@ -1,0 +1,83 @@
+/* The glossary page: one readable column, terms by group. Colours and type come from the deck's theme.css. */
+body {
+    margin: 0;
+    background: var(--soft, #f3f5f7);
+}
+.glossary-page {
+    min-height: 100vh;
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.5;
+}
+.glossary-top {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    background: white;
+}
+.glossary-top a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+.glossary-page main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+}
+.glossary-page h1 {
+    margin: 0 0 6px;
+    font-size: 40px;
+    color: var(--ink);
+}
+.glossary-lede {
+    margin: 0 0 20px;
+    font-size: 19px;
+    color: var(--muted);
+}
+.glossary-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+.glossary-page h2 {
+    margin: 36px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 22px;
+    color: var(--ink);
+}
+.glossary-page dl {
+    margin: 0;
+}
+.glossary-page dl > div {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 16px;
+}
+.glossary-page dl > div:target {
+    border-radius: 8px;
+    background: var(--accent-soft);
+}
+.glossary-page dt a {
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.glossary-page dt a:hover {
+    text-decoration: underline;
+}
+.glossary-page dd {
+    margin: 2px 0 0;
+}
+.glossary-note {
+    color: var(--muted);
+}
+.glossary-none {
+    margin: 24px 0;
+    color: var(--muted);
+}

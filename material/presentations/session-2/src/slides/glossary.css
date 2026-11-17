@@ -1,31 +1,39 @@
-/* The glossary: theme.css's `.cards` and `.card`, one per group, with small type so 16 terms fit the slide. */
-.glossary-group {
-    padding: 14px 18px;
-    font-size: 15px;
-    line-height: 1.4;
-}
-.glossary-group dl {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
-}
-.glossary-group dt {
-    display: inline;
-    font-weight: 700;
+/* Glossary: the terms by group, each a link to its place on the glossary page. */
+.glossary-group h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
     color: var(--ink);
 }
-.glossary-group dt::after {
-    content: ': ';
-}
-.glossary-group dd {
-    display: inline;
+.glossary-group ul {
     margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 17px;
+    line-height: 1.7;
 }
-.glossary-note {
-    color: var(--muted);
+.glossary-group a {
+    color: var(--text);
+    text-decoration: none;
 }
-/* The heading's own margin is enough above the columns. */
-.cards:has(> .glossary-group) {
-    margin-top: 0;
+.glossary-group a:hover {
+    text-decoration: underline;
+}
+.slide .glossary-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+    margin: 20px 0 0;
+}
+.glossary-link > a {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.glossary-link .muted {
+    font-size: 15px;
 }

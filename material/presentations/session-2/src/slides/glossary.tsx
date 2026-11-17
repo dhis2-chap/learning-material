@@ -1,41 +1,36 @@
 import './glossary.css';
 import { Cards, Heading, type Slide } from '@learning-material/deck';
-import { GLOSSARY, GLOSSARY_GROUPS } from './glossary.data';
+import { GLOSSARY, GLOSSARY_GROUPS, termId } from '@learning-material/glossary/terms';
 
-// The terms of Session 1 and the recap in one place, for the participants who asked for a glossary. One column per
-// group, shown one group per step. The terms are in glossary.data.ts.
+// For the participants who asked for a glossary: the terms are on their own page of the learning material (the guide
+// 'glossary'), so there is one place to come back to. The slide names the terms and links to the page.
 
 const TITLE = 'Glossary';
-
-const GlossaryColumns = ({ step }: { step: number }) => (
-    <Cards>
-        {GLOSSARY_GROUPS.map((group, index) => (
-            <div className={index > step ? 'card glossary-group reveal-hidden' : 'card glossary-group'} aria-hidden={index > step || undefined} key={group}>
-                <h3>{group}</h3>
-                <dl>
-                    {GLOSSARY.filter(item => item.group === group).map(item => (
-                        <div key={item.term}>
-                            <dt>{item.term}</dt>
-                            <dd>
-                                {item.definition}
-                                {item.note && <span className="glossary-note"> {item.note}</span>}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
-            </div>
-        ))}
-    </Cards>
-);
+/** The glossary page, from /presentations/session-2/. */
+const PAGE = '../../guides/glossary/';
 
 export const glossary: Slide = {
     title: TITLE,
     part: 0,
-    steps: GLOSSARY_GROUPS.length - 1,
-    content: ({ step }) => (
+    content: () => (
         <>
-            <Heading title={TITLE} />
-            <GlossaryColumns step={step} />
+            <Heading title={TITLE} lede="All these terms are explained on one page of the learning material, to come back to when you need it." />
+            <Cards>
+                {GLOSSARY_GROUPS.map(group => (
+                    <div className="card glossary-group" key={group}>
+                        <h3>{group}</h3>
+                        <ul>
+                            {GLOSSARY.filter(item => item.group === group).map(item => (
+                                <li key={item.term}><a href={`${PAGE}#${termId(item.term)}`} target="_blank" rel="noreferrer">{item.term}</a></li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </Cards>
+            <p className="glossary-link">
+                <a href={PAGE} target="_blank" rel="noreferrer">Open the glossary →</a>
+                <span className="muted">On the front page of the learning material, under Guides.</span>
+            </p>
         </>
     ),
 };

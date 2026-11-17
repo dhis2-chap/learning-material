@@ -24,8 +24,8 @@
 /* The last step: move what was reported and watch which part of CRPS changes. */
 .crps-move {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 16px;
     align-items: end;
     margin-top: 8px;
     font-size: 15px;
@@ -46,4 +46,11 @@
 }
 .crps-changed {
     color: var(--bad);
+}
+/* The band slider, in the forecast's blue. */
+.crps-move input.crps-width {
+    accent-color: #004bbd;
+}
+.crps-move p button {
+    margin-left: 4px;
 }

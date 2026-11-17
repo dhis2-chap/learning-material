@@ -21,7 +21,7 @@ const TITLE = 'Comparing models';
 const LABEL = 'Session 2';
 const SUMMARY = 'How to evaluate several models, pick one, and what can go wrong when you try many.';
 
-export const PARTS = ['Recap of last week', 'Choosing a model', 'What can go wrong', 'What you can do about it'];
+export const PARTS = ['A closer look at evaluation', 'Choosing a model', 'What can go wrong', 'What you can do about it'];
 
 type Slide = Presentation['slides'][number];
 
