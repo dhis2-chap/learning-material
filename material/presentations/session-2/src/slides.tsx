@@ -1,6 +1,7 @@
 import { Goals, Heading, Note, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
 import { modelCapacity, presentation as session1 } from '@learning-material/session-1/slides';
 import { baselineReminder } from './slides/baselineReminder';
+import { compareMetrics } from './slides/compareMetrics';
 import { coverage } from './slides/coverage';
 import { crps } from './slides/crps';
 import { dataLeakage } from './slides/dataLeakage';
@@ -88,6 +89,7 @@ export const presentation: Presentation = {
         logScale,
         plotOrMetric,
         baselineReminder,
+        compareMetrics,
         // Session 1's model capacity demo, shown again under the name of what it demonstrates.
         modelCapacity({
             title: 'Overfitting',

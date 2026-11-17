@@ -1,0 +1,39 @@
+/* How Chap compares a metric with a baseline: one card per rule, each with a worked example. */
+.compare-rule h3 {
+    margin: 0 0 2px;
+    font-size: 20px;
+    color: var(--ink);
+}
+.slide .compare-rule .compare-metrics {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-weight: 600;
+}
+.slide .compare-rule .compare-how {
+    font-size: 18px;
+    color: var(--ink);
+}
+.slide .compare-rule .compare-example {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+}
+.slide .compare-rule .muted {
+    margin-top: 8px;
+    font-size: 14px;
+}
+.slide .compare-all {
+    margin: 16px 0 0;
+    padding: 10px 16px;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    font-size: 18px;
+    color: var(--ink);
+}
+.compare-all .muted {
+    font-size: 14px;
+}
