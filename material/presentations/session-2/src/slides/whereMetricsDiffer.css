@@ -1,0 +1,15 @@
+.mc-explorer { display: grid; gap: 14px; }
+.mc-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.mc-select { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.mc-select select { font-size: 15px; padding: 4px 8px; min-width: 180px; }
+.mc-tabs { display: flex; gap: 8px; }
+.mc-tabs button {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 16px;
+    padding: 4px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.mc-tabs button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.mc-error { color: var(--bad); }

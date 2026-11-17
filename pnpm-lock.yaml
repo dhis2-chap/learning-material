@@ -462,6 +462,9 @@ importers:
 
   material/presentations/session-2:
     dependencies:
+      '@chap-blocks/api':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/api
       '@chap-blocks/ui':
         specifier: workspace:*
         version: link:../../../vendor/chap-blocks/packages/ui

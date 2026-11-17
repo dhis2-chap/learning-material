@@ -24,3 +24,5 @@ export * from './OutbreakViews';
 export * from './RankingViews';
 export * from './capacity';
 export * from './CapacityViews';
+export * from './metricContrast';
+export * from './MetricContrastViews';
