@@ -1,0 +1,31 @@
+/* The glossary: theme.css's `.cards` and `.card`, one per group, with small type so 16 terms fit the slide. */
+.glossary-group {
+    padding: 14px 18px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.glossary-group dl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+.glossary-group dt {
+    display: inline;
+    font-weight: 700;
+    color: var(--ink);
+}
+.glossary-group dt::after {
+    content: ': ';
+}
+.glossary-group dd {
+    display: inline;
+    margin: 0;
+}
+.glossary-note {
+    color: var(--muted);
+}
+/* The heading's own margin is enough above the columns. */
+.cards:has(> .glossary-group) {
+    margin-top: 0;
+}

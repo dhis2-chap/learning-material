@@ -67,6 +67,29 @@ const againstBaseline: Presentation['slides'][number] = {
 };
 
 /**
+ * The model capacity demo: one slider for how many past months a small model uses, with its fit on the training years
+ * next to its forecasts for a year it never saw. Later sessions show the same slide again under their own heading
+ * (Session 2's recap of overfitting), so the demo and its data exist once.
+ */
+export const modelCapacity = ({
+    title = 'Demo: model capacity',
+    kicker = 'Demo',
+    heading = 'How many past months should the model use?',
+    lede = 'Each forecast is made 3 months ahead from the months before. Move the slider and compare the fit on the training years with the forecasts for the year the model never saw.',
+    note = 'A small model made for this session, not one of Chap’s',
+}: { title?: string; kicker?: string; heading?: string; lede?: string; note?: string } = {}): Presentation['slides'][number] => ({
+    title,
+    part: 0,
+    content: () => (
+        <>
+            <Heading kicker={kicker} title={heading} lede={lede} />
+            <CapacitySlider data={data} />
+            <Note>{note}, on the synthetic {data.name}.</Note>
+        </>
+    ),
+});
+
+/**
  * Session 1 of the webinar series, 45 minutes live. The presenter drives the "Demo" slides; participants watch,
  * then try the same tools in the practice presentation.
  */
@@ -271,21 +294,7 @@ export const session1: Presentation = {
                 </>
             ),
         },
-        {
-            title: 'Demo: model capacity',
-            part: 0,
-            content: () => (
-                <>
-                    <Heading
-                        kicker="Demo"
-                        title="How many past months should the model use?"
-                        lede="Each forecast is made 3 months ahead from the months before. Move the slider and compare the fit on the training years with the forecasts for the year the model never saw."
-                    />
-                    <CapacitySlider data={data} />
-                    <Note>A small model made for this session, not one of Chap’s, on the synthetic {data.name}.</Note>
-                </>
-            ),
-        },
+        modelCapacity(),
         ...quizSlides(0, 'Part 1', TERMINOLOGY_QUESTIONS, {
             's1-eval-plot-1': <BacktestChart data={data} baseline="seasonal_median" testYear="2025" chartHeight={300} />,
         }),

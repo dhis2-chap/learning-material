@@ -1,0 +1,89 @@
+/* Why we use the log scale: two districts in one plot, and MAE in cases and on the log scale beside it. */
+.log-scale-layout {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+}
+.slide .log-scale-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 2px 0 0;
+    font-size: 14px;
+}
+.log-scale-legend strong {
+    margin-left: auto;
+    color: var(--ink);
+}
+.log-scale-key {
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    margin-left: 8px;
+    border-radius: 2px;
+}
+.log-scale-key-median {
+    margin-left: 0;
+    background: #004bbd;
+}
+.log-scale-key-reported {
+    background: var(--observed);
+}
+.log-scale-key-error {
+    background: var(--bad);
+}
+.log-scale-results {
+    display: grid;
+    gap: 12px;
+}
+.log-scale-result {
+    padding: 8px 16px;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+}
+.log-scale-result h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--ink);
+}
+.log-scale-result dl {
+    margin: 0;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+.log-scale-result dl div {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 0;
+}
+.log-scale-result dt {
+    color: var(--muted);
+}
+.log-scale-result dd {
+    margin: 0;
+    font-weight: 700;
+    color: var(--ink);
+}
+.log-scale-result .log-scale-average {
+    margin-top: 2px;
+    border-top: 1px solid var(--line);
+}
+.slide .log-scale-result p {
+    margin: 4px 0 0;
+    font-size: 15px;
+}
+/* What to take away, under the plot and the two scores. */
+.slide .log-scale-conclusion {
+    margin: 10px 0 0;
+    padding: 8px 16px;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    font-size: 17px;
+    color: var(--ink);
+}
+/* Which of Chap's metrics come on the log scale (chap_core/assessment/metrics: crps_log1p, winkler_score_*_log1p). */
+.slide .log-scale-chap {
+    margin: 6px 0 0;
+    font-size: 14px;
+}

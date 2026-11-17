@@ -13,7 +13,7 @@ data: either
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
 # elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
 # custom-data: "Invented quiz numbers, cleared with <who> on <date>"
-custom-data: "The forecast, its twenty possible values per week and the reported cases on the slides Reading the bands, Working out MAE by hand, CRPS: MAE for a band and Coverage (its plot) are invented, to show that the 80% band holds 8 of every 10 values and the 50% band half. Cleared with Ivar on 2026-11-17. All other slides use Chap data."
+custom-data: "The forecast, its twenty possible values per week and the reported cases on the slides Reading the bands, Working out MAE by hand, CRPS: MAE for a band, Coverage (its plot) and Why we use the log scale are invented, to show that the 80% band holds 8 of every 10 values and the 50% band half; on the log scale slide the same forecast with ten times the cases stands for a large district. The slide Overfitting is Session 1's model capacity demo, shown again on Session 1's synthetic district. Cleared with Ivar on 2026-11-17. All other slides use Chap data."
 builds-on: [session-1]
 tags: [evaluation, backtesting, metrics, baselines, model-selection, webinar]
 topics: []

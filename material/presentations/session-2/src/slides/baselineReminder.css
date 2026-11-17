@@ -1,0 +1,27 @@
+/* Baseline models, a reminder: the points on the left, one model against the baseline on the right. */
+.baseline-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 36px;
+    align-items: start;
+}
+.baseline-against h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--ink);
+}
+.baseline-against .coverage-rows {
+    grid-template-columns: minmax(0, 11em) minmax(0, 1fr) auto;
+}
+.baseline-bar {
+    background: var(--muted);
+}
+.baseline-better {
+    margin: 14px 0 0;
+    font-size: 20px;
+    color: var(--ink);
+}
+.baseline-against .muted {
+    margin: 8px 0 0;
+    font-size: 14px;
+}

@@ -1,10 +1,15 @@
 import { Goals, Heading, Note, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
-import { presentation as session1 } from '@learning-material/session-1/slides';
+import { modelCapacity, presentation as session1 } from '@learning-material/session-1/slides';
+import { baselineReminder } from './slides/baselineReminder';
 import { coverage } from './slides/coverage';
 import { crps } from './slides/crps';
+import { dataLeakage } from './slides/dataLeakage';
 import { feedback } from './slides/feedback';
+import { glossary } from './slides/glossary';
+import { logScale } from './slides/logScale';
 import { maeByHand } from './slides/maeByHand';
 import { modelTerms } from './slides/modelTerms';
+import { plotOrMetric } from './slides/plotOrMetric';
 import { readingBands } from './slides/readingBands';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
 
@@ -80,12 +85,19 @@ export const presentation: Presentation = {
         coverage,
         metricFavourites,
         windowFavourites,
-        placeholder('Why we use the log scale', 0, 'a small and a large district side by side.'),
-        placeholder('What a plot shows and what a metric shows', 0, 'plots show where and when a model fails but cannot be compared as one number; metrics can. Use both: metrics to compare, plots to understand.'),
-        placeholder('Baseline models: a reminder', 0, 'what a baseline model is, and why a model should beat it.'),
-        placeholder('Overfitting', 0, 'the model capacity demo from Session 1: a good fit on the training years, bad forecasts for the new year.'),
-        placeholder('Data leakage', 0, 'a model may only train on data from before what it is asked to forecast.'),
-        placeholder('Glossary', 0, 'the terms from both sessions (model terms, baseline models, metrics), also published as its own page on the site.'),
+        logScale,
+        plotOrMetric,
+        baselineReminder,
+        // Session 1's model capacity demo, shown again under the name of what it demonstrates.
+        modelCapacity({
+            title: 'Overfitting',
+            kicker: 'From last week',
+            heading: 'Overfitting',
+            lede: 'A model that uses more past months fits the training years better and better. Its forecasts for the year it never saw first get better, then worse.',
+            note: 'The demo from Session 1: a small model made for teaching, not one of Chap’s',
+        }),
+        dataLeakage,
+        glossary,
         placeholder('Recap: questions', 0, 'live quiz questions on the recap.', 'Check'),
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------
