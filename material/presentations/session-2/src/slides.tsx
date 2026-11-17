@@ -12,7 +12,9 @@ import { maeByHand } from './slides/maeByHand';
 import { modelTerms } from './slides/modelTerms';
 import { plotOrMetric } from './slides/plotOrMetric';
 import { readingBands } from './slides/readingBands';
+import { rankingCertainty, yearsAndRegions } from './slides/rankingChecks';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
+import { winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
 // for Session 2. Nothing is written yet. Replace a slide's placeholder when it gets its content.
@@ -111,6 +113,8 @@ export const presentation: Presentation = {
         // Part 3: what can go wrong when you try many models ---------------------------------------------------------
         section(2, 'What happens when you try many models?'),
         placeholder('Demo: trying more and more models', 2, 'interactive simulation: many configured models with small random differences; increase the number of models and watch what happens.', 'Demo'),
+        winnerNextYear,
+        winnerGainScatter,
         placeholder('Three things happen as you try more models', 2, 'the pick gets better; its score looks better than it really is; and the chance that it only looks better than the baseline goes up.'),
         placeholder('When it gets risky', 2, 'most models are no better than the baseline, and you keep trying until one is. Less risky when many models look good, as long as you only try models you expect to do well and know that the score of the winner is too good.'),
         placeholder('What can go wrong: questions', 2, 'live quiz questions on part 3.', 'Check'),
@@ -120,8 +124,8 @@ export const presentation: Presentation = {
         placeholder('We have not solved this', 3, 'say openly that this is hard, and that these are the ideas we have.'),
         placeholder('Try fewer models', 3, 'the first thought, but it is not clear how few, or how bad many is.'),
         placeholder('Keep a test set aside', 3, 'with enough data, keep a period no model has seen, and run only the model you picked on it, once. That gives an honest score. Related to monitoring the model once it is in use.'),
-        placeholder('Check by year and by region', 3, 'a model that is better in most years and regions is a good sign. Beware of cherry-picking.'),
-        placeholder('How sure are we of a ranking?', 3, 'uncertainty on metrics and rankings, for example by resampling regions and periods. An approach the team is looking at, not in Chap today.'),
+        yearsAndRegions,
+        rankingCertainty,
         placeholder('When no model beats the baseline', 3, 'use the baseline? Look for regions that make the results bad (without cherry-picking). With a separate test set, you can safely keep adjusting the model or data. Optional, if there is time.'),
 
         // Close ------------------------------------------------------------------------------------------------------

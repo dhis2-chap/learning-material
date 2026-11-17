@@ -1,0 +1,56 @@
+/* Part 4: checking a ranking by year and province, and how sure a ranking is. */
+.rc-layout { display: grid; gap: 12px; }
+.rc-tabs { display: flex; gap: 8px; }
+.rc-tabs button {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 16px;
+    padding: 4px 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.rc-tabs button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.rc-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.rc-panels h3 { margin: 0 0 6px; font-size: 17px; }
+.rc-grid, .rc-lines { display: block; width: 100%; height: auto; }
+.rc-axis { fill: var(--muted); font-size: 12px; }
+.rc-model { fill: var(--text, #1d2a36); color: var(--text, #1d2a36); font-size: 13px; }
+.rc-baseline { fill: var(--muted); color: var(--muted); }
+.rc-cell { fill: #eef2f6; }
+.rc-cell.rc-rank-1 { fill: var(--accent); }
+.rc-cell.rc-rank-2 { fill: #b7d3f6; }
+.rc-cell.rc-rank-3 { fill: #d6e6fa; }
+.rc-cell-text { fill: var(--muted); font-size: 11px; pointer-events: none; }
+.rc-cell-text.rc-first { fill: #fff; font-weight: 700; }
+.rc-bars { display: grid; gap: 8px; }
+.rc-bar-row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 64px;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+}
+.rc-bar-track { height: 14px; background: #eef2f6; border-radius: 0 4px 4px 0; }
+.rc-bar { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 4px 4px 0; }
+.rc-bar-value { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.rc-summary { margin: 4px 0 0; font-size: 18px; }
+.rc-note { margin: 0; color: var(--muted); font-size: 15px; }
+.rc-certainty {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.rc-certainty-text { display: grid; gap: 12px; font-size: 17px; }
+.rc-certainty-text p { margin: 0; }
+.rc-gridline { stroke: var(--line); stroke-width: 1; }
+.rc-random { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.rc-line-label { font-size: 13px; font-weight: 600; fill: var(--ink); }
+@media (max-width: 900px) {
+    .rc-panels, .rc-certainty { grid-template-columns: 1fr; }
+}

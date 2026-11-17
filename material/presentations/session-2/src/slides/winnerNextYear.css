@@ -1,0 +1,22 @@
+/* Part 3: the best configuration of one year, the next year. */
+.wn-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.wn-controls { display: flex; gap: 20px; align-items: center; margin-bottom: 8px; font-size: 15px; }
+.wn-controls select { margin-left: 8px; font-size: 15px; padding: 2px 6px; }
+/* 21 rows on one slide: tighter rows than in the app. */
+.wn-table td, .wn-table th { padding-block: 3px !important; font-size: 13px !important; }
+.wn-text p { margin: 0 0 14px; font-size: 18px; line-height: 1.45; }
+.wn-summary { padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.wn-scatter { display: block; width: 100%; height: auto; }
+.wn-gridline { stroke: #e6e9ee; stroke-width: 1; }
+.wn-zero { stroke: #8a96a3; stroke-width: 1.5; }
+.wn-diagonal { stroke: #8a96a3; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.wn-worse-zone { fill: #f6f1ef; }
+.wn-axis { fill: var(--muted); font-size: 12px; }
+.wn-axis-title { fill: var(--muted); font-size: 13px; }
+.wn-point { fill: var(--accent); fill-opacity: 0.85; stroke: #fff; stroke-width: 2; }
+.wn-point-none { fill: #8a96a3; }
