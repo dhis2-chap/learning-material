@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -96,6 +96,20 @@ describe('presentation metadata', () => {
 
     // The check reads only a presentation's own src, so the shared packages it builds on must not bring the made-up data
     // in behind it: a view takes its data from the presentation instead.
+    // Recordings live in git next to the slides that show them, so each one is kept short and compressed: about 20 to
+    // 45 seconds of H.264 at 1280x800, no sound. A bigger file is a longer or less compressed clip than a slide needs.
+    it('keeps each video in the material under 4 MB', async () => {
+        const root = fileURLToPath(new URL('../../material/', import.meta.url));
+        const large = [];
+        for (const entry of await readdir(root, { withFileTypes: true, recursive: true })) {
+            const folder = entry.parentPath ?? entry.path;
+            if (!entry.isFile() || !/\.(mp4|webm|mov)$/i.test(entry.name) || /node_modules|dist/.test(folder)) continue;
+            const { size } = await stat(join(folder, entry.name));
+            if (size > 4 * 1024 * 1024) large.push(`${join(folder, entry.name).slice(root.length)} (${(size / 1024 / 1024).toFixed(1)} MB)`);
+        }
+        expect(large).toEqual([]);
+    });
+
     it('keeps the made-up SYNTHETIC_* data out of the shared slide, view and deck packages', async () => {
         const root = fileURLToPath(new URL('../../packages/', import.meta.url));
         const users = [];

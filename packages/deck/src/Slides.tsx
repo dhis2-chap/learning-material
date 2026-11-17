@@ -57,6 +57,25 @@ export const Card = ({ title, children }: { title: ReactNode; children: ReactNod
     <div className="card"><h3>{title}</h3>{children}</div>
 );
 
+/**
+ * A short screen recording, e.g. from the Modeling app: `import clip from './videos/signal-review.mp4'`, then
+ * `<Video src={clip} caption="…" />`. It plays muted and loops, so it runs while the presenter talks. Without `src`
+ * it shows where the recording goes, so a deck can be drafted before the clips are made.
+ */
+export const Video = ({ src, caption }: { src?: string; caption: string }) => (
+    <figure className="video">
+        {src ? (
+            <video src={src} autoPlay muted loop playsInline controls aria-label={caption} />
+        ) : (
+            <div className="video-missing" role="img" aria-label={`Recording to come: ${caption}`}>
+                <span className="video-missing-icon" aria-hidden="true">▶</span>
+                <span>Recording to come</span>
+            </div>
+        )}
+        <figcaption>{caption}</figcaption>
+    </figure>
+);
+
 export const Callout = ({ children }: { children: ReactNode }) => <div className="callout">{children}</div>;
 
 export const Takeaways = ({ items }: { items: ReactNode[] }) => (

@@ -1,0 +1,14 @@
+# A series is material taken together: a webinar series, a workshop, a course. This file holds what is shown above
+# the page; series.md is the page itself, with a heading per release and {{material <slug>}} where its slides go.
+# Each link's `kind` comes from material/vocabulary.yaml; links to private places (`private-links`) fail `pnpm check`.
+title: "Release notes"
+summary: "What is new in each release of the Modeling app and chap-core, and in the work around them. Short slides with recordings from the app, to present or read on your own."
+when: "With each release, newest first"
+order: 2
+links:
+  - kind: repo
+    url: https://github.com/dhis2-chap/chap-frontend/releases
+    title: Modeling app releases on GitHub
+  - kind: repo
+    url: https://github.com/dhis2-chap/chap-core/releases
+    title: chap-core releases on GitHub

@@ -1,0 +1,19 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "What is new in the Modeling app 7.6 and chap-core 2.8"
+label: "Release notes"
+# kind: practice # or guide, tool; leave out for slides
+summary: "Reviewing signals, response actions on signal policies, baseline models that forecast only observed values, and the rest of the sprint."
+audience: [implementer, hmis-staff, data-scientist, trainer]
+level: intro
+duration: 15 # minutes
+delivery: [live, self-paced]
+data: chap
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+builds-on: []
+tags: [release, modeling-app, chap-core, signals, baselines, metrics]
+topics: []
+port: 5312
