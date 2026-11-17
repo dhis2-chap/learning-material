@@ -471,6 +471,9 @@ importers:
       '@learning-material/deck':
         specifier: workspace:*
         version: link:../../../packages/deck
+      '@learning-material/session-1':
+        specifier: workspace:*
+        version: link:../session-1
       '@learning-material/slides':
         specifier: workspace:*
         version: link:../../../packages/slides

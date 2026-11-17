@@ -1,4 +1,5 @@
-import { Heading, Note, SectionSlide, TitleSlide, type Presentation } from '@learning-material/deck';
+import { Goals, Heading, Note, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
+import { presentation as session1 } from '@learning-material/session-1/slides';
 
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
 // for Session 2. Nothing is written yet. Replace a slide's placeholder when it gets its content.
@@ -41,8 +42,26 @@ export const presentation: Presentation = {
             kind: 'title',
             content: () => <TitleSlide eyebrow={LABEL} title={TITLE} lede={SUMMARY} parts={PARTS} />,
         },
-        placeholder('What you will be able to do', 0, 'learning goals for today, one at a time.', 'Today'),
-        placeholder('Join the quizzes', 0, 'QR code to join from a phone (LiveJoin), as in Session 1.'),
+        {
+            title: 'What you will be able to do',
+            steps: 3,
+            content: ({ step }) => (
+                <>
+                    <Heading kicker="Today" title="By the end of this session you will…" />
+                    <Goals
+                        step={step}
+                        items={[
+                            <>Read the <strong>bands</strong> in an evaluation plot and the metrics <strong>MAE</strong>, <strong>CRPS</strong> and <strong>coverage</strong>, and know when to look at a plot and when at a metric.</>,
+                            <>Know the usual steps for <strong>choosing a model</strong> among many, and what we want those steps to give us.</>,
+                            <>Understand why <strong>trying many models</strong> makes the winner look better than it really is, and can make it seem to beat the baseline by chance.</>,
+                            <>Know a few ways to check that the model you picked is <strong>really better</strong>, and what to do when no model beats the baseline.</>,
+                        ]}
+                    />
+                </>
+            ),
+        },
+        // The same join slide as Session 1: the QR code opens this session's quizzes.
+        ...takeSlides(session1, ['There will be quizzes!'], undefined),
 
         // Part 1: recap, built from what participants asked us to explain better ------------------------------------
         section(0, 'What should we explain better from last week?'),
