@@ -1,0 +1,20 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Extra material for Session 2"
+label: "Session 2 · Extra material"
+kind: extra
+summary: "For those who want to go deeper after Session 2: how MAE, RMSE and CRPS count the same forecasts differently, and data leakage with leave-one-out cross-validation as an example."
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intermediate
+duration: 20 # minutes
+delivery: [self-paced]
+data: either
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+custom-data: "The slide Later months tell the model about the year is Session 1's model capacity demo on Session 1's synthetic district, the demo behind Session 2's Overfitting slide (cleared with Ivar on 2026-11-17); Ivar asked for the leave-one-out slides in the extra material on 2026-11-18. The pictures on Data leakage and Leave-one-out cross-validation are schematic, not data. All other slides use Chap data."
+builds-on: [session-2]
+tags: [evaluation, metrics, backtesting, data-leakage, extra]
+topics: []
+port: 5314

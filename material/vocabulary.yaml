@@ -11,10 +11,12 @@ audience:
   trainer: Trainers
   implementer: Implementers and HISP groups
 
-# What a piece of material is. The card shows it as an icon and a word; practice stands out. Leave `kind` out for slides.
+# What a piece of material is. The card shows it as an icon and a word; practice and extra material stand out, each
+# in its own colour. Extra material is for those who want to go deeper. Leave `kind` out for slides.
 kind:
   slides: Slides
   practice: Practice
+  extra: Extra material
   guide: Guide
   tool: Tool
 

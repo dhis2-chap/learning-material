@@ -14,7 +14,7 @@ const folderIcon = `<svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="tr
 const count = n => `${n} ${n === 1 ? 'item' : 'items'}`;
 
 const styles = `
-      :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; --practice: #1a7f4b; --practice-soft: #f3faf6; }
+      :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; --practice: #1a7f4b; --practice-soft: #f3faf6; --extra: #1565c0; --extra-soft: #eef5fd; }
       * { box-sizing: border-box; }
       body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: #e9eef3; }
       header { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: white; border-bottom: 1px solid var(--line); color: var(--ink); }
@@ -58,6 +58,9 @@ const styles = `
       .card.kind-practice { border-top: 4px solid var(--practice); background: var(--practice-soft); }
       .card.kind-practice .label { color: var(--practice); }
       .card.kind-practice:hover { border-color: var(--practice); }
+      .card.kind-extra { border-top: 4px solid var(--extra); background: var(--extra-soft); }
+      .card.kind-extra .label { color: var(--extra); }
+      .card.kind-extra:hover { border-color: var(--extra); }
       .label .in { color: var(--muted); }
       .meta { color: var(--muted); font-size: 14px; }
       .tags, .topics { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -121,6 +124,7 @@ const shell = ({ up, title, description, body, script = '' }) => `<!doctype html
 const KIND_ICONS = {
     slides: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
     practice: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    extra: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
     guide: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
     tool: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
 };

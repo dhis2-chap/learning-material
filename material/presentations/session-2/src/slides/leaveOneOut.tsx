@@ -5,7 +5,7 @@ import { SYNTHETIC_DISTRICT } from '@learning-material/data';
 import { CapacitySlider } from '@learning-material/teaching';
 
 // Leave-one-out cross-validation as a way data leakage happens, in two slides. First what it is, as a picture in the
-// look of 'Data leakage'. Then, taken out of the session for now (`overfittingSlides` in slides.tsx), the 'Overfitting' slide's demo (Session 1's teaching model on its synthetic district,
+// look of 'Data leakage'. Then, shown in the extra material (`extraLeakageSlides` in slides.tsx), the 'Overfitting' slide's demo (Session 1's teaching model on its synthetic district,
 // cleared as custom-data) with a number per year added to the model, and a switch: the model is tested on the first
 // half of the district's outbreak year, and with the switch on it also trains on the second half, the months after.
 // Those months tell it how high cases are that year, which a backtest cannot know.
@@ -45,7 +45,7 @@ export const leaveOneOut: Slide = {
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading kicker="Recap" title="Leave-one-out cross-validation" lede="One way data leakage happens: a common way of testing a model that does not fit forecasting." />
+            <Heading title="Leave-one-out cross-validation" lede="One way data leakage happens: a common way of testing a model that does not fit forecasting." />
             <LeaveOneOutPicture />
             <Points step={step} items={[
                 <><strong>How it works:</strong> leave one month out, train on all the others, forecast the one left out. Repeat for every month.</>,
@@ -64,7 +64,7 @@ export const leaveOneOutDemo: Slide = {
             <Heading
                 kicker="Demo"
                 title="Later months tell the model about the year"
-                lede="The model from the Overfitting slide, which now also learns one number per year: how high cases are that year. It is tested on half of an outbreak year. Switch to let it train on the months after, as leave-one-out does."
+                lede="The model from the Overfitting slide in Session 2, which now also learns one number per year: how high cases are that year. It is tested on half of an outbreak year. Switch to let it train on the months after, as leave-one-out does."
             />
             <CapacitySlider data={OUTBREAK_YEAR_LAST} initial={DEMO_START} futureSwitch yearEffect />
             <Note>A small model made for teaching, not one of Chap’s, on the synthetic {SYNTHETIC_DISTRICT.name}.</Note>

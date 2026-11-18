@@ -8,6 +8,7 @@ import { flowGoals } from './slides/choosingGoals';
 import { compareMetrics } from './slides/compareMetrics';
 import { coverage } from './slides/coverage';
 import { crps } from './slides/crps';
+import { dataLeakage } from './slides/dataLeakage';
 import { feedback } from './slides/feedback';
 import { leaveOneOut, leaveOneOutDemo } from './slides/leaveOneOut';
 import { logScale } from './slides/logScale';
@@ -70,11 +71,11 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Sl
     }));
 
 /**
- * Slides taken out of the session for now and shown in the practice set (session-2-practice) instead. They read this
- * presentation's saved backtest (`metricScores` in chap-data.ts). `sameMisses` is a try at saying the same as
- * `windowFavourites` with one plot.
+ * Slides taken out of the session and shown in the extra material (session-2-extra) instead, for those who want to go
+ * deeper. They read this presentation's saved backtest (`metricScores` in chap-data.ts). `sameMisses` is a try at
+ * saying the same as `windowFavourites` with one plot.
  */
-export const practiceSlides: Slide[] = [metricFavourites, windowFavourites, sameMisses];
+export const extraMetricSlides: Slide[] = [metricFavourites, windowFavourites, sameMisses];
 
 /** Session 1's model capacity demo, shown again in the recap under the name of what it demonstrates. */
 const overfitting: Slide = modelCapacity({
@@ -86,11 +87,11 @@ const overfitting: Slide = modelCapacity({
 });
 
 /**
- * The slides on leave-one-out, taken out of the session: too advanced and too much for one session. Kept here, in no
- * presentation. Leave-one-out cross-validation as a picture, and the overfitting demo with a number per year and
- * later months in the training data.
+ * The slides on data leakage, taken out of the session (too advanced and too much for one session) and shown in the
+ * extra material: data leakage as a picture, leave-one-out cross-validation as a picture, and the overfitting demo with
+ * a number per year and later months in the training data.
  */
-export const overfittingSlides: Slide[] = [leaveOneOut, leaveOneOutDemo];
+export const extraLeakageSlides: Slide[] = [dataLeakage, leaveOneOut, leaveOneOutDemo];
 
 export const presentation: Presentation = {
     slug: 'session-2',
@@ -142,7 +143,7 @@ export const presentation: Presentation = {
         compareMetrics,
         overfitting,
         trainValidationTest,
-        // `dataLeakage` ('Data leakage') is kept in dataLeakage.tsx but not shown.
+        // 'Data leakage' is in the extra material (`extraLeakageSlides`), not here.
         ...quizSlides(0, 'Recap', RECAP_QUESTIONS),
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------

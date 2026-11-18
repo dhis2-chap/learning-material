@@ -49,7 +49,7 @@ export const dataLeakage: Slide = {
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading kicker="Recap" title="Data leakage" lede="A model may only train on data from before the weeks it forecasts." />
+            <Heading title="Data leakage" lede="A model may only train on data from before the weeks it forecasts." />
             <LeakagePicture step={step} />
             <Points step={step} items={[
                 <><strong>A backtest:</strong> the model trains on the weeks before. Its forecast is compared with what was reported.</>,

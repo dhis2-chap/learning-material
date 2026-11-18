@@ -531,7 +531,7 @@ importers:
         specifier: ^6.4.5
         version: 6.4.5(@types/node@22.20.5)(tsx@4.23.15)(yaml@2.9.1)
 
-  material/presentations/session-2-practice:
+  material/presentations/session-2-extra:
     dependencies:
       '@chap-blocks/ui':
         specifier: workspace:*
