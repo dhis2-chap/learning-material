@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { editText, isLocalHost, replaceText } from './edit-text';
+import { editText, isLocalHost, replacePieces, replaceText, type TextPiece } from './edit-text';
 
 describe('isLocalHost', () => {
     it('accepts loopback names only', () => {
@@ -88,7 +88,7 @@ describe('editText', () => {
 
     it('writes the one file that has the text', async () => {
         const root = await repo({ 'material/a/one/src/slides.tsx': '<h1>Hello</h1>', 'packages/deck/src/x.tsx': '<p>Other</p>' });
-        expect(await editText('Hello', 'Hi', root)).toEqual({ file: 'material/a/one/src/slides.tsx', count: 1 });
+        expect(await editText('Hello', 'Hi', root)).toEqual({ file: 'material/a/one/src/slides.tsx', count: 1, removed: false });
         expect(await readFile(join(root, 'material/a/one/src/slides.tsx'), 'utf8')).toBe('<h1>Hi</h1>');
     });
 
@@ -97,5 +97,85 @@ describe('editText', () => {
         await expect(editText('Hello', 'Hi', root)).rejects.toThrow('2 files');
         await expect(editText('Missing', 'Hi', root)).rejects.toThrow('not found');
         expect(await readFile(join(root, 'material/a/one/src/slides.tsx'), 'utf8')).toBe('<h1>Hello</h1>');
+    });
+});
+
+describe('replacePieces', () => {
+    const goals = `<Goals
+    items={[
+        <>Read the <strong>bands</strong> in a plot and the metrics <strong>MAE</strong>{' '}
+            and <em>CRPS</em>.</>,
+        <>Know the steps for <strong>choosing a model</strong>.</>,
+    ]}
+/>;
+const other = <p>
+    {count} answers <strong>so far</strong>
+</p>;
+`;
+    const first: TextPiece[] = [
+        { tag: '', text: 'Read the ' }, { tag: 'strong', text: 'bands' }, { tag: '', text: ' in a plot and the metrics ' },
+        { tag: 'strong', text: 'MAE' }, { tag: '', text: ' and ' }, { tag: 'em', text: 'CRPS' }, { tag: '', text: '.' },
+    ];
+
+    it('rewrites a sentence with bold words in it as one text', () => {
+        const result = replacePieces(goals, first, [{ tag: '', text: 'Understand ' }, { tag: 'strong', text: 'metrics' }, { tag: '', text: ' better.' }]);
+        expect(result.count).toBe(1);
+        expect(result.source).toContain('<>Understand <strong>metrics</strong> better.</>,');
+        expect(result.source).toContain('<>Know the steps for <strong>choosing a model</strong>.</>');
+    });
+
+    it('keeps the white space of the source around the text, and writes line breaks as <br />', () => {
+        const source = `<p>\n    One <strong>two</strong>\n</p>`;
+        const result = replacePieces(source, [{ tag: '', text: 'One ' }, { tag: 'strong', text: 'two' }], [{ tag: '', text: 'One' }, { tag: 'br', text: '' }, { tag: '', text: 'three ' }]);
+        expect(result.source).toBe(`<p>\n    One<br />three\n</p>`);
+    });
+
+    it('leaves text alone that is partly built by code, or that only matches in part', () => {
+        expect(replacePieces(goals, [{ tag: '', text: '3 answers ' }, { tag: 'strong', text: 'so far' }], [{ tag: '', text: 'x' }]).count).toBe(0);
+        expect(replacePieces(goals, first.slice(0, 2), [{ tag: '', text: 'x' }]).count).toBe(0);
+    });
+
+    it('refuses text that would become code', () => {
+        expect(() => replacePieces(goals, first, [{ tag: '', text: 'a {b}' }])).toThrow('cannot contain');
+    });
+});
+
+describe('removing a text', () => {
+    const source = `export const slide = {
+    title: 'Goals',
+    content: () => (
+        <>
+            <Heading title="Goals" lede="What we want" />
+            <Goals
+                items={[
+                    <>Read the <strong>bands</strong>.</>,
+                    <>Pick a model.</>,
+                ]}
+            />
+            <Points items={['One thing', 'Another thing']} />
+            <p>A plain paragraph.</p>
+            <p>Text before <Link /></p>
+            <Card title="Card">In the card.</Card>
+        </>
+    ),
+};
+`;
+    it('removes a point with bold words, and a plain one, from its list', () => {
+        const bold = replacePieces(source, [{ tag: '', text: 'Read the ' }, { tag: 'strong', text: 'bands' }, { tag: '', text: '.' }], []);
+        expect(bold.count).toBe(1);
+        expect(bold.source).toContain('items={[\n                    <>Pick a model.</>,\n                ]}');
+        expect(replaceText(source, 'Pick a model.', '').source).toContain('<>Read the <strong>bands</strong>.</>,\n                ]}');
+        expect(replaceText(source, 'One thing', '').source).toContain(`items={[ 'Another thing']}`);
+    });
+
+    it('removes a paragraph that has nothing else in it, and only the text when it has', () => {
+        expect(replaceText(source, 'A plain paragraph.', '').source).toContain(`/>\n            <p>Text before`);
+        expect(replaceText(source, 'Text before', '').source).toContain('<p><Link /></p>');
+        expect(replaceText(source, 'In the card.', '').source).toContain('<Card title="Card"></Card>');
+    });
+
+    it('removes an attribute, and refuses a text the code needs', () => {
+        expect(replaceText(source, 'What we want', '').source).toContain('<Heading title="Goals" />');
+        expect(() => replaceText(source, 'Goals', '')).toThrow('cannot be removed');
     });
 });
