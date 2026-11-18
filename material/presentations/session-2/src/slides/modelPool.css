@@ -27,6 +27,26 @@
 .mp-whisker { stroke: var(--accent); stroke-width: 1.2; }
 .mp-hit { fill: transparent; }
 .mp-note { margin: 0; color: var(--muted); font-size: 14px; }
+.mp-medians {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.mp-medians .mp-tabs { margin-bottom: 8px; }
+.mp-medians-text { display: grid; gap: 14px; font-size: 19px; padding-top: 40px; }
+.mp-medians-text p { margin: 0; }
+.mp-medians-text .mp-note { font-size: 15px; }
+.mp-gap { fill: #eb6834; opacity: 0.16; }
+.mp-line { fill: none; stroke-width: 2.5; }
+.mp-line-next { stroke: var(--accent); }
+.mp-line-validation { stroke: #eb6834; stroke-dasharray: 6 4; }
+.mp-dot { stroke: #fff; stroke-width: 1.5; }
+.mp-dot-next { fill: var(--accent); }
+.mp-dot-validation { fill: #eb6834; }
+.mp-line-label { font-size: 13px; font-weight: 600; }
+.mp-label-next { fill: var(--accent); }
+.mp-label-validation { fill: #c24f1c; }
 @media (max-width: 900px) {
-    .mp-panels { grid-template-columns: 1fr; }
+    .mp-panels, .mp-medians { grid-template-columns: 1fr; }
 }

@@ -20,7 +20,7 @@ import { sameMisses } from './slides/sameMisses';
 import { usualFlow } from './slides/usualFlow';
 import { whenRisky } from './slides/whenRisky';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
-import { modelPool } from './slides/modelPool';
+import { modelPool, modelPoolMedians } from './slides/modelPool';
 import { winnerExperiment, winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
@@ -128,6 +128,7 @@ export const presentation: Presentation = {
         winnerNextYear,
         winnerGainScatter,
         modelPool,
+        modelPoolMedians,
         moreModels,
         whenRisky,
         placeholder('What can go wrong: questions', 2, 'live quiz questions on part 3.', 'Check'),
