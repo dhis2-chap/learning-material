@@ -25,7 +25,7 @@ export const SectionSlide = ({ part, of, title, question }: { part: number; of: 
     </div>
 );
 
-export const Heading = ({ kicker, title, lede }: { kicker?: string; title: string; lede?: string }) => (
+export const Heading = ({ kicker, title, lede }: { kicker?: string; title: ReactNode; lede?: string }) => (
     <header className="slide-heading">
         {kicker && <p className="eyebrow">{kicker}</p>}
         <h2>{title}</h2>

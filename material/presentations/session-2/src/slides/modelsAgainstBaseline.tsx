@@ -105,7 +105,11 @@ export const modelsAgainstBaseline: Slide = {
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading title={TITLE} lede="The table you get in the Modeling App after evaluating every configured model." />
+            {/* The title says "compared with the baseline model" only once the table is: that part comes with step 1, in colour. */}
+            <Heading
+                title={step >= 1 && baseline ? <>Configured models <span className="mab-added">compared with the baseline model</span></> : 'Configured models'}
+                lede="The table you get in the Modeling App after evaluating every configured model."
+            />
             <ModelsAgainstBaseline step={step} />
         </>
     ),

@@ -9,10 +9,10 @@ const ITEMS = [
         <strong>Evaluation plots vs metrics: </strong>Difference in what they give
     </>,
     <>
-        <strong>Data leakage</strong>, which leads into today’s main topic.
+        <strong>Data leakage.</strong> We do not go into it this week.
     </>,
     <>
-        <strong>The model terms</strong> (glossary)
+        <strong>The model terms</strong> (glossary). When we say “model”, we mean a configured model.
     </>,
     <>
         <strong>What is “good enough”?</strong> Most of today is about this: how to choose a model, and when to trust it.

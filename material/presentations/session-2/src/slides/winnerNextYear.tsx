@@ -85,7 +85,7 @@ const WinnerNextYear = ({ step }: { step: number }) => {
             <div className="wn-table">
                 <div className="wn-controls">
                     <label>
-                        <span>Benchmark on <strong>{year}</strong></span>
+                        <span>Evaluation on <strong>{year}</strong></span>
                         <input type="range" min={0} max={years.length - 2} step={1} value={yearIndex} aria-valuetext={String(year)} onChange={event => setYearIndex(Number(event.target.value))} />
                     </label>
                 </div>
@@ -100,7 +100,7 @@ const WinnerNextYear = ({ step }: { step: number }) => {
                 />
             </div>
             <div className="wn-text wn-text-large">
-                <p>{biases.length} configurations of one baseline model, each shifting every forecast a little up or down. The table shows the best {runs.length} in {year}.</p>
+                <p>{biases.length} models (shifted variants of one baseline model), each shifting every forecast a little up or down. The table shows the best {runs.length} in {year}.</p>
                 <p>Green is better than no shift, red is worse.</p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
                     Best in {year}: <strong>{shiftName(biases[result.winner])}</strong>
@@ -109,7 +109,7 @@ const WinnerNextYear = ({ step }: { step: number }) => {
                     {result.winner !== NO_SHIFT && <>, {percent(result.nextGain)} {result.nextGain >= 0 ? 'better' : 'worse'}</>}.
                 </p>
                 <p className={`wn-summary ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
-                    A shifted configuration won in {shiftedWins.length} of {years.length - 1} years. The next year it beat no
+                    A shifted model won in {shiftedWins.length} of {years.length - 1} years. The next year it beat no
                     shift in only <strong>{stillBetter}</strong>. The winner was mostly lucky.
                 </p>
             </div>
@@ -178,26 +178,26 @@ const ShiftPlot = ({ shifted }: { shifted: boolean }) => {
 
 const EXPERIMENT_ITEMS = [
     <><strong>The baseline model</strong> is seasonal shift persistence, the baseline model from Session 1.</>,
-    <><strong>A shifted configuration</strong> is the same model with every forecast moved a fixed percentage up or down.</>,
+    <><strong>We make 20 other models by shifting this baseline model:</strong> the same model with every forecast moved a fixed percentage up or down.</>,
     <>
         <strong>{biases.length} configurations:</strong> one with no shift, and {biases.length - 1} shifted, from{' '}
         {Math.round(-shiftShare(biases[0]) * 100)}% lower to {Math.round(shiftShare(biases[biases.length - 1]) * 100)}% higher.
         A shift uses no new data.
     </>,
     <>
-        <strong>The experiment:</strong> benchmark all {biases.length} on one year, pick the best, and see how that pick
+        <strong>The experiment:</strong> evaluate all {biases.length} on one year, pick the best, and see how that pick
         does the year after. Repeat for every year from {years[0]} to {years[years.length - 2]}.
     </>,
 ];
 
 export const winnerExperiment: Slide = {
-    title: 'An experiment with 21 configurations of one baseline model',
+    title: 'An experiment with 21 different models',
     part: 2,
     steps: EXPERIMENT_ITEMS.length - 1,
     content: ({ step }) => (
         <>
             <Heading
-                title="An experiment with 21 configurations of one baseline model"
+                title="An experiment with 21 different models"
                 lede="Monthly dengue cases per province in Thailand, forecast one month ahead."
             />
             <div className="wn-experiment">
@@ -209,14 +209,14 @@ export const winnerExperiment: Slide = {
 };
 
 export const winnerNextYear: Slide = {
-    title: 'The best configuration, one year later',
+    title: 'The best model, one year later',
     part: 2,
     steps: 2,
     content: ({ step }) => (
         <>
             <Heading
-                title="The best configuration, one year later"
-                lede="Benchmark many configurations on one year, pick the best, and see how it does the year after. Monthly dengue cases per province in Thailand, one month ahead."
+                title="The best model, one year later"
+                lede="Evaluate many configurations on one year, pick the best, and see how it does the year after. Monthly dengue cases per province in Thailand, one month ahead."
             />
             <WinnerNextYear step={step} />
         </>
@@ -291,11 +291,10 @@ const GainScatter = ({ step }: { step: number }) => {
             </svg>
             <div className="wn-text">
                 <p>
-                    Each small dot is one configuration on one year: how it did against the baseline model that year, and the next year.
-                    Thailand, {years[0]} to {years[years.length - 1]}. {outside} dots that are far worse than the baseline model are outside the plot.
+                    Each small dot is one configured model on one year: how it did against the baseline model that year, and the next year. Thailand, {years[0]} to {years[years.length - 1]}. {outside} dots that are far worse than the baseline model are outside the plot.
                 </p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    The large dots are each year’s winner: the configuration we would have picked, the dot furthest to the right that year.
+                    The large dots are each year’s winner: the configured model we would have picked, the dot furthest to the right that year.
                 </p>
                 <p className={hidden(2)} aria-hidden={step < 2 || undefined}>
                     In {unshifted} years the baseline model was best (the point at zero). In the other {shifted.length}, the pick was on average <strong>{percent(mean(shifted.map(point => point.gain)))} better</strong> than the baseline model in its own year,

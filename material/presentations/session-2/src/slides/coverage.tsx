@@ -20,14 +20,14 @@ const CoverageSlide = ({ step }: { step: number }) => {
             <Heading title={TITLE} lede="How often is what was reported inside the 80% band (from the 10th to the 90th percentile)?" />
             <div>
                 <div>
-                    <ForecastChart view={view} show={{ wide: true, median: true, reported: true, misses: true }} width={1140} height={270} splitLabels={false} />
+                    <ForecastChart view={view} show={{ wide: true, median: true, reported: true, hits: true, misses: true }} width={1140} height={270} splitLabels={false} />
                     <div className="mae-result">
                         <div>
                             <span className="mae-value">{percent(view.reportedInside / weeks)}</span>
                             <span className="mae-label">Coverage 10-90</span>
                         </div>
                         <div className="crps-lines">
-                            <p>Inside the band in <strong>{view.reportedInside} of {weeks} weeks</strong>. Outside in {weeks - view.reportedInside} (the rings).</p>
+                            <p>Inside the band in <strong>{view.reportedInside} of {weeks} weeks</strong> (the green dots). Outside in {weeks - view.reportedInside} (the red rings).</p>
                             <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
                                 The band should hold about 80%, or more. Much lower: the model is too certain.
                             </p>

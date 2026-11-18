@@ -5,7 +5,7 @@ import { chap } from '../chap-data';
 import { shortOfTarget, skillRatio, targetDistance } from './compareMetrics.compute';
 
 // How Chap turns a model's score and a baseline model's score into one number: not the same way for every metric.
-// The three rules are chap-core's comparison operators; the examples are two backtests saved with this presentation.
+// The two rules shown are two of chap-core's comparison operators (the third, for org unit ranking, is left out); the examples are two backtests saved with this presentation.
 
 const TITLE = 'How Chap compares a metric with a baseline';
 /** `configurable_baseline_model:baseline` gives the same samples as Chap's built-in seasonal shift persistence. */
@@ -39,7 +39,7 @@ const CompareMetrics = ({ step }: { step: number }) => {
     return (
         <>
             <Heading title={TITLE} lede="Not every metric can be compared in the same way. Each metric has its own rule." />
-            <div className="cards">
+            <div className="cards cards-2">
                 <Rule kind="Lower is better" metrics="MAE, RMSE, CRPS, Winkler score" rule="How much lower is the score than the baseline’s, as a share?" hidden={false}>
                     {found && (
                         <p className="compare-example">
@@ -59,10 +59,9 @@ const CompareMetrics = ({ step }: { step: number }) => {
                     )}
                     <p className="muted">At {percent(COVERAGE_TARGET)} or above counts as on target.</p>
                 </Rule>
-                <Rule kind="Higher is better" metrics="Org unit ranking" rule="The model’s score minus the baseline’s, in the metric’s own units." hidden={step < 2} />
             </div>
-            <p className={step < 3 ? 'compare-all reveal-hidden' : 'compare-all'} aria-hidden={step < 3 || undefined}>
-                <strong>In all three:</strong> above 0 means better than the baseline, 0 the same, below 0 worse.
+            <p className={step < 2 ? 'compare-all reveal-hidden' : 'compare-all'} aria-hidden={step < 2 || undefined}>
+                <strong>In both:</strong> above 0 means better than the baseline, 0 the same, below 0 worse.
                 {found && <span className="muted"> Example: <code>{found.model.model}</code> against seasonal shift persistence, simulated cases.</span>}
             </p>
         </>
@@ -72,6 +71,6 @@ const CompareMetrics = ({ step }: { step: number }) => {
 export const compareMetrics: Slide = {
     title: TITLE,
     part: 0,
-    steps: 3,
+    steps: 2,
     content: ({ step }) => <CompareMetrics step={step} />,
 };

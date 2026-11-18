@@ -6,3 +6,7 @@
     margin: 10px 0 0;
     font-size: 18px;
 }
+/* The part of the title that comes with the comparison (step 1). */
+.mab-added {
+    color: var(--accent);
+}

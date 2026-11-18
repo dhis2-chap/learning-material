@@ -8,7 +8,6 @@ import { flowGoals } from './slides/choosingGoals';
 import { compareMetrics } from './slides/compareMetrics';
 import { coverage } from './slides/coverage';
 import { crps } from './slides/crps';
-import { dataLeakage } from './slides/dataLeakage';
 import { feedback } from './slides/feedback';
 import { leaveOneOut, leaveOneOutDemo } from './slides/leaveOneOut';
 import { logScale } from './slides/logScale';
@@ -143,7 +142,7 @@ export const presentation: Presentation = {
         compareMetrics,
         overfitting,
         trainValidationTest,
-        dataLeakage,
+        // `dataLeakage` ('Data leakage') is kept in dataLeakage.tsx but not shown.
         ...quizSlides(0, 'Recap', RECAP_QUESTIONS),
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------
@@ -157,7 +156,7 @@ export const presentation: Presentation = {
         winnerExperiment,
         winnerNextYear,
         winnerGainScatter,
-        // `modelPool` ('More models in the benchmark', the box plots) is kept in modelPool.tsx but not shown.
+        // `modelPool` ('More models in the evaluation', the box plots) is kept in modelPool.tsx but not shown.
         modelPoolExperiment,
         modelPoolMeans,
         moreModels,

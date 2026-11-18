@@ -64,6 +64,9 @@
 .terms-note {
     margin: 20px 0 0;
 }
+.terms-note-next {
+    margin-top: 6px;
+}
 
 @media (max-width: 760px) {
     .model-terms .terms-step {

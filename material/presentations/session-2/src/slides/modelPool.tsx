@@ -4,12 +4,12 @@ import { Heading, Points, type Slide } from '@learning-material/deck';
 import { COUNTRIES, type Country } from './validationResults.data';
 import saved from './modelPoolSelection.json';
 
-// Part 3: benchmark more and more real models on one year, pick the best, and score it on the next year. From the
+// Part 3: evaluate more and more real models on one year, pick the best, and score it on the next year. From the
 // team's validation-evaluation research (scripts/model_pool_selection.py, 2026-11-17): seven models per country, the
-// six of validationResults.data.ts plus Chap's seasonal shift persistence baseline, which is in every benchmark and is
-// what the others are compared with. Every subset of the other six is a benchmark, for every pair of consecutive years.
+// six of validationResults.data.ts plus Chap's seasonal shift persistence baseline, which is in every evaluation and is
+// what the others are compared with. Every subset of the other six is an evaluation, for every pair of consecutive years.
 // Monthly dengue cases per province, retrained every month, one month ahead, CRPS on log values. Skill is Chap's skill
-// ratio, 1 - score / baseline score. Each box is the 5th, 25th, 50th, 75th and 95th percentile over the benchmarks.
+// ratio, 1 - score / baseline score. Each box is the 5th, 25th, 50th, 75th and 95th percentile over the evaluations.
 
 type Stats = number[]; // [p5, q1, median, q3, p95]
 type Row = { n: number; benchmarks: number; worse: number; validation: Stats; next: Stats; overstated: Stats; mean: { validation: number; next: number } };
@@ -18,9 +18,9 @@ const data = saved.countries as Record<Pool, { firstYear: number; lastYear: numb
 /** The means slide also shows Laos with four more configured models of the auto-regressive modeling package. */
 const POOLS: { id: Pool; name: string; place: string }[] = [
     { id: 'laos', name: 'Laos', place: 'Laos' },
-    { id: 'laos_with_ar_trials', name: 'Laos, 11 models', place: 'Laos (with four more configurations of the auto-regressive model)' },
     { id: 'vietnam', name: 'Vietnam', place: 'Vietnam' },
     { id: 'thailand', name: 'Thailand', place: 'Thailand' },
+    { id: 'laos_with_ar_trials', name: 'Laos, 11 models', place: 'Laos (with four more configurations of the auto-regressive model)' },
 ];
 
 const PLOT = { width: 420, height: 300, left: 52, right: 12, top: 12, bottom: 44 };
@@ -61,12 +61,12 @@ const BoxPlot = ({ rows, pick, range, ticks, label }: {
                         <line x1={x - half} x2={x + half} y1={yOf(median)} y2={yOf(median)} className="mp-median" />
                         <text x={x} y={height - bottom + 18} textAnchor="middle" className="mp-axis">{row.n}</text>
                         <rect x={x - step / 2} y={top} width={step} height={height - top - bottom} className="mp-hit">
-                            <title>{`${row.n} models (${row.benchmarks} benchmarks): median ${signed(median)}, middle half ${signed(q1)} to ${signed(q3)}, 5–95% ${signed(p5)} to ${signed(p95)}`}</title>
+                            <title>{`${row.n} models (${row.benchmarks} evaluations): median ${signed(median)}, middle half ${signed(q1)} to ${signed(q3)}, 5–95% ${signed(p5)} to ${signed(p95)}`}</title>
                         </rect>
                     </g>
                 );
             })}
-            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Models in the benchmark, the baseline included</text>
+            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Number of models in the evaluation, the baseline included</text>
         </svg>
     );
 };
@@ -100,16 +100,16 @@ const ModelPool = ({ step }: { step: number }) => {
                         label={`${name}: how much better than the baseline the picked model is the next year, by number of models`} />
                     <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
                         Median <strong>{signed(first.next[2])}</strong> with {first.n} models, <strong>{signed(last.next[2])}</strong> with {last.n}.
-                        Worse than the baseline in {percent(first.worse)} of the benchmarks with {first.n} models and <strong>{percent(last.worse)}</strong> with {last.n}.
+                        Worse than the baseline in {percent(first.worse)} of the evaluations with {first.n} models and <strong>{percent(last.worse)}</strong> with {last.n}.
                     </p>
                 </div>
                 <div className={hidden(2)} aria-hidden={step < 2 || undefined}>
-                    <h3>How much the benchmark year overstates it</h3>
+                    <h3>How much the evaluation year overstates it</h3>
                     <BoxPlot rows={byN} pick={row => row.overstated} range={[-0.2, 0.4]} ticks={[-0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4]}
-                        label={`${name}: the pick's gain over the baseline on the benchmark year minus its gain the next year, by number of models`} />
+                        label={`${name}: the pick's gain over the baseline on the evaluation year minus its gain the next year, by number of models`} />
                     <p>
                         Median <strong>{signed(first.overstated[2])}</strong> with {first.n} models, <strong>{signed(last.overstated[2])}</strong> with {last.n}.
-                        For a single benchmark the whiskers (5% to 95%) run from <strong>{signed(Math.min(...byN.map(row => row.overstated[0])))}</strong> to <strong>{signed(Math.max(...byN.map(row => row.overstated[4])))}</strong>.
+                        For a single evaluation the whiskers (5% to 95%) run from <strong>{signed(Math.min(...byN.map(row => row.overstated[0])))}</strong> to <strong>{signed(Math.max(...byN.map(row => row.overstated[4])))}</strong>.
                     </p>
                 </div>
             </div>
@@ -122,14 +122,14 @@ const ModelPool = ({ step }: { step: number }) => {
 };
 
 export const modelPool: Slide = {
-    title: 'More models in the benchmark',
+    title: 'More models in the evaluation',
     part: 2,
     steps: 2,
     content: ({ step }) => (
         <>
             <Heading
-                title="More models in the benchmark"
-                lede="Seven real models, the seasonal shift persistence baseline among them. Benchmark some of them on one year, pick the best, and score it on the next year. Monthly dengue cases per province, one month ahead."
+                title="More models in the evaluation"
+                lede="Seven real models, the seasonal shift persistence baseline among them. Evaluate some of them on one year, pick the best, and score it on the next year. Monthly dengue cases per province, one month ahead."
             />
             <ModelPool step={step} />
         </>
@@ -139,13 +139,13 @@ export const modelPool: Slide = {
 // --- What the experiment is, before its results ------------------------------------------------------------------
 
 const SIZES = data.thailand.byN.map(row => row.n);
-const EXPERIMENT_TITLE = 'An experiment with more models in the benchmark';
+const EXPERIMENT_TITLE = 'An experiment with more models in the evaluation';
 const EXPERIMENT_ITEMS = [
     <><strong>Seven models:</strong> three configured models from modeling packages, three simple baseline models, and seasonal shift persistence.</>,
-    <><strong>A benchmark</strong> is seasonal shift persistence and some of the other six: from {SIZES[0]} models to all {SIZES[SIZES.length - 1]}.</>,
-    <><strong>Pick the best</strong> model in the benchmark on one year, by CRPS. Then see how that pick does the next year.</>,
-    <><strong>Compare with seasonal shift persistence:</strong> how much better is the pick on the benchmark year, and on the next year?</>,
-    <><strong>Repeat</strong> for every set of models and every pair of years. Does the pick get better with more models in the benchmark?</>,
+    <><strong>Each evaluation</strong> has seasonal shift persistence and some of the other six: from {SIZES[0]} models to all {SIZES[SIZES.length - 1]}.</>,
+    <><strong>Pick the best</strong> model in the evaluation on one year, by CRPS. Then see how that pick does the next year.</>,
+    <><strong>Compare with seasonal shift persistence:</strong> how much better is the pick on the evaluation year, and on the next year?</>,
+    <><strong>Repeat</strong> for every set of models and every pair of years. Does the pick get better with more models in the evaluation?</>,
 ];
 
 export const modelPoolExperiment: Slide = {
@@ -166,7 +166,7 @@ const LINES = { width: 640, height: 330, left: 56, right: 130, top: 14, bottom: 
 const MEAN_RANGE: [number, number] = [-0.02, 0.22];
 const MEAN_TICKS = [0, 0.05, 0.1, 0.15, 0.2];
 
-/** The mean gain over the baseline on the benchmark year and on the next year, with the gap between them shaded. */
+/** The mean gain over the baseline on the evaluation year and on the next year, with the gap between them shaded. */
 const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation: boolean; label: string }) => {
     const { width, height, left, right, top, bottom } = LINES;
     const xOf = (n: number) => left + ((n - rows[0].n) / (rows[rows.length - 1].n - rows[0].n)) * (width - left - right);
@@ -183,7 +183,7 @@ const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation
                 </g>
             ))}
             {rows.map(row => <text key={row.n} x={xOf(row.n)} y={height - bottom + 18} textAnchor="middle" className="mp-axis">{row.n}</text>)}
-            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Models in the benchmark, the baseline included</text>
+            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Number of models in the evaluation, the baseline included</text>
             {showValidation && <polygon points={gap} className="mp-gap" />}
             {showValidation && <polyline points={line(row => row.mean.validation)} className="mp-line mp-line-validation" />}
             <polyline points={line(row => row.mean.next)} className="mp-line mp-line-next" />
@@ -192,11 +192,11 @@ const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation
                     {showValidation && <circle cx={xOf(row.n)} cy={yOf(row.mean.validation)} r={4.5} className="mp-dot mp-dot-validation" />}
                     <circle cx={xOf(row.n)} cy={yOf(row.mean.next)} r={4.5} className="mp-dot mp-dot-next" />
                     <rect x={xOf(row.n) - 20} y={top} width={40} height={height - top - bottom} className="mp-hit">
-                        <title>{`${row.n} models: mean ${signed(row.mean.validation)} on the benchmark year, ${signed(row.mean.next)} the next year`}</title>
+                        <title>{`${row.n} models: mean ${signed(row.mean.validation)} on the evaluation year, ${signed(row.mean.next)} the next year`}</title>
                     </rect>
                 </g>
             ))}
-            {showValidation && <text x={xOf(last.n) + 10} y={yOf(last.mean.validation) - 2} className="mp-line-label mp-label-validation">Benchmark year</text>}
+            {showValidation && <text x={xOf(last.n) + 10} y={yOf(last.mean.validation) - 2} className="mp-line-label mp-label-validation">Evaluation year</text>}
             <text x={xOf(last.n) + 10} y={yOf(last.mean.next) + (showValidation ? 14 : 4)} className="mp-line-label mp-label-next">Next year</text>
         </svg>
     );
@@ -213,12 +213,12 @@ const ModelPoolMeans = ({ step }: { step: number }) => {
             <div>
                 <CountryTabs country={pool} onChange={setPool} items={POOLS} />
                 <MeanPlot rows={byN} showValidation={step >= 1}
-                    label={`${name}: the mean gain over the baseline of the picked model, on the benchmark year and the next year, by number of models`} />
+                    label={`${name}: the mean gain over the baseline of the picked model, on the evaluation year and the next year, by number of models`} />
             </div>
             <div className="mp-means-text">
-                <p>The more models in the benchmark, the better the pick does the next year.</p>
+                <p>The more models in the evaluation, the better the pick does the next year.</p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    But on the benchmark year it looks better still. With {last.n} models: <strong>{signed(last.mean.validation)}</strong> on the benchmark year, <strong>{signed(last.mean.next)}</strong> the next year.
+                    But on the evaluation year it looks better still. With {last.n} models: <strong>{signed(last.mean.validation)}</strong> on the evaluation year, <strong>{signed(last.mean.next)}</strong> the next year.
                 </p>
                 <p className={`mp-note ${hidden(1) ?? ''}`} aria-hidden={step < 1 || undefined}>
                     Shaded: how much better the pick looks than it is. Means over every set of models and {yearPairs} pairs of years, {name} {firstYear} to {lastYear}.
@@ -229,13 +229,13 @@ const ModelPoolMeans = ({ step }: { step: number }) => {
 };
 
 export const modelPoolMeans: Slide = {
-    title: 'More models: the benchmark year and the next, on average',
+    title: 'More models: the evaluation year and the next, on average',
     part: 2,
     steps: 1,
     content: ({ step }) => (
         <>
             <Heading
-                title="More models: the benchmark year and the next, on average"
+                title="More models: the evaluation year and the next, on average"
                 lede="Pick the best model on one year and score it on the next. The average gain over the seasonal shift persistence baseline."
             />
             <ModelPoolMeans step={step} />

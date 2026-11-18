@@ -68,6 +68,13 @@
     stroke-width: 4;
     transition: opacity 0.2s;
 }
+/* A week where what was reported is inside the band: filled, where a miss is a ring, so it does not rely on colour alone. */
+.reading-bands-hit {
+    fill: var(--good);
+    stroke: white;
+    stroke-width: 2;
+    transition: opacity 0.2s;
+}
 .reading-bands-hidden {
     opacity: 0;
 }

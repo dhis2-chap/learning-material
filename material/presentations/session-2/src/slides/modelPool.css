@@ -1,4 +1,4 @@
-/* Part 3: benchmarks of more and more real models, as box plots by number of models. */
+/* Part 3: evaluations of more and more real models, as box plots by number of models. */
 .mp-layout { display: grid; gap: 10px; }
 .mp-tabs { display: flex; gap: 8px; }
 .mp-tabs button {
@@ -37,7 +37,8 @@
 .mp-means-text { display: grid; gap: 14px; font-size: 19px; padding-top: 40px; }
 .mp-means-text p { margin: 0; }
 .mp-means-text .mp-note { font-size: 15px; }
-.mp-gap { fill: #eb6834; opacity: 0.16; }
+/* Strong enough to be seen on a washed-out projector or shared screen. */
+.mp-gap { fill: #eb6834; opacity: 0.42; }
 .mp-line { fill: none; stroke-width: 2.5; }
 .mp-line-next { stroke: var(--accent); }
 .mp-line-validation { stroke: #eb6834; stroke-dasharray: 6 4; }

@@ -19,6 +19,8 @@ export interface ForecastParts {
     reported?: boolean;
     /** A ring where what was reported fell outside the 80% band. */
     misses?: boolean;
+    /** A filled dot where what was reported is inside the 80% band. */
+    hits?: boolean;
     /** A stick from the median to what was reported, each week: the error MAE averages. */
     errors?: boolean;
 }
@@ -84,6 +86,9 @@ export const ForecastChart = ({ view, show, width = 1140, height = 280, splitLab
             <polyline points={line(before.map((_, index) => xOf(index)), before.map(yOf))} className="reading-bands-reported" />
             <polyline points={line([xOf(lastBefore), ...xs], [yOf(before[lastBefore]), ...weeks.map(week => yOf(week.reported))])}
                 className={`reading-bands-reported${hide(show.reported)}`} />
+            {weeks.map((week, index) => week.inside && (
+                <circle key={week.week} cx={xs[index]} cy={yOf(week.reported)} r={7} className={`reading-bands-hit${hide(show.hits)}`} />
+            ))}
             {weeks.map((week, index) => !week.inside && (
                 <circle key={week.week} cx={xs[index]} cy={yOf(week.reported)} r={8} className={`reading-bands-miss${hide(show.misses)}`} />
             ))}
