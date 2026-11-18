@@ -46,14 +46,14 @@ interface Results {
 }
 
 const KEY_STORAGE = 'chap-learning:results-key';
-const readKey = () => {
+export const readKey = () => {
     try {
         return window.sessionStorage.getItem(KEY_STORAGE) ?? '';
     } catch {
         return '';
     }
 };
-const saveKey = (key: string) => {
+export const saveKey = (key: string) => {
     try {
         if (key) window.sessionStorage.setItem(KEY_STORAGE, key);
         else window.sessionStorage.removeItem(KEY_STORAGE);
@@ -63,7 +63,7 @@ const saveKey = (key: string) => {
 };
 
 const percent = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : '–');
-const day = (iso: string) => iso.slice(0, 10);
+export const day = (iso: string) => iso.slice(0, 10);
 
 type State = { status: 'idle' | 'loading' } | { status: 'error'; message: string } | { status: 'done'; results: Results };
 
@@ -95,7 +95,7 @@ const useResults = (key: string, presentation: string, session: string) => {
     return [state, () => setReload(value => value + 1)] as const;
 };
 
-const KeyForm = ({ onKey }: { onKey: (key: string) => void }) => {
+export const KeyForm = ({ onKey }: { onKey: (key: string) => void }) => {
     const [draft, setDraft] = useState('');
     return (
         <form

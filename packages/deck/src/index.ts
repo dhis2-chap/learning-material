@@ -3,7 +3,7 @@ export { usePresentationSlug } from './context';
 export { MyAnswersSummary, OpenQuestion, SessionCode } from './Practice';
 export { LiveJoin, LiveJoinedCount, LiveLeaderboard, LivePoll, QrCode, type LiveQuestion } from './Live';
 export { Quiz, type QuizOption, type QuizQuestion } from './Quiz';
-export { cleanSessionCode, QUIZ_API, useMyAnswers, useSessionCode, type MyAnswers } from './responses';
+export { cleanSessionCode, QUIZ_API, slideFeedbackId, useMyAnswers, useSessionCode, type MyAnswers } from './responses';
 export { parseSlide, parseStep, slideHref, useSlideIndex, useSlideStep } from './router';
 export { createSharedState } from './store';
 export { liveQuestions, reuseSlides, takeSlides, type Presentation, type Slide, type SlideState } from './types';

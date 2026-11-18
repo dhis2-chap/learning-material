@@ -158,6 +158,62 @@ export const recordText = (presentation: string, question: string, text: string)
     send({ presentation, question, attempt: (previous?.text ? 2 : 1), text });
 };
 
+// Slide feedback ------------------------------------------------------------------------------------------------
+
+/** The question id a slide's thumbs and comments are saved under: `slide-` and its title as a slug, 64 characters at most. */
+export const slideFeedbackId = (title: string) => {
+    const slug = title.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 58).replace(/-+$/, '');
+    return `slide-${slug || 'untitled'}`;
+};
+
+/** 1 for thumb up (the slide was clear), 0 for thumb down. */
+export type Thumb = 0 | 1;
+
+const thumbsKey = (presentation: string) => `chap-learning:thumbs:${presentation}`;
+const thumbs = new Map<string, Record<string, Thumb>>();
+const getThumbs = (presentation: string) => {
+    if (!thumbs.has(presentation)) {
+        let parsed: Record<string, Thumb> = {};
+        try {
+            parsed = JSON.parse(read(thumbsKey(presentation)) ?? '{}') as Record<string, Thumb>;
+        } catch {
+            parsed = {};
+        }
+        thumbs.set(presentation, parsed);
+    }
+    return thumbs.get(presentation)!;
+};
+/** The thumb this browser gave each slide, by `slideFeedbackId`, so it still shows when the reader comes back. */
+export const useThumbs = (presentation: string) => useSyncExternalStore(subscribe, () => getThumbs(presentation));
+
+const sendFeedback = async (presentation: string, title: string, body: { choice: Thumb } | { text: string }) => {
+    try {
+        const response = await fetch(`${QUIZ_API}/answers`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+                ...body, presentation, question: slideFeedbackId(title), label: title.slice(0, 300), attempt: 1,
+                session: getSessionCode(), participant: participantId(),
+            }),
+        });
+        return response.ok;
+    } catch {
+        return false;
+    }
+};
+
+/** Save a thumb up or down on a slide. Best effort, like quiz picks. */
+export const recordThumb = (presentation: string, title: string, thumb: Thumb) => {
+    const next = { ...getThumbs(presentation), [slideFeedbackId(title)]: thumb };
+    thumbs.set(presentation, next);
+    write(thumbsKey(presentation), JSON.stringify(next));
+    notify();
+    void sendFeedback(presentation, title, { choice: thumb });
+};
+
+/** Send a comment or question on a slide. True when it arrived, so the reader is told when it did not. */
+export const sendSlideComment = (presentation: string, title: string, text: string) => sendFeedback(presentation, title, { text });
+
 // Live answers ---------------------------------------------------------------------------------------------------
 
 /** Letters and digits that cannot be mixed up when read off a screen (no 0/O, 1/I/L). */

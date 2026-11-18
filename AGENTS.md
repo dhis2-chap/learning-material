@@ -18,7 +18,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader, saved Chap data (`defineChapData`, `readChapData`), the shared Chap dataset (`CHAP_REQUESTS`, its snapshot in `src/data/chap.json`, `ChapDataProvider`, `useChapData`) and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/slides` | The slide library: stand-alone slides (`latestForecast`, `backtestAgainstActual`, `modelsByCrps`, `alertsRaised`, ...) that show the Chap data saved with the presentation they are in. Browse them at `for-trainers/slide-library` |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
-| `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, and live answers from phones (`LivePoll`, codes `LIVE-…`) with the live quiz leaderboard. Node + SQLite, insert-only, deployed next to the site |
+| `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, the thumbs and comments readers leave under each slide (read there too), and live answers from phones (`LivePoll`, codes `LIVE-…`) with the live quiz leaderboard. Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
 | `templates/presentation` | What `pnpm new` copies |
 | `templates/topic` | What `pnpm new:topic` copies |

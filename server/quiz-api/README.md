@@ -14,6 +14,10 @@ Live questions (`LivePoll` in the deck) use the same table. The presenter's brow
 without the results key, one question at a time, because the room sees them on the screen anyway. Practice answers
 (any other code) stay behind the key.
 
+The deck's "Was this slide clear?" buttons use the same table too: a thumb is a pick (1 up, 0 down) and a comment is a
+text, both under the question id `slide-<the slide's title as a slug>`, with the title as label. They are read on
+`for-trainers/quiz-results` with the results key.
+
 Phones show only the question on the presenter's screen. Each time the presenter shows a live question, their browser
 adds a row to `opened`; phones ask for the latest one every two seconds. The first `open` for a code registers the
 presenter's key (a random key that never leaves their browser, stored only as a hash in `rooms`), so nobody else with
@@ -68,6 +72,8 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
 - `POST /quiz-api/answers`: one answer as JSON (see `parseAnswer` in `app.ts`). `201` when saved.
 - `GET /quiz-api/results?presentation=<slug>[&session=<code>]` with `Authorization: Bearer <RESULTS_KEY>`: totals per
   question (people who answered, right first time, first picks and all picks per option) and the free-text answers.
+- `GET /quiz-api/feedback` with `Authorization: Bearer <RESULTS_KEY>`: `{ slides: [{ presentation, slide, title, up,
+  down, comments: [{ text, session, receivedAt }], lastAt }] }`, latest first. A person's latest thumb per slide counts.
 - `GET /quiz-api/live?presentation=<slug>&session=LIVE-…&question=<id>`: no key. For one question in one live session:
   people who answered, each person's latest pick counted per option, and each person's latest text (newest first).
   Only codes starting with `LIVE-` are served.

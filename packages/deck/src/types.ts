@@ -36,6 +36,8 @@ export interface Presentation {
     slides: Slide[];
     /** Questions the room answers from their phones (`LivePoll` slides). The page behind the QR code lists these. */
     live?: LiveQuestion[];
+    /** False hides the thumbs and the comment button under the slides, e.g. on a page for trainers. */
+    feedback?: boolean;
 }
 
 /** Slides from another presentation, renumbered into `part` of this one. Use it to recap or extend a previous session. */

@@ -203,6 +203,67 @@ button {
     opacity: 0.35;
     cursor: default;
 }
+.controls-middle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.slide-feedback {
+    position: relative;
+    display: flex;
+    gap: 6px;
+}
+.feedback-button {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.feedback-button[aria-pressed='true'],
+.feedback-button[aria-expanded='true'] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.feedback-popover {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    z-index: 20;
+    display: grid;
+    gap: 10px;
+    width: min(360px, calc(100vw - 24px));
+    padding: 14px 16px;
+    transform: translateX(-50%);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 6px 24px rgba(21, 54, 78, 0.18);
+    color: var(--text);
+    font-size: 14px;
+}
+.feedback-popover textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #a0adba;
+    border-radius: 6px;
+    font: inherit;
+    resize: vertical;
+}
+.feedback-popover p {
+    margin: 0;
+}
+.feedback-popover-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
 .counter {
     color: var(--muted);
     font-size: 14px;

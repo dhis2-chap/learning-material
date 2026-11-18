@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, openDatabase, parseAnswer, pointsFor, readLive, readResults } from '../app.ts';
+import { createApp, openDatabase, parseAnswer, pointsFor, readFeedback, readLive, readResults } from '../app.ts';
 import { assignNames, NAME_COUNT } from '../names.ts';
 
 const answer = (overrides: Record<string, unknown> = {}) => ({
@@ -48,6 +48,33 @@ describe('parseAnswer', () => {
         expect(parseAnswer(answer({ choice: -1 }))).toBeTypeOf('string');
         expect(parseAnswer(answer({ choice: undefined }))).toBeTypeOf('string');
         expect(parseAnswer(null)).toBeTypeOf('string');
+    });
+});
+
+describe('slide feedback', () => {
+    const thumb = (participant: string, choice: number, question = 'slide-take-home') =>
+        answer({ presentation: 'session-2', session: '', participant, question, choice, label: 'Take home', correct: undefined });
+
+    it('counts each person\'s latest thumb per slide and lists the comments, behind the results key', async () => {
+        const { db, base, post } = await start('secret', 50);
+        await post(thumb('p-00000001', 0));
+        await post(thumb('p-00000001', 1)); // changed their mind
+        await post(thumb('p-00000002', 0));
+        await post({ ...thumb('p-00000003', 0), choice: undefined, text: 'What is CRPS?' });
+        await post(thumb('p-00000002', 1, 'slide-goals'));
+        await post(answer()); // a quiz pick is not slide feedback
+
+        const slides = readFeedback(db);
+        expect(slides).toHaveLength(2);
+        expect(slides.find(item => item.slide === 'slide-take-home')).toMatchObject({
+            presentation: 'session-2', title: 'Take home', up: 1, down: 1,
+            comments: [{ text: 'What is CRPS?', session: 'NONE' }],
+        });
+        expect(slides.find(item => item.slide === 'slide-goals')).toMatchObject({ up: 1, down: 0, comments: [] });
+
+        expect((await fetch(`${base}/feedback`)).status).toBe(401);
+        const response = await fetch(`${base}/feedback`, { headers: { authorization: 'Bearer secret' } });
+        expect(((await response.json()) as { slides: unknown[] }).slides).toHaveLength(2);
     });
 });
 

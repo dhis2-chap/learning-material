@@ -6,6 +6,7 @@ import { PresentationSlug } from './context';
 import { EditText } from './EditText';
 import { LiveRespond } from './Live';
 import { Pen } from './Pen';
+import { SlideFeedback } from './SlideFeedback';
 import { liveCodeFromUrl } from './responses';
 import { parseStep, slideHref, stepBack, stepForward, useSlideIndex, useSlideStep } from './router';
 import type { Presentation } from './types';
@@ -182,14 +183,17 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                 <button type="button" className="nav-button" onClick={back} disabled={current === 0 && step === 0}>
                     ← <span className="nav-label">{current > 0 ? slides[current - 1].title : 'Back'}</span>
                 </button>
-                <span className="counter">
-                    {current + 1} / {slides.length}
-                    {steps > 0 && (
-                        <span className="steps" aria-label={`Step ${step} of ${steps}`}>
-                            {Array.from({ length: steps }, (_, i) => <i key={i} className={i < step ? 'done' : undefined} />)}
-                        </span>
-                    )}
-                    <span className="hint"> · ← → to move · F full screen · P pen</span>
+                <span className="controls-middle">
+                    <span className="counter">
+                        {current + 1} / {slides.length}
+                        {steps > 0 && (
+                            <span className="steps" aria-label={`Step ${step} of ${steps}`}>
+                                {Array.from({ length: steps }, (_, i) => <i key={i} className={i < step ? 'done' : undefined} />)}
+                            </span>
+                        )}
+                        <span className="hint"> · ← → to move · F full screen · P pen</span>
+                    </span>
+                    {presentation.feedback !== false && <SlideFeedback key={current} presentation={presentation.slug} title={slide.title} />}
                 </span>
                 <button type="button" className="nav-button nav-next" onClick={forward} disabled={current === slides.length - 1 && step === steps}>
                     <span className="nav-label">{step < steps ? 'Next point' : current < slides.length - 1 ? slides[current + 1].title : 'The end'}</span> →

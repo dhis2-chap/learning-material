@@ -1,4 +1,5 @@
 import { Heading, type Presentation } from '@learning-material/deck';
+import { FeedbackView } from './FeedbackView';
 import { ResultsView } from './ResultsView';
 
 const PRACTICE = '../../presentations/session-1-practice/';
@@ -7,7 +8,8 @@ export const presentation: Presentation = {
     slug: 'quiz-results',
     label: 'Quiz results',
     title: 'Where people go wrong',
-    parts: ['Results', 'Running a practice'],
+    parts: ['Results', 'Slide feedback', 'Running a practice'],
+    feedback: false,
     slides: [
         {
             title: 'Results',
@@ -23,8 +25,21 @@ export const presentation: Presentation = {
             ),
         },
         {
-            title: 'Running a practice',
+            title: 'Slide feedback',
             part: 1,
+            content: () => (
+                <>
+                    <Heading
+                        title="What people said about the slides"
+                        lede="Thumbs up and down on whether a slide was clear, and the comments and questions people wrote under it. The slide with the latest feedback comes first."
+                    />
+                    <FeedbackView />
+                </>
+            ),
+        },
+        {
+            title: 'Running a practice',
+            part: 2,
             content: () => (
                 <>
                     <Heading kicker="For trainers" title="Running a practice after a session" />

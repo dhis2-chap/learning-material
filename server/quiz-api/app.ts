@@ -95,7 +95,8 @@ export const parseAnswer = (body: unknown): Answer | string => {
     const answerText = typeof input.text === 'string' ? input.text.trim().slice(0, 2000) : null;
     if (answerText !== null) {
         if (!answerText) return 'empty answer';
-        return { presentation, session, participant, question, attempt, choice: null, label: null, correct: null, text: answerText };
+        // A comment on a slide carries the slide's title as its label.
+        return { presentation, session, participant, question, attempt, choice: null, label: text(input.label, 300), correct: null, text: answerText };
     }
     if (!Number.isInteger(input.choice) || (input.choice as number) < 0 || (input.choice as number) > 25) return 'choice must be an option number';
     return {
@@ -174,6 +175,61 @@ export const readResults = (db: DatabaseSync, presentation: string, session: str
         };
     });
     return { presentation, session, sessions, participants, questions };
+};
+
+export interface SlideFeedback {
+    presentation: string;
+    /** The slide's id: `slide-` and its title as a slug. */
+    slide: string;
+    /** The slide's title when the latest feedback was sent. */
+    title: string | null;
+    /** People whose latest thumb on this slide is up, and down. */
+    up: number;
+    down: number;
+    comments: { text: string; session: string; receivedAt: string }[];
+    lastAt: string;
+}
+
+/**
+ * What people said about each slide, across presentations, latest first. The deck saves a thumb as a pick (1 up,
+ * 0 down) and a comment as a text, both under the question id `slide-<title as a slug>`.
+ */
+export const readFeedback = (db: DatabaseSync): SlideFeedback[] => {
+    const slides = db
+        .prepare(`SELECT presentation, question AS slide, MAX(received_at) AS lastAt FROM answers
+                  WHERE question LIKE 'slide-%' GROUP BY presentation, question ORDER BY lastAt DESC LIMIT 2000`)
+        .all() as { presentation: string; slide: string; lastAt: string }[];
+    // With MAX(id), SQLite takes the other columns from that row: the latest title.
+    const titles = db
+        .prepare(`SELECT presentation, question AS slide, label, MAX(id) FROM answers
+                  WHERE question LIKE 'slide-%' AND label IS NOT NULL GROUP BY presentation, question`)
+        .all() as { presentation: string; slide: string; label: string }[];
+    const thumbs = db
+        .prepare(`
+            WITH ranked AS (
+                SELECT presentation, question, choice,
+                       ROW_NUMBER() OVER (PARTITION BY presentation, question, participant ORDER BY id DESC) AS position
+                FROM answers WHERE question LIKE 'slide-%' AND choice IS NOT NULL
+            )
+            SELECT presentation, question AS slide, SUM(choice = 1) AS up, SUM(choice = 0) AS down
+            FROM ranked WHERE position = 1 GROUP BY presentation, question`)
+        .all() as { presentation: string; slide: string; up: number; down: number }[];
+    const comments = db
+        .prepare(`SELECT presentation, question AS slide, text, session, received_at AS receivedAt FROM answers
+                  WHERE question LIKE 'slide-%' AND text IS NOT NULL ORDER BY id DESC LIMIT 2000`)
+        .all() as { presentation: string; slide: string; text: string; session: string; receivedAt: string }[];
+    const same = (a: { presentation: string; slide: string }) => (b: { presentation: string; slide: string }) =>
+        a.presentation === b.presentation && a.slide === b.slide;
+    return slides.map(slide => {
+        const thumb = thumbs.find(same(slide));
+        return {
+            ...slide,
+            title: titles.find(same(slide))?.label ?? null,
+            up: thumb?.up ?? 0,
+            down: thumb?.down ?? 0,
+            comments: comments.filter(same(slide)).map(({ text, session, receivedAt }) => ({ text, session, receivedAt })),
+        };
+    });
 };
 
 export interface LiveResult {
@@ -484,6 +540,14 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.n
                 const session = (url.searchParams.get('session') ?? '').toUpperCase();
                 if (!SLUG.test(presentation) || !LIVE_SESSION.test(session)) return send(res, 400, { error: 'expected a presentation and a live code' });
                 return send(res, 200, readCurrent(db, presentation, session));
+            }
+
+            // Thumbs and comments on slides, for the team only.
+            if (path === '/feedback' && req.method === 'GET') {
+                if (!resultsKey) return send(res, 503, { error: 'results are switched off: set RESULTS_KEY on the server' });
+                const given = (req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
+                if (!given || !sameKey(given, resultsKey)) return send(res, 401, { error: 'wrong results key' });
+                return send(res, 200, { slides: readFeedback(db) });
             }
 
             if (path === '/results' && req.method === 'GET') {

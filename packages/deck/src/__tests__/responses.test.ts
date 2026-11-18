@@ -1,11 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, newLiveCode, randomId } from '../responses';
+import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, newLiveCode, randomId, slideFeedbackId } from '../responses';
 
 describe('session codes', () => {
     it('are upper case letters, digits and hyphens, as the answers service expects', () => {
         expect(cleanSessionCode(' mw 2026/11 ')).toBe('MW-2026-11');
         expect(cleanSessionCode('--a--')).toBe('A');
         expect(cleanSessionCode('x'.repeat(40))).toHaveLength(32);
+    });
+});
+
+describe('slide feedback ids', () => {
+    it('are slugs the answers service accepts as a question id', () => {
+        const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+        expect(slideFeedbackId('The same misses, in MAE and in RMSE')).toBe('slide-the-same-misses-in-mae-and-in-rmse');
+        expect(slideFeedbackId('Résumé: what is a "model"?')).toBe('slide-resume-what-is-a-model');
+        expect(slideFeedbackId('?')).toBe('slide-untitled');
+        const long = slideFeedbackId(`${'a'.repeat(57)} b c`);
+        expect(long).toHaveLength(63);
+        expect(long).toMatch(slug);
     });
 });
 
