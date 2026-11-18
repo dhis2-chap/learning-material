@@ -14,6 +14,21 @@ clip list for the release.
 | `signal-review.mp4` | A prediction run with signals: the Signal review notice, Review signals, open one organisation unit to see the forecast with thresholds, approve it, then select by level and approve the rest. End on the counts on the run page | 30–45 s |
 | `response-actions.mp4` | Edit a signal policy, type a response action for the highest level, save. Open the run's signal review and an organisation unit that reached that level: the action shows above the forecast | 20–30 s |
 
+## Clips for "since September 2026" (Modeling App 7.1 to 7.6, chap-core 2.4 to 2.8)
+
+Save in `material/releases/since-september-2026/src/videos/`. Signal review and response actions come from the 17
+November deck and are not recorded again.
+
+| File | Shows | Length |
+| --- | --- | --- |
+| `datasets.mp4` | Datasets page, New dataset: pick the target and two covariates and name them, run Check data and show the organisation units it would leave out, create it. Open the dataset: completeness per period. End on starting a backtest from it | 30–45 s |
+| `benchmark.mp4` | Evaluate, Benchmarks, New benchmark on that dataset with three models (results run off camera). Open the finished benchmark, sort by a metric, download the CSV | 30–40 s |
+| `baseline-comparison.mp4` | A finished backtest: metrics shown as improvement over the baseline model, then the forecast next to the baseline model's. End in Settings, Modeling defaults, picking the baseline model | 30–40 s |
+| `signal-policies.mp4` | Create a signal policy with two levels and their colours, attach it to a prediction setup. Open a prediction run: signals and threshold lines on the charts, filter by signal level | 30–45 s |
+| `monitoring.mp4` | A prediction setup with several runs: monitoring against the baseline model, completeness of the latest input data, a failed run and its logs | 30–40 s |
+| `marketplace.mp4` | https://chap-marketplace.dhis2.org: models list, one model page (authors, version, Verified), benchmarks against the baseline model, the page that explains Verified. No local stack needed | 25–35 s |
+| `blocks-gallery.mp4` | https://chap-sandbox.dhis2.org/blocks/: scroll the gallery, open one chart block and hover it. No local stack needed | 20–30 s |
+
 ## Prompt
 
 ```text
