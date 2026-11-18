@@ -7,7 +7,7 @@ description: Add live quizzes, polls or feedback questions to a Chap presentatio
 
 A live question is a slide with the question, the answers as they come in, and a QR code. People scan it once and
 keep the page open: their phone shows the question the presenter is on (marked "Live now"), and switches when the
-presenter moves to the next live slide. Previous and Next on the phone go through the questions shown so far. Everything is anonymous and goes to the insert-only answers service (`server/quiz-api`).
+presenter moves to the next live slide. Previous and Next on the phone go through the questions shown so far. Everything is anonymous (names on the leaderboard are made up) and goes to the insert-only answers service (`server/quiz-api`).
 
 Read first: `packages/deck/src/Live.tsx` (the blocks), `server/quiz-api/README.md` (the service), and
 `material/presentations/session-1/src/slides.tsx` (a full example: join slide, live quizzes, feedback at the end).
@@ -18,11 +18,20 @@ All use one type, `LiveQuestion` (`{ id, question, options?, help? }`); a `QuizQ
 
 | Kind | How to write it | On the screen |
 | --- | --- | --- |
-| Quiz | `options` with one `correct: true`, each with an `explanation` | Only how many have answered; "Show the answer" reveals the bars per option, the right one and its explanation |
+| Quiz | `options` with one `correct: true`, each with an `explanation` | Only how many have answered; "Show the answer" reveals the bars per option, the right one and its explanation, and the leaderboard (top 5) takes the place of the QR code |
 | Poll | `options` with no `correct` (e.g. pace: too slow / about right / too fast) | Bars per option |
 | Open feedback | no `options`; a short `help` such as "A few words is enough." | The texts, newest first |
 
-People can change their pick or send a new text; each person's latest answer counts. Texts are at most 280 characters.
+In a poll, people can change their pick or send a new text; each person's latest answer counts. Texts are at most
+280 characters. In a quiz the first answer counts and cannot be changed.
+
+## The leaderboard
+
+Quiz questions give points: 1000 for a right answer, plus up to 250 for answering fast (gone after 30 seconds). A
+question counts from the moment the presenter clicks "Show the answer"; answers after that give nothing, so click it
+only when the room is done. Each phone gets a made-up name ("Swift Heron") from the service; nobody types one. The
+phone shows its name, and after each answer its points and place. For the final standings, add a slide with
+`<LiveLeaderboard />` (top 10; `limit` changes that) after the last quiz question. Polls and feedback give no points.
 
 ## Add it to a presentation
 
@@ -77,7 +86,10 @@ People can change their pick or send a new text; each person's latest answer cou
   seconds (the current question and every question shown so far) and post answers to `/quiz-api/answers` with the live code as the session.
 - The presenter's slide polls `/quiz-api/live` for totals. Only `LIVE-` codes can be read without the results key;
   practice answers stay private.
-- The service only inserts rows (`answers`, `rooms`, `opened`). Keep it that way: no update or delete endpoints.
+- "Show the answer" posts `/quiz-api/reveal` (with the room key); `/quiz-api/current` lists the revealed questions,
+  so phones close them and mark the right option. `/quiz-api/leaderboard` counts the scores from the saved rows on
+  each request; names come from `server/quiz-api/names.ts` and are never stored.
+- The service only inserts rows (`answers`, `rooms`, `opened`, `revealed`). Keep it that way: no update or delete endpoints.
 
 ## Trying it locally
 

@@ -410,3 +410,101 @@
 .live-figure {
     margin: 0 0 14px;
 }
+
+/* The leaderboard of a live quiz: beside the question once the answer is shown, or large on a slide of its own. */
+.live-leaderboard {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+}
+.live-leaderboard-title {
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+.live-leaderboard ol {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.live-leaderboard li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+}
+.live-leaderboard-rank {
+    flex: none;
+    width: 1.4em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.live-leaderboard-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.live-leaderboard li:first-child .live-leaderboard-name {
+    font-weight: 700;
+}
+.live-leaderboard-score {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.live-leaderboard-note {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+.live-leaderboard-large {
+    max-width: 640px;
+    padding: 24px 28px;
+}
+.live-leaderboard-large .live-leaderboard-title {
+    font-size: 24px;
+}
+.live-leaderboard-large li {
+    padding: 10px 0;
+    font-size: 24px;
+}
+.live-leaderboard-large .live-leaderboard-note {
+    font-size: 16px;
+}
+
+.phone-player {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+}
+.phone-player span {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* A quiz question on the phone after answering (the first answer counts) and after the answer is shown. */
+.phone-question .quiz-option:disabled {
+    cursor: default;
+}
+.phone-question .quiz-option:disabled:not(.picked):hover {
+    border-color: var(--line);
+}
+.phone-question .quiz-option.right,
+.phone-question .quiz-option.right:disabled:hover {
+    border-color: var(--good);
+    background: var(--good-soft);
+}
+.phone-question .quiz-option.wrong {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+}

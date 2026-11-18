@@ -238,6 +238,8 @@ export interface LiveCurrent {
     question: string | null;
     /** Every question shown so far in this room. */
     released: string[];
+    /** The quiz questions whose answer the presenter has shown: they are closed, and count on the leaderboard. */
+    revealed: string[];
 }
 
 /** What the presenter shows now. `undefined` when the service cannot be reached. */
@@ -247,7 +249,7 @@ export const fetchCurrentQuestion = async (presentation: string, session: string
         const response = await fetch(`${QUIZ_API}/current?${params}`, { cache: 'no-store' });
         if (!response.ok) return undefined;
         const body = (await response.json()) as Partial<LiveCurrent>;
-        return { question: body.question ?? null, released: body.released ?? [] };
+        return { question: body.question ?? null, released: body.released ?? [], revealed: body.revealed ?? [] };
     } catch {
         return undefined;
     }
@@ -288,6 +290,54 @@ export const fetchLive = async (presentation: string, session: string, question:
         const params = new URLSearchParams({ presentation, session, question });
         const response = await fetch(`${QUIZ_API}/live?${params}`, { cache: 'no-store' });
         return response.ok ? ((await response.json()) as LiveResult) : null;
+    } catch {
+        return null;
+    }
+};
+
+/**
+ * Tell the service that the answer to a quiz question is on the screen: the question now counts on the leaderboard,
+ * and answers that come later give no points. True when it arrived.
+ */
+export const revealLiveQuestion = async (presentation: string, question: string) => {
+    const { code, key } = getRoom(presentation);
+    try {
+        const response = await fetch(`${QUIZ_API}/reveal`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ presentation, session: code, key, question }),
+        });
+        return response.ok;
+    } catch {
+        return false;
+    }
+};
+
+export interface Player {
+    rank: number;
+    /** A made-up name ("Swift Heron") the service gives each phone; nobody types one. */
+    name: string;
+    score: number;
+    right: number;
+}
+
+export interface Leaderboard {
+    players: number;
+    top: Player[];
+    /** This phone, when asked for with `mine`; `questions` has its points per question whose answer has been shown. */
+    you: (Player & { questions: Record<string, number> }) | null;
+}
+
+/** The scores in a live session, from `GET /quiz-api/leaderboard`. Null when the service cannot be reached. */
+export const fetchLeaderboard = async (
+    presentation: string,
+    session: string,
+    { limit = 10, mine = false }: { limit?: number; mine?: boolean } = {},
+): Promise<Leaderboard | null> => {
+    try {
+        const params = new URLSearchParams({ presentation, session, limit: String(limit), ...(mine ? { participant: participantId() } : {}) });
+        const response = await fetch(`${QUIZ_API}/leaderboard?${params}`, { cache: 'no-store' });
+        return response.ok ? ((await response.json()) as Leaderboard) : null;
     } catch {
         return null;
     }
