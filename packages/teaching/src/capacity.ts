@@ -20,8 +20,11 @@ const Z50 = 0.6744897501960817; // 25–75 %
 export interface CapacityPoint {
     period: string;
     actual: number;
-    /** `train`: the fit on data the model learned from. `test`: a forecast for the held-out year. */
-    part: 'train' | 'test';
+    /**
+     * `train`: the fit on data the model learned from. `test`: a forecast for the held-out periods. `after`: the fit
+     * on periods after the held-out ones that the model also trained on (see `fitCapacity`'s `hold`).
+     */
+    part: 'train' | 'test' | 'after';
     median: number;
     low: number;
     midLow: number;
@@ -97,12 +100,11 @@ const solve = (gram: number[][], rhs: number[]) => {
 };
 
 /**
- * Trains the model that uses the last `pastPeriods` values, each forecast made CAPACITY_HORIZON periods ahead, on
- * everything before the held-out year. The band comes from how far the training fit missed, on the log scale: a model
- * that fits its training data closely is just as sure about the future.
+ * Least squares on log cases for the model that uses the last `pastPeriods` values, each forecast made
+ * CAPACITY_HORIZON periods ahead, trained on the periods `keep` lets in. Returns the forecast for period `t`, on the
+ * log scale, and the spread of the fit.
  */
-export const fitCapacity = (setup: CapacitySetup, pastPeriods: number): CapacityFit => {
-    const logs = setup.values.map(toLog);
+const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boolean) => {
     const first = pastPeriods + CAPACITY_HORIZON - 1;
     const inputs = (t: number) => {
         const row = [1];
@@ -112,7 +114,8 @@ export const fitCapacity = (setup: CapacitySetup, pastPeriods: number): Capacity
     const size = pastPeriods + 1;
     const gram = Array.from({ length: size }, () => new Array<number>(size).fill(0));
     const rhs = new Array<number>(size).fill(0);
-    for (let t = first; t < setup.testStart; t += 1) {
+    for (let t = first; t < logs.length; t += 1) {
+        if (!keep(t)) continue;
         const row = inputs(t);
         for (let i = 0; i < size; i += 1) {
             rhs[i] += row[i] * logs[t];
@@ -122,18 +125,40 @@ export const fitCapacity = (setup: CapacitySetup, pastPeriods: number): Capacity
     for (let i = 0; i < size; i += 1) for (let j = i + 1; j < size; j += 1) gram[i][j] = gram[j][i];
     const weights = solve(gram, rhs);
     const predict = (t: number) => inputs(t).reduce((sum, value, index) => sum + value * weights[index], 0);
-
+    // How far the fit missed on the periods it trained on, on the log scale: the width of its bands.
     let squared = 0;
-    for (let t = first; t < setup.testStart; t += 1) squared += (predict(t) - logs[t]) ** 2;
-    const spread = Math.sqrt(squared / (setup.testStart - first));
+    let rows = 0;
+    for (let t = first; t < logs.length; t += 1) {
+        if (!keep(t)) continue;
+        squared += (predict(t) - logs[t]) ** 2;
+        rows += 1;
+    }
+    return { predict, spread: Math.sqrt(squared / Math.max(1, rows)) };
+};
+
+/**
+ * Trains the model that uses the last `pastPeriods` values, each forecast made CAPACITY_HORIZON periods ahead, on
+ * everything before the held-out year. The band comes from how far the training fit missed, on the log scale: a model
+ * that fits its training data closely is just as sure about the future.
+ *
+ * `hold` holds out only the periods up to `end` (an index, after `setup.testStart`). With `trainAfter` the model also
+ * trains on the periods from `end` on: data from after the periods it is tested on, which a forecast never has. That
+ * is data leakage, and the slide on it shows what it does to the score. Without it those periods are not used.
+ */
+export const fitCapacity = (setup: CapacitySetup, pastPeriods: number, hold?: { end: number; trainAfter: boolean }): CapacityFit => {
+    const logs = setup.values.map(toLog);
+    const first = pastPeriods + CAPACITY_HORIZON - 1;
+    const end = hold?.end ?? setup.values.length;
+    const { predict, spread } = trainOn(logs, pastPeriods, t => t < setup.testStart || (Boolean(hold?.trainAfter) && t >= end));
 
     const points: CapacityPoint[] = [];
     for (let t = first; t < setup.values.length; t += 1) {
+        if (t >= end && !hold?.trainAfter) break;
         const centre = predict(t);
         points.push({
             period: setup.periods[t],
             actual: setup.values[t],
-            part: t < setup.testStart ? 'train' : 'test',
+            part: t < setup.testStart ? 'train' : t < end ? 'test' : 'after',
             median: fromLog(centre),
             low: fromLog(centre - Z80 * spread),
             midLow: fromLog(centre - Z50 * spread),
@@ -147,7 +172,7 @@ export const fitCapacity = (setup: CapacitySetup, pastPeriods: number): Capacity
     const coverage = (list: CapacityPoint[]) => list.filter(point => point.actual >= point.low && point.actual <= point.high).length / list.length;
     return {
         pastPeriods,
-        parameters: size,
+        parameters: pastPeriods + 1,
         points,
         trainError: error(train),
         testError: error(test),

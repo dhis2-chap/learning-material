@@ -45,7 +45,7 @@ const Against = ({ hidden }: { hidden: boolean }) => {
 };
 
 const ITEMS = [
-    <><strong>A baseline model</strong> is a simple rule that uses only past cases: no rainfall, no temperature. A person could follow it with pen and paper.</>,
+    <><strong>A baseline model</strong> is a model that follows a simple rule. It uses only past cases, no covariates such as rainfall or temperature.</>,
     <><strong>A score alone says little.</strong> “CRPS 6.9”: is that good? It depends on how hard the place is to forecast.</>,
     <><strong>So compare with a baseline model</strong> on the same data. Always say which one.</>,
     <><strong>A model should beat the baseline.</strong> If it does not, it is not worth its extra data and effort.</>,

@@ -1,5 +1,5 @@
 import type { ChapClient } from '@chap-blocks/api';
-import { CHAP_REQUESTS, comparePeriodIds, defineChapData, readChapData } from '@learning-material/data';
+import { casesAround, CHAP_ORG_UNIT, CHAP_REQUESTS, CHAP_SETUP, comparePeriodIds, defineChapData, readChapData } from '@learning-material/data';
 import saved from './data/chap.json';
 import { aggregateScores, SAMPLE_QUANTILES, scoreSamples, type SampleScores } from './slides/metricScores.compute';
 
@@ -79,9 +79,46 @@ const metricScores = async (chap: ChapClient) => {
     };
 };
 
+/** The baseline model and the two shifted configurations of it that have a backtest on the setup's dataset. */
+const SHIFTED_BASELINES = ['configurable_baseline_model:baseline', 'configurable_baseline_model:biased_over', 'configurable_baseline_model:biased_under'];
+const WEEKS_BEFORE_SPLIT = 12;
+
+/**
+ * For 'An experiment with 21 configurations of one baseline model': the median forecast of seasonal shift persistence
+ * and of the same model with every forecast shifted up and down (`log_bias`), at their last shared split, for the
+ * province, with what was reported.
+ */
+const shiftedBaseline = async (chap: ChapClient) => {
+    const setup = await chap.predictionSetups.getPredictionSetupV1CrudPredictionSetupsPredictionSetupIdGet(CHAP_SETUP);
+    const { datasetId } = await chap.backtests.getBacktestInfoV1CrudBacktestsBacktestIdGet(setup.backtestId);
+    const all = await chap.backtests.getBacktestsV1CrudBacktestsGet(null, datasetId);
+    const backtests = SHIFTED_BASELINES.map(name => {
+        const found = all.filter(item => item.configuredModel?.name === name).sort((a, b) => b.id - a.id)[0];
+        if (!found) throw new Error(`shiftedBaseline: no backtest of ${name} on dataset ${datasetId}`);
+        return found;
+    });
+    const infos = await Promise.all(backtests.map(item => chap.backtests.getBacktestInfoV1CrudBacktestsBacktestIdGet(item.id)));
+    const splitPeriod = [...(infos[0].splitPeriods ?? [])].sort(comparePeriodIds).at(-1);
+    if (!splitPeriod || infos.some(info => !info.splitPeriods?.includes(splitPeriod))) throw new Error('shiftedBaseline: the backtests do not share their last split');
+    const [actual, ...entries] = await Promise.all([
+        chap.backtests.getActualCasesAliasV1AnalyticsActualCasesBacktestIdGet(backtests[0].id, [CHAP_ORG_UNIT]),
+        ...backtests.map(item => chap.backtests.getEvaluationEntriesV1AnalyticsEvaluationEntryGet(item.id, [0.5], splitPeriod, [CHAP_ORG_UNIT])),
+    ]);
+    return {
+        splitPeriod,
+        configurations: backtests.map((item, index) => ({
+            model: item.configuredModel?.name ?? item.modelId,
+            logBias: Number((item.configuredModel?.userOptionValues as { log_bias?: number } | undefined)?.log_bias ?? 0),
+            median: entries[index].sort((a, b) => comparePeriodIds(a.period, b.period)).map(entry => ({ period: entry.period, value: round(entry.value, 1) })),
+        })),
+        reported: casesAround(actual.data, splitPeriod, WEEKS_BEFORE_SPLIT).map(item => ({ period: item.pe, value: item.value })),
+    };
+};
+
 export const requests = defineChapData({
     ...CHAP_REQUESTS,
     metricScores,
+    shiftedBaseline,
 });
 
 /** What the requests above returned, typed by them: `chap.data.dataset`. Fails until `pnpm snapshot` has saved them. */

@@ -7,7 +7,7 @@ import { coverage } from './slides/coverage';
 import { crps } from './slides/crps';
 import { dataLeakage } from './slides/dataLeakage';
 import { feedback } from './slides/feedback';
-import { glossary } from './slides/glossary';
+import { leaveOneOut, leaveOneOutDemo } from './slides/leaveOneOut';
 import { logScale } from './slides/logScale';
 import { maeByHand } from './slides/maeByHand';
 import { modelsAgainstBaseline } from './slides/modelsAgainstBaseline';
@@ -20,7 +20,7 @@ import { sameMisses } from './slides/sameMisses';
 import { usualFlow } from './slides/usualFlow';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
 import { modelPool } from './slides/modelPool';
-import { winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
+import { winnerExperiment, winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
 // for Session 2. Nothing is written yet. Replace a slide's placeholder when it gets its content.
@@ -51,6 +51,13 @@ const section = (part: number, question: string): Slide => ({
     part,
     content: () => <SectionSlide part={part} of={PARTS.length} title={PARTS[part]} question={question} />,
 });
+
+/**
+ * Slides taken out of the session for now and shown in the practice set (session-2-practice) instead. They read this
+ * presentation's saved backtest (`metricScores` in chap-data.ts). `sameMisses` is a try at saying the same as
+ * `windowFavourites` with one plot.
+ */
+export const practiceSlides: Slide[] = [metricFavourites, windowFavourites, sameMisses];
 
 export const presentation: Presentation = {
     slug: 'session-2',
@@ -91,10 +98,6 @@ export const presentation: Presentation = {
         maeByHand,
         crps,
         coverage,
-        metricFavourites,
-        windowFavourites,
-        // A try at the same point with one plot; kept next to the slide above until one of them is chosen.
-        sameMisses,
         logScale,
         plotOrMetric,
         baselineReminder,
@@ -108,7 +111,8 @@ export const presentation: Presentation = {
             note: 'The demo from Session 1: a small model made for teaching, not one of Chap’s',
         }),
         dataLeakage,
-        glossary,
+        leaveOneOut,
+        leaveOneOutDemo,
         placeholder('Recap: questions', 0, 'live quiz questions on the recap.', 'Check'),
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------
@@ -119,6 +123,7 @@ export const presentation: Presentation = {
 
         // Part 3: what can go wrong when you try many models ---------------------------------------------------------
         section(2, 'What happens when you try many models?'),
+        winnerExperiment,
         winnerNextYear,
         winnerGainScatter,
         modelPool,

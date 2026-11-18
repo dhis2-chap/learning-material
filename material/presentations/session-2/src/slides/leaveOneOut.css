@@ -1,0 +1,5 @@
+/* 'Leave-one-out cross-validation': one round as a row of months, in the look of 'Data leakage' (dataLeakage.css). */
+.leave-one-out-left {
+    justify-self: center;
+    padding: 0 6px;
+}

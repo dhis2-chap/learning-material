@@ -1,42 +1,4 @@
-/* Glossary: the terms by group, each a link to its place on the glossary page. */
-.glossary-group h3 {
-    margin: 0 0 8px;
-    font-size: 20px;
-    color: var(--ink);
-}
-.glossary-group ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 17px;
-    line-height: 1.7;
-}
-.glossary-group a {
-    color: var(--text);
-    text-decoration: none;
-}
-.glossary-group a:hover {
-    text-decoration: underline;
-}
-.slide .glossary-link {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 18px;
-    margin: 20px 0 0;
-}
-.glossary-link > a {
-    padding: 10px 18px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: white;
-    font-size: 20px;
-    font-weight: 700;
-    text-decoration: none;
-}
-.glossary-link .muted {
-    font-size: 15px;
-}
+/* The line under the model terms that links to the glossary page. */
 .slide .glossary-pointer {
     display: flex;
     flex-wrap: wrap;

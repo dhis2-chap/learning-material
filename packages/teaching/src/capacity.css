@@ -174,3 +174,32 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* The slider with the switch for later periods in the training data beside it. */
+.capacity-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+}
+.capacity-controls .capacity-slider {
+    flex: 1 1 320px;
+}
+/* With later periods in the training data: dashed, so it does not rely on colour alone. */
+.capacity-curve-leak {
+    fill: none;
+    stroke: var(--bad);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-dasharray: 7 5;
+}
+.capacity-dot-leak {
+    fill: var(--bad);
+    stroke: white;
+    stroke-width: 2;
+}
+.capacity-value-leak,
+.capacity-numbers dt.capacity-value-leak {
+    color: var(--bad);
+    fill: var(--bad);
+}

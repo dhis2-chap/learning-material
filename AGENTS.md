@@ -82,6 +82,9 @@ level filters. It is mainly where the team finds material; everything on it is p
   feedback and to develop the changes together with the audience. Mockups are called mockups, not designs.
 - Lists and cards in a live deck appear one item at a time (`steps` with `Points` or `Reveal`); the presenter steps
   through them with the arrow keys. Make this the default, not something to add on request.
+- All text on a slide is large enough to read when the deck is presented, on a projector or a shared screen: also
+  axis labels, legends, captions, table cells and notes. If the text does not fit at that size, cut text or split the
+  slide; do not shrink it.
 - Before a deck is shown, have a fresh subagent that sees only the slides and chap-first-brain review it for wrong or
   disputable statements, terminology and tone (the "Check against chap-first-brain" step in the `new-presentation`
   skill). The first such review found a wrong baseline, a word the team does not use and an inconsistent claim about

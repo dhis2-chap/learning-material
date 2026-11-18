@@ -16,8 +16,19 @@
 .wn-gridline { stroke: #e6e9ee; stroke-width: 1; }
 .wn-zero { stroke: #8a96a3; stroke-width: 1.5; }
 .wn-diagonal { stroke: #8a96a3; stroke-width: 1.5; stroke-dasharray: 5 4; }
-.wn-worse-zone { fill: #f6f1ef; }
-.wn-axis { fill: var(--muted); font-size: 12px; }
+.wn-axis { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 .wn-axis-title { fill: var(--muted); font-size: 13px; }
 .wn-point { fill: var(--accent); fill-opacity: 0.85; stroke: #fff; stroke-width: 2; }
 .wn-point-none { fill: #8a96a3; }
+/* Every configuration on every year, behind the winners. */
+.wn-point-all { fill: #5b6672; fill-opacity: 0.3; }
+/* The experiment: the points beside a plot of the baseline model and two shifted configurations. */
+.wn-experiment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.wn-shift { margin: 0; }
+.wn-shift svg { display: block; width: 100%; height: auto; }
+.wn-shift figcaption { margin-top: 6px; font-size: 14px; }
+.wn-shift polyline { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.wn-shift-reported { stroke: #5b6672; }
+.wn-shift-baseline polyline { stroke: var(--accent); }
+.wn-shift-shifted polyline { stroke: var(--accent); stroke-dasharray: 7 5; stroke-opacity: 0.75; }
+.wn-shift-baseline text, .wn-shift-shifted text { fill: var(--text, #1f2933); font-size: 15px; font-weight: 600; }
