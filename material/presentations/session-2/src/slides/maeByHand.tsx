@@ -1,4 +1,5 @@
 import './maeByHand.css';
+import './logScale.css';
 import { useMemo } from 'react';
 import { Heading, type Slide } from '@learning-material/deck';
 import { ForecastChart } from './forecastChart';
@@ -50,6 +51,13 @@ const MaeByHandSlide = ({ step }: { step: number }) => {
             <div className="mae-layout">
                 <div>
                     <ForecastChart view={view} show={{ median: true, reported: true, errors: step >= 1 }} width={700} height={235} splitLabels={false} />
+                    <p className="muted log-scale-legend">
+                        <span className="log-scale-key log-scale-key-median" />median
+                        <span className="log-scale-key log-scale-key-reported" />reported
+                        <span className={step < 1 ? 'mae-legend-error reveal-hidden' : 'mae-legend-error'} aria-hidden={step < 1 || undefined}>
+                            <span className="log-scale-key log-scale-key-error" />how far off: the distance from the median to what was reported
+                        </span>
+                    </p>
                     <div className={step < 2 ? 'mae-result reveal-hidden' : 'mae-result'} aria-hidden={step < 2 || undefined}>
                         <div>
                             <span className="mae-value">{decimal(mae)}</span>

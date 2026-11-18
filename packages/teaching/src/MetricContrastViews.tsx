@@ -395,16 +395,17 @@ export const ModelForecastCards = ({ contrast, names, count = 4 }: { contrast: M
             })}
             <p className="legend-line">
                 <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line{' '}
-                <span className="key key-observed" /> real value.
+                <span className="key key-observed" /> real value <span className="key key-miss" /> how far off.
             </p>
         </div>
     );
 };
 
-const BandLegend = () => (
+/** `miss` adds the red line of ForecastPairPlot; SeriesBandPlot does not draw it. */
+const BandLegend = ({ miss = false }: { miss?: boolean }) => (
     <p className="legend-line">
         <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line{' '}
-        <span className="key key-observed" /> real value.
+        <span className="key key-observed" /> real value{miss && <> <span className="key key-miss" /> how far off</>}.
     </p>
 );
 
@@ -452,7 +453,7 @@ export const MetricFavourites = ({ contrast, count = 4 }: { contrast: MetricCont
             <p className="muted">
                 Each row is one forecast (org unit, period, periods ahead) with its share of each metric’s total. The numbers match the dots.
             </p>
-            <BandLegend />
+            <BandLegend miss />
         </div>
     );
 };

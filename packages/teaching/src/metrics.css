@@ -55,6 +55,11 @@
     stroke-width: 4;
     stroke-linecap: round;
 }
+.miss-text {
+    fill: var(--bad);
+    font-size: 13px;
+    font-weight: 700;
+}
 .penalty-line {
     stroke: var(--bad);
     stroke-width: 4;
@@ -110,6 +115,10 @@
 .key-median {
     width: 4px;
     background: var(--accent);
+}
+.key-miss {
+    height: 4px;
+    background: var(--bad);
 }
 .key-observed {
     width: 10px;

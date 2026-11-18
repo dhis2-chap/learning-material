@@ -71,3 +71,10 @@
     color: var(--muted);
     font-variant-numeric: tabular-nums;
 }
+.mae-legend-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--bad);
+    font-weight: 600;
+}

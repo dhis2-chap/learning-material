@@ -50,6 +50,7 @@ const NumberLine = ({ forecast, observed, metric }: { forecast: Quantiles; obser
     const y = 34;
     const inside = observed >= forecast.quantile_low && observed <= forecast.quantile_high;
     const showMiss = metric.id === 'mae' || metric.id === 'rmse' || metric.id === 'mape';
+    const miss = Math.round(Math.abs(observed - forecast.median));
     const showWinkler = metric.id === 'winkler_score_25_75_log1p';
     const edge = observed > forecast.quantile_mid_high ? forecast.quantile_mid_high : forecast.quantile_mid_low;
     const outsideMiddle = observed > forecast.quantile_mid_high || observed < forecast.quantile_mid_low;
@@ -61,6 +62,11 @@ const NumberLine = ({ forecast, observed, metric }: { forecast: Quantiles; obser
                 className={showWinkler ? 'band-dark band-focus' : 'band-dark'} />
             <line x1={xOf(forecast.median)} x2={xOf(forecast.median)} y1={y - 20} y2={y + 20} className="median-line" />
             {showMiss && <line x1={xOf(forecast.median)} x2={xOf(observed)} y1={y + 26} y2={y + 26} className="miss-line" />}
+            {showMiss && miss > 0 && (
+                <text x={Math.min(Math.max((xOf(forecast.median) + xOf(observed)) / 2, PAD + 40), WIDTH - PAD - 40)} y={y + 41} className="miss-text" textAnchor="middle">
+                    {miss} cases off
+                </text>
+            )}
             {showWinkler && outsideMiddle && <line x1={xOf(edge)} x2={xOf(observed)} y1={y + 26} y2={y + 26} className="penalty-line" />}
             <circle cx={xOf(observed)} cy={y} r={7} className="observed-dot" />
             <line x1={PAD} x2={WIDTH - PAD} y1={78} y2={78} className="axis" />
@@ -156,6 +162,8 @@ export const MetricPlayground = ({ metric: id, defaultObserved = 160, unit = 'mo
                 )}
                 <p className="legend-line">
                     <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line <span className="key key-observed" /> real value
+                    {(metric.id === 'mae' || metric.id === 'rmse' || metric.id === 'mape') && <><span className="key key-miss" /> how far off: from the middle line to the real value</>}
+                    {metric.id === 'winkler_score_25_75_log1p' && <><span className="key key-miss" /> distance outside the dark band</>}
                 </p>
             </div>
         </div>
@@ -496,7 +504,7 @@ export const ScaleComparison = ({ metric: id }: { metric: MetricId }) => {
                 ))}
             </div>
             <p className="legend-line">
-                <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line <span className="key key-observed" /> real value.
+                <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line <span className="key key-observed" /> real value <span className="key key-miss" /> how far off.
                 Small district: forecast 20, real 30. Large district: forecast 200, real 300.
             </p>
         </div>
