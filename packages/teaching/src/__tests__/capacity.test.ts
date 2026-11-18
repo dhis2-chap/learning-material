@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { nextMonths, seriesFromDataset, type PresentationDataset } from '@learning-material/data';
-import saved from '../../../../material/presentations/model-capacity/src/data/chap.json';
+import saved from '../../../data/src/data/chap.json';
 import { capacitySetup, fitCapacity, type CapacitySetup } from '../capacity';
 
 const setupOf = (result: ReturnType<typeof capacitySetup>): CapacitySetup => {
@@ -30,7 +30,7 @@ describe('model capacity', () => {
         expect(fit.testError).toBeLessThan(1e-6);
     });
 
-    // The same numbers numpy's least squares gives on the saved Chap data (dataset 5, province XKGgynPS1WZ), so the
+    // The same numbers numpy's least squares gives on the shared Chap snapshot (dataset 5, province XKGgynPS1WZ), so the
     // deck's story holds: the training miss always shrinks, the held-out miss shrinks and then grows, and the
     // flexible model's band becomes too narrow.
     it('matches numpy on the saved Chap data', () => {
