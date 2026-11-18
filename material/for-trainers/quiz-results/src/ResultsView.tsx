@@ -2,6 +2,7 @@ import './results.css';
 import { useEffect, useState } from 'react';
 import { QUIZ_API, type QuizQuestion } from '@learning-material/deck';
 import { ALL_QUESTIONS as SESSION_1_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_1_FEEDBACK } from '@learning-material/session-1/questions';
+import { ALL_QUESTIONS as SESSION_2_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_2_FEEDBACK } from '@learning-material/session-2/questions';
 import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
 
 /**
@@ -21,6 +22,18 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
             })),
         ],
         open: SESSION_1_FEEDBACK.filter(item => !item.options),
+    },
+    {
+        slug: 'session-2',
+        title: 'Session 2 · Live',
+        questions: [
+            ...SESSION_2_LIVE_QUIZ,
+            ...SESSION_2_FEEDBACK.filter(item => item.options).map(item => ({
+                ...item,
+                options: item.options!.map(option => ({ explanation: '', ...option })),
+            })),
+        ],
+        open: SESSION_2_FEEDBACK.filter(item => !item.options),
     },
 ];
 

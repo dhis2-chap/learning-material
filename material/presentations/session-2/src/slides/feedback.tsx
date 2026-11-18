@@ -9,7 +9,7 @@ const ITEMS = [
         <strong>Evaluation plots vs metrics: </strong>Difference in what they give
     </>,
     <>
-        <strong>Overfitting and data leakage</strong>, which lead into today’s main topic.
+        <strong>Data leakage</strong>, which leads into today’s main topic.
     </>,
     <>
         <strong>The model terms</strong> (glossary)

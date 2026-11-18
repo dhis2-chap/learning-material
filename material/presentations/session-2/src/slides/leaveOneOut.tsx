@@ -5,15 +5,18 @@ import { SYNTHETIC_DISTRICT } from '@learning-material/data';
 import { CapacitySlider } from '@learning-material/teaching';
 
 // Leave-one-out cross-validation as a way data leakage happens, in two slides. First what it is, as a picture in the
-// look of 'Data leakage'. Then the 'Overfitting' slide's demo (Session 1's teaching model on its synthetic district,
-// cleared as custom-data) with a switch: the model is tested on the first half of the last year, and with the switch
-// on it also trains on the second half, the months after. That hides the overfitting.
+// look of 'Data leakage'. Then, taken out of the session for now (`overfittingSlides` in slides.tsx), the 'Overfitting' slide's demo (Session 1's teaching model on its synthetic district,
+// cleared as custom-data) with a number per year added to the model, and a switch: the model is tested on the first
+// half of the district's outbreak year, and with the switch on it also trains on the second half, the months after.
+// Those months tell it how high cases are that year, which a backtest cannot know.
 
 const MONTHS = Array.from({ length: 14 }, (_, index) => index + 1);
 /** The month left out in the picture. */
 const LEFT_OUT = 9;
 /** Past months the demo starts at: where the leak changes the score most. */
-const DEMO_START = 18;
+const DEMO_START = 9;
+/** The district up to and with 2024, its outbreak year, so that the year the model is tested on is an unusual one. */
+const OUTBREAK_YEAR_LAST = { ...SYNTHETIC_DISTRICT, cases: SYNTHETIC_DISTRICT.cases.filter(point => point.period < '202501') };
 
 /** A bar over or under the month cells, from month `from` (1-based) and `length` months long. */
 const span = (from: number, length: number) => ({ gridColumn: `${from + 1} / span ${length}` });
@@ -47,23 +50,23 @@ export const leaveOneOut: Slide = {
             <Points step={step} items={[
                 <><strong>How it works:</strong> leave one month out, train on all the others, forecast the one left out. Repeat for every month.</>,
                 <><strong>Why it leaks:</strong> the model has trained on the months after the one it forecasts. A real forecast never has those.</>,
-                <><strong>What it does:</strong> the score looks better than the model is. Next: how much.</>,
+                <><strong>What it does:</strong> the score looks better than the model is.</>,
             ]} />
         </>
     ),
 };
 
 export const leaveOneOutDemo: Slide = {
-    title: 'Training on later months hides overfitting',
+    title: 'Later months tell the model about the year',
     part: 0,
     content: () => (
         <>
             <Heading
                 kicker="Demo"
-                title="Training on later months hides overfitting"
-                lede="The model from the Overfitting slide, tested on half of the last year. Switch to let it train on the months after, as leave-one-out does."
+                title="Later months tell the model about the year"
+                lede="The model from the Overfitting slide, which now also learns one number per year: how high cases are that year. It is tested on half of an outbreak year. Switch to let it train on the months after, as leave-one-out does."
             />
-            <CapacitySlider data={SYNTHETIC_DISTRICT} initial={DEMO_START} futureSwitch />
+            <CapacitySlider data={OUTBREAK_YEAR_LAST} initial={DEMO_START} futureSwitch yearEffect />
             <Note>A small model made for teaching, not one of Chap’s, on the synthetic {SYNTHETIC_DISTRICT.name}.</Note>
         </>
     ),

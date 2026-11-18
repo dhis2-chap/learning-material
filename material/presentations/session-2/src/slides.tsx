@@ -1,6 +1,8 @@
-import { Goals, Heading, Note, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
+import { Goals, Heading, LiveLeaderboard, LivePoll, Note, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { modelCapacity, presentation as session1 } from '@learning-material/session-1/slides';
+import { CHOOSING_QUESTIONS, FEEDBACK_QUESTIONS, RECAP_QUESTIONS } from './questions';
 import { baselineReminder } from './slides/baselineReminder';
+import { benchmarkingSummary } from './slides/benchmarkingSummary';
 import { flowGoals } from './slides/choosingGoals';
 import { compareMetrics } from './slides/compareMetrics';
 import { coverage } from './slides/coverage';
@@ -15,7 +17,6 @@ import { modelTerms } from './slides/modelTerms';
 import { moreModels } from './slides/moreModels';
 import { plotOrMetric } from './slides/plotOrMetric';
 import { readingBands } from './slides/readingBands';
-import { rankingCertainty, yearsAndRegions } from './slides/rankingChecks';
 import { sameMisses } from './slides/sameMisses';
 import { usualFlow } from './slides/usualFlow';
 import { whenRisky } from './slides/whenRisky';
@@ -30,7 +31,7 @@ const TITLE = 'Comparing models';
 const LABEL = 'Session 2';
 const SUMMARY = 'How to evaluate several models, pick one, and what can go wrong when you try many.';
 
-export const PARTS = ['A closer look at evaluation', 'Choosing a model', 'What can go wrong', 'What you can do about it'];
+export const PARTS = ['A closer look at evaluation', 'Choosing a model', 'What can go wrong'];
 
 type Slide = Presentation['slides'][number];
 
@@ -53,12 +54,42 @@ const section = (part: number, question: string): Slide => ({
     content: () => <SectionSlide part={part} of={PARTS.length} title={PARTS[part]} question={question} />,
 });
 
+/** One question per slide, answered on phones through the QR code; the totals update as people answer. */
+const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Slide[] =>
+    questions.map((question, index) => ({
+        title: `${kicker}: question ${index + 1}`,
+        part,
+        live: [question],
+        content: () => (
+            <>
+                <Heading kicker="Check" title={`${kicker}: question ${index + 1} of ${questions.length}`} />
+                <LivePoll question={question} />
+            </>
+        ),
+    }));
+
 /**
  * Slides taken out of the session for now and shown in the practice set (session-2-practice) instead. They read this
  * presentation's saved backtest (`metricScores` in chap-data.ts). `sameMisses` is a try at saying the same as
  * `windowFavourites` with one plot.
  */
 export const practiceSlides: Slide[] = [metricFavourites, windowFavourites, sameMisses];
+
+/**
+ * The slides on overfitting, taken out of the session: too advanced and too much for one session. Kept here, in no
+ * presentation. Session 1's model capacity demo under the name of what it demonstrates, and the same demo with a
+ * number per year and later months in the training data (it follows 'Leave-one-out cross-validation').
+ */
+export const overfittingSlides: Slide[] = [
+    modelCapacity({
+        title: 'Overfitting',
+        kicker: 'From last week',
+        heading: 'Overfitting',
+        lede: 'A model that uses more past months fits the training years better and better. Its forecasts for the year it never saw first get better, then worse.',
+        note: 'The demo from Session 1: a small model made for teaching, not one of Chap’s',
+    }),
+    leaveOneOutDemo,
+];
 
 export const presentation: Presentation = {
     slug: 'session-2',
@@ -103,18 +134,9 @@ export const presentation: Presentation = {
         plotOrMetric,
         baselineReminder,
         compareMetrics,
-        // Session 1's model capacity demo, shown again under the name of what it demonstrates.
-        modelCapacity({
-            title: 'Overfitting',
-            kicker: 'From last week',
-            heading: 'Overfitting',
-            lede: 'A model that uses more past months fits the training years better and better. Its forecasts for the year it never saw first get better, then worse.',
-            note: 'The demo from Session 1: a small model made for teaching, not one of Chap’s',
-        }),
         dataLeakage,
         leaveOneOut,
-        leaveOneOutDemo,
-        placeholder('Recap: questions', 0, 'live quiz questions on the recap.', 'Check'),
+        ...quizSlides(0, 'Recap', RECAP_QUESTIONS),
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------
         section(1, 'How do you find the best model?'),
@@ -131,20 +153,32 @@ export const presentation: Presentation = {
         modelPoolMeans,
         moreModels,
         whenRisky,
-        placeholder('What can go wrong: questions', 2, 'live quiz questions on part 3.', 'Check'),
-
-        // Part 4: what you can do about it ---------------------------------------------------------------------------
-        section(3, 'How can you trust the model you picked?'),
-        placeholder('We have not solved this', 3, 'say openly that this is hard, and that these are the ideas we have.'),
-        placeholder('Try fewer models', 3, 'the first thought, but it is not clear how few, or how bad many is.'),
-        placeholder('Keep a test set aside', 3, 'with enough data, keep a period no model has seen, and run only the model you picked on it, once. That gives an honest score. Related to monitoring the model once it is in use.'),
-        yearsAndRegions,
-        rankingCertainty,
-        placeholder('When no model beats the baseline', 3, 'use the baseline? Look for regions that make the results bad (without cherry-picking). With a separate test set, you can safely keep adjusting the model or data. Optional, if there is time.'),
+        benchmarkingSummary,
+        ...quizSlides(2, 'Choosing a model', CHOOSING_QUESTIONS),
+        {
+            title: 'Leaderboard',
+            part: 2,
+            content: () => (
+                <>
+                    <Heading kicker="Check" title="Leaderboard" />
+                    <LiveLeaderboard />
+                </>
+            ),
+        },
 
         // Close ------------------------------------------------------------------------------------------------------
-        placeholder('Take home', 3, 'three or four points to remember.', 'Summary'),
-        placeholder('Your feedback', 3, 'the two feedback questions from Session 1: pace, and what to explain better.', 'Your feedback'),
-        placeholder('Discuss and next steps', 3, 'discussion questions, the practice set, and what comes next week.', 'Your turn'),
+        placeholder('Take home', 2, 'three or four points to remember.', 'Summary'),
+        ...FEEDBACK_QUESTIONS.map((question, index): Slide => ({
+            title: `Your feedback ${index + 1}`,
+            part: 2,
+            live: [question],
+            content: () => (
+                <>
+                    <Heading kicker="Your feedback" title={`Before you go: ${index + 1} of ${FEEDBACK_QUESTIONS.length}`} />
+                    <LivePoll question={question} />
+                </>
+            ),
+        })),
+        placeholder('Discuss and next steps', 2, 'discussion questions, the practice set, and what comes next week.', 'Your turn'),
     ],
 };
