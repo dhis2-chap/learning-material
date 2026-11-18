@@ -1,0 +1,8 @@
+/* The models table uses slide 'The best configuration, one year later's layout, with more room for three metric columns. */
+.mab-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.mab-layout .muted {
+    margin: 10px 0 0;
+    font-size: 18px;
+}

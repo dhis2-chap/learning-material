@@ -1,6 +1,7 @@
 import { Goals, Heading, Note, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
 import { modelCapacity, presentation as session1 } from '@learning-material/session-1/slides';
 import { baselineReminder } from './slides/baselineReminder';
+import { flowGoals } from './slides/choosingGoals';
 import { compareMetrics } from './slides/compareMetrics';
 import { coverage } from './slides/coverage';
 import { crps } from './slides/crps';
@@ -9,11 +10,14 @@ import { feedback } from './slides/feedback';
 import { glossary } from './slides/glossary';
 import { logScale } from './slides/logScale';
 import { maeByHand } from './slides/maeByHand';
+import { modelsAgainstBaseline } from './slides/modelsAgainstBaseline';
 import { modelTerms } from './slides/modelTerms';
+import { moreModels } from './slides/moreModels';
 import { plotOrMetric } from './slides/plotOrMetric';
 import { readingBands } from './slides/readingBands';
 import { rankingCertainty, yearsAndRegions } from './slides/rankingChecks';
 import { sameMisses } from './slides/sameMisses';
+import { usualFlow } from './slides/usualFlow';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
 import { modelPool } from './slides/modelPool';
 import { winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
@@ -109,17 +113,16 @@ export const presentation: Presentation = {
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------
         section(1, 'How do you find the best model?'),
-        placeholder('How people usually choose a model', 1, 'the steps: pick modeling packages → make configured models → evaluate them all → compute metrics → compare with the baselines → pick the top one.'),
-        placeholder('What we want from it', 1, 'three goals: the model we pick beats the baseline, it is the best of those we tried, and we know how good it really is.'),
-        placeholder('Choosing is also overfitting', 1, 'picking the winner on the same data is overfitting again, one level up from overfitting a single model.'),
+        usualFlow,
+        modelsAgainstBaseline,
+        flowGoals,
 
         // Part 3: what can go wrong when you try many models ---------------------------------------------------------
         section(2, 'What happens when you try many models?'),
-        placeholder('Demo: trying more and more models', 2, 'interactive simulation: many configured models with small random differences; increase the number of models and watch what happens.', 'Demo'),
         winnerNextYear,
         winnerGainScatter,
         modelPool,
-        placeholder('Three things happen as you try more models', 2, 'the pick gets better; its score looks better than it really is; and the chance that it only looks better than the baseline goes up.'),
+        moreModels,
         placeholder('When it gets risky', 2, 'most models are no better than the baseline, and you keep trying until one is. Less risky when many models look good, as long as you only try models you expect to do well and know that the score of the winner is too good.'),
         placeholder('What can go wrong: questions', 2, 'live quiz questions on part 3.', 'Check'),
 

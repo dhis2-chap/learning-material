@@ -1,0 +1,17 @@
+/* 'What we want from this flow' and 'Choosing is also overfitting': deck blocks, with text large enough to present. */
+.choosing-callout {
+    margin-top: 28px;
+}
+.choosing-callout .callout {
+    font-size: 22px;
+}
+.choosing-levels {
+    margin-top: 28px;
+}
+.choosing-levels .card h3 {
+    font-size: 26px;
+}
+.choosing-levels .card p {
+    font-size: 22px;
+    line-height: 1.4;
+}

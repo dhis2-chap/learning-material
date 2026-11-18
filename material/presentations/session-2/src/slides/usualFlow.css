@@ -1,0 +1,36 @@
+/* The usual flow for choosing a model: theme.css's `.flow` in two rows of three, with a numbered title in each step. */
+.usual-flow {
+    margin-top: 28px;
+    row-gap: 24px;
+}
+.usual-flow .usual-step {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+.usual-flow .usual-step p {
+    margin: 0;
+}
+.usual-flow .usual-step-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+}
+.usual-flow .usual-step-what {
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+    .usual-flow .usual-step-title {
+        font-size: 20px;
+    }
+    .usual-flow .usual-step-what {
+        font-size: 18px;
+    }
+}
