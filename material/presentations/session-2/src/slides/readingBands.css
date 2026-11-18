@@ -71,11 +71,16 @@
 .reading-bands-hidden {
     opacity: 0;
 }
-.reading-bands .points {
-    gap: 8px;
+/* One text at a time under the plot, so the plot stays big and the text large. All share one cell: no jump between steps. */
+.reading-bands-text {
+    display: grid;
+    margin-top: 4px;
 }
-.reading-bands .points li {
-    font-size: 19px;
+.reading-bands-text p {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.4;
 }
 /* How far the median was from what was reported, one stick per week. */
 .reading-bands-error {
