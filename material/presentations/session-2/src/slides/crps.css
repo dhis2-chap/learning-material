@@ -21,6 +21,9 @@
 .crps-lines p + p {
     margin-top: 2px;
 }
+.crps-lines p.crps-why {
+    color: var(--muted);
+}
 /* The last step: move what was reported and watch which part of CRPS changes. */
 .crps-move {
     display: grid;

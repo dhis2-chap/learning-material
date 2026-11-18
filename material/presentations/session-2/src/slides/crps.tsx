@@ -93,10 +93,13 @@ const CrpsSlide = ({ step }: { step: number }) => {
                         </div>
                         <div className="crps-lines">
                             <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                                Average distance from the {week.samples.length} points to what was reported: <strong className={moved || widened ? 'crps-changed' : undefined}>{decimal(shown.distance)}</strong>
+                                <strong>Distance</strong>, the average distance from the {week.samples.length} points to what was reported: <strong className={moved || widened ? 'crps-changed' : undefined}>{decimal(shown.distance)}</strong>
                             </p>
                             <p className={hidden(2)} aria-hidden={step < 2 || undefined}>
-                                Minus half the average distance between the points themselves: <strong className={widened ? 'crps-changed' : undefined}>{decimal(shown.spread)}</strong>
+                                Minus <strong>spread</strong>, half the average distance between the points themselves: <strong className={widened ? 'crps-changed' : undefined}>{decimal(shown.spread)}</strong>
+                            </p>
+                            <p className={`crps-why ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
+                                The spread depends only on the forecast. Spread-out points are always some distance from what was reported; taking the spread away corrects for that.
                             </p>
                             <p className={hidden(3)} aria-hidden={step < 3 || undefined}>
                                 All {view.weeks.length} weeks: CRPS <strong>{decimal(all)}</strong>, MAE {decimal(mae)}. With all points on one spot, the two are the same.
