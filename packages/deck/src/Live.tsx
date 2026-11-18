@@ -152,7 +152,7 @@ const LeaderboardList = ({ board, large }: { board: Leaderboard; large?: boolean
  * The standings of the live quiz so far, e.g. on a slide after the last question. A right answer gives 1000 points and
  * a little more when it is fast; a question counts once its answer has been shown. Names are made up by the service.
  */
-export const LiveLeaderboard = ({ limit = 10 }: { limit?: number }) => {
+export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) => {
     const presentation = usePresentationSlug() ?? '';
     const code = usePresenterCode(presentation);
     const [board, setBoard] = useState<Leaderboard | null>(null);
@@ -199,7 +199,7 @@ export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?
         if (revealed) return;
         // The service must know the answer is out before it counts the scores.
         void revealLiveQuestion(presentation, question.id)
-            .then(ok => (ok ? fetchLeaderboard(presentation, code, { limit: 5 }) : null))
+            .then(ok => (ok ? fetchLeaderboard(presentation, code, { limit: 3 }) : null))
             .then(setBoard);
     };
     // Showing the slide opens the question on everyone's phone. It stays open until the next live slide.

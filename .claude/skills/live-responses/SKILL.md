@@ -18,7 +18,7 @@ All use one type, `LiveQuestion` (`{ id, question, options?, help? }`); a `QuizQ
 
 | Kind | How to write it | On the screen |
 | --- | --- | --- |
-| Quiz | `options` with one `correct: true`, each with an `explanation` | Only how many have answered; "Show the answer" reveals the bars per option, the right one and its explanation, and the leaderboard (top 5) takes the place of the QR code |
+| Quiz | `options` with one `correct: true`, each with an `explanation` | Only how many have answered; "Show the answer" reveals the bars per option, the right one and its explanation, and the leaderboard (top 3) takes the place of the QR code |
 | Poll | `options` with no `correct` (e.g. pace: too slow / about right / too fast) | Bars per option |
 | Open feedback | no `options`; a short `help` such as "A few words is enough." | The texts, newest first |
 
@@ -31,7 +31,7 @@ Quiz questions give points: 1000 for a right answer, plus up to 250 for answerin
 question counts from the moment the presenter clicks "Show the answer"; answers after that give nothing, so click it
 only when the room is done. Each phone gets a made-up name ("Swift Heron") from the service; nobody types one. The
 phone shows its name, and after each answer its points and place. For the final standings, add a slide with
-`<LiveLeaderboard />` (top 10; `limit` changes that) after the last quiz question. Polls and feedback give no points.
+`<LiveLeaderboard />` (top 3; `limit` changes that) after the last quiz question. Polls and feedback give no points.
 
 ## Add it to a presentation
 
