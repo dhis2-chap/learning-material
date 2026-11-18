@@ -183,7 +183,7 @@ const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation
                 </g>
             ))}
             {rows.map(row => <text key={row.n} x={xOf(row.n)} y={height - bottom + 18} textAnchor="middle" className="mp-axis">{row.n}</text>)}
-            <text transform={`translate(14 ${top + (height - top - bottom) / 2}) rotate(-90)`} textAnchor="middle" className="mp-axis">Better than the baseline model, on CRPS</text>
+            <text transform={`translate(14 ${top + (height - top - bottom) / 2}) rotate(-90)`} textAnchor="middle" className="mp-axis">Relative improvement over the baseline (CRPS)</text>
             <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Number of models in the evaluation, the baseline included</text>
             {showValidation && <polygon points={gap} className="mp-gap" />}
             {showValidation && <polyline points={line(row => row.mean.validation)} className="mp-line mp-line-validation" />}
