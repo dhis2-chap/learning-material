@@ -14,6 +14,12 @@ const MONTHLY_STEPS = [1, 2, 3, 4, 6, 9, 12, 18, 24, 30, 36];
 /** At least this many training rows more than the model has numbers to learn, so the fit is defined. */
 const SPARE_ROWS = 20;
 
+/**
+ * How strongly the year numbers are pulled towards zero (a ridge penalty, in rows of data). A year the model has no
+ * data from gets zero: an average year.
+ */
+const YEAR_PENALTY = 1;
+
 const Z80 = 1.2815515655446004; // 10–90 %
 const Z50 = 0.6744897501960817; // 25–75 %
 
@@ -34,7 +40,7 @@ export interface CapacityPoint {
 
 export interface CapacityFit {
     pastPeriods: number;
-    /** Numbers the model learns: one per past period, plus a starting level. */
+    /** Numbers the model learns: one per past period, plus a starting level, plus one per year with `yearEffect`. */
     parameters: number;
     points: CapacityPoint[];
     /** Mean absolute error of the median, in cases. */
@@ -72,14 +78,17 @@ export const capacitySetup = (series: CaseSeries): CapacitySetup | { problem: st
 const toLog = (value: number) => Math.log1p(Math.max(0, value));
 const fromLog = (value: number) => Math.max(0, Math.expm1(value));
 
-/** Solves (XᵀX + λI) b = Xᵀy by Cholesky. λ is tiny: it only keeps the solve stable. */
-const solve = (gram: number[][], rhs: number[]) => {
+/**
+ * Solves (XᵀX + λI) b = Xᵀy by Cholesky. λ is tiny: it only keeps the solve stable. `penalty` adds to λ for the
+ * numbers that are pulled towards zero.
+ */
+const solve = (gram: number[][], rhs: number[], penalty: (index: number) => number = () => 0) => {
     const size = rhs.length;
     const ridge = 1e-9 * gram.reduce((sum, row, index) => sum + row[index], 0) / size;
     const lower = Array.from({ length: size }, () => new Array<number>(size).fill(0));
     for (let i = 0; i < size; i += 1) {
         for (let j = 0; j <= i; j += 1) {
-            let sum = gram[i][j] + (i === j ? ridge : 0);
+            let sum = gram[i][j] + (i === j ? ridge + penalty(i) : 0);
             for (let k = 0; k < j; k += 1) sum -= lower[i][k] * lower[j][k];
             lower[i][j] = i === j ? Math.sqrt(Math.max(sum, 1e-12)) : sum / lower[j][j];
         }
@@ -102,16 +111,22 @@ const solve = (gram: number[][], rhs: number[]) => {
 /**
  * Least squares on log cases for the model that uses the last `pastPeriods` values, each forecast made
  * CAPACITY_HORIZON periods ahead, trained on the periods `keep` lets in. Returns the forecast for period `t`, on the
- * log scale, and the spread of the fit.
+ * log scale, the spread of the fit and how many numbers the model learned.
+ *
+ * With `years` (the year of every period) the model also learns one number per year: how high cases are that year,
+ * pulled towards zero. A year it has no data from gets zero.
  */
-const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boolean) => {
+const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boolean, years?: string[]) => {
     const first = pastPeriods + CAPACITY_HORIZON - 1;
+    const yearNames = years ? [...new Set(years)] : [];
+    const yearsFrom = pastPeriods + 1;
     const inputs = (t: number) => {
         const row = [1];
         for (let lag = 0; lag < pastPeriods; lag += 1) row.push(logs[t - CAPACITY_HORIZON - lag]);
+        if (years) for (const name of yearNames) row.push(name === years[t] ? 1 : 0);
         return row;
     };
-    const size = pastPeriods + 1;
+    const size = yearsFrom + yearNames.length;
     const gram = Array.from({ length: size }, () => new Array<number>(size).fill(0));
     const rhs = new Array<number>(size).fill(0);
     for (let t = first; t < logs.length; t += 1) {
@@ -123,7 +138,7 @@ const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boole
         }
     }
     for (let i = 0; i < size; i += 1) for (let j = i + 1; j < size; j += 1) gram[i][j] = gram[j][i];
-    const weights = solve(gram, rhs);
+    const weights = solve(gram, rhs, index => (index >= yearsFrom ? YEAR_PENALTY : 0));
     const predict = (t: number) => inputs(t).reduce((sum, value, index) => sum + value * weights[index], 0);
     // How far the fit missed on the periods it trained on, on the log scale: the width of its bands.
     let squared = 0;
@@ -133,7 +148,9 @@ const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boole
         squared += (predict(t) - logs[t]) ** 2;
         rows += 1;
     }
-    return { predict, spread: Math.sqrt(squared / Math.max(1, rows)) };
+    // Only the years the model has data from count as learned.
+    const yearsLearned = yearNames.filter((_, index) => gram[yearsFrom + index][yearsFrom + index] > 0).length;
+    return { predict, spread: Math.sqrt(squared / Math.max(1, rows)), parameters: yearsFrom + yearsLearned };
 };
 
 /**
@@ -144,12 +161,22 @@ const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boole
  * `hold` holds out only the periods up to `end` (an index, after `setup.testStart`). With `trainAfter` the model also
  * trains on the periods from `end` on: data from after the periods it is tested on, which a forecast never has. That
  * is data leakage, and the slide on it shows what it does to the score. Without it those periods are not used.
+ *
+ * With `yearEffect` the model also learns one number per year: how high cases are that year. For the held-out year
+ * that number is zero, unless the model trained on later periods of the same year: then it has learned the level of
+ * the year it is tested on.
  */
-export const fitCapacity = (setup: CapacitySetup, pastPeriods: number, hold?: { end: number; trainAfter: boolean }): CapacityFit => {
+export const fitCapacity = (
+    setup: CapacitySetup,
+    pastPeriods: number,
+    hold?: { end: number; trainAfter: boolean },
+    { yearEffect = false }: { yearEffect?: boolean } = {},
+): CapacityFit => {
     const logs = setup.values.map(toLog);
     const first = pastPeriods + CAPACITY_HORIZON - 1;
     const end = hold?.end ?? setup.values.length;
-    const { predict, spread } = trainOn(logs, pastPeriods, t => t < setup.testStart || (Boolean(hold?.trainAfter) && t >= end));
+    const years = yearEffect ? setup.periods.map(period => period.slice(0, 4)) : undefined;
+    const { predict, spread, parameters } = trainOn(logs, pastPeriods, t => t < setup.testStart || (Boolean(hold?.trainAfter) && t >= end), years);
 
     const points: CapacityPoint[] = [];
     for (let t = first; t < setup.values.length; t += 1) {
@@ -172,7 +199,7 @@ export const fitCapacity = (setup: CapacitySetup, pastPeriods: number, hold?: { 
     const coverage = (list: CapacityPoint[]) => list.filter(point => point.actual >= point.low && point.actual <= point.high).length / list.length;
     return {
         pastPeriods,
-        parameters: pastPeriods + 1,
+        parameters,
         points,
         trainError: error(train),
         testError: error(test),

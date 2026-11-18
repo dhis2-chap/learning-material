@@ -143,20 +143,24 @@ const ErrorCurves = ({ fits, leakFits = [], current, unit }: {
  * the forecasts for the held-out year, with their bands; the curves show the typical miss on both for every choice.
  * With `futureSwitch`, a switch shows data leakage: the model is tested on the first half of the last year only, and
  * also trains on the second half, which comes after. The curves then hold its typical miss (dashed) against that of
- * the model trained on the years before only, on the same periods: the leak hides the overfitting.
+ * the model trained on the years before only, on the same periods: the leak hides the overfitting. With `yearEffect`
+ * the model also learns one number per year (see `fitCapacity`), so the later periods tell it the level of the year
+ * it is tested on.
  */
-export const CapacitySlider = ({ data, initial = 4, futureSwitch = false }: { data: CaseSeries; initial?: number; futureSwitch?: boolean }) => {
+export const CapacitySlider = ({ data, initial = 4, futureSwitch = false, yearEffect = false }: {
+    data: CaseSeries; initial?: number; futureSwitch?: boolean; yearEffect?: boolean;
+}) => {
     const setup = useMemo(() => capacitySetup(data), [data]);
-    const fits = useMemo(() => ('problem' in setup ? [] : setup.steps.map(step => fitCapacity(setup, step))), [setup]);
+    const fits = useMemo(() => ('problem' in setup ? [] : setup.steps.map(step => fitCapacity(setup, step, undefined, { yearEffect }))), [setup, yearEffect]);
     // The first half of the last year, tested with and without the second half in the training data.
     const halves = useMemo(() => {
         if (!futureSwitch || 'problem' in setup) return { leak: [], honest: [] };
         const end = setup.testStart + Math.floor(setup.periodsPerYear / 2);
         return {
-            leak: setup.steps.map(step => fitCapacity(setup, step, { end, trainAfter: true })),
-            honest: setup.steps.map(step => fitCapacity(setup, step, { end, trainAfter: false })),
+            leak: setup.steps.map(step => fitCapacity(setup, step, { end, trainAfter: true }, { yearEffect })),
+            honest: setup.steps.map(step => fitCapacity(setup, step, { end, trainAfter: false }, { yearEffect })),
         };
-    }, [setup, futureSwitch]);
+    }, [setup, futureSwitch, yearEffect]);
     const [index, setIndex] = useState(() => Math.max(0, fits.findIndex(fit => fit.pastPeriods >= initial)));
     const [leak, setLeak] = useState(false);
     if ('problem' in setup || fits.length === 0) return <p className="muted">{'problem' in setup ? setup.problem : 'Too little data for this view.'}</p>;

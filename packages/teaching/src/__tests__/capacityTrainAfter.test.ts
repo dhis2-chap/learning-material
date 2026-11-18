@@ -32,3 +32,28 @@ describe('fitCapacity with periods after the tested ones', () => {
         expect(Math.abs(fitCapacity(setup, 1, { end, trainAfter: true }).testError - honest)).toBeLessThan(0.1 * honest);
     });
 });
+
+describe('fitCapacity with a number per year, tested on the outbreak year', () => {
+    // The district up to and with 2024, its outbreak year, so that 2024 is the year held out.
+    const setup = capacitySetup({ ...SYNTHETIC_DISTRICT, cases: SYNTHETIC_DISTRICT.cases.filter(point => point.period < '202501') }) as CapacitySetup;
+    const end = setup.testStart + 6;
+    const miss = (pastPeriods: number, trainAfter: boolean, yearEffect: boolean) => fitCapacity(setup, pastPeriods, { end, trainAfter }, { yearEffect }).testError;
+
+    it('holds out 2024', () => {
+        expect(setup.periods[setup.testStart]).toBe('202401');
+    });
+
+    it('scores much better when the later months of the year are in the training data', () => {
+        for (const pastPeriods of [6, 12]) expect(miss(pastPeriods, true, true)).toBeLessThan(0.7 * miss(pastPeriods, false, true));
+    });
+
+    it('gains nothing like that without the number per year', () => {
+        for (const pastPeriods of [6, 12]) expect(miss(pastPeriods, true, false)).toBeGreaterThan(0.9 * miss(pastPeriods, false, false));
+    });
+
+    it('counts a number for every year it has data from', () => {
+        expect(fitCapacity(setup, 6, { end, trainAfter: false }, { yearEffect: true }).parameters).toBe(6 + 1 + 4);
+        expect(fitCapacity(setup, 6, { end, trainAfter: true }, { yearEffect: true }).parameters).toBe(6 + 1 + 5);
+        expect(fitCapacity(setup, 6).parameters).toBe(7);
+    });
+});
