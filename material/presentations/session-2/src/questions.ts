@@ -116,7 +116,7 @@ export const CHOOSING_QUESTIONS: QuizQuestion[] = [
                 explanation: 'It is still worse than the baseline model, so it is not worth its extra data and effort.',
             },
             {
-                label: 'Use the baseline model',
+                label: 'Consider using the baseline model',
                 correct: true,
                 explanation: 'A model should beat the baseline model. If none does, the baseline model is the best you have.',
             },

@@ -8,7 +8,7 @@ const TITLE = 'Summary: evaluating many models';
 
 const POINTS = [
     <><strong>A backtest of one model is a fair picture.</strong> It shows how that model is likely to do on new data.</>,
-    <><strong>The more models you try, the less fair the picture of the best one.</strong> Its score is likely to be too optimistic.</>,
+    <><strong>The more models you try, the less you can trust the score of the best one.</strong> It is likely to be too optimistic.</>,
     <><strong>The best model is often both good and lucky.</strong> Evaluating many models does not show how much of each.</>,
 ];
 
