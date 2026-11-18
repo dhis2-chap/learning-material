@@ -217,12 +217,16 @@ const ModelPoolMeans = ({ step }: { step: number }) => {
                     label={`${name}: the mean gain over the baseline of the picked model, on the validation year and the next year, by number of models`} />
             </div>
             <div className="mp-means-text">
+                <p>
+                    <strong>Each point is an average of many picks.</strong> We take that number of models and pick the best one, again and again:
+                    for every set of models and every pair of years, {Math.min(...byN.map(row => row.benchmarks))} to {Math.max(...byN.map(row => row.benchmarks))} times.
+                </p>
                 <p>The more models in the evaluation, the better the pick does the next year.</p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
                     But on the validation year it looks better still. With {last.n} models: <strong>{signed(last.mean.validation)}</strong> on the validation year, <strong>{signed(last.mean.next)}</strong> the next year.
                 </p>
                 <p className={`mp-note ${hidden(1) ?? ''}`} aria-hidden={step < 1 || undefined}>
-                    Shaded: how much better the pick looks than it is. Means over every set of models and {yearPairs} pairs of years, {name} {firstYear} to {lastYear}.
+                    Shaded: how much better the pick looks than it is. {name}, {firstYear} to {lastYear}, {yearPairs} pairs of years.
                 </p>
             </div>
         </div>
