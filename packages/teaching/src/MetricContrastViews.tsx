@@ -415,7 +415,10 @@ const BandLegend = ({ miss = false }: { miss?: boolean }) => (
  * share one axis, in cases or on the log scale.
  */
 export const MetricFavourites = ({ contrast, count = 4 }: { contrast: MetricContrast; count?: number }) => {
-    const [log, setLog] = useState(isLogMetric(contrast.metricA) || isLogMetric(contrast.metricB));
+    // On the log scale when either metric is on log values; follows the metrics when they change.
+    const logMetric = isLogMetric(contrast.metricA) || isLogMetric(contrast.metricB);
+    const [log, setLog] = useState(logMetric);
+    useEffect(() => setLog(logMetric), [logMetric]);
     const withBands = contrast.entries.filter(entry => entry.forecast && entry.shareDifference !== null);
     const sides = [
         { metric: contrast.metricA, rows: withBands.filter(entry => entry.shareDifference! < 0).slice(0, count) },
@@ -443,7 +446,7 @@ export const MetricFavourites = ({ contrast, count = 4 }: { contrast: MetricCont
                 </div>
                 <div className="mc-favourites-panels">
                     {sides.map((side, index) => (
-                        <div key={side.metric} className="card">
+                        <div key={index === 0 ? 'a' : 'b'} className="card">
                             <h3><i className={`mc-swatch mc-${index === 0 ? 'a' : 'b'}`} aria-hidden="true" />Weighed most by {metricName(side.metric)}</h3>
                             {side.rows.length ? <ForecastPairPlot rows={side.rows.map(toRow)} log={log} upTo={upTo} /> : <p className="muted">None.</p>}
                         </div>
@@ -564,7 +567,10 @@ const GROUP_WORDS: Record<ContrastGroupBy, { one: string; across: string }> = {
  * its forecasts at one horizon.
  */
 export const GroupFavourites = ({ contrast, by, count = 3 }: { contrast: MetricContrast; by: ContrastGroupBy; count?: number }) => {
-    const [log, setLog] = useState(isLogMetric(contrast.metricA) || isLogMetric(contrast.metricB));
+    // On the log scale when either metric is on log values; follows the metrics when they change.
+    const logMetric = isLogMetric(contrast.metricA) || isLogMetric(contrast.metricB);
+    const [log, setLog] = useState(logMetric);
+    useEffect(() => setLog(logMetric), [logMetric]);
     const horizons = [...new Set(contrast.entries.map(entry => entry.horizonDistance))].sort((a, b) => a - b);
     const [horizon, setHorizon] = useState(horizons[0] ?? 1);
     const groups = useMemo(() => groupContrast(contrast.entries, by), [contrast, by]);
@@ -623,7 +629,7 @@ export const GroupFavourites = ({ contrast, by, count = 3 }: { contrast: MetricC
                 </div>
                 <>
                     {sides.map((side, index) => (
-                        <div key={side.metric} className="card mc-group-panel">
+                        <div key={index === 0 ? 'a' : 'b'} className="card mc-group-panel">
                             <h3><i className={`mc-swatch mc-${index === 0 ? 'a' : 'b'}`} aria-hidden="true" />Weighed most by {metricName(side.metric)}</h3>
                             {side.groups.length ? side.groups.map((group, rank) => (
                                 <div key={group.key} className="mc-group">
