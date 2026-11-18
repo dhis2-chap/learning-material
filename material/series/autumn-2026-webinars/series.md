@@ -15,6 +15,8 @@ also look at the dangers of evaluating many models, such as a model beating the 
 
 Builds on Session 1.
 
+{{material session-2}}
+
 ## Session 3, 26 November 2026
 
 Topic to be announced.
