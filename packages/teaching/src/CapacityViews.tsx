@@ -3,7 +3,7 @@ import './capacity.css';
 import { useMemo, useState } from 'react';
 import { getPeriodNameFromId } from '@chap-blocks/ui';
 import type { CaseSeries } from '@learning-material/data';
-import { CAPACITY_HORIZON, capacitySetup, fitCapacity, type CapacityFit, type CapacitySetup } from './capacity';
+import { CAPACITY_HORIZON, capacityGrid, capacitySetup, fitCapacity, type CapacityFit, type CapacityGrid, type CapacitySetup, type CapacitySplitFit } from './capacity';
 
 const CHART = { width: 760, height: 260, left: 44, right: 12, top: 22, bottom: 30 };
 const CURVE = { width: 360, height: 200, left: 40, right: 12, top: 14, bottom: 40 };
@@ -25,30 +25,35 @@ const line = (xs: number[], ys: number[]) => xs.map((x, index) => `${x},${ys[ind
  * The grey box is what the model is tested on. When the fit has periods after it that the model also trained on
  * (`fitCapacity`'s `trainAfter`), they are outside the box, with the fit drawn on them like on the training years.
  */
-const CapacityChart = ({ setup, fit }: { setup: CapacitySetup; fit: CapacityFit }) => {
-    const shownFrom = setup.periods[Math.max(0, setup.testStart - setup.periodsPerYear * 2)];
+const CapacityChart = ({ setup, fit, height = CHART.height }: { setup: CapacitySetup; fit: CapacityFit; height?: number }) => {
+    const firstHeldOut = fit.points.find(point => point.part !== 'train')?.period ?? setup.periods[setup.testStart];
+    const shownFrom = setup.periods[Math.max(0, setup.periods.indexOf(firstHeldOut) - setup.periodsPerYear * 2)];
     const points = fit.points.filter(point => point.period >= shownFrom);
     const maxValue = Math.max(...points.map(point => point.actual), ...points.map(point => Math.min(point.high, point.actual * 3 + 10))) * 1.05;
     const step = tickStep(maxValue, 4);
     const ticks = Array.from({ length: Math.floor(maxValue / step) + 1 }, (_, index) => index * step);
     const plotWidth = CHART.width - CHART.left - CHART.right;
-    const plotHeight = CHART.height - CHART.top - CHART.bottom;
+    const plotHeight = height - CHART.top - CHART.bottom;
     const xOf = (index: number) => CHART.left + (index / Math.max(1, points.length - 1)) * plotWidth;
     const yOf = (value: number) => CHART.top + plotHeight - (Math.min(value, maxValue) / maxValue) * plotHeight;
-    const parts = (['train', 'test', 'after'] as const).map(part => {
+    const parts = (['train', 'validation', 'test', 'after'] as const).map(part => {
         const indices = points.flatMap((point, index) => (point.part === part ? [index] : []));
         const pick = (key: 'median' | 'low' | 'midLow' | 'midHigh' | 'high') => indices.map(index => yOf(points[index][key]));
         const xs = indices.map(xOf);
         return { part, xs, median: pick('median'), low: pick('low'), midLow: pick('midLow'), midHigh: pick('midHigh'), high: pick('high') };
     }).filter(part => part.xs.length > 0);
-    const split = points.findIndex(point => point.part === 'test');
-    const splitX = (xOf(split - 1) + xOf(split)) / 2;
+    const between = (index: number) => (xOf(index - 1) + xOf(index)) / 2;
+    const validation = points.findIndex(point => point.part === 'validation');
+    const test = points.findIndex(point => point.part === 'test');
+    const split = validation >= 0 ? validation : test;
+    const splitX = between(split);
+    const testX = between(test);
     const after = points.findIndex(point => point.part === 'after');
     const endX = after < 0 ? CHART.width - CHART.right : (xOf(after - 1) + xOf(after)) / 2;
     const years = points.flatMap((point, index) => (index > 0 && point.period.slice(0, 4) !== points[index - 1].period.slice(0, 4) ? [index] : []));
 
     return (
-        <svg className="capacity-chart" viewBox={`0 0 ${CHART.width} ${CHART.height}`} role="img"
+        <svg className="capacity-chart" viewBox={`0 0 ${CHART.width} ${height}`} role="img"
             aria-label={`Real cases, the model's fit on the ${setup.unit}s it trained on and its forecasts for the ${setup.unit}s it is tested on, using ${fit.pastPeriods} past ${setup.unit}s`}>
             <rect x={splitX} y={CHART.top} width={endX - splitX} height={plotHeight} className="capacity-heldout" />
             {ticks.map(tick => (
@@ -58,10 +63,10 @@ const CapacityChart = ({ setup, fit }: { setup: CapacitySetup; fit: CapacityFit 
                 </g>
             ))}
             {years.map(index => (
-                <text key={index} x={xOf(index)} y={CHART.height - 10} className="capacity-tick" textAnchor="middle">{points[index].period.slice(0, 4)}</text>
+                <text key={index} x={xOf(index)} y={height - 10} className="capacity-tick" textAnchor="middle">{points[index].period.slice(0, 4)}</text>
             ))}
             {parts.map(part => (
-                <g key={part.part} className={`capacity-${part.part === 'test' ? 'test' : 'train'}`}>
+                <g key={part.part} className={`capacity-${part.part === 'after' ? 'train' : part.part}`}>
                     <path d={area(part.xs, part.low, part.high)} className="capacity-band-wide" />
                     <path d={area(part.xs, part.midLow, part.midHigh)} className="capacity-band-mid" />
                     <polyline points={line(part.xs, part.median)} className="capacity-median" />
@@ -70,7 +75,13 @@ const CapacityChart = ({ setup, fit }: { setup: CapacitySetup; fit: CapacityFit 
             <polyline points={line(points.map((_, index) => xOf(index)), points.map(point => yOf(point.actual)))} className="capacity-actual" />
             <line x1={splitX} x2={splitX} y1={CHART.top - 4} y2={CHART.top + plotHeight} className="capacity-split" />
             <text x={splitX - 8} y={CHART.top - 8} className="capacity-label" textAnchor="end">← trained on these years</text>
-            {after < 0 ? (
+            {validation >= 0 ? (
+                <>
+                    <line x1={testX} x2={testX} y1={CHART.top - 4} y2={CHART.top + plotHeight} className="capacity-split" />
+                    <text x={(splitX + testX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">validation</text>
+                    <text x={(testX + endX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">test</text>
+                </>
+            ) : after < 0 ? (
                 <text x={splitX + 8} y={CHART.top - 8} className="capacity-label">held out: never seen →</text>
             ) : (
                 <>
@@ -208,6 +219,128 @@ export const CapacitySlider = ({ data, initial = 4, futureSwitch = false, yearEf
                         <div><dt>{fit.parameters}</dt><dd>numbers learned from the data</dd></div>
                     </dl>
                 </div>
+            </div>
+        </div>
+    );
+};
+
+const HEAT = { width: 560, height: 168, left: 30, right: 8, top: 6, bottom: 34 };
+/** Light to dark: the tenth of settings with the smallest miss on that year to the tenth with the largest. */
+const HEAT_STEPS = ['#f3f6fb', '#dfe8f5', '#c6d6ee', '#a9c3e6', '#88abdc', '#6590cd', '#4474bb', '#2a5aa4', '#163f80', '#0b2a5e'];
+
+/** Colours each miss by its rank among all the settings' misses on the same year, so both maps use every step. */
+const rankScale = (misses: number[]) => {
+    const sorted = [...misses].sort((a, b) => a - b);
+    return (value: number) => {
+        const below = sorted.findIndex(miss => miss >= value);
+        return HEAT_STEPS[Math.min(HEAT_STEPS.length - 1, Math.floor((below / sorted.length) * HEAT_STEPS.length))];
+    };
+};
+
+interface GridCell { row: number; column: number }
+
+/**
+ * One heatmap: the typical miss on one year for every pair of settings. Darker is a larger miss, ranked among the
+ * settings on that year, so the two maps show where the good settings are rather than how hard each year was. A ring marks the pick on validation, a star the best on the test year, and an outline the
+ * cell shown in the chart.
+ */
+const MissHeatmap = ({ grid, value, label, scale, picked, best, selected, onSelect, unit }: {
+    grid: CapacityGrid;
+    value: (fit: CapacitySplitFit) => number;
+    label: string;
+    scale: (miss: number) => string;
+    picked: GridCell; best: GridCell; selected: GridCell;
+    onSelect: (cell: GridCell) => void;
+    unit: string;
+}) => {
+    const plotWidth = HEAT.width - HEAT.left - HEAT.right;
+    const plotHeight = HEAT.height - HEAT.top - HEAT.bottom;
+    const cellWidth = plotWidth / grid.steps.length;
+    const cellHeight = plotHeight / grid.penalties.length;
+    // The strongest penalty at the top.
+    const xOf = (column: number) => HEAT.left + column * cellWidth;
+    const yOf = (row: number) => HEAT.top + (grid.penalties.length - 1 - row) * cellHeight;
+    const centre = ({ row, column }: GridCell) => ({ x: xOf(column) + cellWidth / 2, y: yOf(row) + cellHeight / 2 });
+    const ring = centre(picked);
+    const star = centre(best);
+    return (
+        <svg className="capacity-heat" viewBox={`0 0 ${HEAT.width} ${HEAT.height}`} role="img"
+            aria-label={`Typical miss on ${label} for every number of past ${unit}s and ridge penalty`}>
+            {grid.fits.map((row, rowIndex) => row.map((fit, column) => (
+                <rect key={`${rowIndex}-${column}`} x={xOf(column) + 1} y={yOf(rowIndex) + 1} width={cellWidth - 2} height={cellHeight - 2} rx={2}
+                    fill={scale(value(fit))} className="capacity-heat-cell" onClick={() => onSelect({ row: rowIndex, column })}>
+                    <title>{`Penalty ${grid.penalties[rowIndex]}, ${grid.steps[column]} past ${unit}s: off by ${miss(value(fit))} on ${label}`}</title>
+                </rect>
+            )))}
+            <rect x={xOf(selected.column)} y={yOf(selected.row)} width={cellWidth} height={cellHeight} rx={3} className="capacity-heat-selected" />
+            <circle cx={ring.x} cy={ring.y} r={Math.min(cellWidth, cellHeight) / 2 - 3} className="capacity-heat-pick" />
+            <text x={star.x} y={star.y + 5} textAnchor="middle" className="capacity-heat-best">★</text>
+            {grid.penalties.map((penalty, row) => (
+                <text key={penalty} x={HEAT.left - 6} y={yOf(row) + cellHeight / 2 + 4} className="capacity-tick" textAnchor="end">{penalty}</text>
+            ))}
+            {grid.steps.map((step, column) => (
+                (grid.steps.length - 1 - column) % 2 === 0 && (
+                    <text key={step} x={xOf(column) + cellWidth / 2} y={HEAT.top + plotHeight + 14} className="capacity-tick" textAnchor="middle">{step}</text>
+                )
+            ))}
+            <text x={HEAT.left + plotWidth / 2} y={HEAT.height - 6} className="capacity-tick" textAnchor="middle">past {unit}s used</text>
+        </svg>
+    );
+};
+
+/**
+ * Two settings for the same model, with a train, validation and test split: how many past weeks (or months) it uses
+ * and its ridge penalty, how strongly their numbers are pulled towards zero. Two heatmaps hold the typical miss on
+ * the validation year and on the test year for every pair. The pick on validation (ring) is often not the best on the
+ * test year (star): among many pairs, the one that looks best on one year was partly lucky. A cell shows its forecast
+ * in the chart.
+ */
+export const CapacityGridView = ({ data }: { data: CaseSeries }) => {
+    const setup = useMemo(() => capacitySetup(data), [data]);
+    const grid = useMemo(() => ('problem' in setup ? null : capacityGrid(setup)), [setup]);
+    const cells = useMemo(() => (grid ? grid.fits.flatMap((row, rowIndex) => row.map((fit, column) => ({ row: rowIndex, column, fit }))) : []), [grid]);
+    const lowest = (key: 'validationError' | 'testError') => cells.reduce((best, cell) => (cell.fit[key] < best.fit[key] ? cell : best), cells[0]);
+    const picked = cells.length > 0 ? lowest('validationError') : undefined;
+    const best = cells.length > 0 ? lowest('testError') : undefined;
+    const [chosen, setChosen] = useState<GridCell | undefined>(undefined);
+    if ('problem' in setup) return <p className="muted">{setup.problem}</p>;
+    if (!grid || !picked || !best) return <p className="muted">This view needs at least five years of data: three to train on, one to validate on and one to test on.</p>;
+    const selected = chosen ?? picked;
+    const fit = grid.fits[selected.row][selected.column];
+    const validationScale = rankScale(cells.map(cell => cell.fit.validationError));
+    const testScale = rankScale(cells.map(cell => cell.fit.testError));
+    const year = (start: number) => setup.periods[start].slice(0, 4);
+    const validationYear = year(setup.testStart - setup.periodsPerYear);
+    const testYear = year(setup.testStart);
+    const settings = (cell: GridCell) => `${grid.steps[cell.column]} past ${grid.steps[cell.column] === 1 ? setup.unit : `${setup.unit}s`}, penalty ${grid.penalties[cell.row]}`;
+    const same = picked.row === best.row && picked.column === best.column;
+    const heat = { grid, picked, best, selected, onSelect: setChosen, unit: setup.unit };
+
+    return (
+        <div className="capacity capacity-grid">
+            <div className="capacity-heats">
+                <div>
+                    <p className="capacity-side-title capacity-value-validation">Validation: typical miss on {validationYear}</p>
+                    <MissHeatmap {...heat} scale={validationScale} value={item => item.validationError} label={validationYear} />
+                </div>
+                <div>
+                    <p className="capacity-side-title capacity-value-test">Test: typical miss on {testYear}</p>
+                    <MissHeatmap {...heat} scale={testScale} value={item => item.testError} label={testYear} />
+                </div>
+            </div>
+            <ul className="capacity-legend">
+                <li>Rows: ridge penalty, how strongly the model is held back from leaning on any one past {setup.unit}. Darker: a larger miss than the other settings on that year.</li>
+                <li><span className="capacity-key-ring" />Pick on validation: {settings(picked)}, off by {miss(picked.fit.validationError)} on {validationYear} and {miss(picked.fit.testError)} on {testYear}</li>
+                {!same && <li><span className="capacity-key-star">★</span>Best on test: {settings(best)}, off by {miss(best.fit.testError)} on {testYear}</li>}
+            </ul>
+            <div className="capacity-grid-detail">
+                <CapacityChart setup={setup} fit={fit} height={200} />
+                <dl className="capacity-numbers">
+                    <div><dt className="capacity-value-train">{miss(fit.trainError)}</dt><dd>off on the training years</dd></div>
+                    <div><dt className="capacity-value-validation">{miss(fit.validationError)}</dt><dd>off on {validationYear}, validation</dd></div>
+                    <div><dt className="capacity-value-test">{miss(fit.testError)}</dt><dd>off on {testYear}, test</dd></div>
+                    <p className="capacity-pick">Chart: {settings(selected)}. Click a square to see another.</p>
+                </dl>
             </div>
         </div>
     );

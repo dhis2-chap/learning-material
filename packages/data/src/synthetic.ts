@@ -28,20 +28,21 @@ const seeded = (seed: number) => {
 
 /**
  * Six years (2020–2025) of made-up monthly malaria-like cases for one district: a rainy-season peak around
- * May, slow growth, a large outbreak in 2024 and some noise. Not real data.
+ * May, slow growth, a large outbreak in 2024 and some noise. Not real data. The options make other districts the same
+ * way.
  */
-const buildDistrict = (): CaseSeries => {
-    const random = seeded(2024);
-    const periods = nextMonths('201912', 72);
+const buildDistrict = ({ before = '201912', months = 72, outbreakYear = 2024, seed = 2024, id = 'green-valley', name = 'Green Valley district' } = {}): CaseSeries => {
+    const random = seeded(seed);
+    const periods = nextMonths(before, months);
     const cases = periods.map((period, index) => {
         const year = Number(period.slice(0, 4));
         const season = Math.max(0, Math.cos(((monthOf(period) - 5) / 12) * 2 * Math.PI));
         const level = 40 * (1 + 0.06 * (index / 12));
-        const outbreak = year === 2024 ? 1.7 : 1;
+        const outbreak = year === outbreakYear ? 1.7 : 1;
         const noise = 0.85 + 0.3 * random();
         return { period, value: Math.round((level + 110 * season ** 2 * outbreak) * noise) };
     });
-    return { id: 'green-valley', name: 'Green Valley district', cases };
+    return { id, name, cases };
 };
 
 /** Monthly rainfall in mm that follows the same season, peaking a month before cases. Not real data. */
@@ -71,6 +72,14 @@ export const SYNTHETIC_DATASET: PresentationDataset = {
 
 /** The cases of the bundled district, as slides draw them. */
 export const SYNTHETIC_DISTRICT: CaseSeries = seriesFromDataset(SYNTHETIC_DATASET);
+
+/**
+ * Eight years (2018–2025) of made-up cases for another district, built the same way but with its outbreak in 2022:
+ * enough years to hold out one for validation and one for test and still train on six. Not real data. The seed was
+ * chosen among 1500 districts so that on the train, validation and test slide both years show the same good settings,
+ * while the best setting on 2024 is a lucky one outside them that does badly on 2025.
+ */
+export const SYNTHETIC_DISTRICT_LONG: CaseSeries = buildDistrict({ before: '201712', months: 96, outbreakYear: 2022, seed: 282, id: 'hill-river', name: 'Hill River district' });
 
 interface DistrictShape {
     id: string;

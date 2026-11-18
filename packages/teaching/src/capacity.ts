@@ -10,6 +10,11 @@ export const CAPACITY_HORIZON = 3;
 /** The choices on the slider: how many past periods the model uses, for weekly and for monthly data. */
 const WEEKLY_STEPS = [1, 2, 4, 8, 13, 26, 39, 52, 78, 104, 130, 156];
 const MONTHLY_STEPS = [1, 2, 3, 4, 6, 9, 12, 18, 24, 30, 36];
+/** Monthly choices for the train, validation and test grid: up to 28 past months, where it overfits without a penalty. */
+const SPLIT_MONTHLY_STEPS = [1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28];
+
+/** Sine and cosine pairs in the grid's models: a smooth seasonal shape that every cell of the grid has. */
+const GRID_HARMONICS = 2;
 
 /** At least this many training rows more than the model has numbers to learn, so the fit is defined. */
 const SPARE_ROWS = 20;
@@ -28,9 +33,10 @@ export interface CapacityPoint {
     actual: number;
     /**
      * `train`: the fit on data the model learned from. `test`: a forecast for the held-out periods. `after`: the fit
-     * on periods after the held-out ones that the model also trained on (see `fitCapacity`'s `hold`).
+     * on periods after the held-out ones that the model also trained on (see `fitCapacity`'s `hold`). `validation`: a
+     * forecast for the year used to choose the model, before the test year (see `fitCapacitySplit`).
      */
-    part: 'train' | 'test' | 'after';
+    part: 'train' | 'validation' | 'test' | 'after';
     median: number;
     low: number;
     midLow: number;
@@ -116,13 +122,30 @@ const solve = (gram: number[][], rhs: number[], penalty: (index: number) => numb
  * With `years` (the year of every period) the model also learns one number per year: how high cases are that year,
  * pulled towards zero. A year it has no data from gets zero.
  */
-const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boolean, years?: string[]) => {
+const trainOn = (
+    logs: number[], pastPeriods: number, keep: (t: number) => boolean, years?: string[], ridge = 0,
+    season?: { harmonics: number; periodsPerYear: number },
+) => {
     const first = pastPeriods + CAPACITY_HORIZON - 1;
     const yearNames = years ? [...new Set(years)] : [];
-    const yearsFrom = pastPeriods + 1;
+    // A seasonal shape: sine and cosine pairs over the year, as many as `season.harmonics`. The sine of the highest
+    // possible pair is zero at every period, so it is left out.
+    const seasonal = (t: number) => {
+        const values: number[] = [];
+        if (!season) return values;
+        for (let k = 1; k <= season.harmonics; k += 1) {
+            const angle = (2 * Math.PI * k * (t % season.periodsPerYear)) / season.periodsPerYear;
+            if (2 * k !== season.periodsPerYear) values.push(Math.sin(angle));
+            values.push(Math.cos(angle));
+        }
+        return values;
+    };
+    const seasonCount = seasonal(0).length;
+    const yearsFrom = pastPeriods + 1 + seasonCount;
     const inputs = (t: number) => {
         const row = [1];
         for (let lag = 0; lag < pastPeriods; lag += 1) row.push(logs[t - CAPACITY_HORIZON - lag]);
+        for (const value of seasonal(t)) row.push(value);
         if (years) for (const name of yearNames) row.push(name === years[t] ? 1 : 0);
         return row;
     };
@@ -138,7 +161,8 @@ const trainOn = (logs: number[], pastPeriods: number, keep: (t: number) => boole
         }
     }
     for (let i = 0; i < size; i += 1) for (let j = i + 1; j < size; j += 1) gram[i][j] = gram[j][i];
-    const weights = solve(gram, rhs, index => (index >= yearsFrom ? YEAR_PENALTY : 0));
+    // The ridge penalty pulls only the numbers for the past periods; the starting level and the seasonal shape are free.
+    const weights = solve(gram, rhs, index => (index >= yearsFrom ? YEAR_PENALTY : index >= 1 && index <= pastPeriods ? ridge : 0));
     const predict = (t: number) => inputs(t).reduce((sum, value, index) => sum + value * weights[index], 0);
     // How far the fit missed on the periods it trained on, on the log scale: the width of its bands.
     let squared = 0;
@@ -205,5 +229,87 @@ export const fitCapacity = (
         testError: error(test),
         trainCoverage: coverage(train),
         testCoverage: coverage(test),
+    };
+};
+
+export interface CapacitySplitFit extends CapacityFit {
+    /** Mean absolute error of the median on the validation year, in cases. */
+    validationError: number;
+    validationCoverage: number;
+}
+
+/** Spare training rows the grid needs beyond the numbers it learns: fewer than the slider, as the penalty steadies the fit. */
+const GRID_SPARE_ROWS = 10;
+
+/**
+ * Ridge penalties for the grid, in rows of data: how strongly the numbers for the past periods are pulled towards
+ * zero. Zero is plain least squares; larger values make the model rely less on any one past period.
+ */
+const RIDGE_PENALTIES = [0, 0.1, 0.3, 1, 3, 10, 30, 100];
+
+/** Two settings for the train, validation and test split, and the model fitted for every pair. */
+export interface CapacityGrid {
+    /** Past periods used, the grid's columns. */
+    steps: number[];
+    /** Ridge penalties, the grid's rows (see `fitCapacitySplit`). */
+    penalties: number[];
+    /** `fits[row][column]`. */
+    fits: CapacitySplitFit[][];
+}
+
+/**
+ * Every pair of past periods and ridge penalty, each fitted with `fitCapacitySplit` with the same seasonal shape
+ * (GRID_HARMONICS sine and cosine pairs). Null when the series has fewer
+ * than five years: three to train on, one to validate on, one to test on.
+ */
+export const capacityGrid = (setup: CapacitySetup): CapacityGrid | null => {
+    const validationStart = setup.testStart - setup.periodsPerYear;
+    if (validationStart < setup.periodsPerYear * 3) return null;
+    const trainable = validationStart - CAPACITY_HORIZON + 1;
+    const steps = (setup.unit === 'month' ? SPLIT_MONTHLY_STEPS : WEEKLY_STEPS).filter(step => trainable - step >= step + 1 + GRID_SPARE_ROWS);
+    const fits = RIDGE_PENALTIES.map(ridge => steps.map(step => fitCapacitySplit(setup, step, ridge, GRID_HARMONICS)));
+    return { steps, penalties: RIDGE_PENALTIES, fits };
+};
+
+/**
+ * A train, validation and test split: the model trains on the years before the last two, forecasts the second-last
+ * year (validation: where the settings are chosen) and the last year (test: how well the chosen model does on a year
+ * that played no part in training or choosing). It is not trained again on the validation year, so the two forecasts
+ * come from the same model and differ only in the year they are for. `ridge` pulls the numbers for the past periods
+ * towards zero (ridge regression), in rows of data. `harmonics` adds a seasonal shape of that many sine and cosine
+ * pairs over the year. The starting level and the seasonal shape are not pulled.
+ */
+export const fitCapacitySplit = (setup: CapacitySetup, pastPeriods: number, ridge = 0, harmonics = 0): CapacitySplitFit => {
+    const logs = setup.values.map(toLog);
+    const validationStart = setup.testStart - setup.periodsPerYear;
+    const season = harmonics > 0 ? { harmonics, periodsPerYear: setup.periodsPerYear } : undefined;
+    const { predict, spread, parameters } = trainOn(logs, pastPeriods, t => t < validationStart, undefined, ridge, season);
+    const points: CapacityPoint[] = [];
+    for (let t = pastPeriods + CAPACITY_HORIZON - 1; t < setup.values.length; t += 1) {
+        const centre = predict(t);
+        points.push({
+            period: setup.periods[t],
+            actual: setup.values[t],
+            part: t < validationStart ? 'train' : t < setup.testStart ? 'validation' : 'test',
+            median: fromLog(centre),
+            low: fromLog(centre - Z80 * spread),
+            midLow: fromLog(centre - Z50 * spread),
+            midHigh: fromLog(centre + Z50 * spread),
+            high: fromLog(centre + Z80 * spread),
+        });
+    }
+    const of = (part: CapacityPoint['part']) => points.filter(point => point.part === part);
+    const error = (list: CapacityPoint[]) => list.reduce((sum, point) => sum + Math.abs(point.median - point.actual), 0) / list.length;
+    const coverage = (list: CapacityPoint[]) => list.filter(point => point.actual >= point.low && point.actual <= point.high).length / list.length;
+    return {
+        pastPeriods,
+        parameters,
+        points,
+        trainError: error(of('train')),
+        validationError: error(of('validation')),
+        testError: error(of('test')),
+        trainCoverage: coverage(of('train')),
+        validationCoverage: coverage(of('validation')),
+        testCoverage: coverage(of('test')),
     };
 };

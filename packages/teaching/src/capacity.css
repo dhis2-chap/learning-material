@@ -203,3 +203,95 @@
     color: var(--bad);
     fill: var(--bad);
 }
+
+/* The train, validation and test split: validation in teal, its curve dashed so it does not rely on colour alone. */
+.capacity-validation .capacity-band-wide {
+    fill: #cde9e8;
+}
+.capacity-validation .capacity-band-mid {
+    fill: #93cfcd;
+}
+.capacity-validation .capacity-median {
+    stroke: #0f7f80;
+}
+.capacity-swatch-validation {
+    background: #0f7f80;
+}
+.capacity-value-validation,
+.capacity-numbers dt.capacity-value-validation {
+    color: #0f7f80;
+    fill: #0f7f80;
+}
+.capacity-curve-validation {
+    fill: none;
+    stroke: #0f7f80;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-dasharray: 7 5;
+}
+.capacity-dot-validation {
+    fill: #0f7f80;
+    stroke: white;
+    stroke-width: 2;
+}
+/* The grid of two settings: two heatmaps above, the chosen cell's forecast below. */
+.capacity-heats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+}
+.capacity-heat {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.capacity-heat-cell {
+    cursor: pointer;
+}
+.capacity-heat-selected {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    pointer-events: none;
+}
+.capacity-heat-pick {
+    fill: none;
+    stroke: #f68000;
+    stroke-width: 3;
+    pointer-events: none;
+}
+.capacity-heat-best {
+    fill: #f68000;
+    stroke: white;
+    stroke-width: 0.8;
+    font-size: 15px;
+    pointer-events: none;
+}
+.capacity-key-ring {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border: 3px solid #f68000;
+    border-radius: 50%;
+}
+.capacity-key-star {
+    color: #f68000;
+    font-size: 15px;
+}
+.capacity-grid-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(200px, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+.capacity-pick {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--ink);
+}
+@media (max-width: 760px) {
+    .capacity-heats,
+    .capacity-grid-detail {
+        grid-template-columns: 1fr;
+    }
+}

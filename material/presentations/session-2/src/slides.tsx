@@ -19,6 +19,7 @@ import { moreModels } from './slides/moreModels';
 import { plotOrMetric } from './slides/plotOrMetric';
 import { readingBands } from './slides/readingBands';
 import { sameMisses } from './slides/sameMisses';
+import { trainValidationTest } from './slides/trainValidationTest';
 import { usualFlow } from './slides/usualFlow';
 import { whenRisky } from './slides/whenRisky';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
@@ -141,6 +142,7 @@ export const presentation: Presentation = {
         baselineReminder,
         compareMetrics,
         overfitting,
+        trainValidationTest,
         dataLeakage,
         ...quizSlides(0, 'Recap', RECAP_QUESTIONS),
 
