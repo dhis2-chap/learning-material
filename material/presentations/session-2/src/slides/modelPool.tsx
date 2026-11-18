@@ -12,10 +12,10 @@ import saved from './modelPoolSelection.json';
 // ratio, 1 - score / baseline score. Each box is the 5th, 25th, 50th, 75th and 95th percentile over the benchmarks.
 
 type Stats = number[]; // [p5, q1, median, q3, p95]
-type Row = { n: number; benchmarks: number; worse: number; validation: Stats; next: Stats; overstated: Stats };
+type Row = { n: number; benchmarks: number; worse: number; validation: Stats; next: Stats; overstated: Stats; mean: { validation: number; next: number } };
 type Pool = Country | 'laos_with_ar_trials';
 const data = saved.countries as Record<Pool, { firstYear: number; lastYear: number; yearPairs: number; byN: Row[] }>;
-/** The median slide also shows Laos with four more configured models of the auto-regressive modeling package. */
+/** The means slide also shows Laos with four more configured models of the auto-regressive modeling package. */
 const POOLS: { id: Pool; name: string; place: string }[] = [
     { id: 'laos', name: 'Laos', place: 'Laos' },
     { id: 'laos_with_ar_trials', name: 'Laos, 11 models', place: 'Laos (with four more configurations of the auto-regressive model)' },
@@ -136,23 +136,23 @@ export const modelPool: Slide = {
     ),
 };
 
-// --- The same, as two medians ------------------------------------------------------------------------------------
+// --- The same, as two means --------------------------------------------------------------------------------------
 
 const LINES = { width: 640, height: 330, left: 56, right: 130, top: 14, bottom: 46 };
-const MEDIAN_RANGE: [number, number] = [-0.02, 0.22];
-const MEDIAN_TICKS = [0, 0.05, 0.1, 0.15, 0.2];
+const MEAN_RANGE: [number, number] = [-0.02, 0.22];
+const MEAN_TICKS = [0, 0.05, 0.1, 0.15, 0.2];
 
-/** The median gain over the baseline on the benchmark year and on the next year, with the gap between them shaded. */
-const MedianPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation: boolean; label: string }) => {
+/** The mean gain over the baseline on the benchmark year and on the next year, with the gap between them shaded. */
+const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation: boolean; label: string }) => {
     const { width, height, left, right, top, bottom } = LINES;
     const xOf = (n: number) => left + ((n - rows[0].n) / (rows[rows.length - 1].n - rows[0].n)) * (width - left - right);
-    const yOf = (share: number) => top + ((MEDIAN_RANGE[1] - share) / (MEDIAN_RANGE[1] - MEDIAN_RANGE[0])) * (height - top - bottom);
+    const yOf = (share: number) => top + ((MEAN_RANGE[1] - share) / (MEAN_RANGE[1] - MEAN_RANGE[0])) * (height - top - bottom);
     const line = (pick: (row: Row) => number) => rows.map(row => `${xOf(row.n)},${yOf(pick(row))}`).join(' ');
-    const gap = [...rows.map(row => `${xOf(row.n)},${yOf(row.validation[2])}`), ...[...rows].reverse().map(row => `${xOf(row.n)},${yOf(row.next[2])}`)].join(' ');
+    const gap = [...rows.map(row => `${xOf(row.n)},${yOf(row.mean.validation)}`), ...[...rows].reverse().map(row => `${xOf(row.n)},${yOf(row.mean.next)}`)].join(' ');
     const last = rows[rows.length - 1];
     return (
         <svg className="mp-plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
-            {MEDIAN_TICKS.map(tick => (
+            {MEAN_TICKS.map(tick => (
                 <g key={tick}>
                     <line x1={left} x2={width - right} y1={yOf(tick)} y2={yOf(tick)} className={tick === 0 ? 'mp-zero' : 'mp-gridline'} />
                     <text x={left - 8} y={yOf(tick) + 4} textAnchor="end" className="mp-axis">{signed(tick)}</text>
@@ -161,60 +161,60 @@ const MedianPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidati
             {rows.map(row => <text key={row.n} x={xOf(row.n)} y={height - bottom + 18} textAnchor="middle" className="mp-axis">{row.n}</text>)}
             <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Models in the benchmark, the baseline included</text>
             {showValidation && <polygon points={gap} className="mp-gap" />}
-            {showValidation && <polyline points={line(row => row.validation[2])} className="mp-line mp-line-validation" />}
-            <polyline points={line(row => row.next[2])} className="mp-line mp-line-next" />
+            {showValidation && <polyline points={line(row => row.mean.validation)} className="mp-line mp-line-validation" />}
+            <polyline points={line(row => row.mean.next)} className="mp-line mp-line-next" />
             {rows.map(row => (
                 <g key={row.n}>
-                    {showValidation && <circle cx={xOf(row.n)} cy={yOf(row.validation[2])} r={4.5} className="mp-dot mp-dot-validation" />}
-                    <circle cx={xOf(row.n)} cy={yOf(row.next[2])} r={4.5} className="mp-dot mp-dot-next" />
+                    {showValidation && <circle cx={xOf(row.n)} cy={yOf(row.mean.validation)} r={4.5} className="mp-dot mp-dot-validation" />}
+                    <circle cx={xOf(row.n)} cy={yOf(row.mean.next)} r={4.5} className="mp-dot mp-dot-next" />
                     <rect x={xOf(row.n) - 20} y={top} width={40} height={height - top - bottom} className="mp-hit">
-                        <title>{`${row.n} models: median ${signed(row.validation[2])} on the benchmark year, ${signed(row.next[2])} the next year`}</title>
+                        <title>{`${row.n} models: mean ${signed(row.mean.validation)} on the benchmark year, ${signed(row.mean.next)} the next year`}</title>
                     </rect>
                 </g>
             ))}
-            {showValidation && <text x={xOf(last.n) + 10} y={yOf(last.validation[2]) - 2} className="mp-line-label mp-label-validation">Benchmark year</text>}
-            <text x={xOf(last.n) + 10} y={yOf(last.next[2]) + (showValidation ? 14 : 4)} className="mp-line-label mp-label-next">Next year</text>
+            {showValidation && <text x={xOf(last.n) + 10} y={yOf(last.mean.validation) - 2} className="mp-line-label mp-label-validation">Benchmark year</text>}
+            <text x={xOf(last.n) + 10} y={yOf(last.mean.next) + (showValidation ? 14 : 4)} className="mp-line-label mp-label-next">Next year</text>
         </svg>
     );
 };
 
-const ModelPoolMedians = ({ step }: { step: number }) => {
+const ModelPoolMeans = ({ step }: { step: number }) => {
     const [pool, setPool] = useState<Pool>('laos');
     const { byN, firstYear, lastYear, yearPairs } = data[pool];
     const last = byN[byN.length - 1];
     const name = POOLS.find(item => item.id === pool)!.place;
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
     return (
-        <div className="mp-medians">
+        <div className="mp-means">
             <div>
                 <CountryTabs country={pool} onChange={setPool} items={POOLS} />
-                <MedianPlot rows={byN} showValidation={step >= 1}
-                    label={`${name}: the median gain over the baseline of the picked model, on the benchmark year and the next year, by number of models`} />
+                <MeanPlot rows={byN} showValidation={step >= 1}
+                    label={`${name}: the mean gain over the baseline of the picked model, on the benchmark year and the next year, by number of models`} />
             </div>
-            <div className="mp-medians-text">
+            <div className="mp-means-text">
                 <p>The more models in the benchmark, the better the pick does the next year.</p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    But on the benchmark year it looks better still. With {last.n} models: <strong>{signed(last.validation[2])}</strong> on the benchmark year, <strong>{signed(last.next[2])}</strong> the next year.
+                    But on the benchmark year it looks better still. With {last.n} models: <strong>{signed(last.mean.validation)}</strong> on the benchmark year, <strong>{signed(last.mean.next)}</strong> the next year.
                 </p>
                 <p className={`mp-note ${hidden(1) ?? ''}`} aria-hidden={step < 1 || undefined}>
-                    Shaded: how much better the pick looks than it is. Medians over every set of models and {yearPairs} pairs of years, {name} {firstYear} to {lastYear}.
+                    Shaded: how much better the pick looks than it is. Means over every set of models and {yearPairs} pairs of years, {name} {firstYear} to {lastYear}.
                 </p>
             </div>
         </div>
     );
 };
 
-export const modelPoolMedians: Slide = {
-    title: 'More models: the benchmark year and the next',
+export const modelPoolMeans: Slide = {
+    title: 'More models: the benchmark year and the next, on average',
     part: 2,
     steps: 1,
     content: ({ step }) => (
         <>
             <Heading
-                title="More models: the benchmark year and the next"
-                lede="Pick the best model on one year and score it on the next. The typical gain over the seasonal shift persistence baseline."
+                title="More models: the benchmark year and the next, on average"
+                lede="Pick the best model on one year and score it on the next. The average gain over the seasonal shift persistence baseline."
             />
-            <ModelPoolMedians step={step} />
+            <ModelPoolMeans step={step} />
         </>
     ),
 };
