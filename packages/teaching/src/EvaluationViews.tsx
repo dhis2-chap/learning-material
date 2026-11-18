@@ -118,6 +118,7 @@ export const HowRulesPredict = ({ data }: { data: CaseSeries }) => {
             actualCases: data.cases.slice(-24),
         };
     }, [baseline, data, months]);
+    const highlighted = useMemo(() => [period], [period]);
     return (
         <div className="split split-rules">
             <BaselineList selected={selected} onSelect={id => update({ baseline: id })} />
@@ -138,7 +139,7 @@ export const HowRulesPredict = ({ data }: { data: CaseSeries }) => {
                 </div>
                 <div className="worked">
                     <div className="chart">
-                        <UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={340} />
+                        <UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={340} highlightPeriods={highlighted} />
                     </div>
                     <div className="worked-steps">
                         <Uses baseline={baseline} />
