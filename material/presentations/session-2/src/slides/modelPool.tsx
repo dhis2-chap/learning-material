@@ -13,7 +13,15 @@ import saved from './modelPoolSelection.json';
 
 type Stats = number[]; // [p5, q1, median, q3, p95]
 type Row = { n: number; benchmarks: number; worse: number; validation: Stats; next: Stats; overstated: Stats };
-const data = saved.countries as Record<Country, { firstYear: number; lastYear: number; yearPairs: number; byN: Row[] }>;
+type Pool = Country | 'laos_with_ar_trials';
+const data = saved.countries as Record<Pool, { firstYear: number; lastYear: number; yearPairs: number; byN: Row[] }>;
+/** The median slide also shows Laos with four more configured models of the auto-regressive modeling package. */
+const POOLS: { id: Pool; name: string; place: string }[] = [
+    { id: 'laos', name: 'Laos', place: 'Laos' },
+    { id: 'laos_with_ar_trials', name: 'Laos, 11 models', place: 'Laos (with four more configurations of the auto-regressive model)' },
+    { id: 'vietnam', name: 'Vietnam', place: 'Vietnam' },
+    { id: 'thailand', name: 'Thailand', place: 'Thailand' },
+];
 
 const PLOT = { width: 420, height: 300, left: 52, right: 12, top: 12, bottom: 44 };
 
@@ -63,9 +71,11 @@ const BoxPlot = ({ rows, pick, range, ticks, label }: {
     );
 };
 
-const CountryTabs = ({ country, onChange }: { country: Country; onChange: (country: Country) => void }) => (
+const CountryTabs = <T extends string>({ country, onChange, items = COUNTRIES as { id: T; name: string }[] }: {
+    country: T; onChange: (country: T) => void; items?: { id: T; name: string }[];
+}) => (
     <div className="mp-tabs" role="tablist">
-        {COUNTRIES.map(item => (
+        {items.map(item => (
             <button key={item.id} role="tab" aria-selected={country === item.id} className={country === item.id ? 'active' : ''} onClick={() => onChange(item.id)}>
                 {item.name}
             </button>
@@ -129,8 +139,8 @@ export const modelPool: Slide = {
 // --- The same, as two medians ------------------------------------------------------------------------------------
 
 const LINES = { width: 640, height: 330, left: 56, right: 130, top: 14, bottom: 46 };
-const MEDIAN_RANGE: [number, number] = [-0.02, 0.18];
-const MEDIAN_TICKS = [0, 0.05, 0.1, 0.15];
+const MEDIAN_RANGE: [number, number] = [-0.02, 0.22];
+const MEDIAN_TICKS = [0, 0.05, 0.1, 0.15, 0.2];
 
 /** The median gain over the baseline on the benchmark year and on the next year, with the gap between them shaded. */
 const MedianPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation: boolean; label: string }) => {
@@ -169,15 +179,15 @@ const MedianPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidati
 };
 
 const ModelPoolMedians = ({ step }: { step: number }) => {
-    const [country, setCountry] = useState<Country>('laos');
-    const { byN, firstYear, lastYear, yearPairs } = data[country];
+    const [pool, setPool] = useState<Pool>('laos');
+    const { byN, firstYear, lastYear, yearPairs } = data[pool];
     const last = byN[byN.length - 1];
-    const name = COUNTRIES.find(item => item.id === country)!.name;
+    const name = POOLS.find(item => item.id === pool)!.place;
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
     return (
         <div className="mp-medians">
             <div>
-                <CountryTabs country={country} onChange={setCountry} />
+                <CountryTabs country={pool} onChange={setPool} items={POOLS} />
                 <MedianPlot rows={byN} showValidation={step >= 1}
                     label={`${name}: the median gain over the baseline of the picked model, on the benchmark year and the next year, by number of models`} />
             </div>
