@@ -48,20 +48,20 @@ export const RECAP_QUESTIONS: QuizQuestion[] = [
     },
     {
         id: 's2-recap-leakage',
-        question: 'A model gets a much better score with leave-one-out cross-validation than in a backtest. Which score do you trust?',
+        question: 'A model is also trained on the weeks it forecasts, and gets a much better score than in a backtest. Which score do you trust?',
         options: [
             {
-                label: 'Leave-one-out: the model had more data to train on',
-                explanation: 'The extra data is the months after the one it forecasts. A real forecast never has those, so the score looks better than the model is.',
+                label: 'The better score: the model had more data to train on',
+                explanation: 'The extra data is the weeks it forecasts. A real forecast never has those, so the score looks better than the model is.',
             },
             {
                 label: 'The backtest',
                 correct: true,
-                explanation: 'In a backtest the model sees only the weeks before, as in a real forecast. Leave-one-out has data leakage.',
+                explanation: 'In a backtest the model sees only the weeks before, as in a real forecast. The other score has data leakage.',
             },
             {
                 label: 'The average of the two',
-                explanation: 'The leave-one-out score has data leakage. Mixing it in still makes the model look better than it is.',
+                explanation: 'The better score has data leakage. Mixing it in still makes the model look better than it is.',
             },
         ],
     },
@@ -69,6 +69,25 @@ export const RECAP_QUESTIONS: QuizQuestion[] = [
 
 /** Parts 2 and 3, asked together after part 3: what the flow is for, and what happens when you try many models. */
 export const CHOOSING_QUESTIONS: QuizQuestion[] = [
+    {
+        id: 's2-choose-same',
+        question: 'You want to compare five configured models. What must be the same for all of them?',
+        options: [
+            {
+                label: 'The modeling package',
+                explanation: 'Configured models from different modeling packages can be compared, as long as the backtest is the same.',
+            },
+            {
+                label: 'The data and the metric',
+                correct: true,
+                explanation: 'Run a backtest of every configured model on the same data, and compute the same metrics for all.',
+            },
+            {
+                label: 'The covariates',
+                explanation: 'Configured models often differ in covariates. That is one of the things you compare.',
+            },
+        ],
+    },
     {
         id: 's2-choose-compare',
         question: 'In the table, a configured model is 12% better than the baseline model on CRPS. What does that mean?',
@@ -89,21 +108,21 @@ export const CHOOSING_QUESTIONS: QuizQuestion[] = [
         ],
     },
     {
-        id: 's2-choose-goal',
-        question: 'Why do we run a backtest of every configured model?',
+        id: 's2-choose-none-better',
+        question: 'No configured model in the table is better than the baseline model on CRPS. What do you do?',
         options: [
             {
-                label: 'To find the one with the best backtest score: that is the goal',
-                explanation: 'Doing well on the backtest is not the goal in itself. We want a model that forecasts new data well.',
+                label: 'Pick the one with the best CRPS anyway',
+                explanation: 'It is still worse than the baseline model, so it is not worth its extra data and effort.',
             },
             {
-                label: 'To learn how well each one will forecast data it has not seen',
+                label: 'Use the baseline model',
                 correct: true,
-                explanation: 'A backtest imitates forecasting the future. It is how we judge what a model will do next year.',
+                explanation: 'A model should beat the baseline model. If none does, the baseline model is the best you have.',
             },
             {
-                label: 'To give the models more data to train on',
-                explanation: 'A backtest does not add data. The model trains on the weeks before and is compared with what was reported.',
+                label: 'Switch to a metric where one of them is better',
+                explanation: 'Choosing the metric after seeing the scores makes a model look better than it is.',
             },
         ],
     },

@@ -76,9 +76,10 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Sl
 export const practiceSlides: Slide[] = [metricFavourites, windowFavourites, sameMisses];
 
 /**
- * The slides on overfitting, taken out of the session: too advanced and too much for one session. Kept here, in no
- * presentation. Session 1's model capacity demo under the name of what it demonstrates, and the same demo with a
- * number per year and later months in the training data (it follows 'Leave-one-out cross-validation').
+ * The slides on overfitting and leave-one-out, taken out of the session: too advanced and too much for one session.
+ * Kept here, in no presentation. Session 1's model capacity demo under the name of what it demonstrates,
+ * leave-one-out cross-validation as a picture, and the same demo with a number per year and later months in the
+ * training data.
  */
 export const overfittingSlides: Slide[] = [
     modelCapacity({
@@ -88,6 +89,7 @@ export const overfittingSlides: Slide[] = [
         lede: 'A model that uses more past months fits the training years better and better. Its forecasts for the year it never saw first get better, then worse.',
         note: 'The demo from Session 1: a small model made for teaching, not one of Chap’s',
     }),
+    leaveOneOut,
     leaveOneOutDemo,
 ];
 
@@ -135,7 +137,6 @@ export const presentation: Presentation = {
         baselineReminder,
         compareMetrics,
         dataLeakage,
-        leaveOneOut,
         ...quizSlides(0, 'Recap', RECAP_QUESTIONS),
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------
