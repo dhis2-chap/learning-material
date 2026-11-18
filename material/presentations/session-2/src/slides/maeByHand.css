@@ -1,4 +1,4 @@
-/* Working out MAE by hand: the forecast as a plot, a compact table of its weeks, then the average. */
+/* Working out the MAE metric by hand: the forecast as a plot, a compact table of its weeks, then the average. */
 .mae-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);

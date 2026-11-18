@@ -6,7 +6,7 @@ import { ForecastChart } from './forecastChart';
 import { bandsView } from './readingBands.data';
 import { maeOfWeeks, type MaeRow } from './maeByHand.compute';
 
-const TITLE = 'Working out MAE by hand';
+const TITLE = 'Working out the MAE metric by hand';
 
 const decimal = (value: number) => value.toFixed(1);
 const count = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
@@ -46,7 +46,7 @@ const MaeByHandSlide = ({ step }: { step: number }) => {
         <>
             <Heading
                 title={TITLE}
-                lede="The same forecast. Each week: how far was the median (blue) from what was reported (orange)?"
+                lede="MAE is the mean absolute error. The same forecast. Each week: how far was the median (blue) from what was reported (orange)?"
             />
             <div className="mae-layout">
                 <div>
