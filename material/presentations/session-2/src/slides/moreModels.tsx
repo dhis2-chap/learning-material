@@ -8,7 +8,7 @@ const TITLE = 'Three things happen as you try more models';
 const THINGS = [
     <><strong>The model you pick gets better.</strong> With more models to choose from, the best of them is more likely to be a good one.</>,
     <><strong>Its score looks better than it really is.</strong> The best of many has often also been lucky on the backtest data. On new data it does worse than its score says.</>,
-    <><strong>It is more likely that it only looks better than the baseline model.</strong> A model that is 5% better than the baseline model is less to trust as the best of 100 models than as the best of 10.</>,
+    <><strong>It is more likely that it only looks better than the baseline model.</strong> If the best of 10 models is 5% better than the baseline model, you can trust that more than if it is the best of 100.</>,
 ];
 
 export const moreModels: Slide = {
