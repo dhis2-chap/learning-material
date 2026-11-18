@@ -7,9 +7,10 @@
 }
 .wn-controls { display: flex; gap: 20px; align-items: center; margin-bottom: 8px; font-size: 15px; }
 .wn-controls select { margin-left: 8px; font-size: 15px; padding: 2px 6px; }
-/* 21 rows on one slide: tighter rows than in the app. */
-.wn-table td, .wn-table th { padding-block: 3px !important; font-size: 13px !important; }
+/* Only the best rows of the year are shown, so the table text can be large. */
+.wn-table td, .wn-table th { padding-block: 8px !important; font-size: 18px !important; }
 .wn-text p { margin: 0 0 14px; font-size: 18px; line-height: 1.45; }
+.wn-text-large p { font-size: 23px; line-height: 1.4; margin-bottom: 18px; }
 .wn-summary { padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
 .wn-scatter { display: block; width: 100%; height: auto; }
 .wn-gridline { stroke: #e6e9ee; stroke-width: 1; }

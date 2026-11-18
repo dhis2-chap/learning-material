@@ -15,6 +15,7 @@ import saved from './baselineBiasThailand.json';
 const { biases, years, scores } = saved;
 const NO_SHIFT = biases.indexOf(0);
 const FIRST_DEFAULT_YEAR = 2021;
+const ROWS_SHOWN = 8;
 
 /** How much higher or lower the shift makes every forecast, as a name. */
 const shiftName = (bias: number) => {
@@ -52,17 +53,24 @@ const WinnerNextYear = ({ step }: { step: number }) => {
     const year = years[yearIndex];
     const result = yearResult(yearIndex);
 
-    const runs = useMemo<BenchmarkTableRun[]>(() => biases.map((bias, index) => {
-        const now = scores[yearIndex][index];
-        const next = scores[yearIndex + 1][index];
-        return {
-            id: index,
-            name: shiftName(bias),
-            aggregateMetrics: { year: now, next },
-            // Chap's skill ratio: positive means better than the reference.
-            comparison: { year: 1 - now / scores[yearIndex][NO_SHIFT], next: 1 - next / scores[yearIndex + 1][NO_SHIFT] },
-        };
-    }), [yearIndex]);
+    // The table shows the best of the year only, so the rows are large enough to read; no shift is always among them.
+    const runs = useMemo<BenchmarkTableRun[]>(() => {
+        const best = biases.map((_, index) => index)
+            .sort((a, b) => scores[yearIndex][a] - scores[yearIndex][b])
+            .slice(0, ROWS_SHOWN);
+        if (!best.includes(NO_SHIFT)) best[best.length - 1] = NO_SHIFT;
+        return best.map(index => {
+            const now = scores[yearIndex][index];
+            const next = scores[yearIndex + 1][index];
+            return {
+                id: index,
+                name: shiftName(biases[index]),
+                aggregateMetrics: { year: now, next },
+                // Chap's skill ratio: positive means better than the reference.
+                comparison: { year: 1 - now / scores[yearIndex][NO_SHIFT], next: 1 - next / scores[yearIndex + 1][NO_SHIFT] },
+            };
+        });
+    }, [yearIndex]);
     const metrics = useMemo(() => [metric('year', year), metric('next', year + 1)], [year]);
 
     // Over all pairs of years: how often a shifted configuration won, and how often it still beat no shift the next year.
@@ -91,23 +99,18 @@ const WinnerNextYear = ({ step }: { step: number }) => {
                     initialSorting={[{ id: 'metric:year', desc: false }]}
                 />
             </div>
-            <div className="wn-text">
-                <p>21 configurations of one baseline model. They differ only in a fixed shift that makes every forecast a little higher or lower.</p>
-                <p>Each score is how much better (green) or worse (red) the configuration is than the one with no shift.</p>
+            <div className="wn-text wn-text-large">
+                <p>{biases.length} configurations of one baseline model, each shifting every forecast a little up or down. The table shows the best {runs.length} in {year}.</p>
+                <p>Green is better than no shift, red is worse.</p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    In {year}, the best is <strong>{shiftName(biases[result.winner])}</strong>
-                    {result.winner === NO_SHIFT
-                        ? '.'
-                        : <>, {percent(result.gain)} better than no shift.</>}
-                    {' '}In {year + 1} it is {result.nextRank === 1 ? 'the best again' : <>number <strong>{result.nextRank}</strong> of {biases.length}</>}
-                    {result.winner !== NO_SHIFT && (
-                        <>, {percent(result.nextGain)} {result.nextGain >= 0 ? 'better' : 'worse'} than no shift</>
-                    )}.
+                    Best in {year}: <strong>{shiftName(biases[result.winner])}</strong>
+                    {result.winner !== NO_SHIFT && <>, {percent(result.gain)} better than no shift</>}.
+                    {' '}In {year + 1}: {result.nextRank === 1 ? 'the best again' : <>number <strong>{result.nextRank}</strong> of {biases.length}</>}
+                    {result.winner !== NO_SHIFT && <>, {percent(result.nextGain)} {result.nextGain >= 0 ? 'better' : 'worse'}</>}.
                 </p>
                 <p className={`wn-summary ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
-                    In {shiftedWins.length} of the {years.length - 1} years from {years[0]} to {years[years.length - 2]}, a shifted
-                    configuration was the best. The next year, it beat no shift in only <strong>{stillBetter}</strong> of them.
-                    The winner of one year was mostly lucky.
+                    A shifted configuration won in {shiftedWins.length} of {years.length - 1} years. The next year it beat no
+                    shift in only <strong>{stillBetter}</strong>. The winner was mostly lucky.
                 </p>
             </div>
         </div>
