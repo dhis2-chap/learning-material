@@ -29,7 +29,7 @@ const CoverageSlide = ({ step }: { step: number }) => {
                         <div className="crps-lines">
                             <p>Inside the band in <strong>{view.reportedInside} of {weeks} weeks</strong>. Outside in {weeks - view.reportedInside} (the rings).</p>
                             <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                                The band should hold about 80%, or more. Much lower: the model is too sure.
+                                The band should hold about 80%, or more. Much lower: the model is too certain.
                             </p>
                             <p className={hidden(2)} aria-hidden={step < 2 || undefined}>
                                 <strong>A warning sign, not a score to pick a model by.</strong> A very wide band always reaches 80% without being
