@@ -85,10 +85,8 @@ const WinnerNextYear = ({ step }: { step: number }) => {
             <div className="wn-table">
                 <div className="wn-controls">
                     <label>
-                        Benchmark on
-                        <select value={yearIndex} onChange={event => setYearIndex(Number(event.target.value))}>
-                            {years.slice(0, -1).map((item, index) => <option key={item} value={index}>{item}</option>)}
-                        </select>
+                        <span>Benchmark on <strong>{year}</strong></span>
+                        <input type="range" min={0} max={years.length - 2} step={1} value={yearIndex} aria-valuetext={String(year)} onChange={event => setYearIndex(Number(event.target.value))} />
                     </label>
                 </div>
                 <BenchmarkTable

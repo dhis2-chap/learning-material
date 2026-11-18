@@ -1,6 +1,6 @@
 import './modelPool.css';
 import { useState } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, Points, type Slide } from '@learning-material/deck';
 import { COUNTRIES, type Country } from './validationResults.data';
 import saved from './modelPoolSelection.json';
 
@@ -132,6 +132,30 @@ export const modelPool: Slide = {
                 lede="Seven real models, the seasonal shift persistence baseline among them. Benchmark some of them on one year, pick the best, and score it on the next year. Monthly dengue cases per province, one month ahead."
             />
             <ModelPool step={step} />
+        </>
+    ),
+};
+
+// --- What the experiment is, before its results ------------------------------------------------------------------
+
+const SIZES = data.thailand.byN.map(row => row.n);
+const EXPERIMENT_TITLE = 'An experiment with more models in the benchmark';
+const EXPERIMENT_ITEMS = [
+    <><strong>Seven models:</strong> three configured models from modeling packages, three simple baseline models, and seasonal shift persistence.</>,
+    <><strong>A benchmark</strong> is seasonal shift persistence and some of the other six: from {SIZES[0]} models to all {SIZES[SIZES.length - 1]}.</>,
+    <><strong>Pick the best</strong> model in the benchmark on one year, by CRPS. Then see how that pick does the next year.</>,
+    <><strong>Compare with seasonal shift persistence:</strong> how much better is the pick on the benchmark year, and on the next year?</>,
+    <><strong>Repeat</strong> for every set of models and every pair of years. Does the pick get better with more models in the benchmark?</>,
+];
+
+export const modelPoolExperiment: Slide = {
+    title: EXPERIMENT_TITLE,
+    part: 2,
+    steps: EXPERIMENT_ITEMS.length - 1,
+    content: ({ step }) => (
+        <>
+            <Heading title={EXPERIMENT_TITLE} lede="Monthly dengue cases per province in Laos, Vietnam and Thailand, forecast one month ahead." />
+            <Points items={EXPERIMENT_ITEMS} step={step} />
         </>
     ),
 };

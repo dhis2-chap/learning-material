@@ -8,7 +8,7 @@ import { Heading, type Slide } from '@learning-material/deck';
 const STEPS: { title: string; what: string }[] = [
     { title: 'Pick modeling packages', what: 'The ones that could fit your disease and your data.' },
     { title: 'Make configured models', what: 'A few for each package, with different covariates and hyperparameters.' },
-    { title: 'Evaluate them all', what: 'Run a backtest of every configured model on the same data.' },
+    { title: 'Evaluate them all', what: 'Run a backtest of every configured model on the same data. Look at evaluation plots.' },
     { title: 'Compute metrics', what: 'The same metrics for every configured model, for example CRPS.' },
     { title: 'Compare with the baselines', what: 'Is the configured model better than the baseline models?' },
     { title: 'Pick the top one', what: 'The configured model with the best metrics.' },
@@ -41,12 +41,12 @@ const UsualFlow = ({ step }: { step: number }) => (
 );
 
 export const usualFlow: Slide = {
-    title: 'How people usually choose a model',
+    title: 'Current model selection flow in Chap',
     part: 1,
     steps: STEPS.length - 1,
     content: ({ step }) => (
         <>
-            <Heading title="How people usually choose a model" />
+            <Heading title="Current model selection flow in Chap" />
             <UsualFlow step={step} />
         </>
     ),

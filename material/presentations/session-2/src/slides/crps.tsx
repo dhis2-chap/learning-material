@@ -12,7 +12,7 @@ import { bandsView, type BandWeek } from './readingBands.data';
 // last step the reported value can be moved (the distance changes, the spread does not, as it depends only on the
 // forecast) and the band made narrower or wider around the same median (both change).
 
-const TITLE = 'CRPS: MAE for a band';
+const TITLE = 'CRPS: MAE for a many samples';
 /** The week the slide zooms in on: the peak of what was reported. */
 const ZOOM_WEEK = 7;
 const ZOOM = { width: 400, height: 215, left: 44, right: 12, top: 30, bottom: 16 };
@@ -82,7 +82,7 @@ const CrpsSlide = ({ step }: { step: number }) => {
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
     return (
         <>
-            <Heading title={TITLE} lede="MAE measured from the median only. CRPS measures from every point, so the band counts too." />
+            <Heading title={TITLE} lede="MAE measured from the median only. CRPS measures from every point, so the spread counts too." />
             <div className="mae-layout">
                 <div>
                     <ForecastChart view={view} show={{ samples: true, wide: true, reported: true }} width={700} height={205} splitLabels={false} highlight={week.week} />

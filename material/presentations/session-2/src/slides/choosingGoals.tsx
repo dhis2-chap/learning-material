@@ -25,7 +25,7 @@ export const flowGoals: Slide = {
             <Heading title="What we want from this flow" />
             <Goals step={step} items={GOALS} />
             <div {...reveal('choosing-callout', step < GOALS.length)}>
-                <Callout>A backtest imitates forecasting the future. Doing well on the backtest is not the goal in itself.</Callout>
+                <Callout>A backtest emulates forecasting the future. Doing well on the backtest is not the goal in itself.</Callout>
             </div>
         </>
     ),

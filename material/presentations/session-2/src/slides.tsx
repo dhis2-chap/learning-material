@@ -21,7 +21,7 @@ import { sameMisses } from './slides/sameMisses';
 import { usualFlow } from './slides/usualFlow';
 import { whenRisky } from './slides/whenRisky';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
-import { modelPool, modelPoolMeans } from './slides/modelPool';
+import { modelPoolExperiment, modelPoolMeans } from './slides/modelPool';
 import { winnerExperiment, winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
@@ -150,7 +150,8 @@ export const presentation: Presentation = {
         winnerExperiment,
         winnerNextYear,
         winnerGainScatter,
-        modelPool,
+        // `modelPool` ('More models in the benchmark', the box plots) is kept in modelPool.tsx but not shown.
+        modelPoolExperiment,
         modelPoolMeans,
         moreModels,
         whenRisky,
@@ -168,7 +169,6 @@ export const presentation: Presentation = {
         },
 
         // Close ------------------------------------------------------------------------------------------------------
-        placeholder('Take home', 2, 'three or four points to remember.', 'Summary'),
         ...FEEDBACK_QUESTIONS.map((question, index): Slide => ({
             title: `Your feedback ${index + 1}`,
             part: 2,

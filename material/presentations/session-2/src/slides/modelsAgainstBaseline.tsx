@@ -7,7 +7,7 @@ import { OptimizationDirection, TargetBehavior, type MetricInfo } from '@chap-bl
 import { chap } from '../chap-data';
 import { skillRatio, targetDistance } from './compareMetrics.compute';
 
-// What steps 4 to 6 of 'How people usually choose a model' look like: the table from the Modeling App, with one row
+// What steps 4 to 6 of 'Current model selection flow in Chap' look like: the table from the Modeling App, with one row
 // per configured model and one column per metric, first as scores and then compared with the baseline model. The rows
 // are the backtests saved with this presentation (simulated cases); the comparisons follow chap-core's comparison
 // operators, as on 'How Chap compares a metric with a baseline'.
