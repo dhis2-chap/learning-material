@@ -128,7 +128,8 @@ const peopleText = (count: number) => (count === 1 ? '1 answer' : `${count} answ
 
 /**
  * A question on the presenter's screen with a QR code: people answer on their phones and the totals update live.
- * A poll shows a bar per option; a quiz (an option marked `correct`) keeps the answer hidden until "Show the answer".
+ * A poll shows a bar per option; a quiz (an option marked `correct`) shows only how many have answered, and keeps the
+ * bars and the answer hidden until "Show the answer".
  * A question without options collects short texts, newest first. Add every live question to `Presentation.live`
  * too, so the phone page can show it. Showing the slide switches every phone in the room to this question.
  * `figure` (a chart, a picture) shows under the question on the presenter's screen only; phones show the text.
@@ -158,12 +159,14 @@ export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?
                             const count = result?.picks.find(pick => pick.choice === index)?.count ?? 0;
                             const share = total ? count / total : 0;
                             const state = revealed ? (option.correct ? 'right' : 'wrong') : '';
+                            // In a quiz, what the room picked stays hidden until the answer is shown, so nobody follows the majority.
+                            const showCounts = !isQuiz || revealed;
                             return (
                                 <li key={option.label} className={`live-bar ${state}`}>
                                     <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
                                     <span className="live-bar-label">{option.label}</span>
-                                    <span className="live-bar-count">{count}{total ? ` · ${Math.round(share * 100)}%` : ''}</span>
-                                    <span className="live-bar-fill" style={{ width: `${share * 100}%` }} aria-hidden="true" />
+                                    {showCounts && <span className="live-bar-count">{count}{total ? ` · ${Math.round(share * 100)}%` : ''}</span>}
+                                    {showCounts && <span className="live-bar-fill" style={{ width: `${share * 100}%` }} aria-hidden="true" />}
                                 </li>
                             );
                         })}

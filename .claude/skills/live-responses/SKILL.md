@@ -18,7 +18,7 @@ All use one type, `LiveQuestion` (`{ id, question, options?, help? }`); a `QuizQ
 
 | Kind | How to write it | On the screen |
 | --- | --- | --- |
-| Quiz | `options` with one `correct: true`, each with an `explanation` | Bars per option; "Show the answer" reveals the right one and its explanation |
+| Quiz | `options` with one `correct: true`, each with an `explanation` | Only how many have answered; "Show the answer" reveals the bars per option, the right one and its explanation |
 | Poll | `options` with no `correct` (e.g. pace: too slow / about right / too fast) | Bars per option |
 | Open feedback | no `options`; a short `help` such as "A few words is enough." | The texts, newest first |
 
