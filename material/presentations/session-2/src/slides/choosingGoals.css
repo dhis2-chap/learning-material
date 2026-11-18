@@ -15,3 +15,13 @@
     font-size: 22px;
     line-height: 1.4;
 }
+.choosing-levels .card p + p,
+.choosing-levels .card ul {
+    margin-top: 12px;
+}
+.choosing-levels .card ul {
+    margin-bottom: 0;
+    padding-left: 28px;
+    font-size: 22px;
+    line-height: 1.4;
+}

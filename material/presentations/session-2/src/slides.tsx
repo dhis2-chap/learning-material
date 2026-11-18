@@ -18,6 +18,7 @@ import { readingBands } from './slides/readingBands';
 import { rankingCertainty, yearsAndRegions } from './slides/rankingChecks';
 import { sameMisses } from './slides/sameMisses';
 import { usualFlow } from './slides/usualFlow';
+import { whenRisky } from './slides/whenRisky';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
 import { modelPool } from './slides/modelPool';
 import { winnerExperiment, winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
@@ -128,7 +129,7 @@ export const presentation: Presentation = {
         winnerGainScatter,
         modelPool,
         moreModels,
-        placeholder('When it gets risky', 2, 'most models are no better than the baseline, and you keep trying until one is. Less risky when many models look good, as long as you only try models you expect to do well and know that the score of the winner is too good.'),
+        whenRisky,
         placeholder('What can go wrong: questions', 2, 'live quiz questions on part 3.', 'Check'),
 
         // Part 4: what you can do about it ---------------------------------------------------------------------------
