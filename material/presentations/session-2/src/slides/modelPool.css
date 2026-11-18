@@ -1,0 +1,32 @@
+/* Part 3: benchmarks of more and more real models, as box plots by number of models. */
+.mp-layout { display: grid; gap: 10px; }
+.mp-tabs { display: flex; gap: 8px; }
+.mp-tabs button {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 16px;
+    padding: 4px 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.mp-tabs button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.mp-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.mp-panels h3 { margin: 0 0 4px; font-size: 17px; }
+.mp-panels p { margin: 6px 0 0; font-size: 16px; }
+.mp-plot { display: block; width: 100%; height: auto; }
+.mp-axis { fill: var(--muted); font-size: 12px; }
+.mp-gridline { stroke: var(--line); stroke-width: 1; }
+.mp-zero { stroke: var(--muted); stroke-width: 1.2; }
+.mp-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.mp-median { stroke: var(--accent); stroke-width: 2.5; }
+.mp-whisker { stroke: var(--accent); stroke-width: 1.2; }
+.mp-hit { fill: transparent; }
+.mp-note { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) {
+    .mp-panels { grid-template-columns: 1fr; }
+}

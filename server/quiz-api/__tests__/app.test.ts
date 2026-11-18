@@ -1,7 +1,8 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, openDatabase, parseAnswer, readLive, readResults } from '../app.ts';
+import { createApp, openDatabase, parseAnswer, pointsFor, readLive, readResults } from '../app.ts';
+import { assignNames, NAME_COUNT } from '../names.ts';
 
 const answer = (overrides: Record<string, unknown> = {}) => ({
     presentation: 'session-1-practice',
@@ -158,5 +159,97 @@ describe('the service', () => {
     it('refuses oversized bodies', async () => {
         const { post } = await start();
         expect((await post(answer({ text: 'x'.repeat(9000) }))).status).toBe(413);
+    });
+});
+
+describe('assignNames', () => {
+    it('gives everyone a different name that stays the same when more people join', () => {
+        const people = Array.from({ length: 300 }, (_, index) => `p-${String(index).padStart(8, '0')}`);
+        const names = assignNames('LIVE-ABC123', people);
+        expect(new Set(names.values()).size).toBe(300);
+        expect(names.get(people[0])).toMatch(/^[A-Z][a-z]+ [A-Z][a-z]+$/);
+        const fewer = assignNames('LIVE-ABC123', people.slice(0, 50));
+        for (const person of people.slice(0, 50)) expect(fewer.get(person)).toBe(names.get(person));
+    });
+
+    it('adds a number when the names run out', () => {
+        const people = Array.from({ length: NAME_COUNT + 2 }, (_, index) => `p-${String(index).padStart(8, '0')}`);
+        const names = assignNames('LIVE-ABC123', people);
+        expect(new Set(names.values()).size).toBe(NAME_COUNT + 2);
+        expect(names.get(people[NAME_COUNT])).toMatch(/ 2$/);
+    });
+});
+
+describe('pointsFor', () => {
+    it('gives a right answer 1000 points and a small bonus that is gone after 30 seconds', () => {
+        expect(pointsFor(0)).toBe(1250);
+        expect(pointsFor(15_000)).toBe(1125);
+        expect(pointsFor(30_000)).toBe(1000);
+        expect(pointsFor(600_000)).toBe(1000);
+        expect(pointsFor(-500)).toBe(1250);
+        expect(pointsFor(null)).toBe(1000);
+    });
+});
+
+describe('the leaderboard', () => {
+    const room = { presentation: 'demo', session: 'LIVE-ABC123' };
+    const presenter = { ...room, key: 'k'.repeat(24) };
+
+    const startAt = async () => {
+        let time = Date.parse('2026-11-18T10:00:00.000Z');
+        const db = openDatabase(':memory:');
+        server = createServer(createApp({ db, answersPerMinute: 1000, now: () => time }));
+        await new Promise<void>(resolve => server!.listen(0, '127.0.0.1', resolve));
+        const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/quiz-api`;
+        const post = (path: string, body: unknown) => fetch(`${base}/${path}`, { method: 'POST', body: JSON.stringify(body) });
+        const pick = (participant: string, question: string, correct: boolean, attempt = 1) =>
+            post('answers', answer({ ...room, participant, question, correct, choice: correct ? 1 : 0, attempt }));
+        const board = async (query = '') => (await fetch(`${base}/leaderboard?presentation=demo&session=LIVE-ABC123${query}`)).json();
+        return { base, post, pick, board, wait: (seconds: number) => { time += seconds * 1000; } };
+    };
+
+    it('scores the first pick, a little more when it is fast, and only once the answer is shown', async () => {
+        const { post, pick, board, wait } = await startAt();
+        for (const person of ['p-fast0001', 'p-slow0001', 'p-wrong001', 'p-late0001']) {
+            await post('answers', answer({ ...room, participant: person, question: 'joined', choice: 0, correct: undefined }));
+        }
+        await post('open', { ...presenter, question: 'q-1' });
+        wait(3);
+        await pick('p-fast0001', 'q-1', true);
+        await pick('p-wrong001', 'q-1', false);
+        await pick('p-wrong001', 'q-1', true, 2); // a changed answer: the first one counts
+        wait(27);
+        await pick('p-slow0001', 'q-1', true);
+
+        const before = await board('&participant=p-fast0001');
+        expect(before.players).toBe(4);
+        expect(before.top.map((row: { score: number }) => row.score)).toEqual([0, 0, 0, 0]);
+        expect(before.you).toMatchObject({ score: 0, questions: {} });
+
+        expect((await post('reveal', { ...presenter, key: 'x'.repeat(24), question: 'q-1' })).status).toBe(403);
+        expect((await post('reveal', { ...presenter, question: null })).status).toBe(400);
+        expect((await post('reveal', { ...presenter, question: 'q-1' })).status).toBe(201);
+        wait(1);
+        await pick('p-late0001', 'q-1', true); // after the answer was shown: no points
+
+        const after = await board('&participant=p-slow0001&limit=2');
+        expect(after.top).toHaveLength(2);
+        expect(after.top[0]).toMatchObject({ rank: 1, score: 1225, right: 1 });
+        expect(after.top[1]).toMatchObject({ rank: 2, score: 1000, right: 1 });
+        expect(after.you).toMatchObject({ rank: 2, score: 1000, name: after.top[1].name, questions: { 'q-1': 1000 } });
+        expect((await board('&participant=p-wrong001')).you).toMatchObject({ score: 0, right: 0, questions: { 'q-1': 0 } });
+        expect((await board('&participant=p-late0001')).you).toMatchObject({ score: 0, questions: {} });
+        expect((await board('&participant=p-nobody01')).you).toBeNull();
+    });
+
+    it('tells phones which answers have been shown, and serves live codes only', async () => {
+        const { base, post } = await startAt();
+        await post('open', { ...presenter, question: 'q-1' });
+        await post('reveal', { ...presenter, question: 'q-1' });
+        const current = await (await fetch(`${base}/current?presentation=demo&session=LIVE-ABC123`)).json();
+        expect(current.revealed).toEqual(['q-1']);
+        expect((await fetch(`${base}/leaderboard?presentation=demo&session=MW-2026-11`)).status).toBe(400);
+        expect((await fetch(`${base}/leaderboard?presentation=demo&session=LIVE-ABC123&limit=500`)).status).toBe(400);
+        expect((await post('reveal', { ...room, session: 'LIVE-OTHER22', key: 'k'.repeat(24), question: 'q-1' })).status).toBe(403);
     });
 });

@@ -15,6 +15,7 @@ import { readingBands } from './slides/readingBands';
 import { rankingCertainty, yearsAndRegions } from './slides/rankingChecks';
 import { sameMisses } from './slides/sameMisses';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
+import { modelPool } from './slides/modelPool';
 import { winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
@@ -117,6 +118,7 @@ export const presentation: Presentation = {
         placeholder('Demo: trying more and more models', 2, 'interactive simulation: many configured models with small random differences; increase the number of models and watch what happens.', 'Demo'),
         winnerNextYear,
         winnerGainScatter,
+        modelPool,
         placeholder('Three things happen as you try more models', 2, 'the pick gets better; its score looks better than it really is; and the chance that it only looks better than the baseline goes up.'),
         placeholder('When it gets risky', 2, 'most models are no better than the baseline, and you keep trying until one is. Less risky when many models look good, as long as you only try models you expect to do well and know that the score of the winner is too good.'),
         placeholder('What can go wrong: questions', 2, 'live quiz questions on part 3.', 'Check'),

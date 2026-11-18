@@ -4,6 +4,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
+import { assignNames } from './names.ts';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SESSION = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
@@ -61,6 +62,16 @@ export const openDatabase = (path: string) => {
             question TEXT
         );
         CREATE INDEX IF NOT EXISTS opened_by_session ON opened (session, id);
+        -- One row each time the presenter shows the answer to a live quiz question. The first one per question
+        -- counts: answers that arrive later give no points.
+        CREATE TABLE IF NOT EXISTS revealed (
+            id INTEGER PRIMARY KEY,
+            received_at TEXT NOT NULL,
+            presentation TEXT NOT NULL,
+            session TEXT NOT NULL,
+            question TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS revealed_by_session ON revealed (session, id);
     `);
     return db;
 };
@@ -225,7 +236,96 @@ export const readCurrent = (db: DatabaseSync, presentation: string, session: str
     const released = db
         .prepare('SELECT DISTINCT question FROM opened WHERE presentation = ? AND session = ? AND question IS NOT NULL')
         .all(presentation, session) as { question: string }[];
-    return { question: row?.question ?? null, openedAt: row?.openedAt ?? null, released: released.map(item => item.question) };
+    const revealed = db
+        .prepare('SELECT DISTINCT question FROM revealed WHERE presentation = ? AND session = ?')
+        .all(presentation, session) as { question: string }[];
+    return {
+        question: row?.question ?? null,
+        openedAt: row?.openedAt ?? null,
+        released: released.map(item => item.question),
+        revealed: revealed.map(item => item.question),
+    };
+};
+
+/** A right answer gives this many points, however late it comes (before the answer is shown). */
+export const RIGHT_POINTS = 1000;
+/** A right answer at once gives this many more; the bonus falls evenly to nothing over `SPEED_WINDOW_MS`. */
+export const SPEED_BONUS = 250;
+export const SPEED_WINDOW_MS = 30_000;
+
+/**
+ * Points for a right answer that came `ms` after the question was shown. The bonus is small on purpose: phones see a
+ * new question up to two seconds apart, so speed should not decide much.
+ */
+export const pointsFor = (ms: number | null) =>
+    RIGHT_POINTS + (ms === null ? 0 : Math.round(SPEED_BONUS * Math.min(1, Math.max(0, 1 - ms / SPEED_WINDOW_MS))));
+
+export interface Player {
+    rank: number;
+    name: string;
+    score: number;
+    /** Questions answered right. */
+    right: number;
+}
+
+export interface Leaderboard {
+    /** Everyone who has joined this live session. */
+    players: number;
+    top: Player[];
+    /** The participant asked for: their place, and their points per question whose answer has been shown. */
+    you: (Player & { questions: Record<string, number> }) | null;
+}
+
+/**
+ * The scores in one live session. Only questions whose answer the presenter has shown count, so the scores never give
+ * an answer away. Each person's first pick counts, and only if it came before the answer was shown.
+ */
+export const readLeaderboard = (db: DatabaseSync, presentation: string, session: string, participant: string | null, limit = 10): Leaderboard => {
+    const joined = db
+        .prepare('SELECT participant FROM answers WHERE presentation = ? AND session = ? GROUP BY participant ORDER BY MIN(id)')
+        .all(presentation, session) as { participant: string }[];
+    const names = assignNames(session, joined.map(row => row.participant));
+    const picks = db
+        .prepare(`
+            WITH first_open AS (
+                SELECT question, MIN(received_at) AS openedAt FROM opened
+                WHERE presentation = ?1 AND session = ?2 AND question IS NOT NULL GROUP BY question
+            ),
+            first_reveal AS (
+                SELECT question, MIN(received_at) AS revealedAt FROM revealed
+                WHERE presentation = ?1 AND session = ?2 GROUP BY question
+            ),
+            ranked AS (
+                SELECT participant, question, correct, received_at AS answeredAt,
+                       ROW_NUMBER() OVER (PARTITION BY participant, question ORDER BY id) AS position
+                FROM answers WHERE presentation = ?1 AND session = ?2 AND choice IS NOT NULL
+            )
+            SELECT ranked.participant, ranked.question, ranked.correct, ranked.answeredAt, first_open.openedAt
+            FROM ranked
+            JOIN first_reveal ON first_reveal.question = ranked.question
+            LEFT JOIN first_open ON first_open.question = ranked.question
+            WHERE ranked.position = 1 AND ranked.answeredAt <= first_reveal.revealedAt`)
+        .all(presentation, session) as { participant: string; question: string; correct: number | null; answeredAt: string; openedAt: string | null }[];
+
+    const scores = new Map(joined.map(row => [row.participant, { score: 0, right: 0, questions: {} as Record<string, number> }]));
+    for (const pick of picks) {
+        const entry = scores.get(pick.participant);
+        if (!entry) continue;
+        const points = pick.correct === 1 ? pointsFor(pick.openedAt ? Date.parse(pick.answeredAt) - Date.parse(pick.openedAt) : null) : 0;
+        entry.questions[pick.question] = points;
+        entry.score += points;
+        if (pick.correct === 1) entry.right += 1;
+    }
+    // Highest score first; the sort keeps people with the same score in the order they joined.
+    const ranked = [...scores]
+        .sort(([, a], [, b]) => b.score - a.score)
+        .map(([id, entry], index) => ({ id, rank: index + 1, name: names.get(id) ?? '', ...entry }));
+    const mine = participant ? ranked.find(row => row.id === participant) : undefined;
+    return {
+        players: ranked.length,
+        top: ranked.slice(0, limit).map(({ rank, name, score, right }) => ({ rank, name, score, right })),
+        you: mine ? { rank: mine.rank, name: mine.name, score: mine.score, right: mine.right, questions: mine.questions } : null,
+    };
 };
 
 const send = (res: ServerResponse, status: number, body: unknown) => {
@@ -281,6 +381,7 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.n
     const findRoom = db.prepare('SELECT presentation, key_hash AS keyHash FROM rooms WHERE session = ?');
     const addRoom = db.prepare('INSERT INTO rooms (session, presentation, key_hash, created_at) VALUES (?, ?, ?, ?)');
     const addOpened = db.prepare('INSERT INTO opened (received_at, presentation, session, question) VALUES (?, ?, ?, ?)');
+    const addRevealed = db.prepare('INSERT INTO revealed (received_at, presentation, session, question) VALUES (?, ?, ?, ?)');
 
     return async (req: IncomingMessage, res: ServerResponse) => {
         const url = new URL(req.url ?? '/', 'http://localhost');
@@ -341,6 +442,41 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.n
                 }
                 addOpened.run(time, open.presentation, open.session, open.question);
                 return send(res, 201, { ok: true });
+            }
+
+            // The presenter shows the answer to a quiz question: it now counts on the leaderboard, later answers do not.
+            if (path === '/reveal' && req.method === 'POST') {
+                const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
+                if (!allow(address)) return send(res, 429, { error: 'too many requests, wait a minute' });
+                const raw = await readBody(req);
+                if (raw === null) return send(res, 413, { error: 'body must be under 8 KB' });
+                let body: unknown;
+                try {
+                    body = JSON.parse(raw);
+                } catch {
+                    return send(res, 400, { error: 'expected a JSON body' });
+                }
+                const reveal = parseOpen(body);
+                if (typeof reveal === 'string') return send(res, 400, { error: reveal });
+                if (reveal.question === null) return send(res, 400, { error: 'question must be a slug' });
+                const room = findRoom.get(reveal.session) as { presentation: string; keyHash: string } | undefined;
+                if (!room || room.presentation !== reveal.presentation || !timingSafeEqual(digest(reveal.key), Buffer.from(room.keyHash, 'hex'))) {
+                    return send(res, 403, { error: 'this live code belongs to another presenter' });
+                }
+                addRevealed.run(new Date(now()).toISOString(), reveal.presentation, reveal.session, reveal.question);
+                return send(res, 201, { ok: true });
+            }
+
+            // Open to anyone with the live code, like the totals: the room sees the leaderboard on the screen.
+            if (path === '/leaderboard' && req.method === 'GET') {
+                const presentation = url.searchParams.get('presentation') ?? '';
+                const session = (url.searchParams.get('session') ?? '').toUpperCase();
+                const participant = url.searchParams.get('participant');
+                const limit = Number(url.searchParams.get('limit') ?? 10);
+                if (!SLUG.test(presentation) || !LIVE_SESSION.test(session)) return send(res, 400, { error: 'expected a presentation and a live code' });
+                if (participant !== null && !PARTICIPANT.test(participant)) return send(res, 400, { error: 'bad participant' });
+                if (!Number.isInteger(limit) || limit < 0 || limit > 50) return send(res, 400, { error: 'limit must be 0-50' });
+                return send(res, 200, readLeaderboard(db, presentation, session, participant, limit));
             }
 
             if (path === '/current' && req.method === 'GET') {

@@ -19,6 +19,13 @@ adds a row to `opened`; phones ask for the latest one every two seconds. The fir
 presenter's key (a random key that never leaves their browser, stored only as a hash in `rooms`), so nobody else with
 the code can switch the room's question. The service still only inserts: nothing is ever changed or deleted.
 
+A live quiz has a leaderboard. When the presenter shows the answer to a question, their browser adds a row to
+`revealed`; from then on the question counts. A person's first pick counts, and only if it came before the answer was
+shown: 1000 points when right, plus up to 250 for speed (falling evenly to nothing 30 seconds after the question was
+first shown; see `pointsFor` in `app.ts`). Nobody types a name: the service gives each participant id a made-up one
+("Swift Heron") from the lists in `names.ts`, worked out on each request and never stored. Phones say themselves
+whether a pick was right, so someone who wants to can cheat; this is a game, not a test.
+
 ## Run it
 
 | Variable | Default | Meaning |
@@ -66,8 +73,12 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
   Only codes starting with `LIVE-` are served.
 - `POST /quiz-api/open`: `{ presentation, session: "LIVE-…", key, question }` from the presenter's browser; `question`
   null means "waiting". `403` when the code belongs to another key.
-- `GET /quiz-api/current?presentation=<slug>&session=LIVE-…`: `{ question, openedAt, released }`: what phones show now, and every
-  question shown so far (phones can go back to those).
+- `GET /quiz-api/current?presentation=<slug>&session=LIVE-…`: `{ question, openedAt, released, revealed }`: what phones show now, every
+  question shown so far (phones can go back to those), and the questions whose answer has been shown.
+- `POST /quiz-api/reveal`: `{ presentation, session: "LIVE-…", key, question }` from the presenter's browser when the
+  answer is shown. `403` when the key is not the room's.
+- `GET /quiz-api/leaderboard?presentation=<slug>&session=LIVE-…[&participant=<id>][&limit=10]`: no key.
+  `{ players, top: [{ rank, name, score, right }], you }`; `you` is the participant asked for, with their points per question.
 - `GET /quiz-api/health`.
 
 To export everything: `sqlite3 answers.db -csv -header "SELECT * FROM answers" > answers.csv`.

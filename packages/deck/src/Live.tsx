@@ -4,13 +4,16 @@ import chapIcon from './assets/chap-icon.svg';
 import { usePresentationSlug } from './context';
 import {
     fetchCurrentQuestion,
+    fetchLeaderboard,
     fetchLive,
     JOINED_QUESTION,
     joinUrl,
     openLiveQuestion,
     resetPresenterCode,
+    revealLiveQuestion,
     sendLive,
     usePresenterCode,
+    type Leaderboard,
     type LiveResult,
 } from './responses';
 import { liveQuestions, type Presentation } from './types';
@@ -124,12 +127,63 @@ const useLiveResult = (presentation: string, code: string, question: string) => 
     return { result, offline };
 };
 
+/** The top of the leaderboard as a list: place, made-up name, score. */
+const LeaderboardList = ({ board, large }: { board: Leaderboard; large?: boolean }) => (
+    <div className={`live-leaderboard ${large ? 'live-leaderboard-large' : ''}`}>
+        <p className="live-leaderboard-title">Leaderboard</p>
+        {board.top.length > 0 ? (
+            <ol>
+                {board.top.map(player => (
+                    <li key={player.name}>
+                        <span className="live-leaderboard-rank">{player.rank}</span>
+                        <span className="live-leaderboard-name">{player.name}</span>
+                        <span className="live-leaderboard-score">{player.score}</span>
+                    </li>
+                ))}
+            </ol>
+        ) : (
+            <p className="live-leaderboard-note">Nobody has joined yet.</p>
+        )}
+        {board.players > board.top.length && <p className="live-leaderboard-note">{board.players} people playing. Your own place is on your phone.</p>}
+    </div>
+);
+
+/**
+ * The standings of the live quiz so far, e.g. on a slide after the last question. A right answer gives 1000 points and
+ * a little more when it is fast; a question counts once its answer has been shown. Names are made up by the service.
+ */
+export const LiveLeaderboard = ({ limit = 10 }: { limit?: number }) => {
+    const presentation = usePresentationSlug() ?? '';
+    const code = usePresenterCode(presentation);
+    const [board, setBoard] = useState<Leaderboard | null>(null);
+    const [offline, setOffline] = useState(false);
+    useEffect(() => {
+        let stopped = false;
+        const load = async () => {
+            if (document.visibilityState === 'hidden') return;
+            const next = await fetchLeaderboard(presentation, code, { limit });
+            if (stopped) return;
+            setOffline(next === null);
+            if (next) setBoard(next);
+        };
+        void load();
+        const timer = window.setInterval(load, 5000);
+        return () => {
+            stopped = true;
+            window.clearInterval(timer);
+        };
+    }, [presentation, code, limit]);
+    if (!board) return offline ? <p className="live-leaderboard-note">Cannot reach the answers service.</p> : null;
+    return <LeaderboardList board={board} large />;
+};
+
 const peopleText = (count: number) => (count === 1 ? '1 answer' : `${count} answers`);
 
 /**
  * A question on the presenter's screen with a QR code: people answer on their phones and the totals update live.
  * A poll shows a bar per option; a quiz (an option marked `correct`) shows only how many have answered, and keeps the
- * bars and the answer hidden until "Show the answer".
+ * bars and the answer hidden until "Show the answer". Showing the answer closes the question for points, and the
+ * leaderboard takes the place of the QR code.
  * A question without options collects short texts, newest first. Add every live question to `Presentation.live`
  * too, so the phone page can show it. Showing the slide switches every phone in the room to this question.
  * `figure` (a chart, a picture) shows under the question on the presenter's screen only; phones show the text.
@@ -139,6 +193,15 @@ export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?
     const code = usePresenterCode(presentation);
     const { result, offline } = useLiveResult(presentation, code, question.id);
     const [revealed, setRevealed] = useState(false);
+    const [board, setBoard] = useState<Leaderboard | null>(null);
+    const toggleAnswer = () => {
+        setRevealed(!revealed);
+        if (revealed) return;
+        // The service must know the answer is out before it counts the scores.
+        void revealLiveQuestion(presentation, question.id)
+            .then(ok => (ok ? fetchLeaderboard(presentation, code, { limit: 5 }) : null))
+            .then(setBoard);
+    };
     // Showing the slide opens the question on everyone's phone. It stays open until the next live slide.
     useEffect(() => {
         if (presentation) openLiveQuestion(presentation, question.id);
@@ -183,7 +246,7 @@ export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?
                     <span className={`live-dot ${offline ? 'offline' : ''}`} aria-hidden="true" />
                     <span>{offline ? 'Cannot reach the answers service.' : peopleText(result?.participants ?? 0)}</span>
                     {isQuiz && (
-                        <button type="button" className="button" onClick={() => setRevealed(!revealed)}>
+                        <button type="button" className="button" onClick={toggleAnswer}>
                             {revealed ? 'Hide the answer' : 'Show the answer'}
                         </button>
                     )}
@@ -194,7 +257,7 @@ export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?
                     </p>
                 )}
             </div>
-            <JoinPanel presentation={presentation} />
+            {revealed && board && board.players > 0 ? <LeaderboardList board={board} /> : <JoinPanel presentation={presentation} />}
         </div>
     );
 };
@@ -260,10 +323,16 @@ const readSent = (key: string): Record<string, Sent> => {
 const PhoneQuestion = ({
     question,
     sent,
+    revealed,
+    points,
     onSend,
 }: {
     question: LiveQuestion;
     sent?: Sent;
+    /** The presenter has shown the answer: the question is closed and the right option is marked. */
+    revealed: boolean;
+    /** This phone's points for the question, once the service has counted them. */
+    points?: number;
     onSend: (answer: { choice?: number; text?: string }) => Promise<boolean>;
 }) => {
     const [text, setText] = useState(sent?.text ?? '');
@@ -273,6 +342,11 @@ const PhoneQuestion = ({
         setState((await onSend(answer)) ? 'idle' : 'failed');
     };
     const options = question.options ?? [];
+    const isQuiz = options.some(option => option.correct);
+    const shown = isQuiz && revealed;
+    // In a quiz the first answer counts, so it cannot be changed.
+    const locked = isQuiz && (revealed || sent?.choice !== undefined);
+    const pickedRight = sent?.choice !== undefined && Boolean(options[sent.choice]?.correct);
     return (
         <section className="phone-question">
             <p className="quiz-question">{question.question}</p>
@@ -283,9 +357,9 @@ const PhoneQuestion = ({
                         <button
                             key={option.label}
                             type="button"
-                            className={`quiz-option ${sent?.choice === index ? 'picked' : ''}`}
+                            className={`quiz-option ${sent?.choice === index ? 'picked' : ''} ${shown ? (option.correct ? 'right' : sent?.choice === index ? 'wrong' : '') : ''}`}
                             aria-pressed={sent?.choice === index}
-                            disabled={state === 'sending'}
+                            disabled={state === 'sending' || locked}
                             onClick={() => void send({ choice: index })}
                         >
                             <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
@@ -311,11 +385,21 @@ const PhoneQuestion = ({
                     ? 'Not sent. Check your connection and try again.'
                     : state === 'sending'
                       ? 'Sending…'
-                      : sent
-                        ? options.length
-                            ? 'Sent. You can change your answer.'
-                            : 'Sent. A new answer replaces this one.'
-                        : ''}
+                      : shown
+                        ? sent?.choice === undefined
+                            ? 'The answer has been shown.'
+                            : pickedRight
+                              ? points
+                                  ? `Right: ${points} points.`
+                                  : 'Right.'
+                              : 'Not right this time.'
+                        : sent
+                          ? isQuiz
+                              ? 'Sent. Your first answer counts.'
+                              : options.length
+                                ? 'Sent. You can change your answer.'
+                                : 'Sent. A new answer replaces this one.'
+                          : ''}
             </p>
         </section>
     );
@@ -323,9 +407,10 @@ const PhoneQuestion = ({
 
 /** Asks the service every two seconds which question the presenter shows. */
 const useCurrentQuestion = (presentation: string, code: string) => {
-    const [current, setCurrent] = useState<{ question: string | null; released: string[]; offline: boolean; loaded: boolean }>({
+    const [current, setCurrent] = useState<{ question: string | null; released: string[]; revealed: string[]; offline: boolean; loaded: boolean }>({
         question: null,
         released: [],
+        revealed: [],
         offline: false,
         loaded: false,
     });
@@ -387,16 +472,36 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
         document.title = `Answer · ${presentation.label} · Chap`;
     }, [presentation.label]);
 
+    // This phone's made-up name, score and place. Asked for after joining and each time an answer is shown; the
+    // score only changes then.
+    const [me, setMe] = useState<Leaderboard | null>(null);
+    const [joined, setJoined] = useState(false);
+    const revealedCount = current.revealed.length;
+    useEffect(() => {
+        if (!joined) return;
+        let stopped = false;
+        void fetchLeaderboard(presentation.slug, code, { limit: 0, mine: true }).then(next => {
+            if (next && !stopped) setMe(next);
+        });
+        return () => {
+            stopped = true;
+        };
+    }, [presentation.slug, code, joined, revealedCount]);
+
     // Count this phone on the join slide: one "joined" answer per room, sent again only if it did not arrive.
     useEffect(() => {
         const joinedKey = `chap-learning:live-joined:${presentation.slug}:${code}`;
         try {
-            if (window.localStorage.getItem(joinedKey)) return;
+            if (window.localStorage.getItem(joinedKey)) {
+                setJoined(true);
+                return;
+            }
         } catch {
             // No storage: send anyway; the slide counts each phone once.
         }
         void sendLive({ presentation: presentation.slug, session: code, question: JOINED_QUESTION, attempt: 1, choice: 0 }).then(ok => {
             if (!ok) return;
+            setJoined(true);
             try {
                 window.localStorage.setItem(joinedKey, '1');
             } catch {
@@ -439,7 +544,14 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
             <main className="phone-main">
                 {question ? (
                     // Keyed, so a new question starts with an empty text box.
-                    <PhoneQuestion key={question.id} question={question} sent={sent[question.id]} onSend={send(question)} />
+                    <PhoneQuestion
+                        key={question.id}
+                        question={question}
+                        sent={sent[question.id]}
+                        revealed={current.revealed.includes(question.id)}
+                        points={me?.you?.questions[question.id]}
+                        onSend={send(question)}
+                    />
                 ) : (
                     <section className="phone-question phone-waiting" aria-live="polite">
                         <span className={`live-dot ${current.offline ? 'offline' : ''}`} aria-hidden="true" />
@@ -473,7 +585,17 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                     </nav>
                 )}
                 {current.offline && question && <p className="phone-status">Cannot reach the answers service. Check your connection; this page keeps trying.</p>}
-                <p className="phone-note">Anonymous: no name is saved, only a random number for this phone and your answers.</p>
+                {me?.you && (
+                    <p className="phone-player">
+                        You are <strong>{me.you.name}</strong>
+                        {revealedCount > 0 && (
+                            <span>
+                                {me.you.score} points · place {me.you.rank} of {me.players}
+                            </span>
+                        )}
+                    </p>
+                )}
+                <p className="phone-note">Anonymous: your name here is made up. Only a random number for this phone and your answers are saved.</p>
             </main>
         </div>
     );

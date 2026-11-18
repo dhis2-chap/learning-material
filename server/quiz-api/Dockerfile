@@ -1,6 +1,6 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY package.json app.ts main.ts ./
+COPY package.json app.ts main.ts names.ts ./
 ENV PORT=8787 DB_PATH=/data/answers.db NODE_ENV=production
 RUN mkdir /data && chown node:node /data
 VOLUME /data
