@@ -1,4 +1,5 @@
-import { Goals, Heading, LiveLeaderboard, LivePoll, Note, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import './slides/choosingGoals.css';
+import { Callout, Goals, Heading, LiveLeaderboard, LivePoll, Note, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { modelCapacity, presentation as session1 } from '@learning-material/session-1/slides';
 import { CHOOSING_QUESTIONS, FEEDBACK_QUESTIONS, RECAP_QUESTIONS } from './questions';
 import { baselineReminder } from './slides/baselineReminder';
@@ -104,7 +105,7 @@ export const presentation: Presentation = {
         },
         {
             title: 'What you will be able to do',
-            steps: 2,
+            steps: 3,
             content: ({ step }) => (
                 <>
                     <Heading kicker="Today" title="By the end of this session you will…" />
@@ -116,6 +117,11 @@ export const presentation: Presentation = {
                             <>Understand the dangers involved when evaluating many models, and that the best model may look better than it really is.</>,
                         ]}
                     />
+                    <div className={step < 3 ? 'choosing-callout reveal-hidden' : 'choosing-callout'} aria-hidden={step < 3 || undefined}>
+                        <Callout>
+                            <p>Some of the concepts today are complicated. You are not expected to understand everything right away. Go back to the slides you are unsure about afterwards.</p>
+                        </Callout>
+                    </div>
                 </>
             ),
         },
