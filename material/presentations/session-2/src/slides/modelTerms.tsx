@@ -1,6 +1,7 @@
 import './modelTerms.css';
 import { Fragment } from 'react';
 import { Heading, type Slide } from '@learning-material/deck';
+import { GlossaryPointer } from './glossary';
 
 // The four stages from Session 1 ('One word, several things' and the ModelStages demo) as one static picture, for the
 // participant who asked for the model terms in a diagram. One example runs through it: Session 1's regression package
@@ -36,7 +37,7 @@ const STAGES: Stage[] = [
     {
         term: 'Forecast',
         action: 'predict',
-        what: 'Cases ahead, as a band of likely values, not one number.',
+        what: 'Cases ahead, as many possible values, not one number.',
     },
 ];
 
@@ -80,11 +81,12 @@ export const modelTerms: Slide = {
     steps: STAGES.length - 1,
     content: ({ step }) => (
         <>
-            <Heading kicker="Recap" title="The model terms in one picture" lede="Each step adds something. One example runs through it." />
+            <Heading kicker="Recap" title="The model terms in one picture" />
             <ModelTermsDiagram step={step} />
             <p className="muted terms-note">
                 Chap’s screens still say <em>model template</em> for a modeling package.
             </p>
+            <GlossaryPointer />
         </>
     ),
 };

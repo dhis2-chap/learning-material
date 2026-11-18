@@ -13,6 +13,7 @@ import { modelTerms } from './slides/modelTerms';
 import { plotOrMetric } from './slides/plotOrMetric';
 import { readingBands } from './slides/readingBands';
 import { rankingCertainty, yearsAndRegions } from './slides/rankingChecks';
+import { sameMisses } from './slides/sameMisses';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
 import { winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
@@ -59,17 +60,16 @@ export const presentation: Presentation = {
         },
         {
             title: 'What you will be able to do',
-            steps: 3,
+            steps: 2,
             content: ({ step }) => (
                 <>
                     <Heading kicker="Today" title="By the end of this session you will…" />
                     <Goals
                         step={step}
                         items={[
-                            <>Read the <strong>bands</strong> in an evaluation plot and the metrics <strong>MAE</strong>, <strong>CRPS</strong> and <strong>coverage</strong>, and know when to look at a plot and when at a metric.</>,
-                            <>Know the usual steps for <strong>choosing a model</strong> among many, and what we want those steps to give us.</>,
-                            <>Understand why <strong>trying many models</strong> makes the winner look better than it really is, and can make it seem to beat the baseline by chance.</>,
-                            <>Know a few ways to check that the model you picked is <strong>really better</strong>, and what to do when no model beats the baseline.</>,
+                            <>Have a deeper understanding of metrics used in Chap, and how metrics from two models can be compared against each other.</>,
+                            <>Have a better understanding about the process for finding "the best" configured model among a set of configured models (evaluating multiple models).</>,
+                            <>Understand the dangers involved when evaluating many models, and that the best model may look better than it really is.</>,
                         ]}
                     />
                 </>
@@ -88,6 +88,8 @@ export const presentation: Presentation = {
         coverage,
         metricFavourites,
         windowFavourites,
+        // A try at the same point with one plot; kept next to the slide above until one of them is chosen.
+        sameMisses,
         logScale,
         plotOrMetric,
         baselineReminder,

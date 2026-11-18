@@ -1,0 +1,76 @@
+/* 'The same misses in MAE and in RMSE': one org unit's forecasts on its reported cases, and a row of shares per metric. */
+.same-misses-reported {
+    stroke-width: 3;
+}
+.same-misses-dot {
+    fill: var(--observed);
+    stroke: white;
+    stroke-width: 1.5;
+}
+.same-misses-hidden {
+    opacity: 0;
+}
+.same-misses-shown,
+.same-misses-hidden {
+    transition: opacity 0.2s;
+}
+.same-misses-row-label {
+    font-size: 16px;
+    font-weight: 700;
+    fill: var(--ink);
+}
+.same-misses-row-note {
+    font-size: 13px;
+}
+.same-misses-bar.same-misses-mae {
+    fill: #2a78d6;
+}
+.same-misses-bar.same-misses-rmse {
+    fill: #d55181;
+}
+.same-misses-share {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+.slide .same-misses-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+.same-misses-key {
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    margin-left: 10px;
+    border-radius: 2px;
+}
+.same-misses-key-reported {
+    margin-left: 0;
+    background: var(--observed);
+}
+.same-misses-key-forecast {
+    height: 12px;
+    width: 12px;
+    background: #9bbdff;
+    border-top: 0;
+    box-shadow: inset 0 -2px 0 #004bbd;
+}
+.same-misses-key-error {
+    background: var(--bad);
+}
+.same-misses-source {
+    margin-left: auto;
+}
+.slide .same-misses-conclusion {
+    margin: 10px 0 0;
+    padding: 10px 18px;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    font-size: 19px;
+}

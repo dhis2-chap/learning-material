@@ -37,3 +37,21 @@
 .glossary-link .muted {
     font-size: 15px;
 }
+.slide .glossary-pointer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 20px 0 0;
+    padding: 12px 18px;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    font-size: 19px;
+}
+.glossary-pointer a {
+    font-weight: 700;
+}
+.glossary-pointer .muted {
+    font-size: 15px;
+}

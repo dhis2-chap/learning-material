@@ -29,7 +29,11 @@ const CoverageSlide = ({ step }: { step: number }) => {
                         <div className="crps-lines">
                             <p>Inside the band in <strong>{view.reportedInside} of {weeks} weeks</strong>. Outside in {weeks - view.reportedInside} (the rings).</p>
                             <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                                The goal is 80%, not 100%. Much lower: the model is too sure. Much higher: the band is too wide.
+                                The band should hold about 80%, or more. Much lower: the model is too sure.
+                            </p>
+                            <p className={hidden(2)} aria-hidden={step < 2 || undefined}>
+                                <strong>A warning sign, not a score to pick a model by.</strong> A very wide band always reaches 80% without being
+                                a better forecast, so coverage is not a proper scoring rule. Very low coverage is a clear sign that something is off.
                             </p>
                         </div>
                     </div>
@@ -42,6 +46,6 @@ const CoverageSlide = ({ step }: { step: number }) => {
 export const coverage: Slide = {
     title: TITLE,
     part: 0,
-    steps: 1,
+    steps: 2,
     content: ({ step }) => <CoverageSlide step={step} />,
 };
