@@ -75,24 +75,33 @@ const ModelTermsDiagram = ({ step }: { step: number }) => (
     </div>
 );
 
+/** The texts under the boxes: model template, backtest, evaluation and the glossary. */
+const NOTES = 4;
+
 export const modelTerms: Slide = {
     title: 'The model terms in one picture',
     part: 0,
-    steps: STAGES.length - 1,
-    content: ({ step }) => (
-        <>
-            <Heading kicker="Recap" title="The model terms in one picture" />
-            <ModelTermsDiagram step={step} />
-            <p className="muted terms-note">
-                Chap’s screens still say <em>model template</em> for a modeling package.
-            </p>
-            <p className="terms-note">
-                <strong>Backtest:</strong> go back in the historical data, let the model forecast ahead from there, and compare with what was reported.
-            </p>
-            <p className="terms-note terms-note-next">
-                <strong>Evaluation:</strong> finding out how good a model is. A wider word than backtest: usually several backtests, metrics and plots.
-            </p>
-            <GlossaryPointer />
-        </>
-    ),
+    steps: STAGES.length - 1 + NOTES,
+    content: ({ step }) => {
+        /** The texts under the boxes come one at a time, after the last box. */
+        const note = (className: string, index: number) => reveal(className, step < STAGES.length + index);
+        return (
+            <>
+                <Heading kicker="Recap" title="The model terms in one picture" />
+                <ModelTermsDiagram step={step} />
+                <p {...note('muted terms-note', 0)}>
+                    Chap’s screens still say <em>model template</em> for a modeling package.
+                </p>
+                <p {...note('terms-note', 1)}>
+                    <strong>Backtest:</strong> go back in the historical data, let the model forecast ahead from there, and compare with what was reported.
+                </p>
+                <p {...note('terms-note terms-note-next', 2)}>
+                    <strong>Evaluation:</strong> finding out how good a model is. A wider word than backtest: usually several backtests, metrics and plots.
+                </p>
+                <div {...note('terms-glossary', 3)}>
+                    <GlossaryPointer />
+                </div>
+            </>
+        );
+    },
 };

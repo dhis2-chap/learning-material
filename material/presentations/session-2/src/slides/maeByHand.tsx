@@ -12,7 +12,7 @@ const decimal = (value: number) => value.toFixed(1);
 const count = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
 
 const RowsTable = ({ rows, step }: { rows: MaeRow[]; step: number }) => {
-    const hidden = step < 1 ? 'reveal-hidden' : undefined;
+    const hidden = step < 2 ? 'reveal-hidden' : undefined;
     return (
         <table className="mae-table">
             <thead>
@@ -29,7 +29,7 @@ const RowsTable = ({ rows, step }: { rows: MaeRow[]; step: number }) => {
                         <th scope="row">{row.period}</th>
                         <td className="num">{decimal(row.middle)}</td>
                         <td className="num mae-reported">{count(row.reported)}</td>
-                        <td className={`num mae-error ${hidden ?? ''}`} aria-hidden={step < 1 || undefined}>{decimal(row.error)}</td>
+                        <td className={`num mae-error ${hidden ?? ''}`} aria-hidden={step < 2 || undefined}>{decimal(row.error)}</td>
                     </tr>
                 ))}
             </tbody>
@@ -37,6 +37,7 @@ const RowsTable = ({ rows, step }: { rows: MaeRow[]; step: number }) => {
     );
 };
 
+// The 80% band is drawn first and taken away on the first click: the forecast has a band, and MAE does not look at it.
 const MaeByHandSlide = ({ step }: { step: number }) => {
     const view = useMemo(() => bandsView(), []);
     const { rows, total, mae } = useMemo(() => maeOfWeeks(view.weeks), [view]);
@@ -50,15 +51,15 @@ const MaeByHandSlide = ({ step }: { step: number }) => {
             />
             <div className="mae-layout">
                 <div>
-                    <ForecastChart view={view} show={{ median: true, reported: true, errors: step >= 1 }} width={700} height={235} splitLabels={false} />
+                    <ForecastChart view={view} show={{ median: true, reported: true, wide: step < 1, errors: step >= 2 }} width={700} height={235} splitLabels={false} />
                     <p className="muted log-scale-legend">
                         <span className="log-scale-key log-scale-key-median" />median
                         <span className="log-scale-key log-scale-key-reported" />reported
-                        <span className={step < 1 ? 'mae-legend-error reveal-hidden' : 'mae-legend-error'} aria-hidden={step < 1 || undefined}>
+                        <span className={step < 2 ? 'mae-legend-error reveal-hidden' : 'mae-legend-error'} aria-hidden={step < 2 || undefined}>
                             <span className="log-scale-key log-scale-key-error" />how far off: the distance from the median to what was reported
                         </span>
                     </p>
-                    <div className={step < 2 ? 'mae-result reveal-hidden' : 'mae-result'} aria-hidden={step < 2 || undefined}>
+                    <div className={step < 3 ? 'mae-result reveal-hidden' : 'mae-result'} aria-hidden={step < 3 || undefined}>
                         <div>
                             <span className="mae-value">{decimal(mae)}</span>
                             <span className="mae-label">MAE: mean absolute error, in cases</span>
@@ -78,6 +79,6 @@ const MaeByHandSlide = ({ step }: { step: number }) => {
 export const maeByHand: Slide = {
     title: TITLE,
     part: 0,
-    steps: 2,
+    steps: 3,
     content: ({ step }) => <MaeByHandSlide step={step} />,
 };

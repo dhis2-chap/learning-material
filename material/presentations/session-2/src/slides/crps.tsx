@@ -12,7 +12,7 @@ import { bandsView, type BandWeek } from './readingBands.data';
 // last step the reported value can be moved (the distance changes, the spread does not, as it depends only on the
 // forecast) and the band made narrower or wider around the same median (both change).
 
-const TITLE = 'CRPS: MAE for a many samples';
+const TITLE = 'CRPS: MAE for many samples';
 /** The week the slide zooms in on: the peak of what was reported. */
 const ZOOM_WEEK = 7;
 const ZOOM = { width: 400, height: 215, left: 44, right: 12, top: 30, bottom: 16 };

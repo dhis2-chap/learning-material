@@ -6,7 +6,7 @@ import { ForecastChart } from './forecastChart';
 import { bandsView } from './readingBands.data';
 
 // Coverage, counted on the invented forecast of 'Reading the bands': the weeks where what was reported is inside the
-// 80% band, against the 80% the band promises.
+// 80% band, against the 80% the band promises. The metric names are chap-core's (assessment/metrics/percentile_coverage.py).
 
 const TITLE = 'Coverage';
 const percent = (share: number) => `${Math.round(share * 100)}%`;
@@ -17,7 +17,7 @@ const CoverageSlide = ({ step }: { step: number }) => {
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
     return (
         <>
-            <Heading title={TITLE} lede="How often is what was reported inside the 80% band (from the 10th to the 90th percentile)?" />
+            <Heading title={TITLE} lede="How often is what was reported inside the band? Chap has two coverage metrics: Coverage 10-90 (the 80% band, from the 10th to the 90th percentile) and Coverage 25-75 (the 50% band). Here: Coverage 10-90." />
             <div>
                 <div>
                     <ForecastChart view={view} show={{ wide: true, median: true, reported: true, hits: true, misses: true }} width={1140} height={270} splitLabels={false} />

@@ -48,12 +48,13 @@ const CompareMetrics = ({ step }: { step: number }) => {
                         </p>
                     )}
                 </Rule>
-                <Rule kind="Has a target" metrics="Coverage" rule="How much closer to the target is the score than the baseline’s?" hidden={step < 1}>
+                <Rule kind="Has a target" metrics="Coverage" rule="How much closer to the target is the score than the baseline’s? The baseline’s distance minus the model’s." hidden={step < 1}>
                     {found && (
                         <p className="compare-example">
                             Coverage 10-90, target {percent(COVERAGE_TARGET)}:<br />
                             baseline {percent(found.baseline.coverage, 1)} is {points(shortOfTarget(found.baseline.coverage, COVERAGE_TARGET))} points short,
-                            model {percent(found.model.coverage, 1)} is {points(shortOfTarget(found.model.coverage, COVERAGE_TARGET))} short:{' '}
+                            model {percent(found.model.coverage, 1)} is {points(shortOfTarget(found.model.coverage, COVERAGE_TARGET))} short.<br />
+                            {points(shortOfTarget(found.baseline.coverage, COVERAGE_TARGET))} − {points(shortOfTarget(found.model.coverage, COVERAGE_TARGET))} ={' '}
                             <strong>{points(targetDistance(found.model.coverage, found.baseline.coverage, COVERAGE_TARGET))} points closer</strong>
                         </p>
                     )}
