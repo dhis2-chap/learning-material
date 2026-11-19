@@ -11,7 +11,7 @@ const TITLE = 'Training, validation and test';
  */
 export const trainValidationTest: Slide = {
     title: TITLE,
-    part: 0,
+    part: 2,
     content: () => (
         <>
             <Heading

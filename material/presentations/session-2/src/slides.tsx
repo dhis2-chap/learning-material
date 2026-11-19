@@ -142,7 +142,6 @@ export const presentation: Presentation = {
         baselineReminder,
         compareMetrics,
         overfitting,
-        trainValidationTest,
         // 'Data leakage' is in the extra material (`extraLeakageSlides`), not here.
         ...quizSlides(0, 'Recap', RECAP_QUESTIONS),
 
@@ -154,6 +153,7 @@ export const presentation: Presentation = {
 
         // Part 3: what can go wrong when you try many models ---------------------------------------------------------
         section(2, 'What happens when you try many models?'),
+        trainValidationTest,
         winnerExperiment,
         winnerNextYear,
         winnerGainScatter,
