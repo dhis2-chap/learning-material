@@ -22,7 +22,12 @@ After the webinar you can look at the slides again on your own in the practice s
 
 ## Session 3, 26 November 2026
 
-Topic to be announced.
+**How much to trust an evaluation** A rough plan, not final yet. We start with a recap of Session 2 and clear up what
+was hard: why the best of many models looks better than it is. Then we look at what you can do about it, such as
+holding out data the models have never seen and checking whether a model is better across years and regions, and at
+what to do when no model is better than the baseline model.
+
+Builds on Session 2.
 
 ## Session 4, 3 December 2026
 
