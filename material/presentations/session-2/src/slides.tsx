@@ -71,8 +71,8 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Sl
     }));
 
 /**
- * Slides taken out of the session and shown in the extra material (session-2-extra) instead, for those who want to go
- * deeper. They read this presentation's saved backtest (`metricScores` in chap-data.ts). `sameMisses` is a try at
+ * Slides taken out of the session, kept for an extra-material set for those who want to go deeper. That set
+ * (session-2-extra) is not ready and was taken off the site on 2026-11-19; it is in the git history. They read this presentation's saved backtest (`metricScores` in chap-data.ts). `sameMisses` is a try at
  * saying the same as `windowFavourites` with one plot.
  */
 export const extraMetricSlides: Slide[] = [metricFavourites, windowFavourites, sameMisses];
@@ -87,7 +87,7 @@ const overfitting: Slide = modelCapacity({
 });
 
 /**
- * The slides on data leakage, taken out of the session (too advanced and too much for one session) and shown in the
+ * The slides on data leakage, taken out of the session (too advanced and too much for one session) and kept for the
  * extra material: data leakage as a picture, leave-one-out cross-validation as a picture, and the overfitting demo with
  * a number per year and later months in the training data.
  */
@@ -142,7 +142,7 @@ export const presentation: Presentation = {
         baselineReminder,
         compareMetrics,
         overfitting,
-        // 'Data leakage' is in the extra material (`extraLeakageSlides`), not here.
+        // 'Data leakage' is kept for the extra material (`extraLeakageSlides`), not here.
         ...quizSlides(0, 'Recap', RECAP_QUESTIONS),
 
         // Part 2: the flow for choosing a model ----------------------------------------------------------------------

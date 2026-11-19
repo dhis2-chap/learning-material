@@ -15,10 +15,9 @@ also look at the dangers of evaluating many models, such as a model beating the 
 
 Builds on Session 1.
 
-After the webinar you can look at the slides again on your own in the practice set, with questions about each. For
-those who want to go deeper, the extra material has more advanced slides taken out of the session.
+After the webinar you can look at the slides again on your own in the practice set, with questions about each.
 
-{{material session-2, session-2-practice, session-2-extra}}
+{{material session-2, session-2-practice}}
 
 ## Session 3, 26 November 2026
 
