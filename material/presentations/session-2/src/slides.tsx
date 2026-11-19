@@ -1,5 +1,5 @@
 import './slides/choosingGoals.css';
-import { Callout, Goals, Heading, LiveLeaderboard, LivePoll, Note, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Callout, Goals, Heading, LiveLeaderboard, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { modelCapacity, presentation as session1 } from '@learning-material/session-1/slides';
 import { CHOOSING_QUESTIONS, FEEDBACK_QUESTIONS, RECAP_QUESTIONS } from './questions';
 import { baselineReminder } from './slides/baselineReminder';
@@ -16,6 +16,7 @@ import { maeByHand } from './slides/maeByHand';
 import { modelsAgainstBaseline } from './slides/modelsAgainstBaseline';
 import { modelTerms } from './slides/modelTerms';
 import { moreModels } from './slides/moreModels';
+import { nextSteps } from './slides/nextSteps';
 import { plotOrMetric } from './slides/plotOrMetric';
 import { readingBands } from './slides/readingBands';
 import { sameMisses } from './slides/sameMisses';
@@ -26,8 +27,8 @@ import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer'
 import { modelPoolExperiment, modelPoolMeans } from './slides/modelPool';
 import { winnerExperiment, winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
-// SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
-// for Session 2. Nothing is written yet. Replace a slide's placeholder when it gets its content.
+// Session 2 of the webinar series, built from the team's planning notes for it. Each slide is in its own file under
+// ./slides.
 
 const TITLE = 'Evaluating models';
 const LABEL = 'Session 2';
@@ -36,18 +37,6 @@ const SUMMARY = 'How to evaluate several models, finding the "best" one, and wha
 export const PARTS = ['A closer look at evaluation', 'Choosing a model', 'What can go wrong'];
 
 type Slide = Presentation['slides'][number];
-
-/** A slide that is not written yet: its title and what it should show. */
-const placeholder = (title: string, part: number, what: string, kicker?: string): Slide => ({
-    title,
-    part,
-    content: () => (
-        <>
-            <Heading kicker={kicker} title={title} />
-            <Note>Placeholder: {what}</Note>
-        </>
-    ),
-});
 
 const section = (part: number, question: string): Slide => ({
     title: PARTS[part],
@@ -187,6 +176,6 @@ export const presentation: Presentation = {
                 </>
             ),
         })),
-        placeholder('Discuss and next steps', 2, 'discussion questions, the practice set, and what comes next week.', 'Your turn'),
+        nextSteps,
     ],
 };
