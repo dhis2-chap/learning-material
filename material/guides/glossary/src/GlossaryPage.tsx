@@ -20,7 +20,7 @@ export const GlossaryPage = () => {
             <main>
                 <h1>Glossary</h1>
                 <p className="glossary-lede">
-                    The words used in the sessions on models, evaluation and metrics, each explained in a sentence or two.
+                    The words used in the sessions on models and evaluation, each explained in a sentence or two.
                 </p>
                 <input className="glossary-search" type="search" value={search} onChange={event => setSearch(event.target.value)}
                     placeholder="Search the terms" aria-label="Search the terms" />

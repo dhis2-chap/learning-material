@@ -1,8 +1,9 @@
-// The terms of the webinar sessions on models, evaluation and metrics, each with the definition the slides use. Plain
-// data: the glossary page shows it, and slides link to that page. The wording follows the team's terminology and the
-// slides the terms come from; the metric facts are checked against chap-core. Add a term here and it is on the page.
+// The terms of the webinar sessions on models and evaluation, each with the definition the slides use. Plain data: the
+// glossary page shows it, and slides link to that page. The wording follows the team's terminology and the slides the
+// terms come from. The metrics (MAE, CRPS, coverage) are explained in the slides, not here. Add a term here and it is
+// on the page.
 
-export const GLOSSARY_GROUPS = ['Models', 'Evaluation', 'Metrics'] as const;
+export const GLOSSARY_GROUPS = ['Models', 'Evaluation'] as const;
 
 export type GlossaryGroup = (typeof GLOSSARY_GROUPS)[number];
 
@@ -31,13 +32,13 @@ export const GLOSSARY: GlossaryTerm[] = [
     {
         group: 'Evaluation',
         term: 'Evaluation',
-        definition: 'Finding out how good a model is. It does not say how: usually several backtests, read through metrics and plots.',
-        note: 'Often used for the same thing as a backtest, but it is the wider word.',
+        definition: 'Finding out how well one or more models work. It does not say how: usually by backtesting, read through metrics and plots.',
+        note: 'A wider word than backtest. It often covers several models together, such as baselines and comparison models.',
     },
     {
         group: 'Evaluation',
         term: 'Backtest',
-        definition: 'Go back in the historical data, let the model forecast ahead from there, and compare with what was reported.',
+        definition: 'Go back in the historical data, let a model forecast ahead from there, and compare with what was reported.',
         note: 'One specific way to evaluate a model.',
     },
     { group: 'Evaluation', term: 'Median forecast', definition: 'The middle of the possible values for a time point: half of them are above it, half below. A plot shows it as the line through the bands.' },
@@ -45,11 +46,6 @@ export const GLOSSARY: GlossaryTerm[] = [
     { group: 'Evaluation', term: '50% band', definition: 'The range that holds the middle half of the possible values for a time point. It goes from the 25th to the 75th percentile. A plot shows it as the darker band inside the 80% band.' },
     { group: 'Evaluation', term: 'Overfitting', definition: 'The model fits the data it trained on well, but forecasts new data badly.' },
     { group: 'Evaluation', term: 'Data leakage', definition: 'The model has seen data from the time it is tested on, so its score looks too good.' },
-
-    { group: 'Metrics', term: 'MAE', definition: 'How far the median was from what was reported, averaged over all time points and org units. Lower is better.' },
-    { group: 'Metrics', term: 'CRPS', definition: 'Like MAE, but for the whole band of possible values. Lower is better.' },
-    { group: 'Metrics', term: 'Coverage 10-90', definition: 'The share of reported values inside the 80% band. The goal is 80%, not 100%.' },
-    { group: 'Metrics', term: 'Log scale', definition: 'Chap scores on log(1 + cases), so small and large districts count the same.' },
 ];
 
 /** A term's anchor on the glossary page: `#configured-model`. */
