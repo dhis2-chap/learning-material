@@ -1,0 +1,20 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Practice after Session 2"
+label: "Session 2 · Practice"
+kind: practice
+summary: "Slides from Session 2 to look at more closely on your own, with questions about each: evaluation plots, comparing with the baseline model, overfitting, and trying many models."
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intro
+duration: 40 # minutes
+delivery: [self-paced]
+data: chap
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+custom-data: "The slides taken from Session 2 keep its data: the invented forecast on Reading the bands and CRPS, Session 1's synthetic district on Overfitting, a second made-up district on Training, validation and test, and the team's validation-evaluation research results on the two experiments with many models (see custom-data in Session 2). Ivar cleared synthetic data for this practice set on 2026-11-19. The evaluation plots and the scores in part 2 are Chap data."
+builds-on: [session-2]
+tags: [evaluation, backtesting, metrics, baselines, model-selection, overfitting, quiz, practice]
+topics: []
+port: 5315

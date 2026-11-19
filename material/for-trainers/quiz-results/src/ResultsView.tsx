@@ -4,6 +4,7 @@ import { QUIZ_API, type QuizQuestion } from '@learning-material/deck';
 import { ALL_QUESTIONS as SESSION_1_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_1_FEEDBACK } from '@learning-material/session-1/questions';
 import { ALL_QUESTIONS as SESSION_2_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_2_FEEDBACK } from '@learning-material/session-2/questions';
 import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
+import { OPEN_QUESTION as SESSION_2_OPEN, RESULT_QUESTIONS as SESSION_2_QUESTIONS } from '@learning-material/session-2-practice/questions';
 
 /**
  * Presentations whose answers are saved: practice sets, and live sessions (their sessions are the LIVE-… codes).
@@ -11,6 +12,7 @@ import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTION
  */
 const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open: { id: string; question: string }[] }[] = [
     { slug: 'session-1-practice', title: 'Session 1 · Practice', questions: SESSION_1_QUESTIONS, open: [SESSION_1_OPEN] },
+    { slug: 'session-2-practice', title: 'Session 2 · Practice', questions: SESSION_2_QUESTIONS, open: [SESSION_2_OPEN] },
     {
         slug: 'session-1',
         title: 'Session 1 · Live',

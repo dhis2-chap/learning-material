@@ -39,13 +39,18 @@ const MIN_ZOOM = 0.5;
  * Shrinks a slide's content when it is taller than the space for it, so a slide never scrolls. Measured again when the
  * window or the content changes size (a step revealed, a chart drawn).
  */
-const useFitToStage = (key: unknown) => {
+const useFitToStage = (key: unknown, enabled = true) => {
     const ref = useRef<HTMLDivElement>(null);
     useLayoutEffect(() => {
         const content = ref.current;
         const slide = content?.parentElement;
         const stage = slide?.parentElement;
         if (!content || !slide || !stage) return;
+        // A slide that scrolls is shown at full size.
+        if (!enabled) {
+            content.style.zoom = '1';
+            return;
+        }
         let frame = 0;
         const fit = () => {
             content.style.zoom = '1';
@@ -98,7 +103,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
     const fullscreen = useIsFullscreen();
     const [pen, setPen] = useState(false);
     const [penClears, setPenClears] = useState(0);
-    const fitRef = useFitToStage(`${current}:${step}`);
+    const fitRef = useFitToStage(`${current}:${step}`, !slide.scroll);
     const go = (next: number, nextStep = 0) => {
         if (next >= 0 && next < slides.length) window.location.hash = slideHref(next, nextStep);
     };

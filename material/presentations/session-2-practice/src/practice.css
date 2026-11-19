@@ -1,0 +1,186 @@
+/* The practice set of Session 2: evaluation plots with a question next to them. */
+
+/* A plot (or a few) on the left, the question on the right. */
+.practice-ask {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    /* The slide's own width: when the deck zooms a tall slide down, the plots shrink with the text. */
+    max-width: 1144px;
+    margin-top: 10px;
+}
+/* The question below, when the figure needs the full width. */
+.practice-ask-stacked {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+/* Under a row of plots. */
+.practice-ask-below {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    margin-top: 6px;
+}
+.practice-ask .quiz-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+}
+.practice-ask-stacked .quiz-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.practice-ask-stacked.practice-options-3 .quiz-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.practice-ask .quiz-question {
+    font-size: 22px;
+}
+.practice-ask .quiz-option {
+    padding: 12px 16px;
+}
+.slide .practice-task {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 18px;
+    color: var(--ink);
+}
+
+/* One evaluation plot. */
+.practice-figure {
+    margin: 0;
+    min-width: 0;
+}
+.practice-figure h3 {
+    margin: 0 0 2px;
+    font-size: 19px;
+}
+.practice-plot {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.practice-plot-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.practice-plot-tick {
+    font-size: 15px;
+    fill: var(--muted);
+}
+.practice-plot-split {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+}
+.practice-plot-wide {
+    fill: #c4dcf2;
+}
+.practice-plot-mid {
+    fill: #9bbdff;
+}
+.practice-plot-median {
+    fill: none;
+    stroke: #004bbd;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.practice-plot-reported {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 3.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.slide .practice-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--muted);
+}
+.practice-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.practice-key {
+    display: inline-block;
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+}
+.practice-key-reported {
+    background: var(--observed);
+}
+.practice-key-median {
+    background: #004bbd;
+}
+.practice-key-mid {
+    height: 12px;
+    background: #9bbdff;
+}
+.practice-key-wide {
+    height: 12px;
+    background: #c4dcf2;
+}
+.slide .practice-caption {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/* Plots side by side. */
+.practice-plots {
+    display: grid;
+    max-width: 1144px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.practice-plots-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* The scores of a few models, or of one model against the baseline model. */
+.practice-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+}
+.practice-table th,
+.practice-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+.practice-table thead th {
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+}
+.practice-table tbody th {
+    color: var(--text);
+    font-weight: 500;
+}
+.practice-table .practice-num {
+    text-align: right;
+    white-space: nowrap;
+}
+.practice-table .practice-better {
+    color: var(--good);
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .practice-ask,
+    .practice-plots,
+    .practice-plots-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .practice-ask-stacked .quiz-options,
+    .practice-ask-stacked.practice-options-3 .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

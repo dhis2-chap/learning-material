@@ -18,6 +18,11 @@ export interface Slide {
      * and the phone page lists them with `Presentation.live`.
      */
     live?: LiveQuestion[];
+    /**
+     * For a slide that is a list to read through, such as the answers at the end of a practice set: it is shown at
+     * full size and scrolls, where other slides are shrunk to fit the window.
+     */
+    scroll?: boolean;
     content: (state: SlideState) => ReactNode;
 }
 

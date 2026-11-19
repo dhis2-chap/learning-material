@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     "./slides": "./src/slides.tsx",
-    "./questions": "./src/questions.ts"
+    "./questions": "./src/questions.ts",
+    "./compare": "./src/slides/compareMetrics.compute.ts"
   },
   "scripts": {
     "dev": "vite",
