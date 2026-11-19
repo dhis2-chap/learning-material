@@ -132,7 +132,7 @@
     max-width: 380px;
 }
 
-/* The join slide's counter: a big number and one dot per phone. */
+/* The join slide's counter: a big number, and the made-up name of each phone, newest first. */
 .live-joined {
     margin-top: 28px;
 }
@@ -155,23 +155,36 @@
     font-size: 20px;
     color: var(--muted);
 }
-.live-joined-dots {
+/* Always five rows high, so the slide keeps its height however many join; older names fall out of view below. The
+   padding (taken back by the margin) leaves room for a name to grow past its box while it pops in. */
+.live-joined-names {
+    --name-height: 38px;
+    --name-gap: 8px;
+    --name-pop: 8px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    max-width: 420px;
+    align-content: flex-start;
+    gap: var(--name-gap);
+    height: calc(5 * var(--name-height) + 4 * var(--name-gap) + 2 * var(--name-pop));
+    margin: calc(-1 * var(--name-pop));
+    padding: var(--name-pop);
+    overflow: hidden;
+    list-style: none;
 }
-.live-joined-dot {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: live-joined-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-.live-joined-more {
-    align-self: center;
-    font-weight: 600;
+.live-joined-name {
+    display: flex;
+    align-items: center;
+    height: var(--name-height);
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--accent-soft);
     color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+    animation:
+        live-joined-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+        live-joined-new 3s ease-out;
 }
 .live-joined-bump {
     animation: live-joined-bump 0.45s ease-out;
@@ -191,6 +204,14 @@
         opacity: 1;
     }
 }
+/* A name that just came is filled, then fades to the tint of the others. */
+@keyframes live-joined-new {
+    0%,
+    50% {
+        background: var(--accent);
+        color: white;
+    }
+}
 @keyframes live-joined-bump {
     40% {
         transform: scale(1.25);
@@ -198,7 +219,7 @@
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .live-joined-dot,
+    .live-joined-name,
     .live-joined-bump {
         animation: none;
     }

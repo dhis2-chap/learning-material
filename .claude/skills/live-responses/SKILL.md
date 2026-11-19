@@ -61,6 +61,7 @@ phone shows its name, and after each answer its points and place. For the final 
 
 4. **A join slide early on** with `LiveJoin` (a large QR code; phones show "waiting" there), so people are connected
    before the first question. Put it in a `split` next to a short `Heading` and a `Note` that answers are anonymous.
+   `LiveJoinedCount` under the note counts the phones, and each one's made-up name pops in as it joins (the first 50).
 5. **Add it to the results page** (`material/for-trainers/quiz-results/src/ResultsView.tsx`, `PRACTICES`) so the
    answers can be read afterwards, per live code. Polls (no `correct` option) need `explanation: ''` on their options.
 6. Run `pnpm check`.

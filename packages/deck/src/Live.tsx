@@ -148,13 +148,8 @@ const LeaderboardList = ({ board, large }: { board: Leaderboard; large?: boolean
     </div>
 );
 
-/**
- * The standings of the live quiz so far, e.g. on a slide after the last question. A right answer gives 1000 points and
- * a little more when it is fast; a question counts once its answer has been shown. Names are made up by the service.
- */
-export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) => {
-    const presentation = usePresentationSlug() ?? '';
-    const code = usePresenterCode(presentation);
+/** Asks for the leaderboard of the room every `every` ms while the slide is shown and the tab is visible. */
+const useLeaderboard = (presentation: string, code: string, limit: number, every: number) => {
     const [board, setBoard] = useState<Leaderboard | null>(null);
     const [offline, setOffline] = useState(false);
     useEffect(() => {
@@ -167,12 +162,23 @@ export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) => {
             if (next) setBoard(next);
         };
         void load();
-        const timer = window.setInterval(load, 5000);
+        const timer = window.setInterval(load, every);
         return () => {
             stopped = true;
             window.clearInterval(timer);
         };
-    }, [presentation, code, limit]);
+    }, [presentation, code, limit, every]);
+    return { board, offline };
+};
+
+/**
+ * The standings of the live quiz so far, e.g. on a slide after the last question. A right answer gives 1000 points and
+ * a little more when it is fast; a question counts once its answer has been shown. Names are made up by the service.
+ */
+export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) => {
+    const presentation = usePresentationSlug() ?? '';
+    const code = usePresenterCode(presentation);
+    const { board, offline } = useLeaderboard(presentation, code, limit, 5000);
     if (!board) return offline ? <p className="live-leaderboard-note">Cannot reach the answers service.</p> : null;
     return <LeaderboardList board={board} large />;
 };
@@ -275,29 +281,31 @@ export const LiveJoin = () => {
     return <JoinPanel presentation={presentation} large />;
 };
 
-/** How many dots the counter draws before it shows the rest as "+N". */
-const MAX_DOTS = 60;
+/** The most names the service gives at a time (the `limit` of `/quiz-api/leaderboard`). */
+const MAX_NAMES = 50;
 
 /**
- * How many phones have opened the live page in this room, as a big number and one dot per person; new dots pop in.
- * Put it next to `LiveJoin`. Each phone counts once, from when it opens the page.
+ * How many phones have opened the live page in this room, as a big number, and the made-up name of each ("Swift
+ * Heron", the one the phone shows as "You are …"): a name pops in when its phone joins, newest first. The slide has
+ * room for a few rows; older names fall out of view. Put it next to `LiveJoin`. Each phone counts once, from when it
+ * opens the page. Until an answer has been shown the service lists people in the order they joined, the first
+ * `MAX_NAMES` of them: in a larger room the number keeps counting, and no more names come.
  */
 export const LiveJoinedCount = () => {
     const presentation = usePresentationSlug() ?? '';
     const code = usePresenterCode(presentation);
-    const { result, offline } = useLiveResult(presentation, code, JOINED_QUESTION);
-    const count = result?.participants ?? 0;
-    const dots = Math.min(count, MAX_DOTS);
+    const { board, offline } = useLeaderboard(presentation, code, MAX_NAMES, 2000);
+    const count = board?.players ?? 0;
+    const names = (board?.top ?? []).map(player => player.name).filter(Boolean).reverse();
     return (
         <div className="live-joined" aria-live="polite">
             <p className="live-joined-number">
                 <span key={count} className={count ? 'live-joined-bump' : undefined}>{count}</span>
                 <span className="live-joined-label">{count === 1 ? 'person connected' : 'people connected'}</span>
             </p>
-            <div className="live-joined-dots" aria-hidden="true">
-                {Array.from({ length: dots }, (_, index) => <span key={index} className="live-joined-dot" />)}
-                {count > MAX_DOTS && <span className="live-joined-more">+{count - MAX_DOTS}</span>}
-            </div>
+            <ul className="live-joined-names" aria-hidden="true">
+                {names.map(name => <li key={name} className="live-joined-name">{name}</li>)}
+            </ul>
             {offline && <p className="live-joined-offline">Cannot reach the answers service.</p>}
         </div>
     );
