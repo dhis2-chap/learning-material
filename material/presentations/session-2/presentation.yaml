@@ -1,7 +1,7 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
 # material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
 # A series lists its material itself, in material/series/<slug>/series.md.
-title: "Comparing models"
+title: "Evaluating models"
 label: "Session 2"
 # kind: practice # or guide, tool; leave out for slides
 summary: "How to evaluate several models, pick one, and what can go wrong when you try many."
