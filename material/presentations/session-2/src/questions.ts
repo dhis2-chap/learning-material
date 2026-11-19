@@ -75,7 +75,7 @@ export const CHOOSING_QUESTIONS: QuizQuestion[] = [
         options: [
             {
                 label: 'The modeling package',
-                explanation: 'Configured models from different modeling packages can be compared, as long as the backtest is the same.',
+                explanation: 'Configured models from different modeling packages can be compared, as long as they are backtested in the same way.',
             },
             {
                 label: 'The data and the metric',
@@ -128,7 +128,7 @@ export const CHOOSING_QUESTIONS: QuizQuestion[] = [
     },
     {
         id: 's2-many-score',
-        question: 'You run a backtest of 100 configured models. The best one is 5% better than the baseline model. What do you expect on new data?',
+        question: 'You evaluate 100 configured models. The best one is 5% better than the baseline model. What do you expect on new data?',
         options: [
             {
                 label: 'About 5% better: a backtest is a fair picture',

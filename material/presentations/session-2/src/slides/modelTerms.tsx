@@ -93,10 +93,10 @@ export const modelTerms: Slide = {
                     Chap’s screens still say <em>model template</em> for a modeling package.
                 </p>
                 <p {...note('terms-note', 1)}>
-                    <strong>Backtest:</strong> go back in the historical data, let the model forecast ahead from there, and compare with what was reported.
+                    <strong>Backtest:</strong> go back in the historical data, let a model forecast ahead from there, and compare with what was reported.
                 </p>
                 <p {...note('terms-note terms-note-next', 2)}>
-                    <strong>Evaluation:</strong> finding out how good a model is. A wider word than backtest: usually several backtests, metrics and plots.
+                    <strong>Evaluation:</strong> finding out how well one or more models work. A wider word than backtest: usually by backtesting, read through metrics and plots.
                 </p>
                 <div {...note('terms-glossary', 3)}>
                     <GlossaryPointer />
