@@ -23,12 +23,12 @@ const ITEMS = [
 ];
 
 export const feedback: Slide = {
-    title: 'What you asked us to explain better',
+    title: 'Feedback from last session',
     part: 0,
     steps: ITEMS.length - 1,
     content: ({ step }) => (
         <>
-            <Heading title="What you asked us to explain better" lede="12 of you answered “What should we explain better next week?” last time." />
+            <Heading title="Feedback from last session" />
             <Points step={step} items={ITEMS} />
         </>
     ),

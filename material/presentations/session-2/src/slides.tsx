@@ -29,9 +29,9 @@ import { winnerExperiment, winnerGainScatter, winnerNextYear } from './slides/wi
 // SKELETON. Every slide has its title and a placeholder saying what goes there, taken from the team's planning notes
 // for Session 2. Nothing is written yet. Replace a slide's placeholder when it gets its content.
 
-const TITLE = 'Comparing models';
+const TITLE = 'Evaluating models';
 const LABEL = 'Session 2';
-const SUMMARY = 'How to evaluate several models, pick one, and what can go wrong when you try many.';
+const SUMMARY = 'How to evaluate several models, finding the "best" one, and what can go wrong when evaluating multiple models.';
 
 export const PARTS = ['A closer look at evaluation', 'Choosing a model', 'What can go wrong'];
 
@@ -114,7 +114,7 @@ export const presentation: Presentation = {
                         step={step}
                         items={[
                             <>Have a deeper understanding of metrics used in Chap, and how metrics from two models can be compared against each other.</>,
-                            <>Have a better understanding about the process for finding "the best" configured model among a set of configured models (evaluating multiple models).</>,
+                            <>Have a better understanding of the process of finding "the best" configured model among a set of configured models (evaluating multiple models).</>,
                             <>Understand the dangers involved when evaluating many models, and that the best model may look better than it really is.</>,
                         ]}
                     />
