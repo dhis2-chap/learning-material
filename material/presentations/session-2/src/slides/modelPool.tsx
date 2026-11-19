@@ -1,8 +1,9 @@
 import './modelPool.css';
 import { useState } from 'react';
-import { Heading, Points, type Slide } from '@learning-material/deck';
-import { COUNTRIES, type Country } from './validationResults.data';
+import { Heading, Note, Points, type Slide } from '@learning-material/deck';
+import { COUNTRIES, MODELS, type Country } from './validationResults.data';
 import saved from './modelPoolSelection.json';
+import exampleLaos from './modelPoolExampleLaos.json';
 
 // Part 3: evaluate more and more real models on one year, pick the best, and score it on the next year. From the
 // team's validation-evaluation research (scripts/model_pool_selection.py, 2026-11-17): seven models per country, the
@@ -159,6 +160,117 @@ export const modelPoolExperiment: Slide = {
         </>
     ),
 };
+
+// --- One round of the experiment, as a picture ------------------------------------------------------------------
+
+const SSP = 'seasonal_shift_persistence';
+const POOL_MODELS = [
+    { id: SSP, name: 'Seasonal shift persistence' },
+    ...MODELS,
+    // Four more configurations of the auto-regressive model, in the Laos pool with eleven models.
+    { id: 'ar_es_trial_7', name: 'Auto-regressive 2' },
+    { id: 'ar_es_trial_19', name: 'Auto-regressive 3' },
+    { id: 'ar_es_trial_62', name: 'Auto-regressive 4' },
+    { id: 'ar_es_trial_10', name: 'Auto-regressive 5' },
+];
+const nameOf = (id: string) => POOL_MODELS.find(model => model.id === id)?.name ?? id;
+
+/** One real case: the yearly CRPS of each model on a validation year and the year after, and the order models are added. */
+interface RoundExample {
+    validationYear: number;
+    nextYear: number;
+    order: string[];
+    crps: Record<string, Record<string, number>>;
+}
+
+/** How much better than seasonal shift persistence a model did on one year of the example. */
+const gainOf = (example: RoundExample, id: string, year: number) => {
+    const crps = example.crps[String(year)];
+    return 1 - crps[id] / crps[SSP];
+};
+
+/** Bars run from −range to +range; larger gains or losses fill their half and keep their number. */
+const GainBars = ({ example, range, title, year, ids, picked, kind }: {
+    example: RoundExample; range: number; title: string; year: number; ids: string[]; picked: string; kind: 'validation' | 'next';
+}) => (
+    <div className={`mpx-panel mpx-panel-${kind}`}>
+        <h3>{title}: {year}</h3>
+        {ids.map(id => {
+            const gain = gainOf(example, id, year);
+            const width = (Math.min(Math.abs(gain), range) / range) * 50;
+            return (
+                <div key={id} className={`mpx-row${id === picked ? ' mpx-row-picked' : ''}`}>
+                    <span className="mpx-name">{nameOf(id)}{id === picked && <span className="mpx-tag">picked</span>}</span>
+                    <span className="mpx-track">
+                        <span className="mpx-zero" />
+                        {id !== SSP && <span className="mpx-bar" style={gain >= 0 ? { left: '50%', width: `${width}%` } : { right: '50%', width: `${width}%` }} />}
+                    </span>
+                    <span className="mpx-value">{id === SSP ? 'reference' : signed(gain)}</span>
+                </div>
+            );
+        })}
+    </div>
+);
+
+/**
+ * The experiment as a picture, on one real case: the models, then evaluations of 2 models up to all of them, one
+ * model added each step, with each evaluation's pick on the validation year and how it does the year after.
+ */
+const roundSlide = ({ title, place, example, note, range }: {
+    title: string; place: string; example: RoundExample; note: string; range: number;
+}): Slide => {
+    const sizes = Array.from({ length: example.order.length - 1 }, (_, index) => index + 2);
+    const evaluationOf = (size: number) => {
+        const ids = example.order.slice(0, size);
+        const at = (id: string) => gainOf(example, id, example.validationYear);
+        return { ids, picked: ids.reduce((best, id) => (at(id) > at(best) ? id : best)) };
+    };
+    return {
+        title,
+        part: 2,
+        steps: sizes.length,
+        content: ({ step }) => {
+            const size = step === 0 ? 0 : sizes[step - 1];
+            const { ids, picked } = evaluationOf(Math.max(size, 1));
+            const caption = step === 0
+                ? `${example.order.length} models. Seasonal shift persistence is in every evaluation.`
+                : picked === SSP
+                    ? `${size} models. On ${example.validationYear} none beats seasonal shift persistence, so it is the pick.`
+                    : `${size} models. The pick on ${example.validationYear}, ${nameOf(picked)}, is ${signed(gainOf(example, picked, example.validationYear))} against seasonal shift persistence. The year after: ${signed(gainOf(example, picked, example.nextYear))}.`;
+            return (
+                <>
+                    <Heading title={title} lede={`One real case: the models picked on ${example.validationYear} in ${place}, and how they did in ${example.nextYear}. One model is added at each step.`} />
+                    <div className="mpx">
+                        <div className="mpx-models" style={{ gridTemplateColumns: `repeat(${example.order.length}, minmax(0, 1fr))` }}>
+                            {example.order.map(id => (
+                                <div key={id} className={`mpx-chip${id === SSP ? ' mpx-chip-ssp' : ''}${step === 0 || ids.includes(id) ? '' : ' mpx-chip-out'}`}>
+                                    {nameOf(id)}
+                                    {id === SSP && <span className="mpx-chip-note">in every evaluation</span>}
+                                </div>
+                            ))}
+                        </div>
+                        <p className="mpx-caption">{caption}</p>
+                        <div className="mpx-stage">
+                            <div className={`mpx-years${step === 0 ? ' reveal-hidden' : ''}`}>
+                                <GainBars example={example} range={range} title="Validation year" year={example.validationYear} ids={ids} picked={picked} kind="validation" />
+                                <GainBars example={example} range={range} title="The year after" year={example.nextYear} ids={ids} picked={picked} kind="next" />
+                            </div>
+                        </div>
+                    </div>
+                    <Note>{note}</Note>
+                </>
+            );
+        },
+    };
+};
+
+export const modelPoolRound = roundSlide({
+    title: 'One round of the experiment',
+    place: 'Laos',
+    example: exampleLaos,
+    note: 'Gains over seasonal shift persistence by CRPS, monthly dengue cases in Laos. Auto-regressive 2 to 5 are four more configurations of the auto-regressive model. The three simple baseline models are left out.',
+    range: 0.3,
+});
 
 // --- The same, as two means --------------------------------------------------------------------------------------
 

@@ -79,6 +79,10 @@ const WinnerNextYear = ({ step }: { step: number }) => {
     const shiftedWins = years.slice(0, -1).map((_, index) => yearResult(index)).filter(item => item.winner !== NO_SHIFT);
     const stillBetter = shiftedWins.filter(item => item.nextGain > 0).length;
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
+    // Step 1 shows one pair of years first: every configuration on it, and its winner. Step 2 adds every winner; the
+    // pair's configurations stay coloured.
+    const example = years[years.length - 2];
+    const shown = (year: number) => step >= 2 || (step === 1 && year === example);
 
     return (
         <div className="wn-layout">
@@ -238,19 +242,24 @@ const GainScatter = ({ step }: { step: number }) => {
     const points = years.slice(0, -1).map((year, index) => ({ year, ...yearResult(index) }));
     const all = years.slice(0, -1).flatMap((year, index) => biases.map((bias, config) => ({
         key: `${year}:${bias}`,
+        year,
         gain: 1 - scores[index][config] / scores[index][NO_SHIFT],
         nextGain: 1 - scores[index + 1][config] / scores[index + 1][NO_SHIFT],
     })));
     const outside = all.filter(point => point.gain < X_RANGE[0] || point.nextGain < Y_RANGE[0]).length;
-    const shifted = points.filter(point => point.winner !== NO_SHIFT);
-    const unshifted = points.length - shifted.length;
     const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
+    // Every year's winner, the baseline model included when it won: how it did the year after.
+    const nextMean = mean(points.map(point => point.nextGain));
     const { width, height, left, right, top, bottom } = PLOT;
     const xOf = (share: number) => left + ((share - X_RANGE[0]) / (X_RANGE[1] - X_RANGE[0])) * (width - left - right);
     const yOf = (share: number) => top + ((Y_RANGE[1] - share) / (Y_RANGE[1] - Y_RANGE[0])) * (height - top - bottom);
     const xTicks = [-0.12, -0.08, -0.04, 0, 0.04];
     const yTicks = [-0.12, -0.08, -0.04, 0, 0.04];
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
+    // Step 1 shows one pair of years first: every configuration on it, and its winner. Step 2 adds every winner; the
+    // pair's configurations stay coloured.
+    const example = years[years.length - 2];
+    const shown = (year: number) => step >= 2 || (step === 1 && year === example);
     return (
         <div className="wn-layout">
             <svg className="wn-scatter" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Every configuration's gain over the baseline model on one year and on the next year, with each year's winner marked">
@@ -277,32 +286,29 @@ const GainScatter = ({ step }: { step: number }) => {
                 </text>
                 <g clipPath="url(#wn-plot-clip)">
                     {all.map(point => <circle key={point.key} cx={xOf(point.gain)} cy={yOf(point.nextGain)} r={3.5} className="wn-point-all" />)}
+                    {step >= 1 && all.filter(point => point.year === example).map(point => (
+                        <circle key={point.key} cx={xOf(point.gain)} cy={yOf(point.nextGain)} r={4.5} className="wn-point-example" />
+                    ))}
                 </g>
                 {points.map(point => (
-                    <circle key={point.year} cx={xOf(point.gain)} cy={yOf(point.nextGain)} r={6} className={`wn-point${point.winner === NO_SHIFT ? ' wn-point-none' : ''}${step < 1 ? ' reveal-hidden' : ''}`}>
+                    <circle key={point.year} cx={xOf(point.gain)} cy={yOf(point.nextGain)} r={6} className={`wn-point${point.winner === NO_SHIFT ? ' wn-point-none' : ''}${shown(point.year) ? '' : ' reveal-hidden'}`}>
                         <title>{point.winner === NO_SHIFT
                             ? `${point.year}: the baseline model was best`
                             : `Picked on ${point.year}: ${shiftName(biases[point.winner])}, ${signed(point.gain)} against the baseline model. On ${point.year + 1}: ${signed(point.nextGain)}`}</title>
                     </circle>
                 ))}
                 {points.filter(point => point.nextGain < -0.08).map(point => (
-                    <text key={point.year} x={xOf(point.gain) + 10} y={yOf(point.nextGain) + 4} className={`wn-axis ${hidden(1) ?? ''}`}>{point.year} → {point.year + 1}</text>
+                    <text key={point.year} x={xOf(point.gain) + 10} y={yOf(point.nextGain) + 4} className={`wn-axis${shown(point.year) ? '' : ' reveal-hidden'}`}>{point.year} → {point.year + 1}</text>
                 ))}
             </svg>
             <div className="wn-text">
-                <p>
-                    Each small dot is one configured model on one year: how it did against the baseline model that year, and the next year. Thailand, {years[0]} to {years[years.length - 1]}. {outside} dots that are far worse than the baseline model are outside the plot.
-                </p>
-                <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    The large dots are each year’s winner: the configured model we would have picked, the dot furthest to the right that year.
-                </p>
-                <p className={hidden(2)} aria-hidden={step < 2 || undefined}>
-                    In {unshifted} years the baseline model was best (the point at zero). In the other {shifted.length}, the pick was on average <strong>{percent(mean(shifted.map(point => point.gain)))} better</strong> than the baseline model in its own year,
-                    and <strong>{percent(Math.abs(mean(shifted.map(point => point.nextGain))))} {mean(shifted.map(point => point.nextGain)) < 0 ? 'worse' : 'better'}</strong> the year after.
-                </p>
-                <p className={`wn-summary ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
-                    How much the winner beat the baseline model in validation says almost nothing about how it does next.
-                </p>
+                <Points step={step} items={[
+                    <>Most configured models do worse than the baseline model, in both years: most dots are down and to the left.</>,
+                    <>The pink dots are every configuration on {example} and {example + 1}. The large one is {example}’s winner, the one furthest to the right.</>,
+                    <>The large dots are each year’s winners. In the validation year they are, by definition, at least as good as the baseline model.</>,
+                    <>The year after, the winners do <strong>{percent(Math.abs(nextMean))} {nextMean < 0 ? 'worse' : 'better'}</strong> than the baseline model on average.</>,
+                ]} />
+                <p className="wn-note">Each small dot is one configured model on one year. Thailand, {years[0]} to {years[years.length - 1]}. {outside} dots far worse than the baseline model are outside the plot.</p>
             </div>
         </div>
     );
@@ -311,7 +317,7 @@ const GainScatter = ({ step }: { step: number }) => {
 export const winnerGainScatter: Slide = {
     title: 'Every year’s winner, the year after',
     part: 2,
-    steps: 2,
+    steps: 3,
     content: ({ step }) => (
         <>
             <Heading

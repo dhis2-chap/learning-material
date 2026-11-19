@@ -1,0 +1,38 @@
+{
+ "source": "Mean CRPS on log cases per model, Laos, from the validation-evaluation research (results/model_pool_selection/laos_with_ar_trials_yearly.csv): evaluations of 2 to 8 models on 2007, adding the models in `order`, as an example. The three simple baseline models are left out; ar_es_trial_* are four more configurations of the auto-regressive model.",
+ "country": "laos",
+ "validationYear": 2007,
+ "nextYear": 2008,
+ "order": [
+  "seasonal_shift_persistence",
+  "ar_monthly_light",
+  "mstl_multistep",
+  "mstl_arima",
+  "ar_es_trial_7",
+  "ar_es_trial_19",
+  "ar_es_trial_62",
+  "ar_es_trial_10"
+ ],
+ "crps": {
+  "2007": {
+   "seasonal_shift_persistence": 0.370756,
+   "ar_monthly_light": 0.296675,
+   "mstl_multistep": 0.366306,
+   "mstl_arima": 0.350049,
+   "ar_es_trial_7": 0.298506,
+   "ar_es_trial_19": 0.292427,
+   "ar_es_trial_62": 0.298404,
+   "ar_es_trial_10": 0.275066
+  },
+  "2008": {
+   "seasonal_shift_persistence": 0.451677,
+   "ar_monthly_light": 0.427102,
+   "mstl_multistep": 0.446857,
+   "mstl_arima": 0.469694,
+   "ar_es_trial_7": 0.384683,
+   "ar_es_trial_19": 0.40092,
+   "ar_es_trial_62": 0.39836,
+   "ar_es_trial_10": 0.394532
+  }
+ }
+}

@@ -24,7 +24,7 @@ import { trainValidationTest } from './slides/trainValidationTest';
 import { usualFlow } from './slides/usualFlow';
 import { whenRisky } from './slides/whenRisky';
 import { metricFavourites, windowFavourites } from './slides/whereMetricsDiffer';
-import { modelPoolExperiment, modelPoolMeans } from './slides/modelPool';
+import { modelPoolExperiment, modelPoolMeans, modelPoolRound } from './slides/modelPool';
 import { winnerExperiment, winnerGainScatter, winnerNextYear } from './slides/winnerNextYear';
 
 // Session 2 of the webinar series, built from the team's planning notes for it. Each slide is in its own file under
@@ -148,6 +148,7 @@ export const presentation: Presentation = {
         winnerGainScatter,
         // `modelPool` ('More models in the evaluation', the box plots) is kept in modelPool.tsx but not shown.
         modelPoolExperiment,
+        modelPoolRound,
         modelPoolMeans,
         moreModels,
         whenRisky,

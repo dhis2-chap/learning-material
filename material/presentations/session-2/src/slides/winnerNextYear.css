@@ -14,6 +14,7 @@
 .wn-text p { margin: 0 0 14px; font-size: 18px; line-height: 1.45; }
 .wn-text-large p { font-size: 23px; line-height: 1.4; margin-bottom: 18px; }
 .wn-summary { padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.wn-text .wn-note { margin-top: 18px; color: var(--muted); font-size: 14px; }
 .wn-scatter { display: block; width: 100%; height: auto; }
 .wn-gridline { stroke: #e6e9ee; stroke-width: 1; }
 .wn-zero { stroke: #8a96a3; stroke-width: 1.5; }
@@ -24,6 +25,7 @@
 .wn-point-none { fill: #8a96a3; }
 /* Every configuration on every year, behind the winners. */
 .wn-point-all { fill: #5b6672; fill-opacity: 0.3; }
+.wn-point-example { fill: #d6478f; fill-opacity: 0.6; }
 /* The experiment: the points beside a plot of the baseline model and two shifted configurations. */
 .wn-experiment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .wn-shift { margin: 0; }
