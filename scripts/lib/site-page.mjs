@@ -14,7 +14,7 @@ const folderIcon = `<svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="tr
 const count = n => `${n} ${n === 1 ? 'item' : 'items'}`;
 
 const styles = `
-      :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; --practice: #1a7f4b; --practice-soft: #f3faf6; --extra: #1565c0; --extra-soft: #eef5fd; }
+      :root { --ink: #15364e; --text: #212934; --muted: #5c6977; --line: #d5dce3; --accent: #0d47a1; --accent-soft: #e8f0fb; --practice: #1a7f4b; --practice-soft: #f3faf6; --extra: #1565c0; --extra-soft: #eef5fd; --recording: #7a3ea8; --recording-soft: #f8f4fc; }
       * { box-sizing: border-box; }
       body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: #e9eef3; }
       header { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: white; border-bottom: 1px solid var(--line); color: var(--ink); }
@@ -61,6 +61,9 @@ const styles = `
       .card.kind-extra { border-top: 4px solid var(--extra); background: var(--extra-soft); }
       .card.kind-extra .label { color: var(--extra); }
       .card.kind-extra:hover { border-color: var(--extra); }
+      .card.kind-recording { border-top: 4px solid var(--recording); background: var(--recording-soft); }
+      .card.kind-recording .label { color: var(--recording); }
+      .card.kind-recording:hover { border-color: var(--recording); }
       .label .in { color: var(--muted); }
       .meta { color: var(--muted); font-size: 14px; }
       .tags, .topics { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -127,6 +130,7 @@ const KIND_ICONS = {
     extra: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
     guide: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
     tool: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+    recording: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9v6l5-3z"/>',
 };
 const kindIcon = kind => `<svg class="kind-icon" viewBox="0 0 24 24" aria-hidden="true">${KIND_ICONS[kind] ?? KIND_ICONS.slides}</svg>`;
 
@@ -161,6 +165,17 @@ const presentationCard = ({ item, up, vocabulary, collections, topics, onSeries 
             <p class="topics">${inSeries.map(series => `<a class="in-series" href="${attr(`${up}${series.path}/`)}">${escapeHtml(series.title)}</a>`).join('')}${onTopics.map(topic => `<a href="${attr(`${up}${topic.path}/`)}">${escapeHtml(topic.title)}</a>`).join('')}</p>`
                     : ''
             }
+          </article>`;
+};
+
+/** A recording kept elsewhere, as a card on a series page: it opens in a new tab, and says where it goes. */
+const recordingCard = ({ url, title }) => {
+    const host = URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, '') : '';
+    return `
+          <article class="card kind-recording">
+            <p class="label">${kindIcon('recording')}<span>Recording</span></p>
+            <h3><a href="${attr(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a></h3>
+            <p class="meta">${escapeHtml(['Video', host && `opens on ${host}`].filter(Boolean).join(' · '))}</p>
           </article>`;
 };
 
@@ -409,20 +424,31 @@ export function renderSeriesListPage({ collections }) {
 
 /**
  * One series, at /series/<slug>/: when it runs and its links, then its text (series.md) with the material as cards
- * where a `{{material slug, slug}}` line puts it. Material that was not built is left out.
+ * where a `{{material slug, slug}}` line puts it, and a recording as a card where a `{{recording url, title}}` line
+ * puts it. Material that was not built is left out.
  */
 export function renderSeriesPage({ collections, vocabulary, series }) {
     const up = '../../';
     const topics = collections.topics ?? [];
     const groups = linkGroups(series.links, vocabulary);
     const card = item => presentationCard({ item, up, vocabulary, collections, topics, onSeries: series.slug });
-    const content = series.parts
-        .map(part => {
-            if (part.kind === 'markdown') return `
+    // Blocks that follow each other share a row of cards: a session's material, then its recording.
+    const rows = [];
+    for (const part of series.parts) {
+        const last = rows[rows.length - 1];
+        if (part.kind === 'markdown') rows.push(part);
+        else if (last?.kind === 'cards') last.blocks.push(part);
+        else rows.push({ kind: 'cards', blocks: [part] });
+    }
+    const cardsOf = block =>
+        block.kind === 'recording' ? [recordingCard(block)] : block.slugs.map(slug => series.presentations.find(item => item.slug === slug)).filter(Boolean).map(card);
+    const content = rows
+        .map(row => {
+            if (row.kind === 'markdown') return `
       <div class="series-text">
-${marked.parse(part.text, { async: false })}
+${marked.parse(row.text, { async: false })}
       </div>`;
-            const cards = part.slugs.map(slug => series.presentations.find(item => item.slug === slug)).filter(Boolean).map(card).join('');
+            const cards = row.blocks.flatMap(cardsOf).join('');
             return cards ? `
       <div class="grid series-material">${cards}
       </div>` : '';

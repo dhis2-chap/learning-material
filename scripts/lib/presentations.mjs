@@ -85,11 +85,23 @@ export async function listTopics(root, presentations = []) {
 
 /** A line in series.md that shows material from this repo as cards: `{{material session-1, session-1-practice}}`. */
 export const MATERIAL_LINE = /^[ \t]*\{\{\s*material\b([^}]*)\}\}[ \t]*$/;
+/**
+ * A line in series.md that shows a recording kept elsewhere as a card: `{{recording <url>, Recording of Session 1}}`.
+ * The title is optional. Right after a `{{material …}}` line, the card joins that row of cards.
+ */
+export const RECORDING_LINE = /^[ \t]*\{\{\s*recording\b([^}]*)\}\}[ \t]*$/;
+const RECORDING_TITLE = 'Recording of the session';
+/** The url and the title of a recording line: everything up to the first comma, and what follows it. */
+const recordingOf = body => {
+    const [url, ...title] = body.split(',');
+    return { url: url.trim(), title: title.join(',').trim() || RECORDING_TITLE };
+};
 const ANY_BLOCK = /^[ \t]*\{\{\s*([^\s}]*)/;
 
 /**
- * Splits a series' text into Markdown and material blocks, in order. A material block is a line of its own,
- * `{{material slug, slug}}`, and stands where the series page shows those presentations as cards.
+ * Splits a series' text into Markdown, material blocks and recording blocks, in order. A material block is a line of
+ * its own, `{{material slug, slug}}`, and stands where the series page shows those presentations as cards; a
+ * recording block, `{{recording url, title}}`, where it shows a card that opens the recording.
  */
 export function splitSeriesText(text) {
     const parts = [];
@@ -100,12 +112,14 @@ export function splitSeriesText(text) {
     };
     for (const line of text.split('\n')) {
         const match = MATERIAL_LINE.exec(line);
-        if (!match) {
+        const recording = RECORDING_LINE.exec(line);
+        if (!match && !recording) {
             markdown.push(line);
             continue;
         }
         flush();
-        parts.push({ kind: 'material', slugs: match[1].split(',').map(slug => slug.trim()).filter(Boolean) });
+        if (recording) parts.push({ kind: 'recording', ...recordingOf(recording[1]) });
+        else parts.push({ kind: 'material', slugs: match[1].split(',').map(slug => slug.trim()).filter(Boolean) });
     }
     flush();
     return parts;
@@ -116,8 +130,8 @@ export function splitSeriesText(text) {
  * `series.yaml` (title, summary, when it runs, links such as a sign-up page or the Jira epic), `series.md` (the page:
  * a heading per session with its date, a few lines on it, what to have done first) and, if needed, `assets/`.
  * Unlike a topic, a series owns its list: `series.md` says what is in it, and in which order, with lines such as
- * `{{material session-1, session-1-practice}}` where the cards go. Material from elsewhere (a recording, a
- * document) is a plain Markdown link in the text.
+ * `{{material session-1, session-1-practice}}` where the cards go. A recording kept elsewhere gets a card of its own
+ * with `{{recording <url>, <title>}}`; other material from elsewhere (a document) is a plain Markdown link in the text.
  */
 export async function listSeries(root, presentations = []) {
     const folder = join(root, 'material', SERIES);
@@ -288,9 +302,18 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
         item.text.split('\n').forEach((line, index) => {
             const here = `${page}:${index + 1}`;
             const match = MATERIAL_LINE.exec(line);
+            const recording = RECORDING_LINE.exec(line);
+            if (recording) {
+                const { url } = recordingOf(recording[1]);
+                const bare = url.replace(/^https?:\/\//, '');
+                const closed = (vocabulary['private-links'] ?? []).find(prefix => bare.startsWith(prefix));
+                if (!/^https?:\/\/\S+$/.test(url)) problems.push(`${here}: {{recording}} needs the url of the recording, then a comma and a title if it should have one`);
+                else if (closed) problems.push(`${here}: ${closed} is private, readers of the site cannot open it`);
+                return;
+            }
             if (!match) {
                 const block = ANY_BLOCK.exec(line);
-                if (block) problems.push(`${here}: unknown block {{${block[1]}}}. The only block is {{material <slug>, <slug>}}, on a line of its own`);
+                if (block) problems.push(`${here}: unknown block {{${block[1]}}}. The blocks are {{material <slug>, <slug>}} and {{recording <url>, <title>}}, each on a line of its own`);
                 return;
             }
             const slugs = match[1].split(',').map(slug => slug.trim()).filter(Boolean);

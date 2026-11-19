@@ -3,9 +3,10 @@
 **Models, baseline models and metrics** We look at what a model is in Chap, compare forecasts with simple baseline
 models, and show how to read an evaluation.
 
-After the webinar you can try the examples from the session yourself in the practice set.
+After the webinar you can try the examples from the session yourself in the practice set, or watch the recording.
 
 {{material session-1, session-1-practice}}
+{{recording https://drive.google.com/file/d/12uDgOROQ9spFyQc-ioPvJAQxgR_X7qYB/view?usp=sharing, Recording of Session 1}}
 
 ## Session 2, 19 November 2026
 

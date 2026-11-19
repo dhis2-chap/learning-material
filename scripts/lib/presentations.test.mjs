@@ -192,13 +192,13 @@ describe('topic metadata', () => {
 
 describe('series metadata', () => {
     it('accepts a series whose text shows material from any collection', () => {
-        const all = [series('w', { when: 'Thursdays', links: [{ kind: 'jira-epic', key: 'CLIM-1' }], text: '## Session 1, 12 November 2026\n\n{{material p, q}}\n\n## Session 2\n\nSee [the notes](https://example.org).\n' })];
+        const all = [series('w', { when: 'Thursdays', links: [{ kind: 'jira-epic', key: 'CLIM-1' }], text: '## Session 1, 12 November 2026\n\n{{material p, q}}\n{{recording https://example.org/video, Recording of Session 1}}\n\n## Session 2\n\nSee [the notes](https://example.org).\n' })];
         const collections = [{ presentations: [valid('p')] }, { presentations: [valid('q', { port: 5192 })] }];
         expect(checkMetadata(collections, vocabulary, [], all)).toEqual([]);
     });
 
     it('names each problem with its file and line', () => {
-        const text = 'Intro\n{{material p, zzz}}\n{{material p}}\n{{material}}\n{{agenda p}}\nSee [notes](https://github.com/dhis2-chap/chap-first-brain/x.md).\n';
+        const text = 'Intro\n{{material p, zzz}}\n{{material p}}\n{{material}}\n{{agenda p}}\nSee [notes](https://github.com/dhis2-chap/chap-first-brain/x.md).\n{{recording}}\n{{recording Session 1}}\n{{recording https://github.com/dhis2-chap/chap-first-brain/video.mp4}}\n';
         const all = [series('w', { title: '', when: 3, items: [], links: [{ kind: 'doc' }], text })];
         const problems = checkMetadata([{ slug: 'series', presentations: [valid('p', { series: ['w'] })] }], vocabulary, [], all);
         expect(problems).toEqual(expect.arrayContaining([
@@ -211,7 +211,10 @@ describe('series metadata', () => {
             'series/w/series.md:2: "zzz" is not a presentation',
             'series/w/series.md:3: "p" is shown twice in this series',
             'series/w/series.md:4: {{material}} needs at least one presentation slug',
-            'series/w/series.md:5: unknown block {{agenda}}. The only block is {{material <slug>, <slug>}}, on a line of its own',
+            'series/w/series.md:5: unknown block {{agenda}}. The blocks are {{material <slug>, <slug>}} and {{recording <url>, <title>}}, each on a line of its own',
+            'series/w/series.md:7: {{recording}} needs the url of the recording, then a comma and a title if it should have one',
+            'series/w/series.md:8: {{recording}} needs the url of the recording, then a comma and a title if it should have one',
+            'series/w/series.md:9: github.com/dhis2-chap/chap-first-brain is private, readers of the site cannot open it',
             'series/w/series.md: links to github.com/dhis2-chap/chap-first-brain, which is private: readers of the site cannot open it. Copy what they need into series/w/assets/ or leave it out',
         ]));
         expect(checkMetadata([{ presentations: [valid('p', { series: [] })] }], vocabulary, [], [])).toEqual([]);
@@ -231,6 +234,15 @@ describe('series metadata', () => {
             { kind: 'material', slugs: ['c'] },
         ]);
         expect(splitSeriesText('Inline {{material a}} is text.')).toEqual([{ kind: 'markdown', text: 'Inline {{material a}} is text.' }]);
+    });
+
+    it('splits out a recording, with its title or a plain one', () => {
+        expect(splitSeriesText('{{material a}}\n\n{{recording https://example.org/v?x=1, Recording of Session 1, part one}}\nText.\n{{ recording https://example.org/w }}')).toEqual([
+            { kind: 'material', slugs: ['a'] },
+            { kind: 'recording', url: 'https://example.org/v?x=1', title: 'Recording of Session 1, part one' },
+            { kind: 'markdown', text: 'Text.' },
+            { kind: 'recording', url: 'https://example.org/w', title: 'Recording of the session' },
+        ]);
     });
 
     it('finds the series a presentation is in', () => {
