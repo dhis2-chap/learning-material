@@ -1,0 +1,86 @@
+# Bring in the team's terminology from its source, terminology.yaml in the public
+# repo dhis2-chap/user-stories, which the glossary page shows (material/guides/glossary).
+#
+# Each run fetches the file, checks it, and stops there when nothing changed. When
+# the terms changed, it runs the glossary's tests against the new copy, commits the
+# copy to main and starts the deploy, so a change at the source is on the site
+# within hours. It fails, and leaves the copy alone, when the source cannot be
+# fetched, does not pass the checks, or no longer has a term the glossary shows:
+# a failed run of this workflow means the glossary is no longer following the source.
+
+name: Sync terminology
+
+on:
+  schedule:
+    # Three times a day, off the full hour, where GitHub drops more scheduled runs. UTC.
+    - cron: "23 5,11,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the synced copy to main
+  actions: write # start the deploy: a commit made with GITHUB_TOKEN does not start it
+
+concurrency:
+  group: sync-terminology
+  cancel-in-progress: false
+
+env:
+  COPY: material/guides/glossary/src/data/terminology.json
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          submodules: true
+          # As in deploy.yml: a token that can read the chap-blocks submodule.
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0; pnpm version from packageManager
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Fetch and check the terminology
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm sync:terminology
+
+      - name: See whether the copy changed
+        id: diff
+        run: |
+          if git diff --quiet -- "$COPY"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- "$COPY"
+          fi
+
+      - name: Check that the glossary still has its terms
+        if: steps.diff.outputs.changed == 'true'
+        run: pnpm exec vitest run material/guides/glossary scripts/lib/terminology.test.mjs
+
+      # Through the API, so the commit lands on top of whatever main is now, with no pull or rebase.
+      - name: Commit the copy to main
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(jq -r .source.commit "$COPY" | cut -c1-7)
+          jq -n --arg message "chore(glossary): sync the terminology from dhis2-chap/user-stories at $commit" \
+                --arg content "$(base64 -w0 "$COPY")" \
+                --arg sha "$(gh api "repos/$GITHUB_REPOSITORY/contents/$COPY?ref=main" --jq .sha)" \
+                '{message: $message, content: $content, sha: $sha, branch: "main"}' \
+            | gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$COPY" --input - --jq .commit.html_url
+
+      - name: Start the deploy
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

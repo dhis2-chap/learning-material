@@ -1,7 +1,9 @@
-// The terms of the webinar sessions on models and evaluation, each with the definition the slides use. Plain data: the
-// glossary page shows it, and slides link to that page. The wording follows the team's terminology and the slides the
-// terms come from. The metrics (MAE, CRPS, coverage) are explained in the slides, not here. Add a term here and it is
-// on the page.
+// The terms of the webinar sessions on models and evaluation. Their wording is not written here: it comes from the
+// team's terminology, terminology.yaml in the public repo dhis2-chap/user-stories, saved as data/terminology.json by
+// `pnpm sync:terminology` (a workflow runs it on a schedule). To change what a term says, change it there. This file
+// only says which terms the page shows, and in which order; the metrics (MAE, CRPS, coverage) are explained in the
+// slides, not here. Add an id here and the term is on the page.
+import terminology from './data/terminology.json';
 
 export const GLOSSARY_GROUPS = ['Models', 'Evaluation'] as const;
 
@@ -16,37 +18,44 @@ export interface GlossaryTerm {
     note?: string;
 }
 
-export const GLOSSARY: GlossaryTerm[] = [
-    {
-        group: 'Models',
-        term: 'Modeling package',
-        definition: 'The model’s code, with choices still open. It cannot forecast yet.',
-        note: 'Chap’s screens still say “model template”.',
-    },
-    { group: 'Models', term: 'Configured model', definition: 'A modeling package with its covariates and hyperparameters chosen.' },
-    { group: 'Models', term: 'Trained model', definition: 'A configured model, trained on historical data. It makes the forecast.' },
-    { group: 'Models', term: 'Forecast', definition: 'Cases ahead, as many possible values for each time point, not one number. A plot shows them as a median and bands.' },
-    { group: 'Models', term: 'Baseline model', definition: 'A model that follows a simple rule. It uses only past cases, no covariates such as rainfall or temperature. Other models should beat it.' },
-    { group: 'Models', term: 'Comparison model', definition: 'Any model you measure yours against. It can be as advanced as yours.' },
+/** The ids, in terminology.yaml, of the terms on the page, in the order the page shows them within each group. */
+export const GLOSSARY_IDS = [
+    'modeling-package',
+    'configured-model',
+    'trained-model',
+    'forecast',
+    'baseline-model',
+    'comparison-model',
 
-    {
-        group: 'Evaluation',
-        term: 'Evaluation',
-        definition: 'Finding out how well one or more models work. It does not say how: usually by backtesting, read through metrics and plots.',
-        note: 'A wider word than backtest. It often covers several models together, such as baselines and comparison models.',
-    },
-    {
-        group: 'Evaluation',
-        term: 'Backtest',
-        definition: 'Go back in the historical data, let a model forecast ahead from there, and compare with what was reported.',
-        note: 'One specific way to evaluate a model.',
-    },
-    { group: 'Evaluation', term: 'Median forecast', definition: 'The middle of the possible values for a time point: half of them are above it, half below. A plot shows it as the line through the bands.' },
-    { group: 'Evaluation', term: '80% band', definition: 'The range that holds the middle 80% of the possible values for a time point. It goes from the 10th to the 90th percentile: 1 in 10 possible values is below it and 1 in 10 above. A plot shows it as the light band.' },
-    { group: 'Evaluation', term: '50% band', definition: 'The range that holds the middle half of the possible values for a time point. It goes from the 25th to the 75th percentile. A plot shows it as the darker band inside the 80% band.' },
-    { group: 'Evaluation', term: 'Overfitting', definition: 'The model fits the data it trained on well, but forecasts new data badly.' },
-    { group: 'Evaluation', term: 'Data leakage', definition: 'The model has seen data from the time it is tested on, so its score looks too good.' },
+    'evaluation',
+    'backtest',
+    'median-forecast',
+    '80-band',
+    '50-band',
+    'overfitting',
+    'data-leakage',
 ];
+
+interface SourceTerm {
+    id: string;
+    term: string;
+    group: string;
+    definition: string;
+    note?: string;
+}
+
+const isGlossaryGroup = (group: string): group is GlossaryGroup => (GLOSSARY_GROUPS as readonly string[]).includes(group);
+
+/** The terms with these ids, as the page shows them. Fails on an id the terminology does not have, so a term that is
+ *  removed or renamed at the source stops the build instead of leaving a hole on the page. */
+export const pickTerms = (ids: string[], source: SourceTerm[]): GlossaryTerm[] => ids.map(id => {
+    const found = source.find(item => item.id === id);
+    if (!found) throw new Error(`The glossary shows the term '${id}', which the terminology does not have (data/terminology.json, from dhis2-chap/user-stories).`);
+    if (!isGlossaryGroup(found.group)) throw new Error(`The term '${id}' is in the group '${found.group}', which the glossary page does not show (GLOSSARY_GROUPS).`);
+    return { group: found.group, term: found.term, definition: found.definition, ...(found.note ? { note: found.note } : {}) };
+});
+
+export const GLOSSARY: GlossaryTerm[] = pickTerms(GLOSSARY_IDS, terminology.terms);
 
 /** A term's anchor on the glossary page: `#configured-model`. */
 export const termId = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

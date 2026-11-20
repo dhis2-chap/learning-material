@@ -139,13 +139,33 @@ has its own). If the token is missing or refused, ask the user to add it; never 
 The team's knowledge base is `dhis2-chap/chap-first-brain`, expected as a sibling clone at `../chap-first-brain`
 (override with `CHAP_FIRST_BRAIN`). Read it, never write to it from here. Useful entry points:
 
-- `Vault-overviews/terminology.md`: names for Chap and its parts, working definitions ("model", "configured model", ...)
+- `Vault-overviews/terminology.md`: names for Chap and its parts, working definitions ("model", "configured model", ...).
+  It is a copy: the terms' one source is `terminology.yaml` in the public repo dhis2-chap/user-stories (see
+  "Terminology and the glossary" below)
 - `Human-input/principles.md`: how the team writes
 - `Vault-overviews/approved-sources.md`: what may be used, and how
 - `Human-AI-collaboration/Reports/`, `Human-AI-collaboration/modelling-app-flow/`: material to draw on
 - `Archive/files/gdrive/meeting-notes/` (DVC, see its AGENTS.md): meeting notes, e.g. capacity-building plans
 
 Do not copy private material (names, partner details, unpublished results) into slides; the site is public.
+
+## Terminology and the glossary
+
+The team's terms have one source, `terminology.yaml` in the public repo
+[dhis2-chap/user-stories](https://github.com/dhis2-chap/user-stories). The glossary page (`material/guides/glossary`)
+shows a synced copy of it, `src/data/terminology.json`; its `src/terms.ts` only lists which terms the page shows, by
+`id`, and in which order.
+
+- Never write or change a definition here, and never edit `terminology.json` by hand. To change what a term says, or
+  to add a term, change `terminology.yaml` in user-stories (its README, "Proposing a change to a term"), then run
+  `pnpm sync:terminology` and commit the copy, or wait: `.github/workflows/sync-terminology.yml` does the same three
+  times a day and starts the deploy.
+- To show another term on the page, add its `id` to `GLOSSARY_IDS` in `terms.ts`. An `id` the terminology does not
+  have fails the build and the tests.
+- Slides use the terms as the terminology defines them. When a slide needs a word in a sense the terminology does not
+  have, say so to the user and propose the term in user-stories; do not define it in the slide.
+- A failed run of the sync workflow means the glossary no longer follows the source: the source is broken, or a term
+  the glossary shows was removed there. Fix it at the source, or take the `id` out of `GLOSSARY_IDS`.
 
 ## Working with the user
 
@@ -171,6 +191,8 @@ pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
                              # run src/chap-data.ts against Chap and save src/data/chap.json
 pnpm snapshot data           # refresh the shared snapshot in packages/data (not material already made)
 pnpm snapshot                # what the Chap server has: datasets, backtests, setups, predictions, alerts
+pnpm sync:terminology        # bring in the team's terms from dhis2-chap/user-stories for the glossary page
+                             # (--check: fail if the saved copy is behind; a workflow runs the sync on a schedule)
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to NREC (.github/workflows/deploy.yml)
