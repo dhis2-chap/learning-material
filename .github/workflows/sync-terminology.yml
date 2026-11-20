@@ -1,19 +1,22 @@
 # Bring in the team's terminology from its source, terminology.yaml in the public
 # repo dhis2-chap/user-stories, which the glossary page shows (material/guides/glossary).
 #
-# Each run fetches the file, checks it, and stops there when nothing changed. When
-# the terms changed, it runs the glossary's tests against the new copy, commits the
-# copy to main and starts the deploy, so a change at the source is on the site
-# within hours. It fails, and leaves the copy alone, when the source cannot be
-# fetched, does not pass the checks, or no longer has a term the glossary shows:
-# a failed run of this workflow means the glossary is no longer following the source.
+# Each run first asks GitHub which commit last changed the file, and stops there when
+# the copy here is from that commit: a few seconds, billed as one minute of the Actions
+# minutes the private dhis2-chap repos share. Only when the terms changed does it
+# install, fetch and check the file, run the glossary's tests against the new copy,
+# commit the copy to main and start the deploy, so a change at the source is on the
+# site within a day (run it by hand, or `pnpm sync:terminology` and push, to have it
+# at once). It fails, and leaves the copy alone, when the source cannot be fetched,
+# does not pass the checks, or no longer has a term the glossary shows: a failed run
+# of this workflow means the glossary is no longer following the source.
 
 name: Sync terminology
 
 on:
   schedule:
-    # Three times a day, off the full hour, where GitHub drops more scheduled runs. UTC.
-    - cron: "23 5,11,17 * * *"
+    # Once a day, off the full hour, where GitHub drops more scheduled runs. UTC.
+    - cron: "23 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +34,23 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - name: Ask whether the terms changed at the source
+        id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/dhis2-chap/user-stories/commits?path=terminology.yaml&sha=main&per_page=1" --jq '.[0].sha')
+          copy=$(gh api "repos/$GITHUB_REPOSITORY/contents/$COPY?ref=main" --jq .content | base64 -d | jq -r .source.commit)
+          test -n "$source" && test -n "$copy"
+          echo "The source is at $source, the copy here is from $copy."
+          if [ "$source" = "$copy" ]; then
+            echo "behind=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "behind=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: steps.ask.outputs.behind == 'true'
         with:
           persist-credentials: false
           submodules: true
@@ -39,21 +58,26 @@ jobs:
           token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
 
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0; pnpm version from packageManager
+        if: steps.ask.outputs.behind == 'true'
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.ask.outputs.behind == 'true'
         with:
           node-version: 22
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      - if: steps.ask.outputs.behind == 'true'
+        run: pnpm install --frozen-lockfile
 
       - name: Fetch and check the terminology
+        if: steps.ask.outputs.behind == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: pnpm sync:terminology
 
       - name: See whether the copy changed
         id: diff
+        if: steps.ask.outputs.behind == 'true'
         run: |
           if git diff --quiet -- "$COPY"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -158,8 +158,8 @@ shows a synced copy of it, `src/data/terminology.json`; its `src/terms.ts` only 
 
 - Never write or change a definition here, and never edit `terminology.json` by hand. To change what a term says, or
   to add a term, change `terminology.yaml` in user-stories (its README, "Proposing a change to a term"), then run
-  `pnpm sync:terminology` and commit the copy, or wait: `.github/workflows/sync-terminology.yml` does the same three
-  times a day and starts the deploy.
+  `pnpm sync:terminology` and commit the copy, or wait: `.github/workflows/sync-terminology.yml` does the same once
+  a day and starts the deploy.
 - To show another term on the page, add its `id` to `GLOSSARY_IDS` in `terms.ts`. An `id` the terminology does not
   have fails the build and the tests.
 - Slides use the terms as the terminology defines them. When a slide needs a word in a sense the terminology does not
