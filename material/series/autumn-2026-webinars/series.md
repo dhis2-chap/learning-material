@@ -16,9 +16,11 @@ wrong when you evaluate many models: the best one often looks better than it is.
 
 Builds on Session 1.
 
-After the webinar you can look at the slides again on your own in the practice set, with questions about each.
+After the webinar you can look at the slides again on your own in the practice set, with questions about each, or
+watch the recording.
 
 {{material session-2, session-2-practice}}
+{{recording https://drive.google.com/file/d/1S8XL2X9qU1PHwygVJaPGUqDhhDy3PUIP/view?usp=sharing, Recording of Session 2}}
 
 ## Session 3, 26 November 2026
 
