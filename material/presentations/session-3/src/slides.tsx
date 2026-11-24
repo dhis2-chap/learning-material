@@ -1,18 +1,20 @@
 import { Goals, Heading, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
+import { presentation as session2 } from '@learning-material/session-2/slides';
 import { CRPS_QUESTIONS } from './questions';
+import { certaintyQuiz, tooCertainTooUncertain } from './slides/certainty';
 import { differentPicks, sameMedianExample } from './slides/crpsExamples';
 import { crpsToKnow } from './slides/crpsToKnow';
 import { recapTopics } from './slides/recapTopics';
 
 // Session 3 of the webinar series, built from the team's planning notes for it. Each slide is in its own file under
-// ./slides. So far: the opening and the recap of CRPS. The rest of the notes is not in here yet.
+// ./slides. So far: the opening, the recap of CRPS, too certain and too uncertain, and the start of the part on finding the best model. The rest of the notes is not in here yet.
 
 const TITLE = 'How much to trust an evaluation';
 const LABEL = 'Session 3';
 const SUMMARY = 'A recap of CRPS and of evaluating many models, and what you can do when the best model looks better than it is.';
 
-export const PARTS = ['Recap of last week'];
+export const PARTS = ['Recap of last week', 'Finding the best model'];
 
 type Slide = Presentation['slides'][number];
 
@@ -77,5 +79,23 @@ export const presentation: Presentation = {
         sameMedianExample,
         differentPicks,
         ...quizSlides(0, 'CRPS', CRPS_QUESTIONS),
+        // What we mean by too certain and too uncertain: count the weeks inside the band, and coverage.
+        tooCertainTooUncertain,
+        ...certaintyQuiz,
+
+        // Part 2: finding the best model, and how to know that it is good enough ------------------------------------
+        section(1, 'How do you know that the model you picked is good enough?'),
+        // What we want from the flow for choosing a model, from Session 2.
+        ...takeSlides(session2, ['What we want when we choose a model'], 1),
+        // The two experiments from Session 2, shown again as they were: the best of 21 models one year later, and what
+        // happens to the pick and its score with more models in the evaluation.
+        ...takeSlides(session2, [
+            'An experiment with 21 different models',
+            'The best model, one year later',
+            'Every year’s winner, the year after',
+            'An experiment with more models in the evaluation',
+            'One round of the experiment',
+            'More models: the validation year and the next, on average',
+        ], 1),
     ],
 };

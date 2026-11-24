@@ -17,12 +17,12 @@ const GOALS = [
 ];
 
 export const flowGoals: Slide = {
-    title: 'What we want from this flow',
+    title: 'What we want when we choose a model',
     part: 1,
     steps: GOALS.length,
     content: ({ step }) => (
         <>
-            <Heading title="What we want from this flow" />
+            <Heading title="What we want when we choose a model" />
             <Goals step={step} items={GOALS} />
             <div {...reveal('choosing-callout', step < GOALS.length)}>
                 <Callout>A backtest emulates forecasting the future. Doing well on the backtest is not the goal in itself.</Callout>

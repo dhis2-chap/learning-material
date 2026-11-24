@@ -591,6 +591,9 @@ importers:
       '@learning-material/session-1':
         specifier: workspace:*
         version: link:../session-1
+      '@learning-material/session-2':
+        specifier: workspace:*
+        version: link:../session-2
       '@learning-material/slides':
         specifier: workspace:*
         version: link:../../../packages/slides

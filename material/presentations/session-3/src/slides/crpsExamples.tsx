@@ -12,8 +12,12 @@ const points = (xs: number[], ys: number[]) => xs.map((x, index) => `${x},${ys[i
 const area = (xs: number[], low: number[], high: number[]) => `M${points(xs, high).replaceAll(' ', ' L')} L${points([...xs].reverse(), [...low].reverse()).replaceAll(' ', ' L')} Z`;
 const hide = (hidden: boolean) => (hidden ? ' reveal-hidden' : '');
 
-/** `peakGap` marks the week with most reported cases: a red line from the median up to what was reported, with the distance in cases. */
-const ExampleChart = ({ forecast, bands, maxY, width, height, peakGap }: { forecast: ScoredForecast; bands: boolean; maxY: number; width: number; height: number; peakGap?: boolean }) => {
+/**
+ * `peakGap` marks the week with most reported cases: a red line from the median up to what was reported, with the distance in cases.
+ * `dots` marks every forecast week: a green dot where what was reported is inside the 80% band, a red ring where it is outside.
+ * `only80` leaves out the 50% band.
+ */
+export const ExampleChart = ({ forecast, bands, maxY, width, height, peakGap, dots, only80 }: { forecast: ScoredForecast; bands: boolean; maxY: number; width: number; height: number; peakGap?: boolean; dots?: boolean; only80?: boolean }) => {
     const box = { left: 44, right: 8, top: 10, bottom: 30 };
     const { weeks } = forecast;
     const slots = BEFORE.length + weeks.length;
@@ -29,7 +33,7 @@ const ExampleChart = ({ forecast, bands, maxY, width, height, peakGap }: { forec
     const peakX = xs[peak.week - 1];
     return (
         <svg className="crps-example-chart" viewBox={`0 0 ${width} ${height}`} role="img"
-            aria-label={`${forecast.name}: an invented ${weeks.length}-week forecast with its median${bands ? ', its 50% and 80% bands' : ''} and the cases reported`}>
+            aria-label={`${forecast.name}: an invented ${weeks.length}-week forecast with its median${bands ? (only80 ? ', its 80% band' : ', its 50% and 80% bands') : ''} and the cases reported${dots ? `, inside the 80% band in ${forecast.inside} of ${weeks.length} weeks` : ''}`}>
             {ticks.map(value => (
                 <g key={value}>
                     <line x1={box.left} x2={width - box.right} y1={yOf(value)} y2={yOf(value)} className="crps-example-grid" />
@@ -38,10 +42,13 @@ const ExampleChart = ({ forecast, bands, maxY, width, height, peakGap }: { forec
             ))}
             <text x={splitX + 8} y={height - 8} className="crps-example-tick">forecast weeks →</text>
             <path d={area(xs, weeks.map(week => yOf(week.low)), weeks.map(week => yOf(week.high)))} className={`crps-example-wide${hide(!bands)}`} />
-            <path d={area(xs, weeks.map(week => yOf(week.midLow)), weeks.map(week => yOf(week.midHigh)))} className={`crps-example-mid${hide(!bands)}`} />
+            {!only80 && <path d={area(xs, weeks.map(week => yOf(week.midLow)), weeks.map(week => yOf(week.midHigh)))} className={`crps-example-mid${hide(!bands)}`} />}
             <line x1={splitX} x2={splitX} y1={box.top} y2={box.top + plotHeight} className="crps-example-split" />
             <polyline points={points(reported.map((_, index) => xOf(index)), reported.map(yOf))} className="crps-example-reported" />
             <polyline points={points(xs, weeks.map(week => yOf(week.median)))} className="crps-example-median" />
+            {dots && weeks.map((week, index) => (
+                <circle key={week.week} cx={xs[index]} cy={yOf(week.reported)} r={7} className={week.inside ? 'crps-example-hit' : 'crps-example-miss'} />
+            ))}
             {peakGap && (
                 <>
                     <line x1={peakX} x2={peakX} y1={yOf(peak.median)} y2={yOf(peak.reported)} className="crps-example-gap" />
@@ -103,7 +110,7 @@ export const sameMedianExample: Slide = {
             <Examples forecasts={SAME} step={step} maxY={200} width={380} height={230} />
             <div className={`crps-example-callout${hide(step < 3)}`} aria-hidden={step < 3 || undefined}>
                 <Callout>
-                    <p>CRPS is lowest for the band that is wide enough to hold what was reported, and no wider.</p>
+                    <p>MAE cannot tell the three forecasts apart. CRPS can, because it also looks at the band.</p>
                 </Callout>
             </div>
         </>

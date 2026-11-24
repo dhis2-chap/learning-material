@@ -13,7 +13,7 @@ data: either
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
 # elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
 # custom-data: "Invented quiz numbers, cleared with <who> on <date>"
-custom-data: "The forecasts and the reported cases on the slides Three forecasts with the same median and MAE and CRPS pick different models are invented, to show with a clear example what CRPS sees that MAE does not: bands of different width around one median, and a model with a closer median and a far too narrow band. Cleared with Ivar on 2026-11-24. All other slides use Chap data."
+custom-data: "The forecasts and the reported cases on these slides are invented, to show each point with a clear example: Three forecasts with the same median and MAE and CRPS pick different models (what CRPS sees that MAE does not), Too certain and too uncertain (two of the same forecasts, with the weeks inside the band counted), and the two quiz plots under Too certain or too uncertain. Cleared with Ivar on 2026-11-24. All other slides use Chap data."
 builds-on: [session-2]
 tags: [evaluation, metrics, crps, model-selection, webinar]
 topics: []

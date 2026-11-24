@@ -59,6 +59,30 @@
     stroke-width: 1.5;
     stroke-dasharray: 4 4;
 }
+.crps-example-hit {
+    fill: var(--good);
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+.crps-example-miss {
+    fill: #fff;
+    stroke: var(--bad);
+    stroke-width: 3.5;
+}
+.crps-example-key.crps-example-key-hit,
+.crps-example-key.crps-example-key-miss {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+.crps-example-key-hit {
+    background: var(--good);
+}
+.crps-example-key-miss {
+    background: #fff;
+    border: 3px solid var(--bad);
+}
 .crps-example-gap {
     stroke: var(--bad);
     stroke-width: 4;
