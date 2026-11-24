@@ -1,0 +1,362 @@
+{
+ "metricId": "crps_log1p",
+ "baselineModel": "seasonal_shift_persistence",
+ "horizonDistance": 1,
+ "splitPeriods": [
+  "2017-01",
+  "2017-02",
+  "2017-03",
+  "2017-04",
+  "2017-05",
+  "2017-06",
+  "2017-07",
+  "2017-08",
+  "2017-09",
+  "2017-10",
+  "2017-11",
+  "2017-12",
+  "2018-01",
+  "2018-02",
+  "2018-03",
+  "2018-04",
+  "2018-05",
+  "2018-06",
+  "2018-07",
+  "2018-08",
+  "2018-09",
+  "2018-10",
+  "2018-11",
+  "2018-12"
+ ],
+ "firstSplit": "2017-01",
+ "lastSplit": "2018-12",
+ "splits": 24,
+ "models": 6,
+ "candidates": [
+  {
+   "model": "timestral_malaria",
+   "validationValue": 0.1787
+  },
+  {
+   "model": "timestral_climate",
+   "validationValue": 0.1632
+  },
+  {
+   "model": "timestral",
+   "validationValue": 0.1288
+  },
+  {
+   "model": "ar_monthly_light",
+   "validationValue": 0.1142
+  },
+  {
+   "model": "mstl_multistep",
+   "validationValue": 0.0986
+  },
+  {
+   "model": "mstl_arima",
+   "validationValue": 0.0861
+  }
+ ],
+ "selectedModel": "timestral_malaria",
+ "validationValue": 0.1787,
+ "estimatedBias": 0.0115,
+ "estimatedValue": 0.1672,
+ "nextYearValue": 0.1272,
+ "meanGap": 0.0338,
+ "nPairs": 2300,
+ "nWindows": 276,
+ "nWindowsOtherPick": 123,
+ "coefficients": {
+  "inverseSqrtK": 0.05638
+ },
+ "windowSizePoints": [
+  {
+   "x": 1,
+   "value": 0.0339,
+   "fitted": 0.0564,
+   "nPairs": 276
+  },
+  {
+   "x": 2,
+   "value": 0.0362,
+   "fitted": 0.0399,
+   "nPairs": 253
+  },
+  {
+   "x": 3,
+   "value": 0.0335,
+   "fitted": 0.0326,
+   "nPairs": 231
+  },
+  {
+   "x": 4,
+   "value": 0.0296,
+   "fitted": 0.0282,
+   "nPairs": 210
+  },
+  {
+   "x": 5,
+   "value": 0.031,
+   "fitted": 0.0252,
+   "nPairs": 190
+  },
+  {
+   "x": 6,
+   "value": 0.0331,
+   "fitted": 0.023,
+   "nPairs": 171
+  },
+  {
+   "x": 7,
+   "value": 0.0326,
+   "fitted": 0.0213,
+   "nPairs": 153
+  },
+  {
+   "x": 8,
+   "value": 0.0391,
+   "fitted": 0.0199,
+   "nPairs": 136
+  },
+  {
+   "x": 9,
+   "value": 0.0421,
+   "fitted": 0.0188,
+   "nPairs": 120
+  },
+  {
+   "x": 10,
+   "value": 0.0451,
+   "fitted": 0.0178,
+   "nPairs": 105
+  },
+  {
+   "x": 11,
+   "value": 0.0413,
+   "fitted": 0.017,
+   "nPairs": 91
+  },
+  {
+   "x": 12,
+   "value": 0.0426,
+   "fitted": 0.0163,
+   "nPairs": 78
+  },
+  {
+   "x": 13,
+   "value": 0.0388,
+   "fitted": 0.0156,
+   "nPairs": 66
+  },
+  {
+   "x": 14,
+   "value": 0.0465,
+   "fitted": 0.0151,
+   "nPairs": 55
+  },
+  {
+   "x": 15,
+   "value": 0.0257,
+   "fitted": 0.0146,
+   "nPairs": 45
+  },
+  {
+   "x": 16,
+   "value": 0.0101,
+   "fitted": 0.0141,
+   "nPairs": 36
+  },
+  {
+   "x": 17,
+   "value": 0.0,
+   "fitted": 0.0137,
+   "nPairs": 28
+  },
+  {
+   "x": 18,
+   "value": 0.0,
+   "fitted": 0.0133,
+   "nPairs": 21
+  },
+  {
+   "x": 19,
+   "value": 0.0,
+   "fitted": 0.0129,
+   "nPairs": 15
+  },
+  {
+   "x": 20,
+   "value": 0.0,
+   "fitted": 0.0126,
+   "nPairs": 10
+  },
+  {
+   "x": 21,
+   "value": 0.0,
+   "fitted": 0.0123,
+   "nPairs": 6
+  },
+  {
+   "x": 22,
+   "value": 0.0,
+   "fitted": 0.012,
+   "nPairs": 3
+  },
+  {
+   "x": 23,
+   "value": 0.0,
+   "fitted": 0.0118,
+   "nPairs": 1
+  }
+ ],
+ "distancePoints": [
+  {
+   "x": 0,
+   "value": 0.0093,
+   "fitted": 0.0115,
+   "nPairs": 276
+  },
+  {
+   "x": 1,
+   "value": 0.0182,
+   "fitted": 0.0115,
+   "nPairs": 253
+  },
+  {
+   "x": 2,
+   "value": 0.0217,
+   "fitted": 0.0115,
+   "nPairs": 231
+  },
+  {
+   "x": 3,
+   "value": 0.0298,
+   "fitted": 0.0115,
+   "nPairs": 210
+  },
+  {
+   "x": 4,
+   "value": 0.0336,
+   "fitted": 0.0115,
+   "nPairs": 190
+  },
+  {
+   "x": 5,
+   "value": 0.0366,
+   "fitted": 0.0115,
+   "nPairs": 171
+  },
+  {
+   "x": 6,
+   "value": 0.0157,
+   "fitted": 0.0115,
+   "nPairs": 153
+  },
+  {
+   "x": 7,
+   "value": 0.007,
+   "fitted": 0.0115,
+   "nPairs": 136
+  },
+  {
+   "x": 8,
+   "value": 0.0011,
+   "fitted": 0.0115,
+   "nPairs": 120
+  },
+  {
+   "x": 9,
+   "value": 0.0017,
+   "fitted": 0.0115,
+   "nPairs": 105
+  },
+  {
+   "x": 10,
+   "value": 0.0026,
+   "fitted": 0.0115,
+   "nPairs": 91
+  },
+  {
+   "x": 11,
+   "value": -0.0031,
+   "fitted": 0.0115,
+   "nPairs": 78
+  },
+  {
+   "x": 12,
+   "value": 0.0108,
+   "fitted": 0.0115,
+   "nPairs": 66
+  },
+  {
+   "x": 13,
+   "value": 0.0268,
+   "fitted": 0.0115,
+   "nPairs": 55
+  },
+  {
+   "x": 14,
+   "value": 0.0249,
+   "fitted": 0.0115,
+   "nPairs": 45
+  },
+  {
+   "x": 15,
+   "value": 0.0249,
+   "fitted": 0.0115,
+   "nPairs": 36
+  },
+  {
+   "x": 16,
+   "value": 0.0132,
+   "fitted": 0.0115,
+   "nPairs": 28
+  },
+  {
+   "x": 17,
+   "value": 0.0101,
+   "fitted": 0.0115,
+   "nPairs": 21
+  },
+  {
+   "x": 18,
+   "value": 0.0093,
+   "fitted": 0.0115,
+   "nPairs": 15
+  },
+  {
+   "x": 19,
+   "value": -0.0116,
+   "fitted": 0.0115,
+   "nPairs": 10
+  },
+  {
+   "x": 20,
+   "value": -0.0306,
+   "fitted": 0.0115,
+   "nPairs": 6
+  },
+  {
+   "x": 21,
+   "value": -0.0263,
+   "fitted": 0.0115,
+   "nPairs": 3
+  },
+  {
+   "x": 22,
+   "value": 0.1517,
+   "fitted": 0.0115,
+   "nPairs": 1
+  }
+ ],
+ "crps": {
+  "seasonal_shift_persistence": 0.3536,
+  "ar_monthly_light": 0.3133,
+  "mstl_arima": 0.3232,
+  "mstl_multistep": 0.3188,
+  "timestral": 0.3081,
+  "timestral_climate": 0.2959,
+  "timestral_malaria": 0.2905
+ }
+}

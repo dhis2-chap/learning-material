@@ -1,0 +1,144 @@
+/* The slides on selection bias: the chap-blocks block, the split points, the window-size chart. */
+.slide .sb-step-text {
+    margin: 0 0 12px;
+    font-size: 24px;
+    min-height: 1.4em;
+}
+/* The chap-blocks block at the size of a slide: its table, summary and plots are made for a page. */
+.sb-block td,
+.sb-block th {
+    padding-block: 6px !important;
+    font-size: 21px !important;
+}
+.sb-block dt,
+.sb-block p {
+    font-size: 19px !important;
+}
+.sb-block dd {
+    font-size: 28px !important;
+}
+.sb-block h3 {
+    font-size: 24px !important;
+}
+.sb-block .highcharts-root text {
+    font-size: 16px !important;
+}
+/* With the plots the slide is tall; the table rows get tighter so the plots fit. */
+.sb-block-charts td,
+.sb-block-charts th {
+    padding-block: 2px !important;
+    font-size: 18px !important;
+}
+.slide .sb-note {
+    margin: 14px 0 0;
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.sb-splits {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    gap: 6px;
+    margin: 24px 0 44px;
+}
+.sb-split {
+    height: 56px;
+    border-radius: 6px;
+    background: var(--line);
+    transition: background 0.2s;
+}
+.sb-split-window {
+    background: var(--accent);
+}
+.sb-split-test {
+    background: var(--observed);
+}
+.sb-splits-start,
+.sb-splits-end {
+    position: absolute;
+    top: 64px;
+    font-size: 20px;
+    color: var(--muted);
+}
+.sb-splits-start {
+    left: 0;
+}
+.sb-splits-end {
+    right: 0;
+}
+.slide .sb-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin: 0;
+    font-size: 21px;
+}
+.sb-key {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+    border-radius: 4px;
+    vertical-align: -3px;
+}
+.slide .sb-how-text {
+    margin: 24px 0 0;
+    font-size: 28px;
+    min-height: 3.2em;
+}
+
+.sb-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+}
+.sb-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.sb-zero {
+    stroke: var(--muted);
+    stroke-width: 2;
+}
+.sb-tick {
+    fill: var(--muted);
+    font-size: 22px;
+}
+.sb-axis {
+    fill: var(--text);
+    font-size: 22px;
+}
+.sb-point {
+    fill: var(--accent);
+    opacity: 0.45;
+}
+.sb-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 4;
+    transition: opacity 0.2s;
+}
+.sb-diamond {
+    fill: var(--bad);
+    transition: opacity 0.2s;
+}
+.slide .sb-chart-says {
+    margin: 8px 0 0;
+    font-size: 24px;
+    min-height: 1.4em;
+}
+.sb-callout {
+    margin-top: 16px;
+    transition: opacity 0.2s;
+}
+
+@media (max-width: 760px) {
+    .sb-splits {
+        gap: 2px;
+    }
+    .sb-split {
+        height: 36px;
+    }
+}

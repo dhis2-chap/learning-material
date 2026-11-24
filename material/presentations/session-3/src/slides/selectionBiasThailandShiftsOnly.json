@@ -1,0 +1,515 @@
+{
+ "metricId": "crps_log1p",
+ "baselineModel": "seasonal_shift_persistence",
+ "horizonDistance": 1,
+ "splitPeriods": [
+  "2016-01",
+  "2016-02",
+  "2016-03",
+  "2016-04",
+  "2016-05",
+  "2016-06",
+  "2016-07",
+  "2016-08",
+  "2016-09",
+  "2016-10",
+  "2016-11",
+  "2016-12",
+  "2017-01",
+  "2017-02",
+  "2017-03",
+  "2017-04",
+  "2017-05",
+  "2017-06",
+  "2017-07",
+  "2017-08",
+  "2017-09",
+  "2017-10",
+  "2017-11",
+  "2017-12"
+ ],
+ "firstSplit": "2016-01",
+ "lastSplit": "2017-12",
+ "nextYear": 2018,
+ "splits": 24,
+ "models": 20,
+ "candidates": [
+  {
+   "model": "cfg_s1.00_b-0.10",
+   "validationValue": 0.0113
+  },
+  {
+   "model": "cfg_s1.00_b-0.05",
+   "validationValue": 0.009
+  },
+  {
+   "model": "cfg_s1.00_b-0.15",
+   "validationValue": 0.0068
+  },
+  {
+   "model": "cfg_s1.00_b-0.20",
+   "validationValue": -0.0049
+  },
+  {
+   "model": "cfg_s1.00_b+0.05",
+   "validationValue": -0.0167
+  },
+  {
+   "model": "cfg_s1.00_b-0.25",
+   "validationValue": -0.0234
+  },
+  {
+   "model": "cfg_s1.00_b+0.10",
+   "validationValue": -0.0401
+  },
+  {
+   "model": "cfg_s1.00_b-0.30",
+   "validationValue": -0.0487
+  },
+  {
+   "model": "cfg_s1.00_b+0.15",
+   "validationValue": -0.0698
+  },
+  {
+   "model": "cfg_s1.00_b-0.35",
+   "validationValue": -0.0802
+  },
+  {
+   "model": "cfg_s1.00_b+0.20",
+   "validationValue": -0.106
+  },
+  {
+   "model": "cfg_s1.00_b-0.40",
+   "validationValue": -0.1178
+  },
+  {
+   "model": "cfg_s1.00_b+0.25",
+   "validationValue": -0.1483
+  },
+  {
+   "model": "cfg_s1.00_b-0.45",
+   "validationValue": -0.1614
+  },
+  {
+   "model": "cfg_s1.00_b+0.30",
+   "validationValue": -0.1965
+  },
+  {
+   "model": "cfg_s1.00_b-0.50",
+   "validationValue": -0.2106
+  },
+  {
+   "model": "cfg_s1.00_b+0.35",
+   "validationValue": -0.2507
+  },
+  {
+   "model": "cfg_s1.00_b+0.40",
+   "validationValue": -0.3106
+  },
+  {
+   "model": "cfg_s1.00_b+0.45",
+   "validationValue": -0.376
+  },
+  {
+   "model": "cfg_s1.00_b+0.50",
+   "validationValue": -0.4467
+  }
+ ],
+ "selectedModel": "cfg_s1.00_b-0.10",
+ "validationValue": 0.0113,
+ "estimatedBias": 0.0344,
+ "estimatedValue": -0.0232,
+ "nextYearValue": -0.0254,
+ "meanGap": 0.0746,
+ "nPairs": 2300,
+ "nWindows": 276,
+ "nWindowsOtherPick": 209,
+ "coefficients": {
+  "inverseSqrtK": 0.16875
+ },
+ "windowSizePoints": [
+  {
+   "x": 1,
+   "value": 0.1615,
+   "fitted": 0.1687,
+   "nPairs": 276
+  },
+  {
+   "x": 2,
+   "value": 0.1617,
+   "fitted": 0.1193,
+   "nPairs": 253
+  },
+  {
+   "x": 3,
+   "value": 0.145,
+   "fitted": 0.0974,
+   "nPairs": 231
+  },
+  {
+   "x": 4,
+   "value": 0.1211,
+   "fitted": 0.0844,
+   "nPairs": 210
+  },
+  {
+   "x": 5,
+   "value": 0.089,
+   "fitted": 0.0755,
+   "nPairs": 190
+  },
+  {
+   "x": 6,
+   "value": 0.0448,
+   "fitted": 0.0689,
+   "nPairs": 171
+  },
+  {
+   "x": 7,
+   "value": 0.0138,
+   "fitted": 0.0638,
+   "nPairs": 153
+  },
+  {
+   "x": 8,
+   "value": 0.0006,
+   "fitted": 0.0597,
+   "nPairs": 136
+  },
+  {
+   "x": 9,
+   "value": -0.0004,
+   "fitted": 0.0562,
+   "nPairs": 120
+  },
+  {
+   "x": 10,
+   "value": 0.0001,
+   "fitted": 0.0534,
+   "nPairs": 105
+  },
+  {
+   "x": 11,
+   "value": 0.0082,
+   "fitted": 0.0509,
+   "nPairs": 91
+  },
+  {
+   "x": 12,
+   "value": 0.005,
+   "fitted": 0.0487,
+   "nPairs": 78
+  },
+  {
+   "x": 13,
+   "value": 0.0044,
+   "fitted": 0.0468,
+   "nPairs": 66
+  },
+  {
+   "x": 14,
+   "value": 0.0022,
+   "fitted": 0.0451,
+   "nPairs": 55
+  },
+  {
+   "x": 15,
+   "value": -0.0049,
+   "fitted": 0.0436,
+   "nPairs": 45
+  },
+  {
+   "x": 16,
+   "value": -0.0065,
+   "fitted": 0.0422,
+   "nPairs": 36
+  },
+  {
+   "x": 17,
+   "value": -0.011,
+   "fitted": 0.0409,
+   "nPairs": 28
+  },
+  {
+   "x": 18,
+   "value": -0.0097,
+   "fitted": 0.0398,
+   "nPairs": 21
+  },
+  {
+   "x": 19,
+   "value": -0.0088,
+   "fitted": 0.0387,
+   "nPairs": 15
+  },
+  {
+   "x": 20,
+   "value": -0.005,
+   "fitted": 0.0377,
+   "nPairs": 10
+  },
+  {
+   "x": 21,
+   "value": 0.0,
+   "fitted": 0.0368,
+   "nPairs": 6
+  },
+  {
+   "x": 22,
+   "value": 0.0,
+   "fitted": 0.036,
+   "nPairs": 3
+  },
+  {
+   "x": 23,
+   "value": 0.0,
+   "fitted": 0.0352,
+   "nPairs": 1
+  }
+ ],
+ "distancePoints": [
+  {
+   "x": 0,
+   "value": -0.0132,
+   "fitted": 0.0344,
+   "nPairs": 276
+  },
+  {
+   "x": 1,
+   "value": 0.0159,
+   "fitted": 0.0344,
+   "nPairs": 253
+  },
+  {
+   "x": 2,
+   "value": 0.0228,
+   "fitted": 0.0344,
+   "nPairs": 231
+  },
+  {
+   "x": 3,
+   "value": 0.0116,
+   "fitted": 0.0344,
+   "nPairs": 210
+  },
+  {
+   "x": 4,
+   "value": -0.0032,
+   "fitted": 0.0344,
+   "nPairs": 190
+  },
+  {
+   "x": 5,
+   "value": -0.018,
+   "fitted": 0.0344,
+   "nPairs": 171
+  },
+  {
+   "x": 6,
+   "value": -0.0186,
+   "fitted": 0.0344,
+   "nPairs": 153
+  },
+  {
+   "x": 7,
+   "value": -0.0203,
+   "fitted": 0.0344,
+   "nPairs": 136
+  },
+  {
+   "x": 8,
+   "value": -0.0111,
+   "fitted": 0.0344,
+   "nPairs": 120
+  },
+  {
+   "x": 9,
+   "value": 0.0253,
+   "fitted": 0.0344,
+   "nPairs": 105
+  },
+  {
+   "x": 10,
+   "value": 0.0755,
+   "fitted": 0.0344,
+   "nPairs": 91
+  },
+  {
+   "x": 11,
+   "value": 0.1011,
+   "fitted": 0.0344,
+   "nPairs": 78
+  },
+  {
+   "x": 12,
+   "value": 0.0935,
+   "fitted": 0.0344,
+   "nPairs": 66
+  },
+  {
+   "x": 13,
+   "value": 0.0752,
+   "fitted": 0.0344,
+   "nPairs": 55
+  },
+  {
+   "x": 14,
+   "value": 0.0821,
+   "fitted": 0.0344,
+   "nPairs": 45
+  },
+  {
+   "x": 15,
+   "value": 0.1161,
+   "fitted": 0.0344,
+   "nPairs": 36
+  },
+  {
+   "x": 16,
+   "value": 0.1961,
+   "fitted": 0.0344,
+   "nPairs": 28
+  },
+  {
+   "x": 17,
+   "value": 0.3155,
+   "fitted": 0.0344,
+   "nPairs": 21
+  },
+  {
+   "x": 18,
+   "value": 0.3509,
+   "fitted": 0.0344,
+   "nPairs": 15
+  },
+  {
+   "x": 19,
+   "value": 0.3072,
+   "fitted": 0.0344,
+   "nPairs": 10
+  },
+  {
+   "x": 20,
+   "value": 0.2602,
+   "fitted": 0.0344,
+   "nPairs": 6
+  },
+  {
+   "x": 21,
+   "value": 0.3812,
+   "fitted": 0.0344,
+   "nPairs": 3
+  },
+  {
+   "x": 22,
+   "value": 0.4953,
+   "fitted": 0.0344,
+   "nPairs": 1
+  }
+ ],
+ "crps": {
+  "seasonal_shift_persistence": 0.4054,
+  "cfg_s1.00_b-0.50": 0.4908,
+  "cfg_s1.00_b-0.45": 0.4708,
+  "cfg_s1.00_b-0.40": 0.4532,
+  "cfg_s1.00_b-0.35": 0.4379,
+  "cfg_s1.00_b-0.30": 0.4251,
+  "cfg_s1.00_b-0.25": 0.4149,
+  "cfg_s1.00_b-0.20": 0.4074,
+  "cfg_s1.00_b-0.15": 0.4027,
+  "cfg_s1.00_b-0.10": 0.4008,
+  "cfg_s1.00_b-0.05": 0.4018,
+  "cfg_s1.00_b+0.05": 0.4122,
+  "cfg_s1.00_b+0.10": 0.4216,
+  "cfg_s1.00_b+0.15": 0.4337,
+  "cfg_s1.00_b+0.20": 0.4484,
+  "cfg_s1.00_b+0.25": 0.4655,
+  "cfg_s1.00_b+0.30": 0.4851,
+  "cfg_s1.00_b+0.35": 0.507,
+  "cfg_s1.00_b+0.40": 0.5313,
+  "cfg_s1.00_b+0.45": 0.5578,
+  "cfg_s1.00_b+0.50": 0.5865
+ },
+ "configs": {
+  "cfg_s1.00_b-0.50": {
+   "spread": 1.0,
+   "logBias": -0.5
+  },
+  "cfg_s1.00_b-0.45": {
+   "spread": 1.0,
+   "logBias": -0.45
+  },
+  "cfg_s1.00_b-0.40": {
+   "spread": 1.0,
+   "logBias": -0.4
+  },
+  "cfg_s1.00_b-0.35": {
+   "spread": 1.0,
+   "logBias": -0.35
+  },
+  "cfg_s1.00_b-0.30": {
+   "spread": 1.0,
+   "logBias": -0.3
+  },
+  "cfg_s1.00_b-0.25": {
+   "spread": 1.0,
+   "logBias": -0.25
+  },
+  "cfg_s1.00_b-0.20": {
+   "spread": 1.0,
+   "logBias": -0.2
+  },
+  "cfg_s1.00_b-0.15": {
+   "spread": 1.0,
+   "logBias": -0.15
+  },
+  "cfg_s1.00_b-0.10": {
+   "spread": 1.0,
+   "logBias": -0.1
+  },
+  "cfg_s1.00_b-0.05": {
+   "spread": 1.0,
+   "logBias": -0.05
+  },
+  "cfg_s1.00_b+0.05": {
+   "spread": 1.0,
+   "logBias": 0.05
+  },
+  "cfg_s1.00_b+0.10": {
+   "spread": 1.0,
+   "logBias": 0.1
+  },
+  "cfg_s1.00_b+0.15": {
+   "spread": 1.0,
+   "logBias": 0.15
+  },
+  "cfg_s1.00_b+0.20": {
+   "spread": 1.0,
+   "logBias": 0.2
+  },
+  "cfg_s1.00_b+0.25": {
+   "spread": 1.0,
+   "logBias": 0.25
+  },
+  "cfg_s1.00_b+0.30": {
+   "spread": 1.0,
+   "logBias": 0.3
+  },
+  "cfg_s1.00_b+0.35": {
+   "spread": 1.0,
+   "logBias": 0.35
+  },
+  "cfg_s1.00_b+0.40": {
+   "spread": 1.0,
+   "logBias": 0.4
+  },
+  "cfg_s1.00_b+0.45": {
+   "spread": 1.0,
+   "logBias": 0.45
+  },
+  "cfg_s1.00_b+0.50": {
+   "spread": 1.0,
+   "logBias": 0.5
+  }
+ }
+}

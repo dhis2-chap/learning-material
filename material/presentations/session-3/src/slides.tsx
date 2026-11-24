@@ -1,11 +1,12 @@
 import { Goals, Heading, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
-import { CRPS_QUESTIONS } from './questions';
+import { CRPS_QUESTIONS, SELECTION_BIAS_QUESTIONS } from './questions';
 import { certaintyQuiz, tooCertainTooUncertain } from './slides/certainty';
 import { differentPicks, sameMedianExample } from './slides/crpsExamples';
 import { crpsToKnow } from './slides/crpsToKnow';
 import { recapTopics } from './slides/recapTopics';
+import { selectionBiasSlides } from './slides/selectionBias';
 
 // Session 3 of the webinar series, built from the team's planning notes for it. Each slide is in its own file under
 // ./slides. So far: the opening, the recap of CRPS, too certain and too uncertain, and the start of the part on finding the best model. The rest of the notes is not in here yet.
@@ -97,5 +98,8 @@ export const presentation: Presentation = {
             'One round of the experiment',
             'More models: the validation year and the next, on average',
         ], 1),
+        // Chap can now estimate how much the score flatters the picked model (a mockup: the change is in review).
+        ...selectionBiasSlides,
+        ...quizSlides(1, 'Selection bias', SELECTION_BIAS_QUESTIONS),
     ],
 };

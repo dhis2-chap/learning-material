@@ -63,4 +63,18 @@ export const CERTAINTY_QUESTIONS: QuizQuestion[] = [
     },
 ];
 
-export const ALL_QUESTIONS: QuizQuestion[] = [...CRPS_QUESTIONS, ...CERTAINTY_QUESTIONS];
+/** After the slides on selection bias: which number to report. */
+export const SELECTION_BIAS_QUESTIONS: QuizQuestion[] = [
+    {
+        id: 's3-selection-bias-report',
+        question: 'The best model in an evaluation is 20% better than the baseline model. Chap estimates the bias at 5 percentage points. How much better do you expect it to be on new data?',
+        options: [
+            { label: '25%', explanation: 'The bias is how much better the picked model looks than it is. Take it off the score, do not add it.' },
+            { label: '20%', explanation: 'That is the score on the evaluation. Part of the lead is luck, and it is gone on new data.' },
+            { label: '15%', correct: true, explanation: 'The score on the evaluation minus the estimated bias: 20% − 5 percentage points = 15%. It is a rough figure, and the next year can still be better or worse.' },
+            { label: '5%', explanation: '5 percentage points is the part of the lead that is expected to be luck, not what is left.' },
+        ],
+    },
+];
+
+export const ALL_QUESTIONS: QuizQuestion[] = [...CRPS_QUESTIONS, ...CERTAINTY_QUESTIONS, ...SELECTION_BIAS_QUESTIONS];
