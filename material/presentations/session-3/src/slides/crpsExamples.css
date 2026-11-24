@@ -1,0 +1,120 @@
+/* The two CRPS example slides: a row of invented forecasts, each with its MAE and CRPS under it. */
+.crps-example-row {
+    display: grid;
+    gap: 28px;
+    margin-top: 6px;
+}
+.crps-example-item h3 {
+    margin: 0 0 2px;
+    font-size: 22px;
+}
+.slide .crps-example-item p {
+    margin: 0;
+    font-size: 24px;
+}
+.slide .crps-example-item p.crps-example-best {
+    color: var(--good);
+}
+.slide .crps-example-item p.crps-example-inside {
+    margin-top: 2px;
+    font-size: 18px;
+    color: var(--muted);
+}
+.crps-example-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 250px; /* the deck zooms out a slide that is too tall; a plot that grows with the width would undo that */
+}
+.crps-example-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.crps-example-tick {
+    fill: var(--muted);
+    font-size: 17px;
+}
+.crps-example-wide {
+    fill: #c4dcf2;
+    transition: opacity 0.2s;
+}
+.crps-example-mid {
+    fill: #93bde6;
+    transition: opacity 0.2s;
+}
+.crps-example-median {
+    fill: none;
+    stroke: #004bbd;
+    stroke-width: 3.5;
+    stroke-linejoin: round;
+}
+.crps-example-reported {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 3.5;
+    stroke-linejoin: round;
+}
+.crps-example-split {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+}
+.crps-example-gap {
+    stroke: var(--bad);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.crps-example-gap-label {
+    fill: var(--bad);
+    font-size: 19px;
+    font-weight: 700;
+}
+.crps-example-key-gap {
+    width: 4px;
+    height: 16px;
+    background: var(--bad);
+}
+.slide .crps-example-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 10px 0 0;
+    font-size: 17px;
+    color: var(--muted);
+}
+.crps-example-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.crps-example-key {
+    display: inline-block;
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+}
+.crps-example-key-reported {
+    background: var(--observed);
+}
+.crps-example-key-median {
+    background: #004bbd;
+}
+.crps-example-key-mid {
+    height: 12px;
+    background: #93bde6;
+}
+.crps-example-key-wide {
+    height: 12px;
+    background: #c4dcf2;
+}
+.crps-example-callout {
+    margin-top: 12px;
+}
+.crps-example-callout .callout {
+    font-size: 22px;
+}
+@media (max-width: 760px) {
+    .crps-example-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}

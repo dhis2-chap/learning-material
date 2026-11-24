@@ -1,0 +1,81 @@
+import { Goals, Heading, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { presentation as session1 } from '@learning-material/session-1/slides';
+import { CRPS_QUESTIONS } from './questions';
+import { differentPicks, sameMedianExample } from './slides/crpsExamples';
+import { crpsToKnow } from './slides/crpsToKnow';
+import { recapTopics } from './slides/recapTopics';
+
+// Session 3 of the webinar series, built from the team's planning notes for it. Each slide is in its own file under
+// ./slides. So far: the opening and the recap of CRPS. The rest of the notes is not in here yet.
+
+const TITLE = 'How much to trust an evaluation';
+const LABEL = 'Session 3';
+const SUMMARY = 'A recap of CRPS and of evaluating many models, and what you can do when the best model looks better than it is.';
+
+export const PARTS = ['Recap of last week'];
+
+type Slide = Presentation['slides'][number];
+
+const section = (part: number, question: string): Slide => ({
+    title: PARTS[part],
+    kind: 'section',
+    part,
+    content: () => <SectionSlide part={part} of={PARTS.length} title={PARTS[part]} question={question} />,
+});
+
+/** One question per slide, answered on phones through the QR code; the totals update as people answer. */
+const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Slide[] =>
+    questions.map((question, index) => ({
+        title: `${kicker}: question ${index + 1}`,
+        part,
+        live: [question],
+        content: () => (
+            <>
+                <Heading kicker="Check" title={questions.length > 1 ? `${kicker}: question ${index + 1} of ${questions.length}` : kicker} />
+                <LivePoll question={question} />
+            </>
+        ),
+    }));
+
+export const presentation: Presentation = {
+    slug: 'session-3',
+    label: LABEL,
+    title: TITLE,
+    parts: PARTS,
+    slides: [
+        {
+            title: TITLE,
+            kind: 'title',
+            content: () => <TitleSlide eyebrow={LABEL} title={TITLE} lede={SUMMARY} parts={PARTS} />,
+        },
+        {
+            title: 'What you will be able to do',
+            steps: 2,
+            content: ({ step }) => (
+                <>
+                    <Heading kicker="Today" title="By the end of this session you will…" />
+                    <Goals
+                        step={step}
+                        items={[
+                            <>Know what CRPS looks at, and what it tells us that MAE does not.</>,
+                            <>Have a better understanding of why the best of many models looks better than it is.</>,
+                            <>Know what you can do about it, and what to do when no model is better than the baseline model.</>,
+                        ]}
+                    />
+                </>
+            ),
+        },
+        // The same join slide as Session 1: the QR code opens this session's quizzes.
+        ...takeSlides(session1, ['There will be quizzes!'], undefined),
+
+        // Part 1: recap, starting with what participants asked us to go through again --------------------------------
+        section(0, 'What was hard last week?'),
+        recapTopics,
+        crpsToKnow,
+        // Two invented examples. `sameMedian` (./slides/sameMedian.tsx: four configured models on Chap master with the same
+        // median and different bands) says the same as the first with Chap data; it is kept but not shown.
+        sameMedianExample,
+        differentPicks,
+        ...quizSlides(0, 'CRPS', CRPS_QUESTIONS),
+    ],
+};

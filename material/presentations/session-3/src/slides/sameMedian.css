@@ -1,0 +1,100 @@
+/* 'The same median, four bands': four small evaluation plots in a row, each with its MAE and CRPS. */
+.same-median-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 10px;
+}
+.same-median-item h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+}
+.slide .same-median-item p {
+    margin: 0;
+    font-size: 22px;
+}
+.slide .same-median-item p.same-median-crps {
+    font-size: 26px;
+    color: var(--accent);
+}
+.same-median-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 180px; /* the deck zooms out a slide that is too tall; a plot that grows with the width would undo that */
+}
+.same-median-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.same-median-tick {
+    fill: var(--muted);
+    font-size: 18px;
+}
+.same-median-wide {
+    fill: #c4dcf2;
+}
+.same-median-mid {
+    fill: #93bde6;
+}
+.same-median-median {
+    fill: none;
+    stroke: #004bbd;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.same-median-reported {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.same-median-split {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+}
+.slide .same-median-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 10px 0 0;
+    font-size: 16px;
+    color: var(--muted);
+}
+.same-median-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.same-median-key {
+    display: inline-block;
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+}
+.same-median-key-reported {
+    background: var(--observed);
+}
+.same-median-key-median {
+    background: #004bbd;
+}
+.same-median-key-mid {
+    height: 12px;
+    background: #93bde6;
+}
+.same-median-key-wide {
+    height: 12px;
+    background: #c4dcf2;
+}
+.same-median-callout {
+    margin-top: 12px;
+}
+.same-median-callout .callout {
+    font-size: 22px;
+}
+@media (max-width: 760px) {
+    .same-median-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

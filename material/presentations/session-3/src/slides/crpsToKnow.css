@@ -1,0 +1,7 @@
+/* 'What to know about CRPS': the closing callout, large enough to present. */
+.crps-know-callout {
+    margin-top: 28px;
+}
+.crps-know-callout .callout {
+    font-size: 22px;
+}
