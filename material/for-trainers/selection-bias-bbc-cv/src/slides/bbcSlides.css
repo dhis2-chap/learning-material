@@ -1,0 +1,174 @@
+/* The BBC-CV slides: the evaluation as a grid of tinted squares, a draw marked under it, and the draws as bars. */
+.bbc-grid {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: separate;
+    border-spacing: 3px;
+    table-layout: fixed;
+}
+.bbc-grid th {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.2;
+    padding: 0;
+}
+.bbc-grid thead th:first-child,
+.bbc-grid .bbc-grid-model {
+    width: 108px;
+    text-align: left;
+    color: var(--text);
+    white-space: nowrap;
+}
+.bbc-grid .bbc-grid-year {
+    text-align: left;
+    border-bottom: 2px solid var(--line);
+}
+.bbc-grid .bbc-grid-side {
+    width: 112px;
+    padding: 0 0 4px 8px;
+    text-align: right;
+    vertical-align: bottom;
+    font-weight: 600;
+}
+.bbc-grid-cell {
+    padding: 0;
+    transition: opacity 0.25s;
+}
+.bbc-grid-cell span {
+    display: block;
+    height: 23px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(21, 54, 78, 0.12);
+}
+.bbc-grid-dim {
+    opacity: 0.22;
+}
+.bbc-grid-value {
+    padding: 0 6px 0 8px;
+    text-align: right;
+    font-size: 21px;
+    font-variant-numeric: tabular-nums;
+    transition: opacity 0.2s;
+}
+.bbc-grid-value.bbc-grid-pick {
+    font-weight: 700;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+.bbc-tone-all { color: var(--ink); }
+.bbc-tone-drawn { color: var(--accent); }
+.bbc-tone-left { color: #a85500; }
+.bbc-tone-known { color: #5b3ea6; }
+.bbc-grid th.bbc-tone-drawn { color: var(--accent); }
+.bbc-grid th.bbc-tone-left { color: #a85500; }
+.bbc-grid th.bbc-tone-known { color: #5b3ea6; }
+.bbc-grid th.bbc-tone-all { color: var(--ink); }
+.bbc-grid-cell .bbc-mark-drawn,
+.bbc-grid-cell .bbc-mark-left {
+    height: 22px;
+    box-shadow: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+}
+.bbc-grid-cell .bbc-mark-drawn { background: var(--accent); }
+.bbc-grid-cell .bbc-mark-left { background: var(--observed); }
+
+.slide .bbc-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 6px 0 0;
+    font-size: 17px;
+    color: var(--muted);
+}
+.bbc-key i {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 7px;
+    border-radius: 3px;
+    vertical-align: -2px;
+}
+.bbc-key .bbc-key-good { background: rgba(26, 127, 75, 0.7); }
+.bbc-key .bbc-key-bad { background: rgba(179, 38, 30, 0.7); }
+.bbc-key .bbc-key-drawn { background: var(--accent); }
+.bbc-key .bbc-key-left { background: var(--observed); }
+.bbc-key .bbc-key-line {
+    width: 22px;
+    height: 0;
+    border-top: 4px solid;
+    border-radius: 0;
+    vertical-align: 4px;
+}
+.bbc-key .bbc-line-evaluation { border-color: var(--ink); }
+.bbc-key .bbc-line-estimate { border-color: var(--observed); }
+.bbc-key .bbc-line-known { border-color: #5b3ea6; border-top-style: dashed; }
+
+.bbc-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 6px;
+}
+.bbc-button {
+    padding: 8px 18px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.bbc-button:focus-visible {
+    outline: 3px solid var(--observed);
+    outline-offset: 2px;
+}
+.slide .bbc-points {
+    display: grid;
+    gap: 7px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 21px;
+    line-height: 1.33;
+}
+.bbc-points li {
+    padding-left: 18px;
+    border-left: 4px solid var(--accent-soft);
+}
+
+.bbc-bars {
+    display: block;
+    width: 100%;
+    max-height: 250px;
+    margin-top: 6px;
+}
+.bbc-bars rect { fill: var(--observed); opacity: 0.5; }
+.bbc-bars text { fill: var(--muted); font-size: 17px; }
+.bbc-bars .bbc-axis { stroke: var(--line); stroke-width: 2; }
+.bbc-bars .bbc-line-evaluation { stroke: var(--ink); stroke-width: 4; }
+.bbc-bars .bbc-line-estimate { stroke: var(--observed); stroke-width: 4; }
+.bbc-bars .bbc-line-known { stroke: #5b3ea6; stroke-width: 4; stroke-dasharray: 8 6; }
+.bbc-bars line { transition: opacity 0.2s; }
+
+.bbc-compare {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+    font-size: 21px;
+    line-height: 1.35;
+}
+.bbc-compare th,
+.bbc-compare td {
+    padding: 12px 18px 12px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.bbc-compare thead th { color: var(--muted); font-weight: 600; }
+.bbc-compare tbody th { width: 22%; font-weight: 600; }

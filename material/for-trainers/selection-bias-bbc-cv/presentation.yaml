@@ -1,0 +1,20 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Estimating selection bias with BBC-CV"
+label: "Method note"
+# kind: practice # or guide, tool; leave out for slides
+summary: "How a bootstrap over the split points of an evaluation can estimate the selection bias of the best model. A proposal to discuss, not in Chap."
+audience: [data-scientist]
+level: advanced
+duration: 15 # minutes
+delivery: [live]
+data: synthetic
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+custom-data: "The scores on these slides are made up (src/bbc.ts): six models over 24 monthly split points, drawn from long-run scores the slides also show, which a real evaluation cannot. The slides say that the scores are made up. Built at Ivar's request and committed on his go-ahead on 2026-11-25."
+builds-on: []
+tags: []
+topics: []
+port: 5318
