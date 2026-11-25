@@ -47,7 +47,8 @@
 .bbc-grid-value {
     padding: 0 6px 0 8px;
     text-align: right;
-    font-size: 21px;
+    font-size: 20px;
+    line-height: 1.2;
     font-variant-numeric: tabular-nums;
     transition: opacity 0.2s;
 }
@@ -172,3 +173,34 @@
 }
 .bbc-compare thead th { color: var(--muted); font-weight: 600; }
 .bbc-compare tbody th { width: 22%; font-weight: 600; }
+
+/* How many draws picked each model: a bar per model. */
+.bbc-wins {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    font-size: 20px;
+    line-height: 1.2;
+}
+.bbc-wins th {
+    width: 108px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+}
+.bbc-wins-bar span {
+    display: block;
+    min-width: 2px;
+    height: 22px;
+    border-radius: 3px;
+    background: #93bde6;
+}
+.bbc-wins-winner .bbc-wins-bar span { background: var(--accent); }
+.bbc-wins-winner th,
+.bbc-wins-winner .bbc-wins-count { font-weight: 700; }
+.bbc-wins-count {
+    width: 80px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
