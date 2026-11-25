@@ -18,6 +18,7 @@
     "@chap-blocks/ui": "workspace:*",
     "@learning-material/data": "workspace:*",
     "@learning-material/deck": "workspace:*",
+    "@learning-material/selection-bias-bbc-cv": "workspace:*",
     "@learning-material/session-1": "workspace:*",
     "@learning-material/session-2": "workspace:*",
     "@learning-material/slides": "workspace:*",

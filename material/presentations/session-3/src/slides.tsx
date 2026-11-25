@@ -1,13 +1,13 @@
 import { Goals, Heading, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
+import { presentation as bbcCv } from '@learning-material/selection-bias-bbc-cv/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
 import { CRPS_QUESTIONS, SELECTION_BIAS_QUESTIONS } from './questions';
 import { certaintyQuiz, tooCertainTooUncertain } from './slides/certainty';
 import { differentPicks, sameMedianExample } from './slides/crpsExamples';
 import { crpsToKnow } from './slides/crpsToKnow';
-import { evaluationToday, everyWindow, picksOnLaterSplitPoints, samePickWithLessData } from './slides/evaluationToday';
 import { recapTopics } from './slides/recapTopics';
-import { selectionBiasEvaluation, selectionBiasRough, selectionBiasShifts, selectionBiasShiftsOnly, selectionBiasWhere, selectionBiasWindowSize } from './slides/selectionBias';
+import { selectionBiasEvaluation, selectionBiasRough, selectionBiasWhere } from './slides/selectionBias';
 import { selectionBiasDefinition } from './slides/selectionBiasDefinition';
 import { separateTestSet } from './slides/testSet';
 import { whyTooOptimistic } from './slides/whyTooOptimistic';
@@ -108,21 +108,23 @@ export const presentation: Presentation = {
         ...takeSlides(session2, ['Three things happen as you try more models'], 1),
         whyTooOptimistic,
         selectionBiasDefinition,
-        // Chap can now estimate how much the score flatters the picked model (a mockup: the change is in review).
-        // The obvious way first (a separate test set, and what it costs). Then four slides on one drawing: how an
-        // evaluation picks a model today, picking again on fewer split points, the two picks on later split points, and
-        // every window of every size. Then the gaps in a chart, and the evaluations with the estimate.
+        // Chap can estimate how much the score flatters the picked model (the change is in review, chap-core#939).
+        // The obvious way first (a separate test set, and what it costs). Then how Chap estimates it from the scores
+        // the evaluation already has, with four slides from the method note on BBC-CV (made-up scores, see
+        // `custom-data`): the evaluation as a table of scores, one draw of months, the pick on them, and many draws.
+        // Then an evaluation with the estimate as the Modeling app will show it, how to get it, and how rough it is.
         separateTestSet,
-        evaluationToday,
-        samePickWithLessData,
-        picksOnLaterSplitPoints,
-        everyWindow,
-        // `selectionBiasHow` ('How Chap estimates it', one row of blocks) says the same as the four slides above; it is
-        // kept in selectionBias.tsx but not shown.
-        selectionBiasWindowSize,
+        ...takeSlides(bbcCv, [
+            'An evaluation is a table of scores',
+            'Draw months at random',
+            'Pick again on the drawn months',
+            'Repeat the draw many times',
+        ], 1),
+        // Kept but not shown, from the method Chap used first (windows of split points and a fitted line): the four
+        // slides in ./slides/evaluationToday.tsx, and in ./slides/selectionBias.tsx `selectionBiasHow`,
+        // `selectionBiasWindowSize`, `selectionBiasEvaluationWithPlots`, `selectionBiasShifts` and
+        // `selectionBiasShiftsOnly`.
         selectionBiasEvaluation,
-        selectionBiasShifts,
-        selectionBiasShiftsOnly,
         selectionBiasWhere,
         selectionBiasRough,
         ...quizSlides(1, 'Selection bias', SELECTION_BIAS_QUESTIONS),

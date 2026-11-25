@@ -2,19 +2,22 @@ import './selectionBias.css';
 import type { ReactNode } from 'react';
 import { Callout, Heading, Points, type Slide } from '@learning-material/deck';
 import { metricName } from '@learning-material/teaching';
-import { BenchmarkSelectionBias, type BenchmarkTableRun } from '@chap-blocks/ui/tables';
+import { BenchmarkSelectionBias, BenchmarkTable, SelectionBiasSummary, type BenchmarkTableRun } from '@chap-blocks/ui/tables';
 import { OptimizationDirection, type MetricInfo, type SelectionBias } from '@chap-blocks/api';
-import { EXAMPLE, percent, percent1, points, settlesFrom, SHIFTS_EXAMPLE, SHIFTS_ONLY_EXAMPLE } from './selectionBias.data';
+import { estimateOf, EXAMPLE, percent, percent1, points, settlesFrom, SHIFTS_EXAMPLE, SHIFTS_ONLY_EXAMPLE } from './selectionBias.data';
 
-// Part 2, after the experiments from Session 2: Chap can now estimate how much the score of the picked model flatters
-// it (chap-core#931 and #937, chap-blocks#4, all merged on 2026-11-25; vendor/chap-blocks is on its main). The numbers
-// are not from a Chap server: they are from the team's research (selectionBias.data.ts), which was done before the
-// endpoint was on master.
-//   1. The evaluation in the Modeling app: the table, compared with the baseline model, the selection bias, the plots.
-//   2. How Chap estimates it: windows of split points pick a model, which is scored on a later split.
-//   3. The window-size chart: shorter windows flatter the pick more.
-//   4. What to do to get the estimate for your own evaluation.
-//   5. How rough the estimate is.
+// Part 2, after the experiments from Session 2: Chap can estimate how much the score of the picked model flatters it.
+// The method the session presents is the bootstrap over split points (BBC-CV, chap-core#939, in review on 2026-11-25);
+// it is explained with slides taken from the method note for-trainers/selection-bias-bbc-cv (see ../slides.tsx). The
+// numbers are not from a Chap server: they are from the team's research (selectionBias.data.ts).
+// Shown in the session:
+//   - `selectionBiasEvaluation`: the evaluation in the Modeling app: the table, compared with the baseline model, and
+//     the selection bias. No plots: they belong to the earlier method.
+//   - `selectionBiasWhere`: what to do to get the estimate for your own evaluation.
+//   - `selectionBiasRough`: how rough the estimate is.
+// Kept but not shown, from the earlier method (windows of split points and a fitted line, chap-core#931 and #937,
+// chap-blocks#4): `selectionBiasEvaluationWithPlots`, `selectionBiasShifts`, `selectionBiasShiftsOnly`,
+// `selectionBiasHow` and `selectionBiasWindowSize`, and the four slides in evaluationToday.tsx.
 
 const BASELINE = 'seasonal_shift_persistence';
 const BASELINE_NAME = 'Baseline model (seasonal shift persistence)';
@@ -28,6 +31,8 @@ const MODEL_NAMES: Record<string, string> = {
     timestral_malaria: 'Timestral (malaria)',
 };
 const hide = (hidden: boolean) => (hidden ? ' reveal-hidden' : '');
+/** A comparison with the baseline model with three digits, as the table writes it: 17.9%, 1.15%. */
+const threeDigits = (value: number) => `${Number((value * 100).toPrecision(3))}%`;
 
 const SOURCE_NOTE = 'Numbers from the team’s research: six models on monthly dengue cases per province in Thailand, 2017 and 2018.';
 
@@ -89,11 +94,48 @@ const evaluationOf = (example: Example, nameOf: (model: string) => string, rowsS
     return { runs, baselineRun: ids.indexOf(BASELINE), selectionBias };
 };
 
-/** One evaluation in the block, step by step: scores, compared with the baseline model, the selection bias, the plots, and any steps after. */
-const evaluationSlide = ({ title, lede, example, nameOf, rowsShown, steps, note }: {
-    title: string; lede: string; example: Example; nameOf: (model: string) => string; rowsShown?: number; steps: ReactNode[]; note: string;
+/**
+ * One evaluation in the block, step by step: scores, compared with the baseline model, the selection bias, and any
+ * steps after. With `plots` (the earlier method) the fourth step adds the two plots its estimate is read off, and the
+ * block's own caption about windows of split points is shown. Without, the table and the four numbers of the summary
+ * are shown as they are, with the estimate from `estimateOf`.
+ */
+const evaluationSlide = ({ title, lede, example, nameOf, rowsShown, steps, note, plots = true }: {
+    title: string; lede: string; example: Example; nameOf: (model: string) => string; rowsShown?: number; steps: ReactNode[]; note: string; plots?: boolean;
 }): Slide => {
     const { runs, baselineRun, selectionBias } = evaluationOf(example, nameOf, rowsShown);
+    if (!plots) {
+        const estimate = estimateOf(example);
+        const shown: SelectionBias = { ...selectionBias, estimatedBias: estimate.estimatedBias, estimatedValue: estimate.estimatedValue };
+        const earlier = estimate.method === 'fitted' ? ' The bias is from an earlier method.' : '';
+        return {
+            title,
+            part: 1,
+            steps: steps.length - 1,
+            content: ({ step }) => (
+                <>
+                    <Heading title={title} lede={lede} />
+                    <p className="sb-step-text">{steps[step]}</p>
+                    <div className="sb-block sb-block-summary">
+                        <BenchmarkTable
+                            key={step >= 1 ? 'compared' : 'scores'}
+                            runs={runs}
+                            metricIds={[METRIC]}
+                            metrics={[metricInfo]}
+                            reference={step >= 1 ? { name: BASELINE_NAME, runId: baselineRun } : undefined}
+                            showVersion={false}
+                            initialSorting={[{ id: `metric:${METRIC}`, desc: false }]}
+                        />
+                        <section className={`sb-summary${hide(step < 2)}`} aria-label="Selection bias" aria-hidden={step < 2 || undefined}>
+                            <h3>Selection bias</h3>
+                            <SelectionBiasSummary selectionBias={shown} formatValue={threeDigits} />
+                        </section>
+                    </div>
+                    <p className="sb-note">{note}{earlier}</p>
+                </>
+            ),
+        };
+    }
     return {
         title,
         part: 1,
@@ -122,17 +164,32 @@ const evaluationSlide = ({ title, lede, example, nameOf, rowsShown, steps, note 
     };
 };
 
+const EVALUATION_TITLE = 'An evaluation of six models, with the selection bias';
+const EVALUATION_STEPS = [
+    <>One row per model, scored on the same {EXAMPLE.splits} split points. Lower CRPS is better.</>,
+    <>Compared with the baseline model: green is better, red is worse. The best is {percent(EXAMPLE.validationValue)} better.</>,
+    <>New: how much of that lead is expected to be gone on new data, and what to expect instead. <strong>Report the expected number.</strong></>,
+];
+/** The third step in one line, for the slide without plots. */
+const EVALUATION_NEW = <>New: how much of the lead is luck, and what to expect instead. <strong>Report the expected number.</strong></>;
+
 export const selectionBiasEvaluation = evaluationSlide({
-    title: 'An evaluation of six models, with the selection bias',
+    title: EVALUATION_TITLE,
+    lede: 'A coming version of the Modeling app: Evaluate → Benchmarks, one evaluation opened.',
+    example: EXAMPLE,
+    nameOf: model => MODEL_NAMES[model] ?? model,
+    steps: [EVALUATION_STEPS[0], EVALUATION_STEPS[1], EVALUATION_NEW],
+    note: 'Numbers from the team’s research: monthly dengue cases per province in Thailand, 2017 and 2018.',
+    plots: false,
+});
+
+/** The same evaluation as the earlier method showed it, with the two plots its estimate is read off. Kept, not shown. */
+export const selectionBiasEvaluationWithPlots = evaluationSlide({
+    title: `${EVALUATION_TITLE} (earlier method)`,
     lede: 'Evaluate → Benchmarks, one evaluation opened. The table and the selection bias, as one block.',
     example: EXAMPLE,
     nameOf: model => MODEL_NAMES[model] ?? model,
-    steps: [
-        <>One row per model, scored on the same {EXAMPLE.splits} split points. Lower CRPS is better.</>,
-        <>Compared with the baseline model: green is better, red is worse. The best is {percent(EXAMPLE.validationValue)} better.</>,
-        <>New: how much of that lead is expected to be gone on new data, and what to expect instead. <strong>Report the expected number.</strong></>,
-        <>And, if you want them, the two plots the estimate is read off.</>,
-    ],
+    steps: [...EVALUATION_STEPS, <>And, if you want them, the two plots the estimate is read off.</>],
     note: SOURCE_NOTE,
 });
 
@@ -301,7 +358,7 @@ export const selectionBiasWindowSize: Slide = {
 const WHERE_TITLE = 'How to get the estimate for your evaluation';
 const WHERE_ITEMS = [
     <><strong>Make the evaluation.</strong> Evaluate → Benchmarks → New benchmark (the app calls an evaluation a benchmark). Pick your dataset.</>,
-    <><strong>Set Number of splits to 12 or more.</strong> For monthly data, that is a year. Chap needs at least 3, and 5 when the evaluation forecasts 3 periods ahead, but with fewer than 12 the estimate is not much use.</>,
+    <><strong>Set Number of splits to 24 or more.</strong> For monthly data, that is two years. With fewer than 12 Chap gives no estimate, and when the evaluation forecasts 3 periods ahead it needs about 18 to 24.</>,
     <><strong>Run two or more models in it.</strong> Add more later with Add models. Baseline models do not count.</>,
     <><strong>Open the evaluation.</strong> The baseline model runs by itself if it has not run yet. Wait until it has finished.</>,
     <><strong>Scroll to the Selection bias card</strong> under the table. If something is missing, the card says what.</>,
@@ -321,9 +378,12 @@ export const selectionBiasWhere: Slide = {
 
 // 5 ---------------------------------------------------------------------------------------------------------------
 const ROUGH_TITLE = 'How rough the estimate is';
+// The first two are what chap-core#939 reports from its tests on made-up scores: the spread of one estimate (35% to 45%
+// of the true bias), and a bit more than half of the bias found when good and bad stretches are longer than a block.
 const ROUGH_ITEMS = [
-    <><strong>It comes from one evaluation.</strong> The estimate uses only that evaluation’s own split points, so take it as a rough figure.</>,
-    <><strong>It corrects for luck in the pick, not for a new year.</strong> The next year can still be better or worse for every model. In Thailand, Chap expected {percent(EXAMPLE.estimatedValue)} and 2019 gave {percent(EXAMPLE.nextYearValue)}.</>,
+    <><strong>One estimate is rough.</strong> It uses only the evaluation’s own split points. In tests on made-up scores it was often off by a third or more of the bias it should find.</>,
+    <><strong>It can be too low.</strong> When models do well or badly for many months in a row, the tests found little more than half of the bias.</>,
+    <><strong>It corrects for luck in the pick, not for a new year.</strong> The next year can still be better or worse for every model. In Thailand, Chap expected {percent(estimateOf(EXAMPLE).estimatedValue)} and 2019 gave {percent(EXAMPLE.nextYearValue)}.</>,
 ];
 
 export const selectionBiasRough: Slide = {
@@ -341,4 +401,4 @@ export const selectionBiasRough: Slide = {
     ),
 };
 
-export const selectionBiasSlides: Slide[] = [selectionBiasEvaluation, selectionBiasShifts, selectionBiasShiftsOnly, selectionBiasHow, selectionBiasWindowSize, selectionBiasWhere, selectionBiasRough];
+export const selectionBiasSlides: Slide[] = [selectionBiasEvaluation, selectionBiasWhere, selectionBiasRough];

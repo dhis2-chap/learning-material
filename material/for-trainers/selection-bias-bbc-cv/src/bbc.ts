@@ -2,8 +2,9 @@
 // evaluation scores: one row per split point, one column per model. Draw split points with replacement, pick the best
 // model on the drawn ones, and read its score on the ones not drawn. The mean of those left-out scores over many draws
 // is the estimate; the best model's score on all split points minus it is the estimated selection bias.
-// Split points are drawn in blocks of consecutive months (a circular block bootstrap), because neighbouring months
-// resemble each other and their forecasts overlap. The scores here are made up, so each model's long-run score is known.
+// The paper draws independent observations. Split points are not, so here they are drawn in blocks of consecutive
+// months (a circular block bootstrap), and a draw can keep a gap: a left-out month closer than the gap to a drawn one
+// is not read. The scores here are made up, so each model's long-run score is known.
 
 export const MODELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 /** What each made-up model scores in the long run, in percent better than the baseline model. */
@@ -26,8 +27,12 @@ export const rng = (seed: number): Rng => {
 
 const gauss = (r: Rng) => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
 
-/** Made-up scores [split point][model]: the long-run score, a month effect all models share, and each model's own noise. */
-export const makeScores = (seed: number): number[][] => {
+/**
+ * Made-up scores [split point][model]: the long-run score, a month effect all models share, and each model's own noise.
+ * With `shared` above 1 a model's noise is shared between that many neighbouring months, as when the forecasts of
+ * neighbouring split points cover some of the same months.
+ */
+export const makeScores = (seed: number, shared = 1): number[][] => {
     const r = rng(seed);
     const month: number[] = [];
     let previous = 0;
@@ -36,7 +41,14 @@ export const makeScores = (seed: number): number[][] => {
         month.push(previous);
     }
     const mean = month.reduce((a, b) => a + b, 0) / SPLITS;
-    return month.map(effect => LONG_RUN.map(skill => Math.round(skill + effect - mean + 13 * gauss(r))));
+    const own = month.map(() => LONG_RUN.map(() => gauss(r)));
+    const before = Array.from({ length: shared - 1 }, () => LONG_RUN.map(() => gauss(r)));
+    const noise = (split: number, model: number) => {
+        let sum = 0;
+        for (let back = 0; back < shared; back++) sum += split - back >= 0 ? own[split - back][model] : before[back - split - 1][model];
+        return sum / Math.sqrt(shared);
+    };
+    return month.map((effect, split) => LONG_RUN.map((skill, model) => Math.round(skill + effect - mean + 13 * noise(split, model))));
 };
 
 /** How many times each split point is drawn: SPLITS / BLOCK blocks of consecutive split points, with replacement. */
@@ -55,6 +67,10 @@ export const averages = (scores: number[][], weights: number[]): number[] => {
     return MODELS.map((_, model) => scores.reduce((sum, row, i) => sum + weights[i] * row[model], 0) / total);
 };
 
+/** 1 for the split points a draw is read on: not drawn, and further than `gap` from every drawn one. */
+export const leftOut = (counts: number[], gap = 0): number[] =>
+    counts.map((_, i) => (counts.some((count, j) => count > 0 && Math.abs(i - j) <= gap) ? 0 : 1));
+
 export const best = (values: number[]): number => values.reduce((top, value, i) => (value > values[top] ? i : top), 0);
 
 export interface Draw {
@@ -68,12 +84,12 @@ export interface Draw {
     leftOutCount: number;
 }
 
-export const oneDraw = (scores: number[][], r: Rng): Draw => {
+export const oneDraw = (scores: number[][], r: Rng, gap = 0): Draw => {
     let counts = drawBlocks(r);
-    while (counts.every(count => count > 0)) counts = drawBlocks(r);
+    while (!leftOut(counts, gap).includes(1)) counts = drawBlocks(r);
     const drawn = averages(scores, counts);
     const pick = best(drawn);
-    const out = counts.map(count => (count ? 0 : 1));
+    const out = leftOut(counts, gap);
     return { counts, drawn, pick, leftOut: averages(scores, out)[pick], leftOutCount: out.reduce((a: number, b) => a + b, 0) };
 };
 
@@ -82,15 +98,19 @@ export interface Estimate {
     values: number[];
     /** Their mean: the BBC-CV estimate of what the picked model scores on new data. */
     mean: number;
-    /** The middle 95% of the draws (the percentile interval the paper uses). */
+    /**
+     * The middle 95% of the draws. The paper uses it as an interval for the estimate; on made-up scores it covers the
+     * long-run value far more often than 95% of the time (chap-core#939), so the slides only use it as the spread of
+     * single draws.
+     */
     low: number;
     high: number;
     /** How many draws picked each model. */
     picks: number[];
 }
 
-export const estimate = (scores: number[][], draws: number, r: Rng): Estimate => {
-    const all = Array.from({ length: draws }, () => oneDraw(scores, r));
+export const estimate = (scores: number[][], draws: number, r: Rng, gap = 0): Estimate => {
+    const all = Array.from({ length: draws }, () => oneDraw(scores, r, gap));
     const values = all.map(draw => draw.leftOut);
     const sorted = [...values].sort((a, b) => a - b);
     return {
@@ -112,3 +132,11 @@ export const ALL = new Array<number>(SPLITS).fill(1);
  * recomputes them.
  */
 export const MANY_TABLES = { tables: 400, estimated: 2.8, actual: 2.3 };
+
+/**
+ * The same on tables where a model's noise is shared between `shared` neighbouring months (seeds 1 to `tables`, 400
+ * draws each): what the estimate should find, what it finds as on the slides, and what it finds when left-out months
+ * keep a gap of `gap` months to the drawn ones. `scored` is the share of draws that then have a month left to read.
+ * The slides quote these; bbc.test.ts recomputes them.
+ */
+export const SHARED_TABLES = { tables: 400, shared: 3, gap: 2, actual: 4.8, estimated: 3.7, estimatedWithGap: 5.2, scored: 0.61 };

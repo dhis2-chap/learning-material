@@ -1,5 +1,5 @@
 import { TitleSlide, type Presentation } from '@learning-material/deck';
-import { anywhereInTime, comparedWithToday, limits, manyDrawsSlide, pickAgain, scoreTable, whichMonths, whoWins, whyCautious } from './slides/bbcSlides';
+import { anywhereInTime, comparedWithToday, limits, manyDrawsSlide, pickAgain, scoreTable, sharedLuck, whichMonths, whoWins, whyCautious } from './slides/bbcSlides';
 
 // A method note for the team, outside the webinar decks: how BBC-CV (a bootstrap over the split points of an
 // evaluation) could estimate the selection bias of the best model. A proposal to discuss; Chap does not do this.
@@ -21,7 +21,7 @@ export const presentation: Presentation = {
                 <TitleSlide
                     eyebrow={LABEL}
                     title={TITLE}
-                    lede="The best model in an evaluation looks better than it is. BBC-CV estimates by how much, from the scores the evaluation already has. A proposal to discuss: the method is published, and it is not in Chap."
+                    lede="The best model in an evaluation looks better than it is. BBC-CV estimates by how much, from the scores the evaluation already has. A proposal to discuss: the method is published for independent observations, using it on split points is our adaptation, and it is not in Chap."
                 />
             ),
         },
@@ -32,6 +32,7 @@ export const presentation: Presentation = {
         whoWins,
         whyCautious,
         anywhereInTime,
+        sharedLuck,
         comparedWithToday,
         limits,
     ],

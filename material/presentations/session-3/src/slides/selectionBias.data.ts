@@ -25,6 +25,24 @@ export const SHIFTS_EXAMPLE = savedShifts;
  */
 export const SHIFTS_ONLY_EXAMPLE = savedShiftsOnly;
 
+/** What a saved example holds about the estimate: the fitted one, and the bootstrap one when it was saved with it. */
+interface SavedEstimate {
+    estimatedBias: number;
+    estimatedValue: number;
+    bootstrap?: { estimatedBias: number; estimatedValue: number } | null;
+}
+
+/**
+ * The estimate the slides show. Chap is getting a bootstrap estimate (BBC-CV, chap-core#939), in the field `bootstrap`
+ * of the same response, and the slides explain that method. The saved examples were made before it and hold only the
+ * estimate of the earlier method (a line fitted to window sizes, chap-core#931). Until they are saved again with
+ * `bootstrap`, the slides show the earlier estimate and say so in the note under the table.
+ */
+export const estimateOf = (example: SavedEstimate) =>
+    example.bootstrap
+        ? { estimatedBias: example.bootstrap.estimatedBias, estimatedValue: example.bootstrap.estimatedValue, method: 'bootstrap' as const }
+        : { estimatedBias: example.estimatedBias, estimatedValue: example.estimatedValue, method: 'fitted' as const };
+
 /** A small skill as a percentage with one decimal. */
 export const percent1 = (skill: number) => `${(skill * 100).toFixed(1)}%`;
 

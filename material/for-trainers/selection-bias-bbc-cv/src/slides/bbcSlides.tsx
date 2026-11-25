@@ -1,7 +1,7 @@
 import './bbcSlides.css';
 import { useMemo, type ReactNode } from 'react';
 import { createSharedState, Heading, Note, Points, type Slide } from '@learning-material/deck';
-import { ALL, averages, best, BLOCK, estimate, LONG_RUN, MANY_TABLES, MODELS, oneDraw, rng, SCORES, SPLITS } from '../bbc';
+import { ALL, averages, best, BLOCK, estimate, LONG_RUN, MANY_TABLES, MODELS, oneDraw, rng, SCORES, SHARED_TABLES, SPLITS } from '../bbc';
 import { GridKey, one, ScoreGrid } from './ScoreGrid';
 
 // BBC-CV explained on one made-up evaluation: the table of scores, one draw (first which months, then the pick), many
@@ -181,7 +181,7 @@ const ManyDraws = ({ step }: { step: number }) => {
                 items={[
                     <>Each draw gives one number: the left-out score of the model that draw picked. The estimate is simply the average of the {count(DRAWS)} numbers: <strong>{one(result.mean)}</strong>. Nothing is fitted.</>,
                     <>The evaluation said {one(FULL[WINNER])}. The difference, <strong>{one(FULL[WINNER] - result.mean)} points</strong>, is the estimated selection bias.</>,
-                    <>In the long run {NAME} scores {LONG_RUN[WINNER]}, so the estimate takes away part of the optimism, not all of it. And it is uncertain: 95% of the draws fall between {one(result.low)} and {one(result.high)}.</>,
+                    <>In the long run {NAME} scores {LONG_RUN[WINNER]}, so the estimate takes away part of the optimism, not all of it. One draw says little: the draws spread from about {Math.round(result.low)} to {Math.round(result.high)}. Only their average is used.</>,
                 ]}
             />
         </>
@@ -227,7 +227,7 @@ const CAUTIOUS = [
     <>A draw counts {SPLITS} months, but some are the same month two or three times, and <strong>a repeated month brings nothing new</strong>. So each draw picks on fewer different months than the evaluation: about {DISTINCT} of the {SPLITS}, on average.</>,
     <>With less to pick on, a model that is not the best wins more often, and it does worse on the left-out months. That pulls the average down.</>,
     <>The estimated selection bias is therefore a little too large, on average. On {MANY_TABLES.tables} made-up tables like this one it averaged {MANY_TABLES.estimated} points, and what it should find averaged {MANY_TABLES.actual}.</>,
-    <>The error is on the safe side: on average the estimate says the model is a little worse than it is. <strong>On one evaluation it can still be well off, in either direction.</strong></>,
+    <>With months that are independent of each other, as in these made-up tables, the error is on the safe side: on average the estimate says the model is a little worse than it is. <strong>On one evaluation it can still be well off, in either direction.</strong></>,
 ];
 export const whyCautious: Slide = {
     title: CAUTIOUS_TITLE,
@@ -245,7 +245,7 @@ const TIME = [
     <>A model’s score changes over time for reasons that have nothing to do with picking: some months are easier to forecast, and later split points have more data to train on.</>,
     <>If the test months always come after the months used for picking, that change is mixed into the answer.</>,
     <>Here the left-out months lie among the drawn ones, over the whole period. Easier and harder months land on both sides.</>,
-    <>This is allowed because every score is already a forecast of months the model had not seen. Picking on a month trains nothing on it.</>,
+    <>No model is trained on its test this way: every score is already a forecast of months the model had not seen, and picking on a month trains nothing on it.</>,
 ];
 export const anywhereInTime: Slide = {
     title: TIME_TITLE,
@@ -258,12 +258,30 @@ export const anywhereInTime: Slide = {
     ),
 };
 
+const SHARED_TITLE = 'Neighbouring months can share luck';
+const SHARED = [
+    <>The forecasts of neighbouring split points cover some of the same months, and a model can do well through a whole outbreak. A left-out month next to a drawn one then shares some of its luck.</>,
+    <>The pick has then seen part of its test, and the estimated selection bias comes out <strong>too small</strong>, not too large. On {SHARED_TABLES.tables} made-up tables where {SHARED_TABLES.shared} neighbouring months share luck, it averaged {SHARED_TABLES.estimated} points, and what it should find averaged {SHARED_TABLES.actual}.</>,
+    <>A left-out month can instead be read only when it is more than {SHARED_TABLES.gap} months from every drawn one. Then the estimate averaged {SHARED_TABLES.estimatedWithGap} points.</>,
+    <><strong>That takes many split points.</strong> With {SPLITS}, only about {Math.round(SHARED_TABLES.scored * 10)} of 10 draws have a month left to read.</>,
+];
+export const sharedLuck: Slide = {
+    title: SHARED_TITLE,
+    steps: SHARED.length - 1,
+    content: ({ step }) => (
+        <>
+            <Heading title={SHARED_TITLE} />
+            <Points items={SHARED} step={step} />
+        </>
+    ),
+};
+
 const COMPARE_TITLE = 'Compared with what Chap does today';
 const COMPARE = [
     ['What is measured', 'The model picked on all split points against the model picked on a window, both on later split points', 'The picked model’s own score on months it was not picked on'],
     ['Months to test on', 'Only split points after the window', 'Any months not drawn, over the whole period'],
     ['Months to pick on', 'Every window size from 1 up, then a curve read off at the full size', 'About two thirds of the months the evaluation has, so no curve is needed'],
-    ['Uncertainty', 'One number', 'A number and an interval'],
+    ['Besides the number', 'How many windows picked another model', 'How many draws picked another model'],
 ];
 export const comparedWithToday: Slide = {
     title: COMPARE_TITLE,
@@ -300,7 +318,7 @@ export const limits: Slide = {
         <>
             <Heading title={LIMITS_TITLE} />
             <Points items={LIMITS} step={step} />
-            <Note>Source: Tsamardinos, Greasidou and Borboudakis (2018), Bootstrapping the out-of-sample predictions for efficient and accurate cross-validation, Machine Learning 107.</Note>
+            <Note>Source: Tsamardinos, Greasidou and Borboudakis (2018), Bootstrapping the out-of-sample predictions for efficient and accurate cross-validation, Machine Learning 107. The paper draws independent observations; drawing months in blocks is added here.</Note>
         </>
     ),
 };

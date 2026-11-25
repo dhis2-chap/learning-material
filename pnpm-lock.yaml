@@ -622,6 +622,9 @@ importers:
       '@learning-material/deck':
         specifier: workspace:*
         version: link:../../../packages/deck
+      '@learning-material/selection-bias-bbc-cv':
+        specifier: workspace:*
+        version: link:../../for-trainers/selection-bias-bbc-cv
       '@learning-material/session-1':
         specifier: workspace:*
         version: link:../session-1

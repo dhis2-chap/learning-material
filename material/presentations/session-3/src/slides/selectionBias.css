@@ -29,6 +29,24 @@
     padding-block: 2px !important;
     font-size: 18px !important;
 }
+/* The summary under the table, when the table and the summary are put together here (no plots, no caption). */
+.sb-block-summary td,
+.sb-block-summary th {
+    padding-block: 2px !important;
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+}
+.sb-block-summary dd {
+    font-size: 26px !important;
+    line-height: 1.25 !important;
+}
+.sb-summary {
+    margin-top: 10px;
+    transition: opacity 0.2s;
+}
+.sb-summary h3 {
+    margin: 0 0 6px;
+}
 .slide .sb-note {
     margin: 14px 0 0;
     font-size: 18px;
