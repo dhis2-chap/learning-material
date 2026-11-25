@@ -3,6 +3,7 @@ import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as bbcCv } from '@learning-material/selection-bias-bbc-cv/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
 import { CRPS_QUESTIONS, FEEDBACK_QUESTIONS, SELECTION_BIAS_QUESTIONS } from './questions';
+import { bbcCvIntro } from './slides/bbcCvIntro';
 import { bestPracticePath, evaluationData } from './slides/bestPractice';
 import { certaintyQuiz, tooCertainTooUncertain } from './slides/certainty';
 import { differentPicks, sameMedianExample } from './slides/crpsExamples';
@@ -121,6 +122,8 @@ export const presentation: Presentation = {
         separateTestSet,
         // How an evaluation in Chap picks a model today: one row per split point, what each is trained and scored on.
         evaluationToday,
+        // The method by name, its source, and that it is one way among several.
+        bbcCvIntro,
         ...takeSlides(bbcCv, [
             'An evaluation is a table of scores',
             'Draw months at random',
