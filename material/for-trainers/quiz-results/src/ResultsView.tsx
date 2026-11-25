@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { QUIZ_API, type QuizQuestion } from '@learning-material/deck';
 import { ALL_QUESTIONS as SESSION_1_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_1_FEEDBACK } from '@learning-material/session-1/questions';
 import { ALL_QUESTIONS as SESSION_2_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_2_FEEDBACK } from '@learning-material/session-2/questions';
-import { ALL_QUESTIONS as SESSION_3_LIVE_QUIZ } from '@learning-material/session-3/questions';
+import { ALL_QUESTIONS as SESSION_3_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_3_FEEDBACK } from '@learning-material/session-3/questions';
 import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
 import { OPEN_QUESTION as SESSION_2_OPEN, RESULT_QUESTIONS as SESSION_2_QUESTIONS } from '@learning-material/session-2-practice/questions';
 
@@ -38,7 +38,18 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
         ],
         open: SESSION_2_FEEDBACK.filter(item => !item.options),
     },
-    { slug: 'session-3', title: 'Session 3 · Live', questions: SESSION_3_LIVE_QUIZ, open: [] },
+    {
+        slug: 'session-3',
+        title: 'Session 3 · Live',
+        questions: [
+            ...SESSION_3_LIVE_QUIZ,
+            ...SESSION_3_FEEDBACK.filter(item => item.options).map(item => ({
+                ...item,
+                options: item.options!.map(option => ({ explanation: '', ...option })),
+            })),
+        ],
+        open: SESSION_3_FEEDBACK.filter(item => !item.options),
+    },
 ];
 
 /** What /quiz-api/results returns (server/quiz-api/app.ts, `Results`). */

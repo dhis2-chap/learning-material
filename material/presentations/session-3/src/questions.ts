@@ -1,4 +1,4 @@
-import type { QuizQuestion } from '@learning-material/deck';
+import type { LiveQuestion, QuizQuestion } from '@learning-material/deck';
 
 /**
  * The quick questions of Session 3. Answers are saved under each `id`, so never reuse an id for a different question:
@@ -63,8 +63,52 @@ export const CERTAINTY_QUESTIONS: QuizQuestion[] = [
     },
 ];
 
-/** After the slides on selection bias: which number to report. */
+/** After the slides on selection bias: what it is, when it is larger, where it comes from, and which number to report. */
 export const SELECTION_BIAS_QUESTIONS: QuizQuestion[] = [
+    {
+        id: 's3-selection-bias-what',
+        question: 'What is selection bias in a model evaluation?',
+        options: [
+            {
+                label: 'How much better the model you picked looks in the evaluation than it can be expected to do on new data',
+                correct: true,
+                explanation: 'The best model is partly good and partly lucky. The luck does not carry over to new data.',
+            },
+            {
+                label: 'That the provinces in the data are not representative of the country',
+                explanation: 'That is close to selection bias in epidemiology. Here it is about picking the best of many models.',
+            },
+            {
+                label: 'That a model’s forecasts are always too high or too low',
+                explanation: 'That is an error in one model. Selection bias comes from picking the best of many models.',
+            },
+        ],
+    },
+    {
+        id: 's3-selection-bias-more-models',
+        question: 'Two teams use the same data. Team A compares 3 configured models, team B compares 50. In both, the best one is 10% better than the baseline model. Which team should expect the larger drop on new data?',
+        options: [
+            { label: 'Team A', explanation: 'With few models there is less room for a lucky winner, so more of the lead is expected to hold.' },
+            {
+                label: 'Team B',
+                correct: true,
+                explanation: 'The more models you compare, the more likely the best one has also been lucky. Team B’s pick may well be a good model, but its score is more optimistic.',
+            },
+            { label: 'Both the same', explanation: 'The score is the same, but more of team B’s lead is expected to be luck.' },
+        ],
+    },
+    {
+        id: 's3-selection-bias-one-model',
+        question: 'You evaluate only one configured model, decided on before you saw any scores. It is 10% better than the baseline model. Is there selection bias in that score?',
+        options: [
+            {
+                label: 'No',
+                correct: true,
+                explanation: 'Selection bias comes from picking the best of many by their scores. Here nothing was picked. The next year can still be better or worse, but that is not selection bias.',
+            },
+            { label: 'Yes', explanation: 'Selection bias comes from picking the best of many by their scores. Here nothing was picked.' },
+        ],
+    },
     {
         id: 's3-selection-bias-report',
         question: 'The best model in an evaluation is 20% better than the baseline model. Chap estimates the bias at 5 percentage points. How much better do you expect it to be on new data?',
@@ -78,3 +122,17 @@ export const SELECTION_BIAS_QUESTIONS: QuizQuestion[] = [
 ];
 
 export const ALL_QUESTIONS: QuizQuestion[] = [...CRPS_QUESTIONS, ...CERTAINTY_QUESTIONS, ...SELECTION_BIAS_QUESTIONS];
+
+/** Feedback at the end of the webinar, answered on phones: the same two questions as Session 2. */
+export const FEEDBACK_QUESTIONS: LiveQuestion[] = [
+    {
+        id: 's3-feedback-pace',
+        question: 'How was the pace today?',
+        options: [{ label: 'Too slow' }, { label: 'About right' }, { label: 'Too fast' }],
+    },
+    {
+        id: 's3-feedback-unclear',
+        question: 'What was unclear today?',
+        help: 'A few words is enough. Anonymous.',
+    },
+];

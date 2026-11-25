@@ -2,7 +2,7 @@ import { Goals, Heading, LivePoll, SectionSlide, takeSlides, TitleSlide, type Pr
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as bbcCv } from '@learning-material/selection-bias-bbc-cv/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
-import { CRPS_QUESTIONS, SELECTION_BIAS_QUESTIONS } from './questions';
+import { CRPS_QUESTIONS, FEEDBACK_QUESTIONS, SELECTION_BIAS_QUESTIONS } from './questions';
 import { bestPracticePath, evaluationData } from './slides/bestPractice';
 import { certaintyQuiz, tooCertainTooUncertain } from './slides/certainty';
 import { differentPicks, sameMedianExample } from './slides/crpsExamples';
@@ -11,6 +11,7 @@ import { evaluationToday } from './slides/evaluationToday';
 import { recapTopics } from './slides/recapTopics';
 import { selectionBiasEvaluation, selectionBiasRough, selectionBiasWhere } from './slides/selectionBias';
 import { selectionBiasDefinition } from './slides/selectionBiasDefinition';
+import { sessionSummary } from './slides/summary';
 import { separateTestSet } from './slides/testSet';
 import { whyTooOptimistic } from './slides/whyTooOptimistic';
 
@@ -137,5 +138,19 @@ export const presentation: Presentation = {
         // What the three sessions add up to: the path through an evaluation, and how much data it needs.
         bestPracticePath,
         evaluationData,
+
+        // Close: what to remember from part 2, then the same two feedback questions as Session 2.
+        sessionSummary,
+        ...FEEDBACK_QUESTIONS.map((question, index): Slide => ({
+            title: `Your feedback ${index + 1}`,
+            part: 1,
+            live: [question],
+            content: () => (
+                <>
+                    <Heading kicker="Your feedback" title={`Before you go: ${index + 1} of ${FEEDBACK_QUESTIONS.length}`} />
+                    <LivePoll question={question} />
+                </>
+            ),
+        })),
     ],
 };
