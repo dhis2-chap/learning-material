@@ -19,11 +19,11 @@ export const RECAP_QUESTIONS: QuizQuestion[] = [
             {
                 label: 'CRPS',
                 correct: true,
-                explanation: 'CRPS measures from every point the model thinks could happen, so the band counts too.',
+                explanation: 'CRPS measures from every point the model thinks could happen, so the spread counts too.',
             },
             {
                 label: 'Neither: a metric only looks at the median',
-                explanation: 'That is true for MAE. CRPS measures from every point, so the band counts too.',
+                explanation: 'That is true for MAE. CRPS measures from every point, so the spread counts too.',
             },
         ],
     },

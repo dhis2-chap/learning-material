@@ -138,7 +138,7 @@ export const presentation: Presentation = {
                         </Card>
                         <Card title="The band too">
                             <p>
-                                CRPS and Winkler also score the band. They pick {ARIMA}, though its band caught fewer real values (
+                                Winkler also scores the band, and CRPS scores all the predicted values. They pick {ARIMA}, though its band caught fewer real values (
                                 {score(ARIMA, 'coverage_10_90')}) than {MULTISTEP}’s ({score(MULTISTEP, 'coverage_10_90')}).
                             </p>
                         </Card>

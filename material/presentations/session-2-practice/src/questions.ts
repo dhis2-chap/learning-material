@@ -47,7 +47,7 @@ export const QUESTIONS = {
             { label: 'Forecast 1', correct: true, explanation: 'In these 12 weeks its band holds what was reported in 10 of them, and it is much narrower than the band of forecast 2. The next slides have the scores for the whole backtest.' },
             { label: 'Forecast 2', explanation: 'What was reported is inside its band every week, but only because the band is very wide: up to 200 cases in a week where 38 were reported. Most of its values are far from what was reported, and CRPS counts that.' },
             { label: 'Forecast 3', explanation: 'A narrow band scores well only when it is right. Here what was reported is outside it in 8 of the 12 weeks.' },
-            { label: 'All three the same', explanation: 'That holds for MAE, which measures from the median only. CRPS measures from every value the model thinks could happen, so the band counts.' },
+            { label: 'All three the same', explanation: 'That holds for MAE, which measures from the median only. CRPS measures from every value the model thinks could happen, so the spread counts.' },
         ],
     },
     rowOfWidest: {

@@ -19,7 +19,7 @@ export const CRPS_QUESTIONS: QuizQuestion[] = [
             {
                 label: 'Model A’s band fits what was reported better',
                 correct: true,
-                explanation: 'CRPS also looks at the band. With the same MAE, the difference comes from the bands: model A’s fits what was reported better than model B’s.',
+                explanation: 'CRPS looks at all the predicted values, not only the median. With the same MAE, the difference comes from how they are spread, which the bands show: model A’s fits what was reported better than model B’s.',
             },
             {
                 label: 'Nothing: with the same MAE the models are equally good',

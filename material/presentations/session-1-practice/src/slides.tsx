@@ -189,7 +189,7 @@ export const presentation: Presentation = {
                     <Heading
                         kicker="Try it"
                         title="CRPS: how good was the whole forecast?"
-                        lede="Now the band matters. Make the band narrow with the real value far away, then wide. Being sure pays off only when you are right."
+                        lede="Now all the predicted values count, not only the middle line. Make the band narrow with the real value far away, then wide. Being sure pays off only when you are right."
                     />
                     <MetricPlayground metric="crps_log1p" />
                     <Note>Chap computes CRPS on log(1 + cases), so a large district does not drown out a small one. The score has no unit: read it against the baseline’s score.</Note>

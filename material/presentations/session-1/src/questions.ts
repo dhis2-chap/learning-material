@@ -184,11 +184,11 @@ export const METRIC_QUESTIONS: QuizQuestion[] = [
             {
                 label: 'CRPS',
                 correct: true,
-                explanation: 'CRPS scores the whole band. Chap computes it on log(1 + cases), so a big district does not drown out a small one.',
+                explanation: 'CRPS scores all the predicted values (samples), which the band is a picture of. Chap computes it on log(1 + cases), so a big district does not drown out a small one.',
             },
             {
                 label: 'Neither: the band does not count',
-                explanation: 'The band is part of the forecast. CRPS scores it, and coverage checks how often the real value fell inside it.',
+                explanation: 'The band is a picture of the predicted values, and they are part of the forecast. CRPS scores all of them, and coverage checks how often the real value fell inside the band.',
             },
         ],
     },

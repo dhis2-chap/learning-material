@@ -120,7 +120,7 @@ export const METRICS: Metric[] = [
         id: 'crps_log1p',
         name: 'CRPS (log1p)',
         plain: 'Score of the whole forecast',
-        question: 'How good was the whole forecast: the middle line and the band together?',
+        question: 'How good was the whole forecast: all the predicted values, not only the middle line?',
         goal: 'lower',
         point: (forecast, observed) => crps(forecast, observed, log1p),
         aggregate: mean,

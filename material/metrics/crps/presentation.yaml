@@ -2,7 +2,7 @@
 # material/vocabulary.yaml; the site filters on them.
 title: "CRPS: scoring the whole forecast"
 label: "Metric guide"
-summary: "CRPS (log1p) scores the middle line and the band together, on a scale where every district counts the same."
+summary: "CRPS (log1p) scores all the predicted values of a forecast, not only the middle line, on a scale where every district counts the same."
 audience: [epidemiologist, data-scientist, hmis-staff]
 level: intermediate
 duration: 10 # minutes

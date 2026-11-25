@@ -5,10 +5,9 @@ import { Callout, Goals, Heading, type Slide } from '@learning-material/deck';
 // not important, what CRPS captures is.
 
 const POINTS = [
-    <><strong>One number for how far a forecast is from what was reported.</strong> Lower is better.</>,
-    <><strong>It is measured in cases, like MAE.</strong></>,
-    <><strong>MAE looks only at the median. CRPS looks at the whole forecast:</strong> the median and the band around it.</>,
-    <><strong>A forecast with no band gets the same CRPS as MAE.</strong> A band that fits makes CRPS lower. A band that is too narrow or too wide helps less.</>,
+    <><strong>One number for how far a forecast is from what was reported.</strong> In cases, like MAE. Lower is better.</>,
+    <><strong>MAE looks only at the median. CRPS looks at all the predicted values (samples).</strong> The band in the plot is a picture of them.</>,
+    <><strong>A forecast with one single value gets the same CRPS as MAE.</strong> A spread that fits makes CRPS lower. Too little or too much helps less.</>,
 ];
 
 export const crpsToKnow: Slide = {
@@ -21,7 +20,7 @@ export const crpsToKnow: Slide = {
             <Goals step={step} items={POINTS} />
             <div className={step < POINTS.length ? 'crps-know-callout reveal-hidden' : 'crps-know-callout'} aria-hidden={step < POINTS.length || undefined}>
                 <Callout>
-                    <p>You do not need to know the formula.</p>
+                    <p>You do not need to know the formula. Know that CRPS looks at all the predicted values, and use it instead of MAE when you compare models.</p>
                 </Callout>
             </div>
         </>

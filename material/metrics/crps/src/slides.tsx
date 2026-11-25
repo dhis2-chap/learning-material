@@ -14,10 +14,10 @@ export const presentation = metricGuide({
     slug: 'crps',
     metric: 'crps_log1p',
     title: 'CRPS: scoring the whole forecast',
-    lede: 'CRPS (log1p) scores the middle line and the band together, on a scale where every district counts the same.',
+    lede: 'CRPS (log1p) scores all the predicted values of a forecast, not only the middle line, on a scale where every district counts the same.',
     idea: {
         title: 'One score for the whole forecast',
-        lede: 'CRPS compares the whole forecast, every level from the bottom of the band to the top, with what happened. It rewards putting the weight close to the real value.',
+        lede: 'CRPS compares the whole forecast, every predicted value (sample), with what happened. The band is a picture of those values. It rewards putting the weight close to the real value.',
         body: (
             <>
                 <Cards>
@@ -32,7 +32,7 @@ export const presentation = metricGuide({
                     </Card>
                 </Cards>
                 <Note>
-                    A forecast with no band at all scores its plain miss: CRPS is then the same as MAE. Chap computes CRPS on{' '}
+                    A forecast with one single value scores its plain miss: CRPS is then the same as MAE. Chap computes CRPS on{' '}
                     <strong>log(1 + cases)</strong>, from the model’s forecast samples. The next slide uses the five quantiles drawn on
                     the chart, so its numbers are close to Chap’s, not identical.
                 </Note>
@@ -76,7 +76,7 @@ export const presentation = metricGuide({
         ],
     },
     takeaways: [
-        <>CRPS scores the <strong>whole forecast</strong>: middle line and band together.</>,
+        <>CRPS scores the <strong>whole forecast</strong>: all the predicted values, not only the middle line.</>,
         <>It rewards a forecast that is <strong>close and sharp</strong>, and punishes one that is sure and wrong.</>,
         <>Chap computes it on <strong>log(1 + cases)</strong>: no unit, and districts of any size count alike.</>,
         <>Read it <strong>against the baseline</strong>: “{better}% better than the baseline”.</>,

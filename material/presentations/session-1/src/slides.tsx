@@ -457,7 +457,7 @@ export const session1: Presentation = {
             part: 2,
             content: () => (
                 <>
-                    <Heading kicker="Demo" title="CRPS: how good was the whole forecast?" lede="Now the band matters. Being sure pays off only when you are right." />
+                    <Heading kicker="Demo" title="CRPS: how good was the whole forecast?" lede="Now all the predicted values count, not only the middle line. Being sure pays off only when you are right." />
                     <MetricPlayground metric="crps_log1p" />
                 </>
             ),

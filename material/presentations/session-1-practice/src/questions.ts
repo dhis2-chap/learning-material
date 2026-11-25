@@ -110,7 +110,7 @@ export const QUESTIONS = {
         options: [
             { label: 'MAE', explanation: 'MAE measures how far the middle line is from the real value. The band does not enter.' },
             { label: 'RMSE', explanation: 'RMSE also looks only at the middle line; it just counts big misses extra.' },
-            { label: 'CRPS', correct: true, explanation: 'CRPS scores the whole forecast, line and band. Being sure only pays off when you are right.' },
+            { label: 'CRPS', correct: true, explanation: 'CRPS scores the whole forecast: all the predicted values, not only the middle line. Being sure only pays off when you are right.' },
         ],
     },
     skillRatio: {
