@@ -51,15 +51,18 @@ export const makeScores = (seed: number, shared = 1): number[][] => {
     return month.map((effect, split) => LONG_RUN.map((skill, model) => Math.round(skill + effect - mean + 13 * noise(split, model))));
 };
 
-/** How many times each split point is drawn: SPLITS / BLOCK blocks of consecutive split points, with replacement. */
-export const drawBlocks = (r: Rng): number[] => {
+/** Where each block of a draw starts: SPLITS / BLOCK blocks of consecutive split points, with replacement. */
+export const drawStarts = (r: Rng): number[] => Array.from({ length: SPLITS / BLOCK }, () => Math.floor(r() * SPLITS));
+
+/** How many times each split point is drawn by blocks starting at `starts`; a block that passes the last one goes on at the first. */
+export const countsOf = (starts: number[]): number[] => {
     const counts = new Array<number>(SPLITS).fill(0);
-    for (let block = 0; block < SPLITS / BLOCK; block++) {
-        const start = Math.floor(r() * SPLITS);
-        for (let j = 0; j < BLOCK; j++) counts[(start + j) % SPLITS]++;
-    }
+    for (const start of starts) for (let j = 0; j < BLOCK; j++) counts[(start + j) % SPLITS]++;
     return counts;
 };
+
+/** How many times each split point is drawn in one draw. */
+export const drawBlocks = (r: Rng): number[] => countsOf(drawStarts(r));
 
 /** Each model's average score, with every split point counted `weights[i]` times. */
 export const averages = (scores: number[][], weights: number[]): number[] => {
@@ -74,6 +77,8 @@ export const leftOut = (counts: number[], gap = 0): number[] =>
 export const best = (values: number[]): number => values.reduce((top, value, i) => (value > values[top] ? i : top), 0);
 
 export interface Draw {
+    /** Where each drawn block starts, in the order they were drawn. */
+    starts: number[];
     counts: number[];
     /** Each model's average on the drawn split points. */
     drawn: number[];
@@ -85,12 +90,13 @@ export interface Draw {
 }
 
 export const oneDraw = (scores: number[][], r: Rng, gap = 0): Draw => {
-    let counts = drawBlocks(r);
-    while (!leftOut(counts, gap).includes(1)) counts = drawBlocks(r);
+    let starts = drawStarts(r);
+    while (!leftOut(countsOf(starts), gap).includes(1)) starts = drawStarts(r);
+    const counts = countsOf(starts);
     const drawn = averages(scores, counts);
     const pick = best(drawn);
     const out = leftOut(counts, gap);
-    return { counts, drawn, pick, leftOut: averages(scores, out)[pick], leftOutCount: out.reduce((a: number, b) => a + b, 0) };
+    return { starts, counts, drawn, pick, leftOut: averages(scores, out)[pick], leftOutCount: out.reduce((a: number, b) => a + b, 0) };
 };
 
 export interface Estimate {

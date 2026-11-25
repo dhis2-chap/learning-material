@@ -44,6 +44,13 @@
 .bbc-grid-dim {
     opacity: 0.22;
 }
+/* The squares the pick is tested on: the left-out months of the picked model. */
+.bbc-grid-cell.bbc-grid-test span {
+    /* Above the dimmed squares next to it, which would otherwise be painted over the frame. */
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 3px #a85500;
+}
 .bbc-grid-value {
     padding: 0 6px 0 8px;
     text-align: right;
@@ -65,18 +72,50 @@
 .bbc-grid th.bbc-tone-left { color: #a85500; }
 .bbc-grid th.bbc-tone-known { color: #5b3ea6; }
 .bbc-grid th.bbc-tone-all { color: var(--ink); }
-.bbc-grid-cell .bbc-mark-drawn,
-.bbc-grid-cell .bbc-mark-left {
-    height: 22px;
-    box-shadow: none;
-    color: white;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 22px;
-    text-align: center;
+/* The draw under the models: one box per drawn block, three months wide, and the times each month was drawn. */
+.bbc-draw {
+    position: relative;
+    height: 28px;
+    margin-top: 3px;
 }
-.bbc-grid-cell .bbc-mark-drawn { background: var(--accent); }
-.bbc-grid-cell .bbc-mark-left { background: var(--observed); }
+.bbc-box {
+    position: absolute;
+    left: -1.5px;
+    right: -1.5px;
+    border: solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-width: 2px 0;
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.bbc-box-first {
+    left: 0;
+    border-left-width: 2px;
+    border-radius: 5px 0 0 5px;
+}
+.bbc-box-last {
+    right: 0;
+    border-right-width: 2px;
+    border-radius: 0 5px 5px 0;
+}
+.bbc-box-new {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.bbc-draw b {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+}
+.bbc-draw .bbc-draw-left {
+    inset: 2px 0;
+    border-radius: 3px;
+    background: var(--observed);
+    color: white;
+}
 
 .slide .bbc-key {
     display: flex;
@@ -96,7 +135,12 @@
 }
 .bbc-key .bbc-key-good { background: rgba(26, 127, 75, 0.7); }
 .bbc-key .bbc-key-bad { background: rgba(179, 38, 30, 0.7); }
-.bbc-key .bbc-key-drawn { background: var(--accent); }
+.bbc-key .bbc-key-drawn {
+    box-sizing: border-box;
+    width: 30px;
+    border: 2px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
 .bbc-key .bbc-key-left { background: var(--observed); }
 .bbc-key .bbc-key-line {
     width: 22px;
@@ -203,4 +247,57 @@
     width: 80px;
     text-align: right;
     font-variant-numeric: tabular-nums;
+}
+
+/* Small print under a slide, for those who wonder about a detail. */
+.slide .bbc-fine {
+    margin: 10px 0 0;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+/* 'Pick again on the drawn months': the table, and next to it the left-out scores of the draws so far. */
+.bbc-live {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 20px;
+    align-items: start;
+}
+.bbc-live .bbc-grid .bbc-grid-side {
+    width: 92px;
+}
+.bbc-live-side {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+.slide .bbc-live-title,
+.slide .bbc-live-says {
+    margin: 0;
+    font-size: 17px;
+    color: var(--muted);
+}
+.slide .bbc-live-title {
+    font-weight: 600;
+    color: #a85500;
+}
+.bbc-bars.bbc-live-bars {
+    margin-top: 2px;
+}
+.bbc-bars .bbc-live-latest {
+    opacity: 1;
+}
+.bbc-live-buttons {
+    display: flex;
+    gap: 6px;
+}
+.bbc-live-buttons .bbc-button {
+    padding: 6px 8px;
+    font-size: 17px;
+    white-space: nowrap;
+}
+.bbc-button.bbc-button-quiet {
+    background: none;
+    color: var(--accent);
 }
