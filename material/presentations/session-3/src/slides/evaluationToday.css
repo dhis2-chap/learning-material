@@ -1,0 +1,81 @@
+/* 'How an evaluation picks a model today': one row per split point, time along the x-axis. */
+.eval-today-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 270px;
+    margin-top: 4px;
+}
+.eval-today-train {
+    fill: #c4dcf2;
+    transition: opacity 0.2s;
+}
+.eval-today-forecast {
+    fill: #5d84c4;
+    transition: fill 0.2s, opacity 0.2s;
+}
+.eval-today-forecast.eval-today-window {
+    fill: var(--accent);
+}
+.eval-today-forecast.eval-today-test {
+    fill: var(--observed);
+}
+.eval-today-forecast.eval-today-left-out {
+    fill: #9aa3b2;
+}
+.eval-today-not-yet {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+.eval-today-key.eval-today-key-not-yet {
+    box-sizing: border-box;
+    border: 1.5px dashed var(--muted);
+    background: none;
+}
+.eval-today-dim {
+    opacity: 0.25;
+}
+.eval-today-tick {
+    fill: var(--muted);
+    font-size: 17px;
+}
+.eval-today-year {
+    fill: var(--ink, #1d2b3a);
+    font-size: 19px;
+    font-weight: 700;
+}
+.eval-today-yearline {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+}
+.slide .eval-today-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 4px 0 0;
+    font-size: 18px;
+    color: var(--muted);
+}
+.eval-today-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.eval-today-key {
+    display: inline-block;
+    width: 22px;
+    height: 14px;
+    border-radius: 3px;
+}
+.slide .eval-today-points {
+    margin: 10px 0 0;
+    padding-left: 26px;
+}
+.slide .eval-today-points li {
+    margin: 0 0 6px;
+    font-size: 22px;
+    line-height: 1.3;
+    transition: opacity 0.2s;
+}

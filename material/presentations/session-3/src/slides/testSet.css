@@ -1,0 +1,47 @@
+/* 'A separate test set': the data as a row of years, the last ones set aside. */
+.test-set-row {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 14px;
+}
+.test-set-year {
+    height: 54px;
+    border-radius: 6px;
+    background: #93bde6;
+    transition: background 0.25s;
+}
+.test-set-year.test-set-held {
+    background: var(--observed);
+}
+.test-set-labels {
+    display: grid;
+    grid-template-columns: 8fr 2fr;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 22px;
+    line-height: 1.3;
+}
+.test-set-labels strong {
+    display: block;
+}
+.test-set-labels .test-set-label-held {
+    color: #a85500;
+    transition: opacity 0.2s;
+}
+.slide .test-set-ends {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0 0;
+    font-size: 18px;
+    color: var(--muted);
+}
+.test-set-points {
+    margin-top: 18px;
+}
+.test-set-callout {
+    margin-top: 14px;
+}
+.test-set-callout .callout {
+    font-size: 24px;
+}

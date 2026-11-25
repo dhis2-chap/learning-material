@@ -7,9 +7,9 @@ import { OptimizationDirection, type MetricInfo, type SelectionBias } from '@cha
 import { EXAMPLE, percent, percent1, points, settlesFrom, SHIFTS_EXAMPLE, SHIFTS_ONLY_EXAMPLE } from './selectionBias.data';
 
 // Part 2, after the experiments from Session 2: Chap can now estimate how much the score of the picked model flatters
-// it (chap-core#931, chap-blocks#4, both drafts on 2026-11-24; vendor/chap-blocks must be on the PR branch until it is
-// merged). The numbers are not from a Chap server: the endpoint is not on master yet. They are from the team's
-// research (selectionBias.data.ts).
+// it (chap-core#931 and #937, chap-blocks#4, all merged on 2026-11-25; vendor/chap-blocks is on its main). The numbers
+// are not from a Chap server: they are from the team's research (selectionBias.data.ts), which was done before the
+// endpoint was on master.
 //   1. The evaluation in the Modeling app: the table, compared with the baseline model, the selection bias, the plots.
 //   2. How Chap estimates it: windows of split points pick a model, which is scored on a later split.
 //   3. The window-size chart: shorter windows flatter the pick more.
@@ -63,7 +63,10 @@ const evaluationOf = (example: Example, nameOf: (model: string) => string, rowsS
         metricId: METRIC,
         baselineModel: BASELINE,
         comparisonDescription: 'Relative improvement over the baseline model.',
-        horizonDistance: example.horizonDistance,
+        // The research evaluations forecast one month ahead, so one horizon distance is scored and no split points are
+        // left out between a window and its test split points (chap-core#937).
+        horizonDistances: [example.horizonDistance],
+        gapSplits: 0,
         splitPeriods: example.splitPeriods,
         candidates: example.candidates.map(candidate => ({
             backtestId: ids.indexOf(candidate.model),
@@ -282,9 +285,11 @@ export const selectionBiasWindowSize: Slide = {
             <Heading title={CHART_TITLE} lede="How much worse the window’s pick did on a later month than the model picked on all 24 months, in percentage points, by the number of months in the window." />
             <WindowSizeChart step={step} />
             <p className="sb-chart-says">
-                <span className={hide(step < 1)} aria-hidden={step < 1 || undefined}>Single windows jump around; the line shows the trend. </span>
+                Each dot is the gap Chap measured for windows of that size.{' '}
+                <span className={hide(step < 1)} aria-hidden={step < 1 || undefined}>The dots jump around; the line is the trend Chap fits to them. </span>
                 <span className={hide(step < 2)} aria-hidden={step < 2 || undefined}>
-                    The red diamond is the pick on the whole evaluation, all {MONTHS} months.
+                    For all {MONTHS} months there is nothing left to test on, so Chap reads the trend there instead, at the red diamond:{' '}
+                    <strong>{(EXAMPLE.estimatedBias * 100).toFixed(2)} percentage points</strong>.
                 </span>
             </p>
             <p className="sb-note">{SOURCE_NOTE} Larger dots: more pairs. Points below 0: the pick did better on the later month.</p>
@@ -296,7 +301,7 @@ export const selectionBiasWindowSize: Slide = {
 const WHERE_TITLE = 'How to get the estimate for your evaluation';
 const WHERE_ITEMS = [
     <><strong>Make the evaluation.</strong> Evaluate → Benchmarks → New benchmark (the app calls an evaluation a benchmark). Pick your dataset.</>,
-    <><strong>Set Number of splits to 12 or more.</strong> For monthly data, that is a year. Chap needs at least 3, but with fewer than 12 the estimate is not much use.</>,
+    <><strong>Set Number of splits to 12 or more.</strong> For monthly data, that is a year. Chap needs at least 3, and 5 when the evaluation forecasts 3 periods ahead, but with fewer than 12 the estimate is not much use.</>,
     <><strong>Run two or more models in it.</strong> Add more later with Add models. Baseline models do not count.</>,
     <><strong>Open the evaluation.</strong> The baseline model runs by itself if it has not run yet. Wait until it has finished.</>,
     <><strong>Scroll to the Selection bias card</strong> under the table. If something is missing, the card says what.</>,
