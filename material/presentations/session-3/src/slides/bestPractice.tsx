@@ -10,7 +10,7 @@ const STEPS: { title: string; what: string; from: string; experimental?: boolean
     { title: 'Pick a few configured models', what: 'More models make the best score more optimistic.', from: 'Session 2' },
     { title: 'Include baseline models (usually seasonal shift persistence)', what: 'A model is only useful if it is better than them.', from: 'Session 1' },
     { title: 'Evaluate them all the same way', what: 'The same data and split points for every model.', from: 'Session 1 and 2' },
-    { title: 'Compare using one metric', what: 'Decided beforehand, for example CRPS.', from: 'Session 1 and 3' },
+    { title: 'Compare using CRPS', what: 'It uses all the predicted values, MAE only the median.', from: 'Session 1 and 3' },
     { title: 'Look closer, then pick the best model', what: 'Plots and the table. Drop clearly wrong models.', from: 'Session 2' },
     { title: 'Estimate the selection bias', what: 'How optimistic is the best score, for the models left?', from: 'Session 3', experimental: true },
     { title: 'Check that it still beats the baseline', what: 'Subtract the bias. Is it still clearly better?', from: 'Session 3' },

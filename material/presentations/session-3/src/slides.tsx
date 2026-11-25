@@ -7,6 +7,7 @@ import { bestPracticePath, evaluationData } from './slides/bestPractice';
 import { certaintyQuiz, tooCertainTooUncertain } from './slides/certainty';
 import { differentPicks, sameMedianExample } from './slides/crpsExamples';
 import { crpsToKnow } from './slides/crpsToKnow';
+import { evaluationToday } from './slides/evaluationToday';
 import { recapTopics } from './slides/recapTopics';
 import { selectionBiasEvaluation, selectionBiasRough, selectionBiasWhere } from './slides/selectionBias';
 import { selectionBiasDefinition } from './slides/selectionBiasDefinition';
@@ -14,11 +15,12 @@ import { separateTestSet } from './slides/testSet';
 import { whyTooOptimistic } from './slides/whyTooOptimistic';
 
 // Session 3 of the webinar series, built from the team's planning notes for it. Each slide is in its own file under
-// ./slides. So far: the opening, the recap of CRPS, too certain and too uncertain, and the start of the part on finding the best model. The rest of the notes is not in here yet.
+// ./slides: the opening, the recap of CRPS, too certain and too uncertain, then selection bias, how it is estimated, and
+// the best-practice path for an evaluation.
 
 const TITLE = 'Going deeper into evaluations';
 const LABEL = 'Session 3';
-const SUMMARY = 'How much can you trust an evaluation? Best practices when evaluating many models';
+const SUMMARY = 'Selection bias: why the best of many models looks better than it is, and what to do about it';
 
 export const PARTS = ['Recap of last week', 'Finding the best model'];
 
@@ -58,16 +60,17 @@ export const presentation: Presentation = {
         },
         {
             title: 'What you will be able to do',
-            steps: 2,
+            steps: 3,
             content: ({ step }) => (
                 <>
                     <Heading kicker="Today" title="By the end of this session you will…" />
                     <Goals
                         step={step}
                         items={[
-                            <>Know what CRPS looks at, and what it tells us that MAE does not.</>,
-                            <>Have a better understanding of why the best of many models looks better than it is.</>,
-                            <>Know what you can do about it, and what to do when no model is better than the baseline model.</>,
+                            <>Know what CRPS looks at, and what it means that a model is too certain or too uncertain.</>,
+                            <>Be able to explain selection bias: why the best of many models looks better than it is.</>,
+                            <>Know that the selection bias can be estimated from the evaluation you already have.</>,
+                            <>Know the steps of a good evaluation, from picking configured models to checking the best one against the baseline model.</>,
                         ]}
                     />
                 </>
@@ -77,7 +80,7 @@ export const presentation: Presentation = {
         ...takeSlides(session1, ['There will be quizzes!'], undefined),
 
         // Part 1: recap, starting with what participants asked us to go through again --------------------------------
-        section(0, 'What was hard last week?'),
+        section(0, 'Metrics and model evaluation'),
         recapTopics,
         crpsToKnow,
         // Two invented examples. `sameMedian` (./slides/sameMedian.tsx: four configured models on Chap master with the same
@@ -115,14 +118,16 @@ export const presentation: Presentation = {
         // `custom-data`): the evaluation as a table of scores, one draw of months, the pick on them, and many draws.
         // Then an evaluation with the estimate as the Modeling app will show it, how to get it, and how rough it is.
         separateTestSet,
+        // How an evaluation in Chap picks a model today: one row per split point, what each is trained and scored on.
+        evaluationToday,
         ...takeSlides(bbcCv, [
             'An evaluation is a table of scores',
             'Draw months at random',
             'Pick again on the drawn months',
             'Repeat the draw many times',
         ], 1),
-        // Kept but not shown, from the method Chap used first (windows of split points and a fitted line): the four
-        // slides in ./slides/evaluationToday.tsx, and in ./slides/selectionBias.tsx `selectionBiasHow`,
+        // Kept but not shown, from the method Chap used first (windows of split points and a fitted line): the last
+        // three slides in ./slides/evaluationToday.tsx, and in ./slides/selectionBias.tsx `selectionBiasHow`,
         // `selectionBiasWindowSize`, `selectionBiasEvaluationWithPlots`, `selectionBiasShifts` and
         // `selectionBiasShiftsOnly`.
         selectionBiasEvaluation,
