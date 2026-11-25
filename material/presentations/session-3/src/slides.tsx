@@ -3,6 +3,7 @@ import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as bbcCv } from '@learning-material/selection-bias-bbc-cv/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
 import { CRPS_QUESTIONS, SELECTION_BIAS_QUESTIONS } from './questions';
+import { bestPracticePath, evaluationData } from './slides/bestPractice';
 import { certaintyQuiz, tooCertainTooUncertain } from './slides/certainty';
 import { differentPicks, sameMedianExample } from './slides/crpsExamples';
 import { crpsToKnow } from './slides/crpsToKnow';
@@ -128,5 +129,8 @@ export const presentation: Presentation = {
         selectionBiasWhere,
         selectionBiasRough,
         ...quizSlides(1, 'Selection bias', SELECTION_BIAS_QUESTIONS),
+        // What the three sessions add up to: the path through an evaluation, and how much data it needs.
+        bestPracticePath,
+        evaluationData,
     ],
 };
