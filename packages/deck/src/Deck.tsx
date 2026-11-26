@@ -7,7 +7,7 @@ import { EditText } from './EditText';
 import { LiveRespond } from './Live';
 import { Pen } from './Pen';
 import { SlideFeedback } from './SlideFeedback';
-import { liveCodeFromUrl } from './responses';
+import { liveCodeFromUrl, selfPacedCodeFromUrl } from './responses';
 import { parseStep, slideHref, stepBack, stepForward, useSlideIndex, useSlideStep } from './router';
 import type { Presentation } from './types';
 import './theme.css';
@@ -224,9 +224,10 @@ export const renderPresentation = (
     // so the same root renders again even when this module was reloaded too.
     const container = document.getElementById('root') as HTMLElement & { reactRoot?: Root };
     container.reactRoot ??= createRoot(container);
-    // A participant who scanned a live QR code gets the phone page with the questions, not the slides.
-    const liveCode = liveCodeFromUrl();
-    const page = liveCode ? <LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} />);
+    // A participant who scanned a live QR code gets the phone page with the questions, not the slides; with
+    // `&view=deck` they get the slides and answer on the question slides.
+    const liveCode = selfPacedCodeFromUrl() ? null : liveCodeFromUrl();
+    const page = liveCode ?<LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} />);
     container.reactRoot.render(
         <React.StrictMode>
             <CssReset />

@@ -11,6 +11,7 @@ import {
     openLiveQuestion,
     resetPresenterCode,
     revealLiveQuestion,
+    selfPacedCodeFromUrl,
     sendLive,
     usePresenterCode,
     type Leaderboard,
@@ -177,10 +178,19 @@ const useLeaderboard = (presentation: string, code: string, limit: number, every
  */
 export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) => {
     const presentation = usePresentationSlug() ?? '';
-    const code = usePresenterCode(presentation);
+    const code = useRoomCode(presentation);
     const { board, offline } = useLeaderboard(presentation, code, limit, 5000);
     if (!board) return offline ? <p className="live-leaderboard-note">Cannot reach the answers service.</p> : null;
     return <LeaderboardList board={board} large />;
+};
+
+/**
+ * The room this browser shows: the presenter's own, or with `?live=LIVE-…&view=deck` the room of the link, for someone
+ * going through the slides on their own.
+ */
+const useRoomCode = (presentation: string) => {
+    const code = usePresenterCode(presentation);
+    return selfPacedCodeFromUrl() ?? code;
 };
 
 const peopleText = (count: number) => (count === 1 ? '1 answer' : `${count} answers`);
@@ -195,6 +205,22 @@ const peopleText = (count: number) => (count === 1 ? '1 answer' : `${count} answ
  * `figure` (a chart, a picture) shows under the question on the presenter's screen only; phones show the text.
  */
 export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?: ReactNode }) => {
+    const code = selfPacedCodeFromUrl();
+    return code ? <SelfPacedPoll question={question} code={code} /> : <PresenterPoll question={question} figure={figure} />;
+};
+
+/** On the slide of someone going through the deck on their own: the question to answer, as on a phone. */
+const SelfPacedPoll = ({ question, code }: { question: LiveQuestion; code: string }) => {
+    const presentation = usePresentationSlug() ?? '';
+    const { sent, send } = useSendAnswer(presentation, code);
+    return (
+        <div className="live-self-paced">
+            <PhoneQuestion question={question} sent={sent[question.id]} revealed={false} onSend={send(question)} />
+        </div>
+    );
+};
+
+const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: ReactNode }) => {
     const presentation = usePresentationSlug() ?? '';
     const code = usePresenterCode(presentation);
     const { result, offline } = useLiveResult(presentation, code, question.id);
@@ -272,7 +298,9 @@ export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?
  * Just the QR code and link, large: put it on an early slide so people have the page open before the first question.
  * Phones show "waiting" until the presenter reaches a `LivePoll`.
  */
-export const LiveJoin = () => {
+export const LiveJoin = () => (selfPacedCodeFromUrl() ? null : <PresenterJoin />);
+
+const PresenterJoin = () => {
     const presentation = usePresentationSlug() ?? '';
     const code = usePresenterCode(presentation);
     useEffect(() => {
@@ -293,7 +321,7 @@ const MAX_NAMES = 50;
  */
 export const LiveJoinedCount = () => {
     const presentation = usePresentationSlug() ?? '';
-    const code = usePresenterCode(presentation);
+    const code = useRoomCode(presentation);
     const { board, offline } = useLeaderboard(presentation, code, MAX_NAMES, 2000);
     const count = board?.players ?? 0;
     const names = (board?.top ?? []).map(player => player.name).filter(Boolean).reverse();
@@ -326,6 +354,35 @@ const readSent = (key: string): Record<string, Sent> => {
     } catch {
         return {};
     }
+};
+
+/** Sends this browser's answers to a room, and remembers them so a reload shows what was sent. */
+const useSendAnswer = (presentation: string, code: string) => {
+    const key = sentKey(presentation, code);
+    const [sent, setSent] = useState(() => readSent(key));
+    const send = (question: LiveQuestion) => async (answer: { choice?: number; text?: string }) => {
+        const attempts = (sent[question.id]?.attempts ?? 0) + 1;
+        const option = answer.choice === undefined ? undefined : question.options?.[answer.choice];
+        const ok = await sendLive({
+            presentation,
+            session: code,
+            question: question.id,
+            attempt: attempts,
+            ...answer,
+            ...(option ? { label: option.label, correct: Boolean(option.correct) } : {}),
+        });
+        if (ok) {
+            const next = { ...sent, [question.id]: { ...answer, attempts } };
+            setSent(next);
+            try {
+                window.localStorage.setItem(key, JSON.stringify(next));
+            } catch {
+                // Private windows may refuse storage; the answer was sent.
+            }
+        }
+        return ok;
+    };
+    return { sent, send };
 };
 
 const PhoneQuestion = ({
@@ -448,8 +505,7 @@ const useCurrentQuestion = (presentation: string, code: string) => {
  * so far, to answer one that was missed. Rendered by `renderPresentation` instead of the deck.
  */
 export const LiveRespond = ({ presentation, code }: { presentation: Presentation; code: string }) => {
-    const key = sentKey(presentation.slug, code);
-    const [sent, setSent] = useState(() => readSent(key));
+    const { sent, send } = useSendAnswer(presentation.slug, code);
     const current = useCurrentQuestion(presentation.slug, code);
     /** A question picked with Previous or Next; null follows the presenter. */
     const [viewing, setViewing] = useState<string | null>(null);
@@ -517,29 +573,6 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
             }
         });
     }, [presentation.slug, code]);
-
-    const send = (question: LiveQuestion) => async (answer: { choice?: number; text?: string }) => {
-        const attempts = (sent[question.id]?.attempts ?? 0) + 1;
-        const option = answer.choice === undefined ? undefined : question.options?.[answer.choice];
-        const ok = await sendLive({
-            presentation: presentation.slug,
-            session: code,
-            question: question.id,
-            attempt: attempts,
-            ...answer,
-            ...(option ? { label: option.label, correct: Boolean(option.correct) } : {}),
-        });
-        if (ok) {
-            const next = { ...sent, [question.id]: { ...answer, attempts } };
-            setSent(next);
-            try {
-                window.localStorage.setItem(key, JSON.stringify(next));
-            } catch {
-                // Private windows may refuse storage; the answer was sent.
-            }
-        }
-        return ok;
-    };
 
     return (
         <div className="phone">
