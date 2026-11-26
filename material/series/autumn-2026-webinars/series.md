@@ -29,9 +29,11 @@ many models looks better than it is, and how to estimate by how much. We end wit
 
 Builds on Session 2.
 
-After the webinar you can try the practice set: one larger task that puts the three sessions together.
+After the webinar you can try the practice set: one larger task that puts the three sessions together, or watch the
+recording.
 
 {{material session-3, session-3-practice}}
+{{recording https://drive.google.com/file/d/1IO2LpoxUEhTqSAjdnDR06syps9wQw6Jd/view?usp=sharing, Recording of Session 3}}
 
 ## Session 4, 3 December 2026
 
