@@ -3,6 +3,6 @@
 # Each link's `kind` comes from material/vocabulary.yaml; links to private places (`private-links`) fail `pnpm check`.
 title: "Autumn 2026 Webinar Series"
 summary: "Weekly webinars on using Chap, from what a model is and how to judge one, to climate-informed forecasts. Each session has a practice set to try afterwards."
-when: "Thursdays 13:00–14:00 Oslo time (CET), 12 November to 3 December 2026"
+when: "Thursdays 13:00–14:30 Oslo time (CET), 12 November to 17 December 2026"
 order: 1
 links: []
