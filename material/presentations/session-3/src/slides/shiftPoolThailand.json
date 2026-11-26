@@ -1,0 +1,189 @@
+{
+ "source": "validation-evaluation scores of seasonal shift persistence (trained on the last 60 months) and its 20 shifted configurations, Thailand; every subset of shifts counted exactly (2026-11-26)",
+ "metric": "crps_log1p",
+ "firstYear": 2000,
+ "lastYear": 2021,
+ "yearPairs": 21,
+ "byN": [
+  {
+   "n": 2,
+   "benchmarks": 420,
+   "worse": 0.0571,
+   "mean": {
+    "validation": 0.0009,
+    "next": -0.002
+   }
+  },
+  {
+   "n": 3,
+   "benchmarks": 3990,
+   "worse": 0.1055,
+   "mean": {
+    "validation": 0.0017,
+    "next": -0.0035
+   }
+  },
+  {
+   "n": 4,
+   "benchmarks": 23940,
+   "worse": 0.1465,
+   "mean": {
+    "validation": 0.0023,
+    "next": -0.0045
+   }
+  },
+  {
+   "n": 5,
+   "benchmarks": 101745,
+   "worse": 0.1813,
+   "mean": {
+    "validation": 0.0029,
+    "next": -0.0053
+   }
+  },
+  {
+   "n": 6,
+   "benchmarks": 325584,
+   "worse": 0.2108,
+   "mean": {
+    "validation": 0.0033,
+    "next": -0.0058
+   }
+  },
+  {
+   "n": 7,
+   "benchmarks": 813960,
+   "worse": 0.236,
+   "mean": {
+    "validation": 0.0037,
+    "next": -0.0061
+   }
+  },
+  {
+   "n": 8,
+   "benchmarks": 1627920,
+   "worse": 0.2576,
+   "mean": {
+    "validation": 0.0041,
+    "next": -0.0063
+   }
+  },
+  {
+   "n": 9,
+   "benchmarks": 2645370,
+   "worse": 0.2761,
+   "mean": {
+    "validation": 0.0044,
+    "next": -0.0064
+   }
+  },
+  {
+   "n": 10,
+   "benchmarks": 3527160,
+   "worse": 0.2921,
+   "mean": {
+    "validation": 0.0046,
+    "next": -0.0063
+   }
+  },
+  {
+   "n": 11,
+   "benchmarks": 3879876,
+   "worse": 0.306,
+   "mean": {
+    "validation": 0.0048,
+    "next": -0.0062
+   }
+  },
+  {
+   "n": 12,
+   "benchmarks": 3527160,
+   "worse": 0.3181,
+   "mean": {
+    "validation": 0.005,
+    "next": -0.0061
+   }
+  },
+  {
+   "n": 13,
+   "benchmarks": 2645370,
+   "worse": 0.3286,
+   "mean": {
+    "validation": 0.0051,
+    "next": -0.0059
+   }
+  },
+  {
+   "n": 14,
+   "benchmarks": 1627920,
+   "worse": 0.3379,
+   "mean": {
+    "validation": 0.0053,
+    "next": -0.0057
+   }
+  },
+  {
+   "n": 15,
+   "benchmarks": 813960,
+   "worse": 0.3461,
+   "mean": {
+    "validation": 0.0054,
+    "next": -0.0055
+   }
+  },
+  {
+   "n": 16,
+   "benchmarks": 325584,
+   "worse": 0.3534,
+   "mean": {
+    "validation": 0.0055,
+    "next": -0.0053
+   }
+  },
+  {
+   "n": 17,
+   "benchmarks": 101745,
+   "worse": 0.3599,
+   "mean": {
+    "validation": 0.0056,
+    "next": -0.0051
+   }
+  },
+  {
+   "n": 18,
+   "benchmarks": 23940,
+   "worse": 0.3658,
+   "mean": {
+    "validation": 0.0057,
+    "next": -0.0049
+   }
+  },
+  {
+   "n": 19,
+   "benchmarks": 3990,
+   "worse": 0.3712,
+   "mean": {
+    "validation": 0.0057,
+    "next": -0.0046
+   }
+  },
+  {
+   "n": 20,
+   "benchmarks": 420,
+   "worse": 0.3762,
+   "mean": {
+    "validation": 0.0058,
+    "next": -0.0044
+   }
+  },
+  {
+   "n": 21,
+   "benchmarks": 21,
+   "worse": 0.381,
+   "mean": {
+    "validation": 0.0058,
+    "next": -0.0042
+   }
+  }
+ ]
+}

@@ -275,15 +275,20 @@ export const modelPoolRound = roundSlide({
 // --- The same, as two means --------------------------------------------------------------------------------------
 
 const LINES = { width: 640, height: 330, left: 70, right: 130, top: 14, bottom: 46 };
-const MEAN_RANGE: [number, number] = [-0.02, 0.22];
-const MEAN_TICKS = [0, 0.05, 0.1, 0.15, 0.2];
+const DEFAULT_RANGE: [number, number] = [-0.02, 0.22];
+const DEFAULT_TICKS = [0, 0.05, 0.1, 0.15, 0.2];
 
-/** The mean gain over the baseline on the validation year and on the next year, with the gap between them shaded. */
-const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation: boolean; label: string }) => {
+/**
+ * The mean gain over the baseline on the validation year and on the next year, with the gap between them shaded.
+ * Session 3 draws it for another pool, with its own scale and one decimal (`range`, `ticks`, `format`).
+ */
+export const MeanPlot = ({ rows, showValidation, label, range: MEAN_RANGE = DEFAULT_RANGE, ticks: MEAN_TICKS = DEFAULT_TICKS, format = signed }: {
+    rows: Pick<Row, 'n' | 'mean'>[]; showValidation: boolean; label: string; range?: [number, number]; ticks?: number[]; format?: (share: number) => string;
+}) => {
     const { width, height, left, right, top, bottom } = LINES;
     const xOf = (n: number) => left + ((n - rows[0].n) / (rows[rows.length - 1].n - rows[0].n)) * (width - left - right);
     const yOf = (share: number) => top + ((MEAN_RANGE[1] - share) / (MEAN_RANGE[1] - MEAN_RANGE[0])) * (height - top - bottom);
-    const line = (pick: (row: Row) => number) => rows.map(row => `${xOf(row.n)},${yOf(pick(row))}`).join(' ');
+    const line = (pick: (row: Pick<Row, 'n' | 'mean'>) => number) => rows.map(row => `${xOf(row.n)},${yOf(pick(row))}`).join(' ');
     const gap = [...rows.map(row => `${xOf(row.n)},${yOf(row.mean.validation)}`), ...[...rows].reverse().map(row => `${xOf(row.n)},${yOf(row.mean.next)}`)].join(' ');
     const last = rows[rows.length - 1];
     return (
@@ -291,7 +296,7 @@ const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation
             {MEAN_TICKS.map(tick => (
                 <g key={tick}>
                     <line x1={left} x2={width - right} y1={yOf(tick)} y2={yOf(tick)} className={tick === 0 ? 'mp-zero' : 'mp-gridline'} />
-                    <text x={left - 8} y={yOf(tick) + 4} textAnchor="end" className="mp-axis">{signed(tick)}</text>
+                    <text x={left - 8} y={yOf(tick) + 4} textAnchor="end" className="mp-axis">{format(tick)}</text>
                 </g>
             ))}
             {rows.map(row => <text key={row.n} x={xOf(row.n)} y={height - bottom + 18} textAnchor="middle" className="mp-axis">{row.n}</text>)}
@@ -305,7 +310,7 @@ const MeanPlot = ({ rows, showValidation, label }: { rows: Row[]; showValidation
                     {showValidation && <circle cx={xOf(row.n)} cy={yOf(row.mean.validation)} r={4.5} className="mp-dot mp-dot-validation" />}
                     <circle cx={xOf(row.n)} cy={yOf(row.mean.next)} r={4.5} className="mp-dot mp-dot-next" />
                     <rect x={xOf(row.n) - 20} y={top} width={40} height={height - top - bottom} className="mp-hit">
-                        <title>{`${row.n} models: mean ${signed(row.mean.validation)} on the validation year, ${signed(row.mean.next)} the next year`}</title>
+                        <title>{`${row.n} models: mean ${format(row.mean.validation)} on the validation year, ${format(row.mean.next)} the next year`}</title>
                     </rect>
                 </g>
             ))}
