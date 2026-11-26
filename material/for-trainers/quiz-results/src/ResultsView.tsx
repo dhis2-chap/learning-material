@@ -6,6 +6,7 @@ import { ALL_QUESTIONS as SESSION_2_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_2_F
 import { ALL_QUESTIONS as SESSION_3_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_3_FEEDBACK } from '@learning-material/session-3/questions';
 import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
 import { OPEN_QUESTION as SESSION_2_OPEN, RESULT_QUESTIONS as SESSION_2_QUESTIONS } from '@learning-material/session-2-practice/questions';
+import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/guided-setup/questions';
 
 /**
  * Presentations whose answers are saved: practice sets, and live sessions (their sessions are the LIVE-… codes).
@@ -49,6 +50,15 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
             })),
         ],
         open: SESSION_3_FEEDBACK.filter(item => !item.options),
+    },
+    {
+        slug: 'guided-setup',
+        title: 'Guided setup · Live',
+        questions: GUIDED_SETUP_FEEDBACK.filter(item => item.options).map(item => ({
+            ...item,
+            options: item.options!.map(option => ({ explanation: '', ...option })),
+        })),
+        open: GUIDED_SETUP_FEEDBACK.filter(item => !item.options),
     },
 ];
 
