@@ -529,3 +529,14 @@
     border-color: var(--bad);
     background: var(--bad-soft);
 }
+
+/* `?live=…&view=deck`: the question on the slide itself, for someone going through the deck on their own. */
+.live-self-paced {
+    max-width: 760px;
+}
+.live-self-paced .phone-question .quiz-question {
+    font-size: inherit;
+}
+.live-self-paced .phone-question .quiz-option {
+    font-size: inherit;
+}

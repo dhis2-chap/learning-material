@@ -232,6 +232,10 @@ export const liveCodeFromUrl = (search = window.location.search) => {
     return isLiveCode(code) ? code : null;
 };
 
+/** `?live=LIVE-…&view=deck`: this browser goes through the slides on its own and answers on the question slides. */
+export const selfPacedCodeFromUrl = (search = window.location.search) =>
+    new URLSearchParams(search).get('view') === 'deck' ? liveCodeFromUrl(search) : null;
+
 /**
  * The presenter's live room for a presentation: the code (public, in the QR code) and a key that stays in this browser
  * and lets only this presenter move the room to the next question. Kept so a reload keeps the same room.
