@@ -1,4 +1,4 @@
-import { Feature, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
+import { Card, Cards, Feature, Heading, LiveJoin, LiveJoinedCount, LivePoll, Note, Points, Reveal, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
 import { presentation as modelingAppFlow } from '@learning-material/modeling-app-flow/slides';
 import { FEEDBACK_QUESTIONS } from './questions';
 
@@ -17,6 +17,34 @@ const STEPS = [
     { name: 'Evaluate', text: 'Try models on past data, next to simple baseline models.' },
     { name: 'Promote', text: 'Choose the model that makes your predictions.' },
     { name: 'Predict', text: 'Run predictions, review their signals, and keep checking the model.' },
+];
+
+// The two user stories that cover steps 1 to 3, quoted from github.com/dhis2-chap/user-stories (modeling-app.yaml, read
+// 25 November 2026). Both are planned: where the team wants to get to.
+const USER_STORIES = 'https://github.com/dhis2-chap/user-stories';
+/** The guide on this site that lists the stories and has a form to propose one. */
+const USER_STORIES_PAGE = '../../guides/user-stories/';
+const STORIES = [
+    {
+        title: 'Start an evaluation',
+        reader: 'An analyst at the ministry of health or elsewhere',
+        goal: 'Choose the disease to predict, the covariates available in my instance and the candidate models, and start an evaluation of them.',
+        steps: 'Steps 1 and 2: Data, Evaluate',
+    },
+    {
+        title: 'Judge the evaluations',
+        reader: 'An analyst or modeller at the ministry of health',
+        goal: 'See whether any evaluated model is good enough for my decision, and promote it to a prediction setup.',
+        steps: 'Steps 2 and 3: Evaluate, Promote',
+    },
+];
+
+/** What each story says it needs ("done when"), next to what the prototype does. */
+const DONE_WHEN = [
+    { story: 'Start an evaluation', asks: 'An evaluation is running for every candidate model on my data.', prototype: 'Yes: every model you picked is evaluated, and the baselines too.' },
+    { story: 'Start an evaluation', asks: 'It is clear in the app when it is done, maybe with an email as an option.', prototype: 'Partly: the Evaluate page counts the models still running. No email or other notification yet.' },
+    { story: 'Judge the evaluations', asks: 'Every model is shown against the baselines, and the docs say what the comparison means.', prototype: 'Partly: against one baseline at a time, which you can switch. The user guides do not explain the comparison yet.' },
+    { story: 'Judge the evaluations', asks: 'I can tell which model, if any, to promote, and have done so.', prototype: 'Partly: two checks and a chart, the same for every decision. They do not stop you promoting a model that fails them.' },
 ];
 
 /** The four steps in a row, shown one at a time. */
@@ -69,7 +97,7 @@ export const presentation: Presentation = {
             kind: 'title',
             content: () => (
                 <TitleSlide
-                    eyebrow="DHIS2 Modeling App · Proposal for feedback"
+                    eyebrow="DHIS2 Modeling App · Proposal for feedback · 26 November 2026"
                     title={TITLE}
                     lede="The ideas come from internal discussions of recent feedback. This is a working prototype, not a release. We would like your feedback, and to develop it together with you."
                     parts={PARTS}
@@ -105,6 +133,38 @@ export const presentation: Presentation = {
                         lede="Today you find your way through datasets, evaluations, models and prediction setups yourself, in the right order. The guided setup takes you through them in order. The detailed pages stay, under All tools."
                     />
                     <FourSteps step={step} />
+                </>
+            ),
+        },
+        {
+            title: 'The user stories behind the flow',
+            part: 0,
+            steps: STORIES.length,
+            content: ({ step }) => (
+                <>
+                    <Heading
+                        kicker="User stories"
+                        title="The user stories behind the flow"
+                        lede="A user story says who needs to do what, and when it is done. Two of the team’s stories cover steps 1 to 3; different people may do them."
+                    />
+                    <Cards columns={2}>
+                        <Reveal step={step}>
+                            {STORIES.map(story => (
+                                <Card key={story.title} title={story.title}>
+                                    <p className="muted">{story.reader}</p>
+                                    <p>“{story.goal}”</p>
+                                    <p><strong>{story.steps}</strong></p>
+                                </Card>
+                            ))}
+                        </Reveal>
+                    </Cards>
+                    {step >= STORIES.length && (
+                        <Note>
+                            Both stories are marked planned: where we want to get to, not what works today. Please contribute your user stories on the{' '}
+                            <a href={USER_STORIES_PAGE}>user stories page</a>, where you can see them all and propose one, or in{' '}
+                            <a href={USER_STORIES}>github.com/dhis2-chap/user-stories</a>.
+                        </Note>
+                    )}
                 </>
             ),
         },
@@ -263,6 +323,34 @@ export const presentation: Presentation = {
             ],
         }),
         {
+            title: 'What the stories ask for',
+            part: 1,
+            steps: DONE_WHEN.length - 1,
+            content: ({ step }) => (
+                <>
+                    <Heading
+                        kicker="User stories"
+                        title="What the stories ask for"
+                        lede="Each story says when it is done. Here is how far the prototype gets."
+                    />
+                    <table className="versus">
+                        <thead>
+                            <tr><th scope="col">Story</th><th scope="col">Done when</th><th scope="col">The prototype</th></tr>
+                        </thead>
+                        <tbody>
+                            {DONE_WHEN.map((row, index) => (
+                                <tr key={row.asks} className={index > step ? 'reveal-hidden' : undefined} aria-hidden={index > step || undefined}>
+                                    <th scope="row">{row.story}</th>
+                                    <td>{row.asks}</td>
+                                    <td>{row.prototype}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </>
+            ),
+        },
+        {
             title: 'Not in the prototype yet',
             part: 1,
             steps: 3,
@@ -293,7 +381,7 @@ export const presentation: Presentation = {
         {
             title: 'Questions to you',
             part: 2,
-            steps: 5,
+            steps: 6,
             content: ({ step }) => (
                 <>
                     <Heading kicker="Discuss" title="Questions to you" />
@@ -302,6 +390,7 @@ export const presentation: Presentation = {
                         items={[
                             'Would this flow be an improvement on the Modeling App today? For whom?',
                             'What is missing, or what else should we look into?',
+                            'Step 4 has no user story yet. Which should it have: reviewing signals, checking a model in use, or something else?',
                             'Which step would you change first, and how?',
                             'Should the Evaluate step suggest which models to try?',
                             'Should promoting a model that fails a check ask you to confirm?',
