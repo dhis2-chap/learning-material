@@ -14,16 +14,16 @@ export const CRPS_QUESTIONS: QuizQuestion[] = [
         options: [
             {
                 label: 'Model A’s median is closer to what was reported',
-                explanation: 'The MAE is the same, so on average the medians are equally close. The difference is in the bands.',
+                explanation: 'The MAE is the same, so on average the medians are equally close. The difference is in how the predicted values are spread.',
             },
             {
-                label: 'Model A’s band fits what was reported better',
+                label: 'Model A’s predicted values fit what was reported better',
                 correct: true,
-                explanation: 'CRPS looks at all the predicted values, not only the median. With the same MAE, the difference comes from how they are spread, which the bands show: model A’s fits what was reported better than model B’s.',
+                explanation: 'CRPS looks at all the predicted values, not only the median. With the same MAE, the difference comes from how they are spread: model A’s spread fits what was reported better than model B’s. The bands in the plot show the spread.',
             },
             {
                 label: 'Nothing: with the same MAE the models are equally good',
-                explanation: 'MAE looks only at the median. Two models with the same MAE can have very different bands.',
+                explanation: 'MAE looks only at the median. Two models with the same MAE can spread their predicted values very differently.',
             },
         ],
     },

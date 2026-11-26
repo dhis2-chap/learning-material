@@ -6,8 +6,8 @@ import { Callout, Goals, Heading, type Slide } from '@learning-material/deck';
 
 const POINTS = [
     <><strong>One number for how far a forecast is from what was reported.</strong> In cases, like MAE. Lower is better.</>,
-    <><strong>MAE looks only at the median. CRPS looks at all the predicted values (samples).</strong> The band in the plot is a picture of them.</>,
-    <><strong>A forecast with one single value gets the same CRPS as MAE.</strong> A spread that fits makes CRPS lower. Too little or too much helps less.</>,
+    <><strong>A forecast says two things: what the model expects, and how sure it is.</strong> The model gives many predicted values (samples). Their median is what it expects. How spread out they are is how sure it is.</>,
+    <><strong>MAE uses only the median. CRPS uses all the predicted values.</strong> So CRPS can tell two models apart when MAE cannot: the same median, but one is too sure and the other is not.</>,
 ];
 
 export const crpsToKnow: Slide = {
@@ -20,7 +20,7 @@ export const crpsToKnow: Slide = {
             <Goals step={step} items={POINTS} />
             <div className={step < POINTS.length ? 'crps-know-callout reveal-hidden' : 'crps-know-callout'} aria-hidden={step < POINTS.length || undefined}>
                 <Callout>
-                    <p>You do not need to know the formula. Know that CRPS looks at all the predicted values, and use it instead of MAE when you compare models.</p>
+                    <p>You do not need to know the formula. Know that CRPS uses everything the forecast says, and generally we recommend using it instead of MAE when you compare models.</p>
                 </Callout>
             </div>
         </>
