@@ -358,7 +358,7 @@ export const selectionBiasWindowSize: Slide = {
 const WHERE_TITLE = 'How to get the estimate for your evaluation';
 const WHERE_ITEMS = [
     <><strong>Make the evaluation.</strong> Evaluate → Benchmarks → New benchmark (the app calls an evaluation a benchmark). Pick your dataset.</>,
-    <><strong>Set Number of splits to 24 or more.</strong> For monthly data, that is two years. With fewer than 12 Chap gives no estimate, and when the evaluation forecasts 3 periods ahead it needs about 18 to 24.</>,
+    <><strong>Use many split points</strong> (Number of splits). More split points give a better estimate, and with too few Chap gives none. We have not settled on a number.</>,
     <><strong>Run two or more models in it.</strong> Add more later with Add models. Baseline models do not count.</>,
     <><strong>Open the evaluation.</strong> The baseline model runs by itself if it has not run yet. Wait until it has finished.</>,
     <><strong>Scroll to the Selection bias card</strong> under the table. If something is missing, the card says what.</>,
@@ -370,7 +370,7 @@ export const selectionBiasWhere: Slide = {
     steps: WHERE_ITEMS.length - 1,
     content: ({ step }) => (
         <>
-            <Heading title={WHERE_TITLE} lede="In a coming version of Chap and the Modeling app. The change is being reviewed now." />
+            <Heading title={WHERE_TITLE} lede="In a coming version of Chap and the Modeling app." />
             <Points items={WHERE_ITEMS} step={step} />
         </>
     ),
