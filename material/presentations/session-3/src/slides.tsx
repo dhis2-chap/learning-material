@@ -24,7 +24,7 @@ const TITLE = 'Going deeper into evaluations';
 const LABEL = 'Session 3';
 const SUMMARY = 'Selection bias: why the best of many models looks better than it is, and what to do about it';
 
-export const PARTS = ['Recap of last week', 'Finding the best model'];
+export const PARTS = ['Recap of last week', 'Selection bias when evaluating models'];
 
 type Slide = Presentation['slides'][number];
 
@@ -95,7 +95,7 @@ export const presentation: Presentation = {
         ...certaintyQuiz,
 
         // Part 2: finding the best model, and how to know that it is good enough ------------------------------------
-        section(1, 'How do you know that the model you picked is good enough?'),
+        section(1, 'How do you know that the model you picked is good enough, and how good is it?'),
         // What we want from the flow for choosing a model, from Session 2.
         ...takeSlides(session2, ['What we want when we choose a model'], 1),
         // Training, validation and test, as it opened this part in Session 2 (a made-up district, see `custom-data`).

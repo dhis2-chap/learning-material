@@ -5,7 +5,7 @@ import { Callout, Goals, Heading, Note, type Slide } from '@learning-material/de
 // yet (2026-11-25): this is the definition proposed for it, written out here because Ivar asked for it on the slide.
 // When the term is in terminology.yaml (dhis2-chap/user-stories), make this slide say the same.
 
-const TITLE = 'Selection bias in model evaluation';
+const TITLE = 'What we mean by selection bias';
 const POINTS = [
     <><strong>The best model is partly good and partly lucky.</strong> The luck does not carry over to new data.</>,
     <><strong>Larger the more models you compare.</strong></>,

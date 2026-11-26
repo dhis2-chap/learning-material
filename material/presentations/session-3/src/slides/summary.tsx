@@ -4,7 +4,7 @@ import { Callout, Goals, Heading, type Slide } from '@learning-material/deck';
 // The last slide before the feedback questions: what to remember from part 2. The recap in part 1 is not summed up
 // again. The points are the ones the slides on selection bias and the best-practice path make.
 
-const TITLE = 'Summary: finding the best model';
+const TITLE = 'Summary';
 
 const POINTS = [
     <><strong>The best of many models looks better in the evaluation than it is.</strong> It is partly good and partly lucky. That gap is the selection bias.</>,
@@ -19,7 +19,7 @@ export const sessionSummary: Slide = {
     steps: POINTS.length,
     content: ({ step }) => (
         <>
-            <Heading kicker="Summary" title="Finding the best model" />
+            <Heading title={TITLE} />
             <Goals step={step} items={POINTS} />
             <div className={step < POINTS.length ? 'crps-know-callout reveal-hidden' : 'crps-know-callout'} aria-hidden={step < POINTS.length || undefined}>
                 <Callout>
