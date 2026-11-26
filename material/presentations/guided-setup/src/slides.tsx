@@ -97,7 +97,7 @@ export const presentation: Presentation = {
             kind: 'title',
             content: () => (
                 <TitleSlide
-                    eyebrow="DHIS2 Modeling App · Proposal for feedback"
+                    eyebrow="DHIS2 Modeling App · Proposal for feedback · 26 November 2026"
                     title={TITLE}
                     lede="The ideas come from internal discussions of recent feedback. This is a working prototype, not a release. We would like your feedback, and to develop it together with you."
                     parts={PARTS}
