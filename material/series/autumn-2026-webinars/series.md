@@ -36,3 +36,12 @@ After the webinar you can try the practice set: one larger task that puts the th
 ## Session 4, 3 December 2026
 
 Topic to be announced.
+
+## Session 5, 10 December 2026
+
+No live session this day. Instead there will be a session you do on your own, when it suits you. Topic to be
+announced.
+
+## Session 6, 17 December 2026
+
+Topic to be announced.

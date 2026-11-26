@@ -1,4 +1,4 @@
-import { Goals, Heading, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Goals, Heading, LiveLeaderboard, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as bbcCv } from '@learning-material/selection-bias-bbc-cv/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
@@ -144,8 +144,19 @@ export const presentation: Presentation = {
         bestPracticePath,
         evaluationData,
 
-        // Close: what to remember from part 2, then the same two feedback questions as Session 2.
+        // Close: what to remember from part 2, the leaderboard, then the same two feedback questions as Session 2.
         sessionSummary,
+        // The scores of the quizzes of both parts, before the feedback questions.
+        {
+            title: 'Leaderboard',
+            part: 1,
+            content: () => (
+                <>
+                    <Heading title="Leaderboard" />
+                    <LiveLeaderboard />
+                </>
+            ),
+        },
         ...FEEDBACK_QUESTIONS.map((question, index): Slide => ({
             title: `Your feedback ${index + 1}`,
             part: 1,
