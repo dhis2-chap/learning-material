@@ -7,7 +7,8 @@
   "exports": {
     "./slides": "./src/slides.tsx",
     "./questions": "./src/questions.ts",
-    "./compare": "./src/slides/compareMetrics.compute.ts"
+    "./compare": "./src/slides/compareMetrics.compute.ts",
+    "./model-pool": "./src/slides/modelPool.tsx"
   },
   "scripts": {
     "dev": "vite",

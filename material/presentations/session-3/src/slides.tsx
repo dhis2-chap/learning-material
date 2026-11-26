@@ -13,6 +13,7 @@ import { recapTopics } from './slides/recapTopics';
 import { selectionBiasEvaluation, selectionBiasRough } from './slides/selectionBias';
 import { selectionBiasDefinition } from './slides/selectionBiasDefinition';
 import { sessionSummary } from './slides/summary';
+import { shiftPoolMeans } from './slides/shiftPool';
 import { separateTestSet } from './slides/testSet';
 import { whyTooOptimistic } from './slides/whyTooOptimistic';
 
@@ -110,6 +111,8 @@ export const presentation: Presentation = {
             'One round of the experiment',
             'More models: the validation year and the next, on average',
         ], 1),
+        // The same means with the 20 shifted baseline models as the other models (./slides/shiftPool.tsx).
+        shiftPoolMeans,
         // What the experiments showed, in three points, then why an estimate of the selection bias is what we want next.
         ...takeSlides(session2, ['Three things happen as you try more models'], 1),
         whyTooOptimistic,
