@@ -6,7 +6,9 @@
   "type": "module",
   "exports": {
     "./slides": "./src/slides.tsx",
-    "./questions": "./src/questions.ts"
+    "./questions": "./src/questions.ts",
+    "./plots": "./src/plots.ts",
+    "./EvaluationPlot": "./src/EvaluationPlot.tsx"
   },
   "scripts": {
     "dev": "vite",
