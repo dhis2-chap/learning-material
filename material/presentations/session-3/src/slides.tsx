@@ -10,7 +10,7 @@ import { differentPicks, sameMedianExample } from './slides/crpsExamples';
 import { crpsToKnow } from './slides/crpsToKnow';
 import { evaluationToday } from './slides/evaluationToday';
 import { recapTopics } from './slides/recapTopics';
-import { selectionBiasEvaluation, selectionBiasRough, selectionBiasWhere } from './slides/selectionBias';
+import { selectionBiasEvaluation, selectionBiasRough } from './slides/selectionBias';
 import { selectionBiasDefinition } from './slides/selectionBiasDefinition';
 import { sessionSummary } from './slides/summary';
 import { separateTestSet } from './slides/testSet';
@@ -135,7 +135,6 @@ export const presentation: Presentation = {
         // `selectionBiasWindowSize`, `selectionBiasEvaluationWithPlots`, `selectionBiasShifts` and
         // `selectionBiasShiftsOnly`.
         selectionBiasEvaluation,
-        selectionBiasWhere,
         selectionBiasRough,
         ...quizSlides(1, 'Selection bias', SELECTION_BIAS_QUESTIONS),
         // What the three sessions add up to: the path through an evaluation, and how much data it needs.
