@@ -7,8 +7,10 @@ Status, decisions and open questions live in the main epic, [CLIM-1752](https://
 
 ## Where we are
 
-As of November 2026 this is a proposal, not a decision. The deck under Material shows the flow and mockups and was
-made for a meeting on 12 November 2026. The next step is a spike meeting to agree the flow and file the tasks.
+As of 25 November 2026 this is a proposal, not a decision. Mockups were shown on 12 November 2026. A first
+prototype, a guided setup in four steps (data, evaluate, promote, predict), runs on a chap-frontend branch, and the
+walk-through under Material asks for feedback on it. The next step is a spike meeting to agree the flow and file the
+tasks.
 
 ## How to contribute
 

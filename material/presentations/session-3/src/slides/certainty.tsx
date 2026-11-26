@@ -10,7 +10,7 @@ import { SAME_MEDIAN, scored, type ScoredForecast } from './crpsExamples.data';
 // where what was reported is inside the 80% band, and relate that to the coverage metric.
 //   1. The narrow and the wider invented band of 'Three forecasts with the same median', now with the weeks counted.
 //      Too uncertain is one sentence: it cannot be seen from 12 weeks, and it is less often a problem.
-//   2. Two quiz plots (certainty.data.ts).
+//   2. Two quiz plots (certainty.data.ts), and between them the first one next to the same median with a wider band.
 
 const hide = (hidden: boolean) => (hidden ? ' reveal-hidden' : '');
 const [NARROW, WIDER] = SAME_MEDIAN.map(scored);
@@ -72,36 +72,63 @@ const QUIZ_PLOTS = [QUIZ_TOO_CERTAIN, QUIZ_ABOUT_RIGHT].map(scored);
 const WIDER_PLOT = scored(QUIZ_TOO_CERTAIN_WIDER);
 const QUIZ_KICKER = 'Too certain or too uncertain';
 
-/**
- * One plot per question on the presenter's screen; phones show the question text. Question 1 has a step for after the
- * answer is shown: the same median with a wider band, which holds more weeks and has a lower CRPS.
- */
-export const certaintyQuiz: Slide[] = CERTAINTY_QUESTIONS.map((question: QuizQuestion, index) => ({
+/** One plot per question on the presenter's screen; phones show the question text. */
+const quizSlide = (question: QuizQuestion, index: number): Slide => ({
     title: `${QUIZ_KICKER}: question ${index + 1}`,
     part: 0,
     live: [question],
-    steps: index === 0 ? 1 : 0,
-    content: ({ step }) => {
-        const wider = index === 0 && step >= 1;
-        return (
-            <>
-                <Heading kicker="Check" title={`${QUIZ_KICKER}: question ${index + 1} of ${CERTAINTY_QUESTIONS.length}`} />
-                <LivePoll
-                    question={question}
-                    figure={
-                        <>
-                            <ExampleChart forecast={wider ? WIDER_PLOT : QUIZ_PLOTS[index]} bands dots only80 maxY={130} width={900} height={190} />
-                            <Legend />
-                            {index === 0 && (
-                                <p className={`certainty-wider${hide(!wider)}`} aria-hidden={!wider || undefined}>
-                                    The same median with a wider band: inside <strong>{WIDER_PLOT.inside} of {WIDER_PLOT.weeks.length} weeks</strong>, and
-                                    CRPS <strong>{WIDER_PLOT.crps.toFixed(1)}</strong> instead of {QUIZ_PLOTS[0].crps.toFixed(1)}.
-                                </p>
-                            )}
-                        </>
-                    }
-                />
-            </>
-        );
-    },
-}));
+    content: () => (
+        <>
+            <Heading kicker="Check" title={`${QUIZ_KICKER}: question ${index + 1} of ${CERTAINTY_QUESTIONS.length}`} />
+            <LivePoll
+                question={question}
+                figure={
+                    <>
+                        <ExampleChart forecast={QUIZ_PLOTS[index]} bands dots only80 maxY={130} width={900} height={190} />
+                        <Legend />
+                    </>
+                }
+            />
+        </>
+    ),
+});
+
+// After question 1: its forecast next to the same median with a wider band, which holds more weeks and has a lower CRPS.
+const WIDER_TITLE = 'The same median with a wider band';
+const COMPARED = [
+    { name: 'The forecast in question 1', forecast: QUIZ_PLOTS[0] },
+    { name: 'The same median, a wider band', forecast: WIDER_PLOT },
+];
+
+export const widerBand: Slide = {
+    title: WIDER_TITLE,
+    part: 0,
+    steps: 2,
+    content: ({ step }) => (
+        <>
+            <Heading title={WIDER_TITLE} />
+            <div className="crps-example-row" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+                {COMPARED.map(({ name, forecast }, index) => (
+                    <div key={name} className={`crps-example-item${hide(index > step)}`} aria-hidden={index > step || undefined}>
+                        <h3>{name}</h3>
+                        <ExampleChart forecast={forecast} bands dots only80 maxY={130} width={560} height={155} />
+                        <p className="certainty-count">
+                            Inside the band: <strong>{forecast.inside} of {forecast.weeks.length} weeks</strong>
+                        </p>
+                        <p className="certainty-count">
+                            CRPS: <strong>{forecast.crps.toFixed(1)}</strong>
+                        </p>
+                    </div>
+                ))}
+            </div>
+            <Legend />
+            <div className={`crps-example-callout${hide(step < 2)}`} aria-hidden={step < 2 || undefined}>
+                <Callout>
+                    <p>The wider band holds more of the weeks, and the forecast gets a lower CRPS.</p>
+                </Callout>
+            </div>
+        </>
+    ),
+};
+
+export const certaintyQuiz: Slide[] = [quizSlide(CERTAINTY_QUESTIONS[0], 0), widerBand, quizSlide(CERTAINTY_QUESTIONS[1], 1)];

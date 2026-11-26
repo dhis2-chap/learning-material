@@ -1,0 +1,72 @@
+/* The best-practice path: one row per step, with its number, what to do, why, and the session it comes from. */
+.best-path {
+    display: grid;
+    grid-template-columns: auto minmax(0, 7fr) minmax(0, 8fr) auto;
+    column-gap: 18px;
+    row-gap: 4px;
+    align-items: center;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.best-path li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 3px 16px 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--soft);
+}
+.best-path li.best-experimental {
+    background: var(--accent-soft);
+    border-color: #c6d9f3;
+}
+.best-path .goal-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+}
+.best-path .best-step-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+}
+.best-path .best-step-what {
+    font-size: 20px;
+    line-height: 1.25;
+}
+.best-path .best-step-from {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.best-path .best-tag {
+    margin-left: 10px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fff1d6;
+    border: 1px solid #e0b354;
+    color: #6b4a00;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.best-note {
+    margin-top: 12px !important;
+    font-size: 19px;
+}
+
+@media (max-width: 760px) {
+    .best-path li {
+        grid-template-columns: auto minmax(0, 1fr);
+        row-gap: 4px;
+    }
+    .best-path .best-step-what,
+    .best-path .best-step-from {
+        grid-column: 2;
+    }
+}

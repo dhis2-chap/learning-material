@@ -76,6 +76,19 @@ export const Video = ({ src, caption }: { src?: string; caption: string }) => (
     </figure>
 );
 
+/**
+ * A recording on the left and what to notice on the right, one point at a time: the layout of a slide that shows a
+ * feature with a screen recording. The slide needs `steps: points.length - 1`.
+ */
+export const Feature = ({ caption, src, points, step }: { caption: string; src?: string; points: ReactNode[]; step: number }) => (
+    <div className="split split-wide">
+        <Video src={src} caption={caption} />
+        <div className="split-main">
+            <Points items={points} step={step} />
+        </div>
+    </div>
+);
+
 export const Callout = ({ children }: { children: ReactNode }) => <div className="callout">{children}</div>;
 
 export const Takeaways = ({ items }: { items: ReactNode[] }) => (

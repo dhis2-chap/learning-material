@@ -164,9 +164,9 @@ const evaluationSlide = ({ title, lede, example, nameOf, rowsShown, steps, note,
     };
 };
 
-const EVALUATION_TITLE = 'An evaluation of six models, with the selection bias';
+const EVALUATION_TITLE = 'Example: selection bias in the Modeling app';
 const EVALUATION_STEPS = [
-    <>One row per model, scored on the same {EXAMPLE.splits} split points. Lower CRPS is better.</>,
+    <>Now a real evaluation: one row per model, scored on the same {EXAMPLE.splits} split points. Lower CRPS is better.</>,
     <>Compared with the baseline model: green is better, red is worse. The best is {percent(EXAMPLE.validationValue)} better.</>,
     <>New: how much of that lead is expected to be gone on new data, and what to expect instead. <strong>Report the expected number.</strong></>,
 ];
@@ -175,7 +175,7 @@ const EVALUATION_NEW = <>New: how much of the lead is luck, and what to expect i
 
 export const selectionBiasEvaluation = evaluationSlide({
     title: EVALUATION_TITLE,
-    lede: 'A coming version of the Modeling app: Evaluate → Benchmarks, one evaluation opened.',
+    lede: 'How it could look when you compare models. A coming version, not released yet.',
     example: EXAMPLE,
     nameOf: model => MODEL_NAMES[model] ?? model,
     steps: [EVALUATION_STEPS[0], EVALUATION_STEPS[1], EVALUATION_NEW],
@@ -358,7 +358,7 @@ export const selectionBiasWindowSize: Slide = {
 const WHERE_TITLE = 'How to get the estimate for your evaluation';
 const WHERE_ITEMS = [
     <><strong>Make the evaluation.</strong> Evaluate → Benchmarks → New benchmark (the app calls an evaluation a benchmark). Pick your dataset.</>,
-    <><strong>Set Number of splits to 24 or more.</strong> For monthly data, that is two years. When the evaluation forecasts 3 periods ahead, Chap gives no estimate with fewer than 20.</>,
+    <><strong>Use many split points</strong> (Number of splits). More split points give a better estimate, and with too few Chap gives none. We have not settled on a number.</>,
     <><strong>Run two or more models in it.</strong> Add more later with Add models. Baseline models do not count.</>,
     <><strong>Open the evaluation.</strong> The baseline model runs by itself if it has not run yet. Wait until it has finished.</>,
     <><strong>Scroll to the Selection bias card</strong> under the table. If something is missing, the card says what.</>,
@@ -370,7 +370,7 @@ export const selectionBiasWhere: Slide = {
     steps: WHERE_ITEMS.length - 1,
     content: ({ step }) => (
         <>
-            <Heading title={WHERE_TITLE} lede="In a coming version of Chap and the Modeling app. The change is being reviewed now." />
+            <Heading title={WHERE_TITLE} lede="In a coming version of Chap and the Modeling app." />
             <Points items={WHERE_ITEMS} step={step} />
         </>
     ),

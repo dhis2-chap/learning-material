@@ -24,9 +24,3 @@
     height: 170px;
     max-height: none;
 }
-/* The step after the answer to question 1: what the same median gets with a wider band. */
-.slide .certainty-wider {
-    margin: 8px 0 0;
-    font-size: 20px;
-    color: var(--good);
-}

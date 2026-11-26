@@ -110,7 +110,7 @@ export const sameMedianExample: Slide = {
             <Examples forecasts={SAME} step={step} maxY={200} width={380} height={230} />
             <div className={`crps-example-callout${hide(step < 3)}`} aria-hidden={step < 3 || undefined}>
                 <Callout>
-                    <p>MAE cannot tell the three forecasts apart. CRPS can, because it also looks at the band.</p>
+                    <p>MAE cannot tell the three forecasts apart. CRPS can, because it looks at all the predicted values. The band shows how they are spread.</p>
                 </Callout>
             </div>
         </>

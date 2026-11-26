@@ -30,11 +30,11 @@ const N = SPLITS.length;
 /** Months each row forecasts in the drawing. Chap's evaluations can forecast more or fewer. */
 const AHEAD = 3;
 const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
-/** Split points after the evaluation's last one, drawn as empty outlines: months that have not happened yet. */
+/** Split points after the evaluation's last one, drawn in grey: months that have not happened yet. */
 const NOT_YET = 4;
 /** Every month on the x-axis: the split points' months, the months the last rows forecast, and those not yet here. */
-const MONTHS = Array.from({ length: N + AHEAD + NOT_YET }, (_, index) => {
-    const [year, month] = SPLITS[0].split('-').map(Number);
+const monthsOf = (splits: string[]) => Array.from({ length: splits.length + AHEAD + NOT_YET }, (_, index) => {
+    const [year, month] = splits[0].split('-').map(Number);
     const at = month - 1 + index;
     return { year: year + Math.floor(at / 12), letter: MONTH_LETTERS[at % 12] };
 });
@@ -46,21 +46,25 @@ const LONGEST = N - 1 - LEFT_OUT;
 const WINDOWS = ((LONGEST + 1) * LONGEST) / 2;
 const PAIRS = Array.from({ length: LONGEST }, (_, index) => index + 1).reduce((sum, b) => sum + b * (LONGEST + 1 - b), 0);
 
-const SplitChart = ({ window, tests, notYet }: { window?: [number, number]; tests?: boolean; notYet?: boolean }) => {
+/** `count` shows only the last split points, in taller rows: a larger drawing for the slide that only explains the rows. */
+const SplitChart = ({ window, tests, notYet, count = N }: { window?: [number, number]; tests?: boolean; notYet?: boolean; count?: number }) => {
+    const splits = SPLITS.slice(-count);
+    const n = splits.length;
+    const months = monthsOf(splits);
     const width = 1100;
-    const row = 8;
-    const gap = 2;
+    const row = n < N ? 11 : 8;
+    const gap = n < N ? 3 : 2;
     const box = { left: 110, right: 8, top: 4, bottom: 52 };
-    const height = box.top + (N + NOT_YET) * (row + gap) + box.bottom;
-    const column = (width - box.left - box.right) / MONTHS.length;
+    const height = box.top + (n + NOT_YET) * (row + gap) + box.bottom;
+    const column = (width - box.left - box.right) / months.length;
     const xOf = (month: number) => box.left + month * column;
     const yOf = (index: number) => box.top + index * (row + gap);
-    const axisY = yOf(N + NOT_YET) + 4;
-    const years = [...new Set(MONTHS.map(month => month.year))];
+    const axisY = yOf(n + NOT_YET) + 4;
+    const years = [...new Set(months.map(month => month.year))];
     return (
         <svg className="eval-today-chart" viewBox={`0 0 ${width} ${height}`} role="img"
-            aria-label={`${N} split points from ${SPLITS[0]} to ${SPLITS.at(-1)}, one per row: the data the model is trained on, and the ${AHEAD} months it forecasts`}>
-            {SPLITS.map((period, index) => {
+            aria-label={`${n} split points from ${splits[0]} to ${splits.at(-1)}, one per row: the data the model is trained on, and the ${AHEAD} months it forecasts`}>
+            {splits.map((period, index) => {
                 const inWindow = window !== undefined && index >= window[0] && index < window[1];
                 const leftOut = window !== undefined && Boolean(tests) && index >= window[1] && index < window[1] + LEFT_OUT;
                 const isTest = window !== undefined && Boolean(tests) && index >= window[1] + LEFT_OUT;
@@ -78,21 +82,21 @@ const SplitChart = ({ window, tests, notYet }: { window?: [number, number]; test
             })}
             {/* The rows we would like to test the pick on: always there, so the drawing keeps its size. */}
             <g className={notYet ? undefined : 'reveal-hidden'}>
-                {Array.from({ length: NOT_YET }, (_, extra) => N + extra).map(index => (
+                {Array.from({ length: NOT_YET }, (_, extra) => n + extra).map(index => (
                     <g key={index}>
                         <rect x={0.75} y={yOf(index) + 0.75} width={xOf(index + 1) - 3.5} height={row - 1.5} rx={2} className="eval-today-not-yet" />
                         {Array.from({ length: AHEAD }, (_, ahead) => (
-                            <rect key={ahead} x={xOf(index + 1 + ahead) + 0.75} y={yOf(index) + 0.75} width={column - 4.5} height={row - 1.5} rx={2} className="eval-today-not-yet" />
+                            <rect key={ahead} x={xOf(index + 1 + ahead) + 0.75} y={yOf(index) + 0.75} width={column - 4.5} height={row - 1.5} rx={2} className="eval-today-not-yet eval-today-not-yet-forecast" />
                         ))}
                     </g>
                 ))}
             </g>
-            {MONTHS.map((month, index) => (
+            {months.map((month, index) => (
                 <text key={index} x={xOf(index) + column / 2} y={axisY + 16} className="eval-today-tick" textAnchor="middle">{month.letter}</text>
             ))}
             {years.map(year => {
-                const first = MONTHS.findIndex(month => month.year === year);
-                const count = MONTHS.filter(month => month.year === year).length;
+                const first = months.findIndex(month => month.year === year);
+                const count = months.filter(month => month.year === year).length;
                 return (
                     <g key={year}>
                         <line x1={xOf(first) + 4} x2={xOf(first + count) - 6} y1={axisY + 24} y2={axisY + 24} className="eval-today-yearline" />
@@ -115,7 +119,7 @@ interface Step {
 }
 
 /** The points stay on the slide as they come, one under the other, so the whole slide can be read at the end. */
-const splitSlide = (title: string, steps: Step[]): Slide => ({
+const splitSlide = (title: string, steps: Step[], count?: number): Slide => ({
     title,
     part: 1,
     steps: steps.length - 1,
@@ -124,7 +128,7 @@ const splitSlide = (title: string, steps: Step[]): Slide => ({
         return (
             <>
                 <Heading title={title} />
-                <SplitChart window={window} tests={tests} notYet={notYet} />
+                <SplitChart window={window} tests={tests} notYet={notYet} count={count} />
                 <p className="eval-today-legend">
                     <span><i className="eval-today-key" style={{ background: '#c4dcf2' }} />data the model is trained on</span>
                     <span><i className="eval-today-key" style={{ background: '#5d84c4' }} />months it forecasts, and is scored on</span>
@@ -148,11 +152,14 @@ const EXAMPLE_WINDOW: [number, number] = [2, 5];
 const LONG_WINDOW: [number, number] = [6, 18];
 const SHORT_WINDOW: [number, number] = [10, 11];
 
+/** Split points drawn on the first slide: the evaluation's last year, so the rows are large enough to read. */
+const SHOWN = 12;
+
 export const evaluationToday = splitSlide('How an evaluation picks a model today', [
     { text: <><strong>Each row is one split point.</strong> The model is trained on the data up to it and forecasts the next {AHEAD} months. Rows are one month apart, so the forecasts overlap.</> },
-    { text: <><strong>Every model gets a score for each forecast, and the model with the best average over all {N} rows is picked.</strong> It may be the best model. It may also have been lucky on these months.</> },
+    { text: <><strong>Every model gets a score for each forecast, and the model with the best average over all {SHOWN} rows is picked.</strong> It may be the best model. It may also have been lucky on these months.</> },
     { notYet: true, text: <><strong>What we would like: test the model we picked on the months after these,</strong> to see how much of its lead is left. But they have not happened yet.</> },
-]);
+], SHOWN);
 
 export const samePickWithLessData = splitSlide('Would we have picked the same model with less data?', [
     { notYet: true, text: <><strong>We cannot test on months that have not happened.</strong> So Chap moves the same situation back in time.</> },

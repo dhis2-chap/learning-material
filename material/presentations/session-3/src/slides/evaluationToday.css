@@ -24,15 +24,13 @@
     fill: #9aa3b2;
 }
 .eval-today-not-yet {
-    fill: none;
-    stroke: var(--muted);
-    stroke-width: 1.5;
-    stroke-dasharray: 4 3;
+    fill: #e3e6ea;
+}
+.eval-today-not-yet.eval-today-not-yet-forecast {
+    fill: #aeb5bf;
 }
 .eval-today-key.eval-today-key-not-yet {
-    box-sizing: border-box;
-    border: 1.5px dashed var(--muted);
-    background: none;
+    background: #aeb5bf;
 }
 .eval-today-dim {
     opacity: 0.25;
