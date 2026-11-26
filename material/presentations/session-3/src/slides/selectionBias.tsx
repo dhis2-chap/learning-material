@@ -358,7 +358,7 @@ export const selectionBiasWindowSize: Slide = {
 const WHERE_TITLE = 'How to get the estimate for your evaluation';
 const WHERE_ITEMS = [
     <><strong>Make the evaluation.</strong> Evaluate → Benchmarks → New benchmark (the app calls an evaluation a benchmark). Pick your dataset.</>,
-    <><strong>Set Number of splits to 24 or more.</strong> For monthly data, that is two years. With fewer than 12 Chap gives no estimate, and when the evaluation forecasts 3 periods ahead it needs about 18 to 24.</>,
+    <><strong>Set Number of splits to 24 or more.</strong> For monthly data, that is two years. When the evaluation forecasts 3 periods ahead, Chap gives no estimate with fewer than 20.</>,
     <><strong>Run two or more models in it.</strong> Add more later with Add models. Baseline models do not count.</>,
     <><strong>Open the evaluation.</strong> The baseline model runs by itself if it has not run yet. Wait until it has finished.</>,
     <><strong>Scroll to the Selection bias card</strong> under the table. If something is missing, the card says what.</>,
@@ -378,7 +378,7 @@ export const selectionBiasWhere: Slide = {
 
 // 5 ---------------------------------------------------------------------------------------------------------------
 const ROUGH_TITLE = 'How rough the estimate is';
-// The first two are what chap-core#939 reports from its tests on made-up scores: the spread of one estimate (35% to 45%
+// The first two are what chap-core#939 reports from its tests on made-up scores: the spread of one estimate (25% to 50%
 // of the true bias), and a bit more than half of the bias found when good and bad stretches are longer than a block.
 const ROUGH_ITEMS = [
     <><strong>One estimate is rough.</strong> It uses only the evaluation’s own split points. In tests on made-up scores it was often off by a third or more of the bias it should find.</>,

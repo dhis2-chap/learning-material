@@ -511,5 +511,25 @@
    "spread": 1.0,
    "logBias": 0.5
   }
+ },
+ "bootstrap": {
+  "estimatedBias": 0.0281,
+  "estimatedValue": -0.0168,
+  "blockSize": 3,
+  "nDraws": 2000,
+  "nDrawsScored": 2000,
+  "nDrawsPicked": {
+   "cfg_s1.00_b-0.35": 3,
+   "cfg_s1.00_b-0.30": 22,
+   "cfg_s1.00_b-0.25": 86,
+   "cfg_s1.00_b-0.20": 193,
+   "cfg_s1.00_b-0.15": 384,
+   "cfg_s1.00_b-0.10": 507,
+   "cfg_s1.00_b-0.05": 591,
+   "cfg_s1.00_b+0.05": 190,
+   "cfg_s1.00_b+0.10": 19,
+   "cfg_s1.00_b+0.15": 4,
+   "cfg_s1.00_b+0.25": 1
+  }
  }
 }

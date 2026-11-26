@@ -358,5 +358,17 @@
   "timestral": 0.3081,
   "timestral_climate": 0.2959,
   "timestral_malaria": 0.2905
+ },
+ "bootstrap": {
+  "estimatedBias": 0.0086,
+  "estimatedValue": 0.1701,
+  "blockSize": 3,
+  "nDraws": 2000,
+  "nDrawsScored": 2000,
+  "nDrawsPicked": {
+   "ar_monthly_light": 61,
+   "timestral_climate": 226,
+   "timestral_malaria": 1713
+  }
  }
 }

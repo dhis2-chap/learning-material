@@ -456,5 +456,15 @@
   "shift_+0.40": 0.4,
   "shift_+0.45": 0.45,
   "shift_+0.50": 0.5
+ },
+ "bootstrap": {
+  "estimatedBias": 0.0,
+  "estimatedValue": 0.1787,
+  "blockSize": 3,
+  "nDraws": 2000,
+  "nDrawsScored": 2000,
+  "nDrawsPicked": {
+   "timestral_malaria": 2000
+  }
  }
 }
