@@ -13,8 +13,8 @@ import { estimateOf, EXAMPLE, percent, percent1, points, settlesFrom, SHIFTS_EXA
 // Shown in the session:
 //   - `selectionBiasEvaluation`: the evaluation in the Modeling app: the table, compared with the baseline model, and
 //     the selection bias. No plots: they belong to the earlier method.
-//   - `selectionBiasWhere`: what to do to get the estimate for your own evaluation.
 //   - `selectionBiasRough`: how rough the estimate is.
+// Kept but not shown, cut on 2026-11-26: `selectionBiasWhere`, what to do to get the estimate for your own evaluation.
 // Kept but not shown, from the earlier method (windows of split points and a fitted line, chap-core#931 and #937,
 // chap-blocks#4): `selectionBiasEvaluationWithPlots`, `selectionBiasShifts`, `selectionBiasShiftsOnly`,
 // `selectionBiasHow` and `selectionBiasWindowSize`, and the four slides in evaluationToday.tsx.

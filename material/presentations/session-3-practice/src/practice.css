@@ -1,0 +1,40 @@
+/* The practice set of Session 3. The plots, the table and the question layout are Session 2 practice's (its
+   practice.css comes with EvaluationPlot); this adds what the case needs. */
+
+/* The table of the case: the row of the baseline model, and worse than it. */
+.practice-table .case-baseline th,
+.practice-table .case-baseline td {
+    background: var(--accent-soft);
+}
+.practice-table .case-worse {
+    color: var(--bad, #b3261e);
+    font-weight: 700;
+}
+.practice-table code {
+    font-size: 14px;
+}
+
+/* Two provinces, each with the model and the baseline model side by side. */
+.case-plots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+}
+
+/* The table of the case needs more of the width than a plot does, so no model name wraps. */
+.practice-ask.case-ask {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 28px;
+}
+.case-table tbody th,
+.case-table tbody td {
+    white-space: nowrap;
+    padding: 6px 8px;
+}
+.case-table thead th {
+    padding: 6px 8px;
+    vertical-align: bottom;
+}
+.practice-table.case-table thead th {
+    white-space: normal;
+}
