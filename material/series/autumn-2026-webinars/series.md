@@ -24,12 +24,14 @@ watch the recording.
 
 ## Session 3, 26 November 2026
 
-**How much to trust an evaluation** A rough plan, not final yet. We start with a recap of Session 2 and clear up what
-was hard: why the best of many models looks better than it is. Then we look at what you can do about it, such as
-holding out data the models have never seen and checking whether a model is better across years and regions, and at
-what to do when no model is better than the baseline model.
+**How much to trust an evaluation** We start with a recap of CRPS. Then we look at selection bias: why the best of
+many models looks better than it is, and how to estimate by how much. We end with best practice for evaluating models.
 
 Builds on Session 2.
+
+After the webinar you can try the practice set: one larger task that puts the three sessions together.
+
+{{material session-3, session-3-practice}}
 
 ## Session 4, 3 December 2026
 
