@@ -27,6 +27,11 @@ const HEARD = [
         <strong>The terms are confusing.</strong> Model template, configured model and trained model are often misunderstood or mixed
         up.
     </>,
+    <>
+        <strong>Covered in the webinar series.</strong> Model template is now called modeling package. A modeling package becomes a
+        configured model when its choices are made, and a trained model when it has learned from data. The app’s screens still say
+        model template.
+    </>,
 ];
 
 const CHANGES = [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXAMPLE, percent, percent1, points, settlesFrom, SHIFTS_EXAMPLE, SHIFTS_ONLY_EXAMPLE } from './selectionBias.data';
+import { EXAMPLE, estimateOf, percent, percent1, points, settlesFrom, SHIFTS_EXAMPLE, SHIFTS_ONLY_EXAMPLE } from './selectionBias.data';
 
 // The numbers the selection bias slides say, from the team's research on Thailand (selectionBiasThailand.json).
 describe('the selection bias example', () => {
@@ -8,6 +8,20 @@ describe('the selection bias example', () => {
         expect(points(EXAMPLE.estimatedBias)).toBe('1 percentage point');
         expect(percent(EXAMPLE.estimatedValue)).toBe('17%');
         expect(percent(EXAMPLE.nextYearValue)).toBe('13%');
+    });
+
+    it('says the bootstrap estimate (chap-core#939) on the evaluation slide and How rough the estimate is', () => {
+        const estimate = estimateOf(EXAMPLE);
+        expect(estimate.method).toBe('bootstrap');
+        expect(estimate.estimatedBias).toBe(0.0086);
+        expect(points(estimate.estimatedBias)).toBe('1 percentage point');
+        expect(percent(estimate.estimatedValue)).toBe('17%');
+        expect(estimate.estimatedValue).toBeCloseTo(EXAMPLE.validationValue - estimate.estimatedBias, 4);
+        // The draws mostly pick the final model, so the bias is small; with only one model ever picked it is zero.
+        expect(EXAMPLE.bootstrap.nDrawsPicked.timestral_malaria).toBeGreaterThan(EXAMPLE.bootstrap.nDraws / 2);
+        expect(estimateOf(SHIFTS_EXAMPLE).estimatedBias).toBe(0);
+        expect(SHIFTS_EXAMPLE.bootstrap.nDrawsPicked).toEqual({ timestral_malaria: SHIFTS_EXAMPLE.bootstrap.nDraws });
+        expect(estimateOf(SHIFTS_ONLY_EXAMPLE).estimatedValue).toBeLessThan(0);
     });
 
     it('takes the bias off the score, and the rounded numbers add up', () => {

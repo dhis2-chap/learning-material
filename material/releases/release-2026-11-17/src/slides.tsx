@@ -1,5 +1,4 @@
-import { Card, Cards, Heading, Note, Points, Reveal, SectionSlide, TitleSlide, Video, type Presentation } from '@learning-material/deck';
-import type { ReactNode } from 'react';
+import { Card, Cards, Feature, Heading, Note, Points, Reveal, SectionSlide, TitleSlide, type Presentation } from '@learning-material/deck';
 
 // Release notes for one release: a slide per change people will notice, each with a short screen recording from the
 // Modeling app where there is something to see. Drop the clips in src/videos/ under the names used below
@@ -11,16 +10,6 @@ const TITLE = 'What is new in the Modeling app 7.6 and chap-core 2.8';
 const LABEL = 'Release notes';
 const DATE = '17 November 2026';
 const PARTS = ['Modeling app', 'chap-core', 'Around Chap'];
-
-/** A change with a recording on the left and what to notice on the right, one point at a time. */
-const Feature = ({ caption, src, points, step }: { caption: string; src?: string; points: ReactNode[]; step: number }) => (
-    <div className="split split-wide">
-        <Video src={src} caption={caption} />
-        <div className="split-main">
-            <Points items={points} step={step} />
-        </div>
-    </div>
-);
 
 export const presentation: Presentation = {
     slug: 'release-2026-11-17',

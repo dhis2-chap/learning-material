@@ -1,6 +1,5 @@
-import { Card, Cards, Heading, Note, Points, Reveal, SectionSlide, TitleSlide, Video, takeSlides, type Presentation } from '@learning-material/deck';
+import { Card, Cards, Feature, Heading, Note, Points, Reveal, SectionSlide, takeSlides, TitleSlide, type Presentation } from '@learning-material/deck';
 import { presentation as release20261117 } from '@learning-material/release-2026-11-17/slides';
-import type { ReactNode } from 'react';
 
 // Release notes for everything since the last Community of Practice post (15 September 2026: Modeling App 7.0 and
 // chap-core 2.3), up to Modeling App 7.6 and chap-core 2.8. Signal review and response actions come from the 17 November
@@ -13,16 +12,6 @@ const TITLE = 'What is new in Chap since September 2026';
 const LABEL = 'Release notes';
 const DATE = '17 November 2026';
 const PARTS = ['Modeling App', 'chap-core', 'Around Chap'];
-
-/** A change with a recording on the left and what to notice on the right, one point at a time. */
-const Feature = ({ caption, src, points, step }: { caption: string; src?: string; points: ReactNode[]; step: number }) => (
-    <div className="split split-wide">
-        <Video src={src} caption={caption} />
-        <div className="split-main">
-            <Points items={points} step={step} />
-        </div>
-    </div>
-);
 
 export const presentation: Presentation = {
     slug: 'since-september-2026',

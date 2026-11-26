@@ -1146,5 +1146,6 @@ td.off {
 }
 .video figcaption {
     color: var(--muted);
-    font-size: 14px;
+    /* Read from the back of a room or on a shared screen. */
+    font-size: 18px;
 }
