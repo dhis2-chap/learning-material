@@ -4,7 +4,7 @@
 title: "Getting the data Chap needs with Open Geo Service"
 label: "Session 4"
 # kind: practice # or guide, tool; leave out for slides
-summary: "From the disease you work on to a model run on the right climate data: what to import, and how, with the Climate App and Open Geo Service."
+summary: "Dengue in Laos: bring in more climate covariates with Open Geo Service, and see in an evaluation whether they make a better model."
 audience: [district-health-officer, hmis-staff, epidemiologist]
 level: intro
 duration: 60 # minutes

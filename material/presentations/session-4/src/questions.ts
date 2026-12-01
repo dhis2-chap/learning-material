@@ -8,17 +8,17 @@ import type { LiveQuestion, QuizQuestion } from '@learning-material/deck';
 /** After "Questions to answer before you import": matching the climate data to the case data. */
 export const MATCH_QUESTIONS: QuizQuestion[] = [
     {
-        id: 's4-match-org-units-periods',
-        question: 'Your dengue cases are reported every week for each district. Which temperature does the model need?',
+        id: 's4-match-org-units-months',
+        question: 'Your dengue cases are reported every month for each district. Which relative humidity does the model need?',
         options: [
             {
-                label: 'One value for each district and each week',
+                label: 'One value for each district and each month',
                 correct: true,
-                explanation: 'The model puts the cases and the temperature side by side, so they need the same org units and the same weeks.',
+                explanation: 'The model puts the cases and the humidity side by side, so they need the same org units and the same months.',
             },
             {
-                label: 'One value per province per month',
-                explanation: 'The model needs a temperature for every district and every week it has cases for.',
+                label: 'One value for the whole country each month',
+                explanation: 'The model needs a value for every district it has cases for.',
             },
             {
                 label: 'One value per grid cell per day, as the data source gives it',
@@ -27,16 +27,16 @@ export const MATCH_QUESTIONS: QuizQuestion[] = [
         ],
     },
     {
-        id: 's4-match-years',
-        question: 'You want to evaluate models with a backtest. Your cases go back to 2018. Which years of temperature do you import?',
+        id: 's4-match-years-monthly',
+        question: 'You want to evaluate models with a backtest. Your cases go back to 2018. Which years of relative humidity do you import?',
         options: [
-            { label: 'Only the last year', explanation: 'A backtest trains and tests on earlier years too. Without temperature for those years, the model cannot use it.' },
+            { label: 'Only the last year', explanation: 'A backtest trains and tests on earlier years too. Without humidity for those years, the model cannot use it.' },
             {
                 label: 'The same years as your cases, from 2018',
                 correct: true,
-                explanation: 'Every week with cases needs a temperature, so the model can learn from the past and be tested on it.',
+                explanation: 'Every month with cases needs a value, so the model can learn from the past and be tested on it.',
             },
-            { label: 'Only the weeks you want to forecast', explanation: 'The model also needs the past, to learn how temperature and cases go together.' },
+            { label: 'Only the months you want to forecast', explanation: 'The model also needs the past, to learn how humidity and cases go together.' },
         ],
     },
 ];
@@ -56,9 +56,42 @@ export const PIPELINE_QUESTIONS: QuizQuestion[] = [
             { label: 'It fetches the data from the source again', explanation: 'Fetching is a separate step. A dry run checks what would be sent to DHIS2.' },
         ],
     },
+    {
+        id: 's4-pipeline-monthly-from-daily',
+        question: 'Your cases are monthly. Open Geo Service has relative humidity for every day. What do you do before the pipeline?',
+        options: [
+            {
+                label: 'Make a monthly dataset from it, with the mean of each month',
+                correct: true,
+                explanation: 'Open Geo Service sends values for the dataset’s own period. The monthly dataset then matches your monthly case data.',
+            },
+            {
+                label: 'Choose the mean in the pipeline',
+                explanation: 'The mean in the pipeline combines the values inside each org unit. It does not turn days into months.',
+            },
+            { label: 'Send only the first day of each month', explanation: 'One day says little about the month. The mean of all its days does.' },
+        ],
+    },
 ];
 
-export const ALL_QUESTIONS: QuizQuestion[] = [...MATCH_QUESTIONS, ...PIPELINE_QUESTIONS];
+/** After the three rounds side by side: how much to trust a small gain. */
+export const ROUNDS_QUESTIONS: QuizQuestion[] = [
+    {
+        id: 's4-rounds-small-gain',
+        question: 'Round 3 has a slightly lower CRPS than round 1. What do you conclude?',
+        options: [
+            {
+                label: 'It may help, but a small gain can be luck: check the selection bias first',
+                correct: true,
+                explanation: 'Every round is another model in the evaluation. The more you try, the better the best one looks by chance (Session 3).',
+            },
+            { label: 'Relative humidity makes the forecasts better', explanation: 'A small gain among several models can be luck. Check the selection bias, and compare with the baseline model.' },
+            { label: 'Always use every covariate you can get', explanation: 'More covariates do not always help. Each one is also more data to keep up to date.' },
+        ],
+    },
+];
+
+export const ALL_QUESTIONS: QuizQuestion[] = [...MATCH_QUESTIONS, ...PIPELINE_QUESTIONS, ...ROUNDS_QUESTIONS];
 
 /** Feedback at the end of the webinar, the same two questions as Sessions 2 and 3. */
 export const FEEDBACK_QUESTIONS: LiveQuestion[] = [

@@ -9,7 +9,6 @@ import {
     LivePoll,
     Note,
     Points,
-    reuseSlides,
     SectionSlide,
     takeSlides,
     Takeaways,
@@ -18,21 +17,25 @@ import {
     type QuizQuestion,
 } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
-import { backtestAgainstActual } from '@learning-material/slides';
-import { chap } from './chap-data';
-import { FEEDBACK_QUESTIONS, MATCH_QUESTIONS, PIPELINE_QUESTIONS } from './questions';
+import { FEEDBACK_QUESTIONS, MATCH_QUESTIONS, PIPELINE_QUESTIONS, ROUNDS_QUESTIONS } from './questions';
 
-// Session 4 of the webinar series: one flow from a disease to a model run on the right climate data. Sessions 1 to 3
-// started from data already in Chap; this one shows how it gets there. Facts about Open Geo Service come from its docs
-// (dhis2/open-geo-service, docs/importing_to_dhis2.md, built_in_datasets.md, authentication.md, main on 30 Nov 2026),
-// about the Climate App from dhis2/climate-app (src/data/datasets.js, src/components/import). Demo slides use `Feature`
-// without a recording: it shows "Recording to come" until a clip or a live demo is decided.
+// Session 4 of the webinar series: one experiment on real monthly dengue cases from Laos (climate-demo-dev). Models
+// have long been given temperature and rainfall (round 1). Open Geo Service brings in more covariates: daily highs and
+// lows (round 2), then relative humidity (round 3), each a configured model in the same evaluation table. The Climate
+// App is only mentioned, as how temperature and rainfall came into DHIS2 before.
+//
+// Facts about Open Geo Service come from its docs (dhis2/open-geo-service main, 1 Dec 2026: web_interface.md,
+// workflows.md, importing_to_dhis2.md, plugins/rasters/era5_land_cds.yaml); about the guided setup from the Modeling
+// App (chap-frontend #355, GuidedSetupPage). Placeholders:
+// - Demo slides use `Feature` without a recording: "Recording to come" until the clips are made.
+// - `RoundsTable` shows the rounds without scores until the backtests have run on climate-demo-dev and are saved with
+//   `pnpm snapshot`. Never fill in scores by hand.
 
 const TITLE = 'Getting the data Chap needs with Open Geo Service';
 const LABEL = 'Session 4';
-const SUMMARY = 'From the disease you work on to a model run on the right climate data: what to import, and how.';
+const SUMMARY = 'Dengue in Laos: do more climate covariates, brought in with Open Geo Service, make a better model?';
 
-export const PARTS = ['From the disease to the data', 'Two ways to get climate data into DHIS2', 'Step by step with Open Geo Service', 'From DHIS2 to a model'];
+export const PARTS = ['Where we left off', 'What else could matter for dengue', 'A new covariate with Open Geo Service', 'Did the new covariates help?'];
 
 type Slide = Presentation['slides'][number];
 
@@ -83,36 +86,37 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Sl
         ),
     }));
 
-/** The dataset on Chap master that the backtest below is run on, read from this presentation's snapshot. */
-const DatasetOnChap = () => {
-    const { dataset } = chap.data;
-    const periods = [...new Set(dataset.observations.map(o => o.period))].sort();
-    const features = [...new Set(dataset.observations.map(o => o.featureName))].filter((name): name is string => !!name && name !== dataset.targetColumn);
-    const years = periods.length ? `${periods[0].slice(0, 4)} to ${periods[periods.length - 1].slice(0, 4)}` : '';
-    return (
-        <>
-            <Heading title="A dataset with temperature from Open Geo Service" lede="A dataset on Chap’s demo server." />
-            <Cards columns={3}>
-                <Card title="Cases">
-                    <p>Dengue cases, every week, {years}. The numbers are simulated.</p>
-                </Card>
-                <Card title="Climate">
-                    <p>{features.map(name => name.replace(/_/g, ' ')).join(', ')}, from Open Geo Service, for the same org units and weeks.</p>
-                </Card>
-                <Card title="Size">
-                    <p>{periods.length} weeks for each org unit: enough years for an evaluation.</p>
-                </Card>
-            </Cards>
-        </>
-    );
-};
-
-const ROUTES = [
-    { aspect: 'Where the data comes from', climateApp: 'Google Earth Engine, at the moment you import', geoService: 'Kept on your own server, fetched from the sources' },
-    { aspect: 'How values add up to an org unit', climateApp: 'Set for each dataset', geoService: 'You choose: mean, sum, min, max or median' },
-    { aspect: 'Period types', climateApp: 'Daily, weekly or monthly', geoService: 'The dataset’s own: daily or monthly for climate data' },
-    { aspect: 'Before anything is stored', climateApp: 'Review, then import', geoService: 'A dry run that DHIS2 checks, then go live' },
+/** The three rounds of the experiment: each one a configured model with these covariates. */
+const ROUNDS = [
+    { round: 'Round 1', covariates: 'Temperature and rainfall' },
+    { round: 'Round 2', covariates: 'Round 1, with daily highs and lows of temperature' },
+    { round: 'Round 3', covariates: 'Round 2, with relative humidity' },
 ];
+
+/**
+ * The evaluation table of the rounds, `shown` rows of it. Placeholder: the scores come from the backtests on
+ * climate-demo-dev, saved in src/data/chap.json, once they have run.
+ */
+const RoundsTable = ({ shown }: { shown: number }) => (
+    <>
+        <table className="versus">
+            <thead>
+                <tr><th scope="col" /><th scope="col">Covariates</th><th scope="col">CRPS</th><th scope="col">Against the baseline models</th></tr>
+            </thead>
+            <tbody>
+                {ROUNDS.map((row, index) => (
+                    <tr key={row.round} className={index >= shown ? 'reveal-hidden' : undefined} aria-hidden={index >= shown || undefined}>
+                        <th scope="row">{row.round}</th>
+                        <td>{row.covariates}</td>
+                        <td>To come</td>
+                        <td>To come</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+        <Note>Placeholder: the scores come from the evaluation on Chap, once it has run.</Note>
+    </>
+);
 
 export const presentation: Presentation = {
     slug: 'session-4',
@@ -134,10 +138,10 @@ export const presentation: Presentation = {
                     <Goals
                         step={step}
                         items={[
-                            <>Know how to choose the climate data a model needs, from the disease and from the model.</>,
-                            <>Know the two ways to get climate data into DHIS2: the Climate App and Open Geo Service.</>,
-                            <>Be able to follow the steps in Open Geo Service from a dataset to values in DHIS2.</>,
-                            <>Know how to use those values in the Modeling App and check the result.</>,
+                            <>Know how to choose covariates from the disease, and check that a model can use them.</>,
+                            <>Be able to follow the steps in Open Geo Service from a data source to values in DHIS2.</>,
+                            <>Know how to give the new covariates to a model in the guided setup of the Modeling App.</>,
+                            <>Be able to read from an evaluation whether the new covariates helped.</>,
                         ]}
                     />
                 </>
@@ -146,167 +150,132 @@ export const presentation: Presentation = {
         // The same join slide as Sessions 1 to 3: the QR code opens this session's quizzes.
         ...takeSlides(session1, ['There will be quizzes!'], undefined),
 
-        // Part 1: what to import, decided before opening any tool --------------------------------------------------
-        section(0, 'Which data does the model need, and in what shape?'),
-        pointsSlide(
-            0,
-            'From the disease to a model run',
-            'Sessions 1 to 3 started with the data already in Chap. Today we follow it from the start.',
-            [
-                <><strong>Choose the covariates</strong> from the disease and the model.</>,
-                <><strong>Get the climate data</strong> with Open Geo Service.</>,
-                <><strong>Send it to DHIS2</strong> as data values for your org units.</>,
-                <><strong>Run an evaluation</strong> on it in the Modeling App.</>,
-                <><strong>Read the evaluation</strong> as in Sessions 1 to 3.</>,
-            ],
-        ),
-        pointsSlide(0, 'Start from the disease', 'What drives the disease tells you which covariates to look for.', [
-            <>Mosquito-borne diseases such as dengue and malaria: <strong>temperature</strong> and <strong>rainfall</strong> affect the mosquitoes.</>,
-            <>Where to look: your own experience, colleagues, and published studies of the disease.</>,
+        // Part 1: the same disease and evaluation as Sessions 2 and 3, and round 1 -------------------------------------
+        section(0, 'What have our models been given so far?'),
+        pointsSlide(0, 'Today’s experiment', 'Dengue again, as in Sessions 2 and 3, now with real cases from Laos, every month.', [
+            // TODO(check): that the permission for the real Lao data covers a public webinar and this public site.
+            <><strong>Round 1:</strong> temperature and rainfall, what models have been given for a long time. Most of you have imported them with the Climate App.</>,
+            <><strong>Round 2:</strong> add the daily highs and lows of temperature, from Open Geo Service.</>,
+            <><strong>Round 3:</strong> add relative humidity, from Open Geo Service.</>,
+            <>Each round is a configured model in the same evaluation, next to the baseline models.</>,
         ]),
-        pointsSlide(0, 'Check what the model can use', 'A covariate only helps if the model takes it.', [
-            <>A modeling package (in the Modeling App: a model template) says which covariates it <strong>needs</strong>. Without them, the model cannot run.</>,
-            <>Some also accept <strong>extra covariates</strong> that you choose.</>,
-            <>The Modeling App shows both when you configure a model.</>,
-        ]),
-        pointsSlide(0, 'Questions to answer before you import', undefined, [
-            <><strong>Which variable?</strong> For example mean temperature, or total rainfall.</>,
-            <><strong>Which org units?</strong> The same level as your case data, such as districts.</>,
-            <><strong>Which periods?</strong> The same as your case data, such as weeks.</>,
-            <><strong>Which years?</strong> All the years you have cases for. A backtest needs them.</>,
-        ]),
-        ...quizSlides(0, 'Matching the data', MATCH_QUESTIONS),
-
-        // Part 2: the Climate App as the way most countries do it today, then what Open Geo Service changes ---------
-        section(1, 'Which tool gets the climate data into DHIS2?'),
-        pointsSlide(1, 'The Climate App', 'The way most countries get climate data into DHIS2 today.', [
-            <>A DHIS2 app. It takes the data from <strong>Google Earth Engine</strong>.</>,
-            <>Choose a dataset, such as ERA5-Land temperature or CHIRPS rainfall.</>,
-            <>Choose the period type and the dates, the data element, and the org units.</>,
-            <>Review and import. The data elements must be set up in DHIS2 first.</>,
-        ]),
-        pointsSlide(1, 'Open Geo Service', 'A new service that does the same job, run on your own server.', [
-            <>It fetches climate and other data and <strong>keeps it on your server</strong>, for your country.</>,
-            <>It adds up the values for each <strong>org unit</strong> and sends them to DHIS2.</>,
+        demoSlide(0, 'The guided setup in the Modeling App', 'Modeling App: Guided setup (experimental)', [
+            <><strong>Decision and data:</strong> say what the predictions should help decide, and import the cases and covariates from DHIS2.</>,
+            <>The import starts with the columns most models read. Choose the DHIS2 data item for each.</>,
+            <><strong>Evaluate:</strong> choose the backtest parameters, then the modeling packages and a configuration of each.</>,
+            <>The baseline models run anyway. The evaluation table fills in as the models finish.</>,
         ]),
         {
-            title: 'The Climate App and Open Geo Service side by side',
-            part: 1,
-            steps: ROUTES.length - 1,
-            content: ({ step }) => (
+            title: 'Round 1 in the evaluation table',
+            part: 0,
+            content: () => (
                 <>
-                    <Heading title="The Climate App and Open Geo Service side by side" />
-                    <table className="versus">
-                        <thead>
-                            <tr><th scope="col" /><th scope="col">Climate App</th><th scope="col">Open Geo Service</th></tr>
-                        </thead>
-                        <tbody>
-                            {ROUTES.map((row, index) => (
-                                <tr key={row.aspect} className={index > step ? 'reveal-hidden' : undefined} aria-hidden={index > step || undefined}>
-                                    <th scope="row">{row.aspect}</th>
-                                    <td>{row.climateApp}</td>
-                                    <td>{row.geoService}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                    <Heading title="Round 1 in the evaluation table" lede="Dengue in Laos, every month." />
+                    <RoundsTable shown={1} />
                 </>
             ),
         },
 
-        // Part 3: the steps in Open Geo Service, each with a demo placeholder ---------------------------------------
-        section(2, 'How do you get from a dataset to values in DHIS2?'),
-        pointsSlide(2, 'Who does these steps', 'Fetching data and setting up imports need operator access in Open Geo Service.', [
-            <>Set up once, when the service is installed: the area it covers, and the connection to your DHIS2.</>,
-            <>Also set up once: which org units to fetch from DHIS2, such as all districts.</>,
-            <>The steps that follow need operator access. Ask who has it in your country.</>,
+        // Part 2: from the disease to the covariates, and what the model can take --------------------------------------
+        section(1, 'Which covariates could help, and in what shape?'),
+        pointsSlide(1, 'Start from the disease', 'What drives the disease tells you which covariates to look for.', [
+            // TODO(source): cite one or two published studies of dengue and climate, from the literature the team uses.
+            <>Dengue is spread by mosquitoes. <strong>Temperature</strong> affects how fast the mosquitoes and the virus develop.</>,
+            <><strong>Rainfall</strong> and <strong>humidity</strong> affect where mosquitoes breed and how long they live.</>,
+            <>Where to look: your own experience, colleagues, and published studies of the disease.</>,
         ]),
-        demoSlide(2, 'Sign in and find a data source', 'Open Geo Service: the Data sources page', [
-            <>Sign in to the web page, if your service asks you to.</>,
-            <><strong>ERA5-Land:</strong> temperature and rainfall, daily or monthly, and humidity, daily, from 1950.</>,
-            <><strong>CHIRPS:</strong> rainfall, daily or monthly, in more detail.</>,
-            <><strong>WorldPop:</strong> population, one value per year.</>,
+        {
+            title: 'A monthly mean hides the highs and lows',
+            part: 1,
+            content: () => (
+                <>
+                    <Heading title="A monthly mean hides the highs and lows" lede="Two months can have the same mean temperature and very different days." />
+                    <Cards columns={2}>
+                        <Card title="Daily highs and lows"><p>The mean of the hottest hour of each day, and of the coolest, over the month.</p></Card>
+                        <Card title="Relative humidity"><p>How much water the air holds, compared with the most it can hold at that temperature, as a monthly mean.</p></Card>
+                    </Cards>
+                </>
+            ),
+        },
+        pointsSlide(1, 'Check what the model can use', 'A covariate only helps if the configured model reads it.', [
+            <>Some modeling packages accept <strong>additional continuous covariates</strong> that you choose.</>,
+            <>In the guided setup: <strong>Set your own configuration…</strong> shows the field only for those packages.</>,
+            <>Write the covariate exactly as the column is called in the dataset.</>,
         ]),
-        demoSlide(2, 'Fetch the years you need', 'Open Geo Service: fetching a dataset for a range of dates', [
-            <>Choose the start and the end date.</>,
-            <>Start as far back as your case data.</>,
-            <>The data is fetched for the whole area the service covers.</>,
+        pointsSlide(1, 'Questions to answer before you import', undefined, [
+            <><strong>Which variable?</strong> For example the daily highs of temperature.</>,
+            <><strong>Which org units?</strong> The same level as your case data.</>,
+            <><strong>Which periods?</strong> The same as your case data: months.</>,
+            <><strong>Which years?</strong> All the years you have cases for. A backtest needs them.</>,
+        ]),
+        ...quizSlides(1, 'Matching the data', MATCH_QUESTIONS),
+
+        // Part 3: one covariate, relative humidity, from the data source to DHIS2 -----------------------------------
+        section(2, 'How does relative humidity get from the data source into DHIS2?'),
+        pointsSlide(2, 'Open Geo Service', 'A service run on your own server, for your country.', [
+            <>It fetches climate and other data and <strong>keeps it on your server</strong>.</>,
+            <>It works out a value for each <strong>org unit</strong> and sends the values to DHIS2.</>,
+            <>Fetching data and sending it to DHIS2 need <strong>operator access</strong>. Ask who has it in your country.</>,
+        ]),
+        demoSlide(2, 'Fetch relative humidity from ERA5-Land', 'Open Geo Service: the Data sources page', [
+            <>Open Geo Service works out relative humidity for every day from ERA5-Land’s temperature and dewpoint, from 1950.</>,
+            <>Choose the start and the end date: as far back as your case data.</>,
+            <>The same for the daily highs and lows of temperature.</>,
         ]),
         demoSlide(2, 'Get your org units from DHIS2', 'Open Geo Service: org units fetched from DHIS2', [
             <>Fetch them, to get the latest org units and boundaries from DHIS2.</>,
             <>Each one keeps its DHIS2 id, so the values land on the right org unit.</>,
         ]),
+        demoSlide(2, 'Make a monthly dataset from the daily one', 'Open Geo Service: a monthly dataset made from a daily one', [
+            <>Open Geo Service sends values for the dataset’s own period. It does not turn days into months on the way.</>,
+            <>Make a new dataset with the <strong>mean of each month</strong>.</>,
+            <>This is not on the web page yet: someone technical does it once, through the service’s API.</>,
+        ]),
         demoSlide(2, 'Set up a pipeline to DHIS2', 'Open Geo Service: the Pipelines page', [
-            <>Choose the dataset and your org units.</>,
-            <>Choose how values add up in each org unit: the <strong>mean</strong>, for temperature.</>,
-            <>Choose the DHIS2 data element for each variable.</>,
+            <>Choose the monthly dataset and your org units.</>,
+            <>Choose how the values inside each org unit are combined: the <strong>mean</strong>.</>,
+            <>Choose the DHIS2 data element. It has to exist in DHIS2 first.</>,
             <>Run a <strong>dry run</strong> on a short range of dates: DHIS2 checks the values and stores nothing.</>,
             <>Go live, then <strong>Run once</strong> for all the dates you need.</>,
         ]),
-        {
-            title: 'Match the period of your case data',
-            part: 2,
-            content: () => (
-                <>
-                    <Heading title="Match the period of your case data" lede="Open Geo Service sends values for the dataset’s own period: daily or monthly." />
-                    <Cards columns={2}>
-                        <Card title="Monthly cases"><p>Choose a monthly dataset.</p></Card>
-                        <Card title="Weekly cases"><p>Choose a daily dataset. DHIS2 analytics adds the days up to weeks: a sum for rainfall, an average for temperature.</p></Card>
-                    </Cards>
-                    {/* TODO(check): whether a pipeline that names a weekly DHIS2 data set refuses daily values (importing_to_dhis2.md checks the data set's period type). */}
-                    <Note>The data element decides how DHIS2 adds up the days: set its aggregation type when you create it.</Note>
-                </>
-            ),
-        },
         demoSlide(2, 'Check the values in DHIS2', 'DHIS2: the imported values for one org unit', [
             <>Look at one org unit over several years.</>,
             <>Look for gaps and values that look wrong.</>,
-            <>Check that the periods match your case data.</>,
+            <>Check that the months match your case data.</>,
+            <>Run the <strong>analytics tables</strong>: the Modeling App reads the values only after that.</>,
         ]),
-        pointsSlide(2, 'Run the analytics tables', 'The Modeling App reads values through DHIS2 analytics.', [
-            <>New values reach the Modeling App only after the analytics tables have been run.</>,
-            <>Run them in the Data Administration app, or wait for the next scheduled run.</>,
-        ]),
-        ...quizSlides(2, 'The pipeline', PIPELINE_QUESTIONS),
+        ...quizSlides(2, 'From the data source to DHIS2', PIPELINE_QUESTIONS),
 
-        // Part 4: the Modeling App, ending on an evaluation read as in Sessions 1 to 3 ------------------------------
-        section(3, 'How do you use the imported data in a model?'),
-        demoSlide(3, 'Make a dataset in the Modeling App', 'Modeling App: the Datasets page', [
-            <>Give it a name, the period type, the periods and the org units.</>,
-            <>Add a column for the cases and one for each covariate, and choose the DHIS2 data item for each.</>,
-            <>Use <strong>Check data</strong> to see that the model can use it.</>,
-        ]),
-        demoSlide(3, 'Start an evaluation', 'Modeling App: a new evaluation', [
-            <>Choose the dataset you just made.</>,
-            <>Choose the models, with a baseline model among them.</>,
-            <>Click <strong>Start evaluation</strong>.</>,
+        // Part 4: rounds 2 and 3 in the guided setup, the table, and how to read it ----------------------------------
+        section(3, 'What does the evaluation say?'),
+        demoSlide(3, 'Rounds 2 and 3 in the guided setup', 'Modeling App: a configuration of your own, with more covariates', [
+            <>New columns are new data, so <strong>start a new setup</strong>: the cases and all the covariates.</>,
+            <>Evaluate the three rounds in it, so they share the same backtest.</>,
+            <>For each round: <strong>Set your own configuration…</strong>, and add its covariates.</>,
         ]),
         {
-            title: 'A dataset with temperature from Open Geo Service',
+            title: 'The three rounds side by side',
             part: 3,
-            content: () => <DatasetOnChap />,
-        },
-        ...reuseSlides([backtestAgainstActual], 3),
-        pointsSlide(3, 'Read it as in Sessions 1 to 3', undefined, [
-            <>Compare the model with a <strong>baseline model</strong>: does the climate data help?</>,
-            <>Look at the <strong>CRPS</strong>, and at the band in the plot.</>,
-            <>With many models, remember <strong>selection bias</strong>: the best one looks better than it is.</>,
-        ]),
-
-        // Close: keeping data up to date as a next step, then what to remember ------------------------------------
-        {
-            title: 'Keeping the data up to date',
-            part: 3,
-            content: () => (
+            steps: ROUNDS.length - 1,
+            content: ({ step }) => (
                 <>
-                    <Heading title="Keeping the data up to date" lede="For forecasts every week, new climate data has to keep coming in." />
-                    <Cards columns={2}>
-                        <Card title="Schedules"><p>Open Geo Service can fetch new data for a dataset at set times.</p></Card>
-                        <Card title="Pipelines on update"><p>A pipeline can then send the new values to DHIS2 by itself.</p></Card>
-                    </Cards>
+                    <Heading title="The three rounds side by side" lede="Dengue in Laos, every month, in one evaluation." />
+                    <RoundsTable shown={step + 1} />
                 </>
             ),
         },
+        pointsSlide(3, 'Reading the table', 'As in Sessions 1 to 3.', [
+            <>Compare each round with the <strong>baseline models</strong>, using the CRPS.</>,
+            <>Compare rounds 2 and 3 with round 1: do the new covariates help?</>,
+            <>Each round adds a model to the evaluation. Look at the <strong>selection bias</strong> under the table before you trust a small gain.</>,
+            <>In an evaluation, Chap does not know the climate of the months it forecasts: it uses the usual values for that time of year. The covariates help through the months before.</>,
+        ]),
+        ...quizSlides(3, 'Reading the rounds', ROUNDS_QUESTIONS),
+        pointsSlide(3, 'More you can try', 'Open Geo Service has more data than today’s rounds used. These take more than today’s steps.', [
+            <><strong>Elevation</strong> and <strong>population</strong>: they do not change every month, so they need a different way into DHIS2.</>,
+            <>The share of each org unit that is <strong>urban</strong>, from land cover, and <strong>days above a temperature</strong> in each month: made through the API, like the monthly mean.</>,
+            <>Keeping the data up to date: Open Geo Service can fetch new data on a <strong>schedule</strong>, and a pipeline then sends it to DHIS2. The operator sets this up.</>,
+        ]),
         {
             title: 'Take home',
             part: 3,
@@ -315,10 +284,10 @@ export const presentation: Presentation = {
                     <Heading kicker="Summary" title="Take home" />
                     <Takeaways
                         items={[
-                            'Choose covariates from the disease, and check that the model can take them.',
-                            'Import for the same org units, periods and years as your case data.',
-                            'Open Geo Service: find the dataset, fetch it, set up a pipeline, dry run, go live.',
-                            'Check the values in DHIS2 before you run a model on them.',
+                            'Choose covariates from the disease, and check that the model can read them.',
+                            'Import for the same org units, months and years as your case data.',
+                            'Open Geo Service: fetch the data, make it monthly, set up a pipeline, dry run, go live.',
+                            'Add the covariates one round at a time, in one evaluation, and compare with the baseline model.',
                         ]}
                     />
                 </>
