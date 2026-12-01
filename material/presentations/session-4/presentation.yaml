@@ -4,7 +4,7 @@
 title: "Getting the data Chap needs with Open Geo Service"
 label: "Session 4"
 # kind: practice # or guide, tool; leave out for slides
-summary: "How to get the climate and other data Chap needs with Open Geo Service."
+summary: "From the disease you work on to a model run on the right climate data: what to import, and how, with the Climate App and Open Geo Service."
 audience: [district-health-officer, hmis-staff, epidemiologist]
 level: intro
 duration: 60 # minutes
@@ -13,7 +13,7 @@ data: either
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
 # elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
 # custom-data: "Invented quiz numbers, cleared with <who> on <date>"
-builds-on: []
+builds-on: [session-1, session-2, session-3]
 tags: [data, climate-data, open-geo-service, webinar]
 topics: []
 port: 5321
