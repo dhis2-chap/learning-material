@@ -15,8 +15,10 @@ import {
     SectionSlide,
     Takeaways,
     TitleSlide,
+    Video,
     type Presentation,
 } from '@learning-material/deck';
+import { IntradayChart } from './IntradayChart';
 // The quiz questions in ./questions are left out of the deck for now; add them back deliberately where they help.
 import { FEEDBACK_QUESTIONS } from './questions';
 
@@ -261,9 +263,9 @@ export const presentation: Presentation = {
                     <Cards columns={3}>
                         <Reveal step={step}>
                             {[
-                                <Card key="cases" title="Cases"><p>Dengue cases for each org unit, every month.</p></Card>,
-                                <Card key="climate" title="Climate"><p>The mean temperature and the total rainfall of each month.</p></Card>,
-                                <Card key="population" title="Not climate"><p>The population of each org unit.</p></Card>,
+                                <Card key="cases" title="Cases"><p><strong>Dengue cases</strong> for each org unit, every month.</p></Card>,
+                                <Card key="climate" title="Climate"><p>The <strong>mean temperature</strong> and the <strong>total rainfall</strong> of each month.</p></Card>,
+                                <Card key="population" title="Exposure"><p>The <strong>population</strong> of each org unit.</p></Card>,
                             ]}
                         </Reveal>
                     </Cards>
@@ -279,8 +281,43 @@ export const presentation: Presentation = {
         ]),
         pointsSlide(0, 'Open Geo Service', 'The same job, run on your own server, for your country.', [
             <>It fetches climate and other data and <strong>keeps it on your server</strong>.</>,
-            <>It works out a value for each <strong>org unit</strong> and sends the values to DHIS2.</>,
-            <>Fetching data and sending it to DHIS2 need <strong>operator access</strong>. Ask who has it in your country.</>,
+            <>You can <strong>pull</strong> data from it and ask for complex analyses, like your own Google Earth Engine.</>,
+            <>It can also <strong>push</strong> data to DHIS2 and other systems, with a value for each <strong>org unit</strong>.</>,
+            <>Fetching data and sending it to DHIS2 need <strong>operator access</strong>.</>,
+        ]),
+        // Placeholders: a screenshot of the data sources in the Climate App, and of the Data sources page in Open Geo Service.
+        {
+            title: 'Same data as the Climate App',
+            part: 0,
+            content: () => (
+                <>
+                    <Heading title="Same data as the Climate App" />
+                    <div className="split" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)' }}>
+                        <Video caption="Climate App: the data sources" />
+                        <Video caption="Open Geo Service: the Data sources page" />
+                    </div>
+                </>
+            ),
+        },
+        pointsSlide(0, 'Set up Open Geo Service', undefined, [
+            <><strong>Install it</strong> on a server, with uv or Docker.</>,
+            <>
+                <strong>Set your country</strong> in <code>geoservice.yaml</code>:
+                <ul>
+                    <li><code>bbox</code>: the box around the country</li>
+                    <li><code>country_code</code>: such as <code>LAO</code></li>
+                </ul>
+            </>,
+            <>
+                <strong>Add your data keys</strong> in <code>.env</code>, for the sources that need one:
+                <ul>
+                    <li><code>CDS_API_KEY</code>: ERA5-Land daily temperature, humidity and rain, heat stress and land cover</li>
+                    <li><code>EDH_API_KEY</code>: ERA5-Land monthly temperature and rain (faster), and elevation</li>
+                    <li><code>CDSE_S3_ACCESS_KEY</code> and <code>CDSE_S3_SECRET_KEY</code>: how green the vegetation is (NDVI)</li>
+                </ul>
+            </>,
+            <><strong>Start it</strong> by typing <code>uv run geoservice</code> from the command line.</>,
+            <><strong>Open it</strong> in your browser at <code>http://localhost:9000</code>.</>,
         ]),
         demoSlide(0, 'Find temperature and rainfall', 'Open Geo Service: the Data sources page', [
             <><strong>ERA5-Land</strong> has temperature and rainfall for every month, from 1950.</>,
@@ -288,8 +325,24 @@ export const presentation: Presentation = {
             <>Fetch both. They are kept on your server.</>,
         ]),
         demoSlide(0, 'Get your org units from DHIS2', 'Open Geo Service: org units fetched from DHIS2', [
-            <>Fetch them, to get the latest org units and boundaries from DHIS2.</>,
-            <>Each one keeps its DHIS2 id, so the values land on the right org unit.</>,
+            <>In DHIS2, under your profile, create a <strong>personal access token</strong>.</>,
+            <>
+                On the server, <strong>add your DHIS2 connection and token</strong> under <code>dhis2_connections</code> in <code>geoservice.yaml</code>:
+                <ul>
+                    <li><code>id: &lt;dhis2-connection-id&gt;</code></li>
+                    <li><code>url: &lt;your DHIS2 address&gt;</code></li>
+                    <li><code>token_env: DHIS2_IMPORT_TOKEN</code></li>
+                </ul>
+            </>,
+            <>
+                <strong>Create a vector dataset</strong> template in <code>plugins/vectors/</code>:
+                <ul>
+                    <li><code>provider: dhis2</code></li>
+                    <li><code>connection: &lt;dhis2-connection-id&gt;</code></li>
+                    <li><code>level: 2</code></li>
+                </ul>
+            </>,
+            <>Restart the server, open the provinces under <strong>Datasets</strong> and press <strong>Fetch</strong>.</>,
         ]),
         demoSlide(0, 'Set up a pipeline to DHIS2', 'Open Geo Service: the Pipelines page', [
             <>Choose the dataset and your org units.</>,
@@ -353,7 +406,7 @@ export const presentation: Presentation = {
             <>This is not on the web page yet: someone technical does it once, through the service’s API.</>,
         ]),
         demoSlide(1, 'Send humidity to DHIS2', 'Open Geo Service: a pipeline for the monthly humidity', [
-            <>A pipeline as for temperature: the monthly dataset, the mean in each org unit, the data element.</>,
+            <>A pipeline: the monthly dataset, the mean in each org unit, the data element.</>,
             <>Dry run, go live, Run once.</>,
             <>Run the analytics tables, and check the values on a map.</>,
         ]),
@@ -378,6 +431,18 @@ export const presentation: Presentation = {
                 </>
             ),
         },
+        // Hourly ERA5-Land for one grid cell, read with Open Geo Service's plugins (custom-data in presentation.yaml).
+        {
+            title: 'One week in Vientiane Capital',
+            part: 2,
+            steps: 1,
+            content: ({ step }) => (
+                <>
+                    <Heading title="One week in Vientiane Capital" lede="Each hour from ERA5-Land for one grid cell, 9 to 15 May 2024, with the daily values Open Geo Service makes from them." />
+                    <IntradayChart step={step} />
+                </>
+            ),
+        },
         demoSlide(2, 'Fetch the lowest and highest of each day', 'Open Geo Service: four daily datasets from ERA5-Land', [
             <>Four datasets: the lowest and the highest temperature of each day, and the same for relative humidity.</>,
             <>The same steps as for humidity: a monthly mean of each, a pipeline for each, the analytics tables.</>,
@@ -388,13 +453,6 @@ export const presentation: Presentation = {
             <><strong>Set your own configuration…</strong> with the four new columns.</>,
         ]),
         resultsSlide(2, 'Results with the lowest and highest of each day', 3),
-        pointsSlide(2, 'Reading the table', 'As in Sessions 1 to 3.', [
-            <>Compare each round with the <strong>baseline models</strong>, using the CRPS.</>,
-            <>Compare round 2 with round 1: does humidity help?</>,
-            <>Compare round 3 with round 2: do the lowest and highest of each day add anything to the means?</>,
-            <>Each round adds a model to the evaluation. Look at the <strong>selection bias</strong> under the table before you trust a small gain.</>,
-            <>In an evaluation, Chap does not know the climate of the months it forecasts: it uses the usual values for that time of year. The covariates help through the months before.</>,
-        ]),
 
         // Part 4: what else to try, keeping the data up to date, and the close --------------------------------------
         section(3, 'What else could you try?'),
