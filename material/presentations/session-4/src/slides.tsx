@@ -26,7 +26,7 @@ import dhis2PersonalAccessTokens from './images/dhis2-personal-access-tokens.png
 import findDataSources from './images/find-data-sources.png';
 import findPrecipitationIngest from './images/find-precipitation-ingest.png';
 import findTemperatureIngest from './images/find-temperature-ingest.png';
-import orgUnitsFetch from './images/org-units-fetch.png';
+import humidityIngest from './images/humidity-ingest.png';import orgUnitsFetch from './images/org-units-fetch.png';
 import { IntradayChart } from './IntradayChart';
 // The quiz questions in ./questions are left out of the deck for now; add them back deliberately where they help.
 import { FEEDBACK_QUESTIONS } from './questions';
@@ -153,6 +153,20 @@ const TEMPLATE_SNIPPET = `- id: provinces
   params:
     connection: climate-demo-dev
     level: 2`;
+
+const LOWEST_HIGHEST_SNIPPET = `names = ["temperature_daily_min", "temperature_daily_max",
+         "relative_humidity_daily_min",
+         "relative_humidity_daily_max"]
+
+for name in names:
+    daily = connection.load_collection(f"era5land_{name}",
+        temporal_extent=["2020-01-01", "2026-10-31"])
+    monthly = daily.aggregate_temporal_period("month", reducer="mean")
+    monthly.save_result("Zarr", options={
+        "dataset_id": f"era5land_{name}_monthly_mean",
+        "period_type": "monthly",
+        "publish": True,
+    }).create_job().start()`;
 
 const URBAN_SNIPPET = `import openeo
 connection = openeo.connect("http://localhost:9000")
@@ -484,7 +498,9 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        demoSlide(1, 'Fetch relative humidity from ERA5-Land', 'Open Geo Service: the Data sources page', [
+        demoSlide(1, 'Fetch relative humidity from ERA5-Land', {
+            ingest: { src: humidityIngest, caption: 'Open Geo Service: daily relative humidity, with the dates to fetch' },
+        }, [
             <>Open Geo Service works out relative humidity from ERA5-Land’s hourly temperature and dewpoint, from 1950.</>,
             <>It comes for <strong>every day</strong>, not every month.</>,
             <>Fetch the daily mean, as far back as your case data.</>,
@@ -533,10 +549,14 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        demoSlide(2, 'Fetch the lowest and highest of each day', 'Open Geo Service: four daily datasets from ERA5-Land', [
+        // The same steps as round 2, shown once: the monthly means as one loop (the batch jobs that made them,
+        // scripts/derive_monthly.ps1 in the Laos instance).
+        demoSlide(2, 'Fetch the lowest and highest of each day', {
+            monthly: { content: <pre className="code-snippet">{LOWEST_HIGHEST_SNIPPET}</pre>, caption: 'A monthly mean of each, through the openEO API' },
+        }, [
             <>Four datasets: the lowest and the highest temperature of each day, and the same for relative humidity.</>,
-            <>The same steps as for humidity: a monthly mean of each, a pipeline for each, the analytics tables.</>,
-            <>Four new data elements in DHIS2.</>,
+            <>Compute monthly means from the daily values, as for humidity: one loop for all four.</>,
+            <>A pipeline for each, to four new data elements in DHIS2.</>,
         ]),
         demoSlide(2, 'Add them in the Modeling App','Modeling App: a configuration with the lowest and highest of each day', [
             <>Start a new setup with all the covariates, and evaluate rounds 1 and 2 again in it.</>,
