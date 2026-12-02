@@ -11,3 +11,7 @@
     line-height: 1.45;
     white-space: pre;
 }
+/* A short snippet in place of a screenshot, with room to be larger. */
+.code-snippet-large {
+    font-size: 22px;
+}

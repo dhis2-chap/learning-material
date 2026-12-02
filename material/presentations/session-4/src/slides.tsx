@@ -14,11 +14,19 @@ import {
     Points,
     Reveal,
     SectionSlide,
+    shot,
     Takeaways,
     TitleSlide,
     Video,
     type Presentation,
+    type Shot,
+    type ShotPoint,
 } from '@learning-material/deck';
+import dhis2PersonalAccessTokens from './images/dhis2-personal-access-tokens.png';
+import findDataSources from './images/find-data-sources.png';
+import findPrecipitationIngest from './images/find-precipitation-ingest.png';
+import findTemperatureIngest from './images/find-temperature-ingest.png';
+import orgUnitsFetch from './images/org-units-fetch.png';
 import { IntradayChart } from './IntradayChart';
 // The quiz questions in ./questions are left out of the deck for now; add them back deliberately where they help.
 import { FEEDBACK_QUESTIONS } from './questions';
@@ -70,15 +78,27 @@ const pointsSlide = (part: number, title: string, lede: string | undefined, item
     ),
 });
 
-/** A step shown in the tool: a recording or screenshot (or the live demo) on the left, what to notice on the right. */
-const demoSlide = (part: number, title: string, caption: string, points: ReactNode[]): Slide => ({
+/**
+ * A step shown in the tool: a recording or screenshot (or the live demo) on the left, what to notice on the right.
+ * `media` is one picture's caption, or named shots that points switch to with `shot('name', <>…</>)`.
+ */
+const demoSlide = <K extends string>(
+    part: number,
+    title: string,
+    media: string | Record<K, Shot>,
+    points: (ReactNode | ShotPoint<NoInfer<K>>)[],
+): Slide => ({
     title,
     part,
     steps: points.length - 1,
     content: ({ step }) => (
         <>
             <Heading kicker="Demo" title={title} />
-            <Feature caption={caption} points={points} step={step} />
+            {typeof media === 'string' ? (
+                <Feature caption={media} points={points} step={step} />
+            ) : (
+                <Feature shots={media} points={points} step={step} />
+            )}
         </>
     ),
 });
@@ -119,6 +139,20 @@ monthly.save_result("Zarr", options={
     "period_type": "monthly",
     "publish": True,
 }).create_job().start()`;
+
+const CONNECTION_SNIPPET = `dhis2_connections:
+  - id: climate-demo-dev
+    url: https://climate.im.dhis2.org/climate-demo-dev
+    token_env: DHIS2_IMPORT_TOKEN`;
+
+const TEMPLATE_SNIPPET = `- id: provinces
+  name: Provinces (DHIS2 level 2)
+  source_url: https://climate.im.dhis2.org/climate-demo-dev
+  id_property: id
+  provider: dhis2
+  params:
+    connection: climate-demo-dev
+    level: 2`;
 
 const URBAN_SNIPPET = `import openeo
 connection = openeo.connect("http://localhost:9000")
@@ -381,31 +415,29 @@ export const presentation: Presentation = {
             <><strong>Start it</strong> by typing <code>uv run geoservice</code> from the command line.</>,
             <><strong>Open it</strong> in your browser at <code>http://localhost:9000</code>.</>,
         ]),
-        demoSlide(0, 'Find temperature and rainfall', 'Open Geo Service: the Data sources page', [
-            <><strong>ERA5-Land</strong> has temperature and rainfall for every month, from 1950.</>,
-            <>Choose the start and the end date: as far back as your case data.</>,
-            <>Fetch both. They are kept on your server.</>,
+        // Screenshots of the Laos instance (headless Edge, 1440 x 900 at 1.5x).
+        demoSlide(0, 'Find temperature and rainfall', {
+            search: { src: findDataSources, caption: 'Open Geo Service: the Data sources page, searched for ERA5-Land' },
+            ingest: { src: findTemperatureIngest, caption: 'Open Geo Service: monthly temperature, with the dates to fetch' },
+            precipitation: { src: findPrecipitationIngest, caption: 'Open Geo Service: monthly precipitation, the same dates' },
+        }, [
+            shot('search', <><strong>ERA5-Land</strong> has temperature and rainfall for every month, from 1950.</>),
+            shot('ingest', <>Choose the start and the end date: as far back as your case data.</>),
+            shot('precipitation', <>Fetch both. They are kept on your server.</>),
         ]),
-        demoSlide(0, 'Get your org units from DHIS2', 'Open Geo Service: org units fetched from DHIS2', [
-            <>In DHIS2, under your profile, create a <strong>personal access token</strong>.</>,
-            <>
-                On the server, <strong>add your DHIS2 connection and token</strong> under <code>dhis2_connections</code> in <code>geoservice.yaml</code>:
-                <ul>
-                    <li><code>id: &lt;dhis2-connection-id&gt;</code></li>
-                    <li><code>url: &lt;your DHIS2 address&gt;</code></li>
-                    <li><code>token_env: DHIS2_IMPORT_TOKEN</code></li>
-                </ul>
-            </>,
-            <>
-                <strong>Create a vector dataset</strong> template in <code>plugins/vectors/</code>:
-                <ul>
-                    <li><code>source_url: &lt;your DHIS2 address&gt;</code></li>
-                    <li><code>provider: dhis2</code></li>
-                    <li><code>connection: &lt;dhis2-connection-id&gt;</code></li>
-                    <li><code>level: 2</code></li>
-                </ul>
-            </>,
-            <>Restart the server, open the provinces under <strong>Datasets</strong> and press <strong>Fetch</strong>.</>,
+        // The token screenshot is from DHIS2's User Profile app user guide (dhis2/user-profile-app, PR #1605, merged
+        // 26 Nov 2026: docs/user/resources/images/personal_access_tokens/manage_tokens.png, the Sierra Leone demo). The
+        // YAML is the Laos instance's own (the template without its description and providers), the page a screenshot.
+        demoSlide(0, 'Get your org units from DHIS2', {
+            token: { src: dhis2PersonalAccessTokens, caption: 'DHIS2 User Profile: Personal access tokens (from the DHIS2 docs)' },
+            connection: { content: <pre className="code-snippet code-snippet-large">{CONNECTION_SNIPPET}</pre>, caption: 'geoservice.yaml on the server' },
+            template: { content: <pre className="code-snippet code-snippet-large">{TEMPLATE_SNIPPET}</pre>, caption: 'plugins/vectors/provinces.yaml' },
+            fetch: { src: orgUnitsFetch, caption: 'Open Geo Service: the provinces, fetched from DHIS2' },
+        }, [
+            shot('token', <>In DHIS2, under your profile, create a <strong>personal access token</strong>.</>),
+            shot('connection', <>On the server, <strong>add your DHIS2 connection and token</strong>: the address in <code>geoservice.yaml</code>, the token as an environment variable.</>),
+            shot('template', <><strong>Create a vector dataset</strong> template in <code>plugins/vectors/</code> that fetches org units from the DHIS2 connection.</>),
+            shot('fetch', <>Restart the server, open the provinces under <strong>Data sources</strong> and press <strong>Fetch</strong>.</>),
         ]),
         demoSlide(0, 'Set up a pipeline to DHIS2', 'Open Geo Service: the Pipelines page', [
             <>Choose the dataset and your org units.</>,
