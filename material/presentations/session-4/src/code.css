@@ -1,0 +1,13 @@
+/* A code snippet beside the points of a slide, large enough to read when presented. */
+.code-snippet {
+    margin: 0;
+    padding: 16px 20px;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 18px;
+    line-height: 1.45;
+    white-space: pre;
+}

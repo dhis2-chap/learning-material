@@ -1,3 +1,4 @@
+import './code.css';
 import './drivers.css';
 import type { ReactNode } from 'react';
 import {
@@ -27,7 +28,8 @@ import { FEEDBACK_QUESTIONS } from './questions';
 //   App, the same with Open Geo Service, and its results (round 1).
 // - Part 2, round 2: what the literature says drives dengue, then the mean relative humidity added, step by step.
 // - Part 3, round 3: why the lowest and highest of each day matter, added for temperature and humidity.
-// - Part 4: what else to try, and keeping the data up to date.
+// - Part 4, round 4: the people living in urban areas, a yearly dataset made from WorldPop and land cover.
+// - Part 5: what else to try, and keeping the data up to date.
 // Each round ends with its row added to the same evaluation table.
 //
 // Sources: dengue and climate from Thomson and Mason (eds.), Climate Information for Public Health Action (Routledge
@@ -44,7 +46,7 @@ const TITLE = 'Getting the data Chap needs with Open Geo Service';
 const LABEL = 'Session 4';
 const SUMMARY = 'Dengue in Laos: moving beyond temperature and precipitation';
 
-export const PARTS = ['Where we left off', 'Other disease drivers', 'Variation within a day', 'What next'];
+export const PARTS = ['Where we left off', 'Consult the literature', 'Variation within a day', 'Where people live', 'What next'];
 
 type Slide = Presentation['slides'][number];
 
@@ -80,6 +82,65 @@ const demoSlide = (part: number, title: string, caption: string, points: ReactNo
         </>
     ),
 });
+
+/**
+ * A step done through Open Geo Service's openEO API: the Python snippet on the left, what it does on the right. Each
+ * snippet builds the same process graph as the batch job that made the dataset in the Laos instance (checked with
+ * scripts/snippets.py there; the client only adds `spatial_extent: null`, the whole extent).
+ */
+const codeSlide = (part: number, title: string, code: string, points: ReactNode[]): Slide => ({
+    title,
+    part,
+    steps: points.length - 1,
+    content: ({ step }) => (
+        <>
+            <Heading kicker="Demo" title={title} />
+            <div className="split split-wide">
+                <pre className="code-snippet">{code}</pre>
+                <div className="split-main">
+                    <Points items={points} step={step} />
+                </div>
+            </div>
+        </>
+    ),
+});
+
+const MONTHLY_SNIPPET = `import openeo
+connection = openeo.connect("http://localhost:9000")
+
+daily = connection.load_collection(
+    "era5land_relative_humidity_daily",
+    temporal_extent=["2020-01-01", "2026-10-31"])
+
+monthly = daily.aggregate_temporal_period("month", reducer="mean")
+
+monthly.save_result("Zarr", options={
+    "dataset_id": "era5land_relative_humidity_monthly_mean",
+    "period_type": "monthly",
+    "publish": True,
+}).create_job().start()`;
+
+const URBAN_SNIPPET = `import openeo
+connection = openeo.connect("http://localhost:9000")
+
+land_cover = connection.load_collection(
+    "esacci_landcover_class_yearly",
+    temporal_extent=["2022-01-01", "2022-12-31"])
+land_cover = land_cover.reduce_dimension("t", reducer="first")
+
+people = connection.load_collection(
+    "worldpop_population_global2_100m",
+    temporal_extent=["2020-01-01", "2026-12-31"])
+
+not_urban = land_cover.resample_cube_spatial(people, method="near") != 190
+urban_people = people.mask(not_urban, replacement=0)
+
+urban_people.save_result("Zarr", options={
+    "dataset_id": "worldpop_urban_population_yearly",
+    "period_type": "yearly",
+    "publish": True,
+    "range": [0, "max"],
+}).create_job().start()`;
 
 const BOOK = <>Thomson and Mason (eds.), <em>Climate Information for Public Health Action</em></>;
 
@@ -172,12 +233,13 @@ const WITHIN_A_DAY = [
 
 /**
  * The rounds of the experiment, from simple to more detailed: each one a configured model with these covariates.
- * TODO(decide): whether a round 4 adds a rainfall index such as SPI.
+ * TODO(decide): whether a round 5 adds a rainfall index such as SPI.
  */
 const ROUNDS = [
     { round: 'Round 1', covariates: 'The simple setup: mean temperature and rainfall' },
     { round: 'Round 2', covariates: 'Round 1, with the mean relative humidity' },
     { round: 'Round 3', covariates: 'Round 2, with the lowest and highest of each day for temperature and relative humidity' },
+    { round: 'Round 4', covariates: 'Round 3, with the urban population' },
 ];
 
 /**
@@ -337,6 +399,7 @@ export const presentation: Presentation = {
             <>
                 <strong>Create a vector dataset</strong> template in <code>plugins/vectors/</code>:
                 <ul>
+                    <li><code>source_url: &lt;your DHIS2 address&gt;</code></li>
                     <li><code>provider: dhis2</code></li>
                     <li><code>connection: &lt;dhis2-connection-id&gt;</code></li>
                     <li><code>level: 2</code></li>
@@ -389,21 +452,16 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        pointsSlide(1, 'Questions to answer before you import', 'Humidity is the one driver the simple setup does not have.', [
-            <><strong>Which variable?</strong> The mean relative humidity.</>,
-            <><strong>Which org units?</strong> The same level as your case data.</>,
-            <><strong>Which periods?</strong> The same as your case data: months.</>,
-            <><strong>Which years?</strong> All the years you have cases for. A backtest needs them.</>,
-        ]),
         demoSlide(1, 'Fetch relative humidity from ERA5-Land', 'Open Geo Service: the Data sources page', [
             <>Open Geo Service works out relative humidity from ERA5-Land’s hourly temperature and dewpoint, from 1950.</>,
             <>It comes for <strong>every day</strong>, not every month.</>,
             <>Fetch the daily mean, as far back as your case data.</>,
         ]),
-        demoSlide(1, 'Make a monthly dataset from the daily one', 'Open Geo Service: a monthly dataset made from a daily one', [
+        codeSlide(1, 'Make a monthly dataset from the daily one', MONTHLY_SNIPPET, [
             <>Open Geo Service sends values for the dataset’s own period. It does not turn days into months on the way.</>,
-            <>Make a new dataset with the <strong>mean of each month</strong>.</>,
-            <>This is not on the web page yet: someone technical does it once, through the service’s API.</>,
+            <><code>aggregate_temporal_period</code>, a standard openEO process, makes the <strong>mean of each month</strong>.</>,
+            <>The result is a new dataset, saved and published on the server.</>,
+            <>This is not on the web page yet: someone technical runs it once, through the service’s API.</>,
         ]),
         demoSlide(1, 'Send humidity to DHIS2', 'Open Geo Service: a pipeline for the monthly humidity', [
             <>A pipeline: the monthly dataset, the mean in each org unit, the data element.</>,
@@ -454,13 +512,41 @@ export const presentation: Presentation = {
         ]),
         resultsSlide(2, 'Results with the lowest and highest of each day', 3),
 
-        // Part 4: what else to try, keeping the data up to date, and the close --------------------------------------
-        section(3, 'What else could you try?'),
-        // Thomson and Mason (eds.): Aedes in towns and water containers (p. 190), elevation in malaria planning (p. 94),
-        // immunity (p. 47), control efforts and travel (pp. 33-34).
+        // Part 4, round 4: the people living in urban areas ----------------------------------------------------------
+        // worldpop_urban_population_yearly in the Laos instance (scripts/derive_urban.ps1): WorldPop with every cell that
+        // ESA CCI land cover 2022 does not class as urban set to 0. Its sum per province matches aggregate_spatial_classes.
+        section(3, 'Does it matter where people live?'),
+        // Thomson and Mason (eds.): Aedes in towns and water containers (p. 190), urban heat islands (p. 101).
+        pointsSlide(3, 'Why towns matter for dengue', undefined, [
+            <>Aedes mosquitoes are common in <strong>towns and cities</strong>, and breed in water containers (p. 190).</>,
+            <>Cities are on average 1 to 3 °C <strong>warmer</strong> than the land around them, most of all at night (p. 101).</>,
+            <>The model already has the population of each org unit. Now it gets how many of them live in urban areas.</>,
+        ]),
+        codeSlide(3, 'Make an urban population dataset', URBAN_SNIPPET, [
+            <><strong>Land cover</strong> marks the urban areas (class 190). <strong>WorldPop</strong> counts the people in each 100 m cell.</>,
+            <>Land cover ends in 2022, so the urban areas as mapped in 2022 are used for every year.</>,
+            <>Put land cover on WorldPop’s grid, keep the people in urban cells, and set the rest to 0.</>,
+            <>The result is a new dataset for <strong>every year</strong>, run once through the API like the monthly means.</>,
+        ]),
+        demoSlide(3, 'Send it to DHIS2 every year', 'Open Geo Service: a pipeline for the urban population', [
+            <>A <strong>yearly</strong> data element in DHIS2.</>,
+            <>A pipeline with the <strong>sum</strong> in each org unit, not the mean: people add up.</>,
+            <>The total population works the same way, from WorldPop itself.</>,
+        ]),
+        // TODO(check): that the Modeling App takes a yearly covariate next to monthly cases.
+        demoSlide(3, 'Add it in the Modeling App', 'Modeling App: a configuration with the urban population', [
+            <>Start a new setup with all the covariates, and evaluate rounds 1 to 3 again in it.</>,
+            <><strong>Set your own configuration…</strong> with the urban population.</>,
+        ]),
+        resultsSlide(3, 'Results with the urban population', 4),
+
+        // Part 5: what else to try, keeping the data up to date, and the close --------------------------------------
+        section(4, 'What else could you try?'),
+        // Thomson and Mason (eds.): elevation in malaria planning (p. 94), immunity (p. 47), control efforts and travel
+        // (pp. 33-34).
         {
             title: 'More you can try',
-            part: 3,
+            part: 4,
             steps: 1,
             content: ({ step }) => (
                 <>
@@ -470,7 +556,6 @@ export const presentation: Presentation = {
                             {[
                                 <Card key="geo" title="More from Open Geo Service">
                                     <ul>
-                                        <li><strong>Urban share</strong>, from land cover: Aedes mosquitoes are common in towns and cities and breed in water containers.</li>
                                         <li><strong>Degree days</strong> and a <strong>rainfall index</strong> such as SPI, made through the API like the monthly mean.</li>
                                         <li><strong>Elevation</strong> works mostly through temperature, which the model already has. It is used to plan malaria control.</li>
                                     </ul>
@@ -485,17 +570,17 @@ export const presentation: Presentation = {
                             ]}
                         </Reveal>
                     </Cards>
-                    <p className="drivers-source">{BOOK}, pages 33, 34, 47, 94 and 190.</p>
+                    <p className="drivers-source">{BOOK}, pages 33, 34, 47 and 94.</p>
                 </>
             ),
         },
-        pointsSlide(3, 'Keeping the data up to date', 'For forecasts every month, new climate data has to keep coming in.', [
+        pointsSlide(4, 'Keeping the data up to date', 'For forecasts every month, new climate data has to keep coming in.', [
             <>Open Geo Service can fetch new data on a <strong>schedule</strong>.</>,
             <>A pipeline then sends the new values to DHIS2 by itself. The operator sets this up.</>,
         ]),
         {
             title: 'Take home',
-            part: 3,
+            part: 4,
             content: () => (
                 <>
                     <Heading kicker="Summary" title="Take home" />
@@ -513,7 +598,7 @@ export const presentation: Presentation = {
         // Phones join here for the feedback: the deck has no quizzes before it.
         {
             title: 'Your feedback',
-            part: 3,
+            part: 4,
             live: FEEDBACK_QUESTIONS,
             content: () => (
                 <div className="live-join-slide">
@@ -528,7 +613,7 @@ export const presentation: Presentation = {
         },
         ...FEEDBACK_QUESTIONS.map((question, index): Slide => ({
             title: `Your feedback ${index + 1}`,
-            part: 3,
+            part: 4,
             live: [question],
             content: () => (
                 <>
