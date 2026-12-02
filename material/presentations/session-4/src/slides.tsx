@@ -6,41 +6,43 @@ import {
     Feature,
     Goals,
     Heading,
-    LiveLeaderboard,
+    LiveJoin,
+    LiveJoinedCount,
     LivePoll,
     Note,
     Points,
     Reveal,
     SectionSlide,
-    takeSlides,
     Takeaways,
     TitleSlide,
     type Presentation,
-    type QuizQuestion,
 } from '@learning-material/deck';
-import { presentation as session1 } from '@learning-material/session-1/slides';
-import { FEEDBACK_QUESTIONS, MATCH_QUESTIONS, PIPELINE_QUESTIONS, ROUNDS_QUESTIONS } from './questions';
+// The quiz questions in ./questions are left out of the deck for now; add them back deliberately where they help.
+import { FEEDBACK_QUESTIONS } from './questions';
 
-// Session 4 of the webinar series: one experiment on real monthly dengue cases from Laos (climate-demo-dev), from
-// simple to more detailed. Round 1: mean temperature and rainfall, what models have long been given. Round 2: add the
-// mean relative humidity, the third driver the literature names for dengue. Round 3: the lowest and highest of each day
-// for temperature and humidity. Each round is a configured model in the same evaluation table. The Climate App is only
-// mentioned, as how temperature and rainfall came into DHIS2 before. What the slides say about dengue and climate
-// comes from Thomson and Mason (eds.), Climate Information for Public Health Action (Routledge 2018, open access), with
-// page numbers on the slides.
+// Session 4 of the webinar series, told as one experiment on real monthly dengue cases from Laos (climate-demo-dev):
+// - Part 1, the simple setup of earlier sessions: mean temperature and rainfall. How it came into DHIS2 with the Climate
+//   App, the same with Open Geo Service, and its results (round 1).
+// - Part 2, round 2: what the literature says drives dengue, then the mean relative humidity added, step by step.
+// - Part 3, round 3: why the lowest and highest of each day matter, added for temperature and humidity.
+// - Part 4: what else to try, and keeping the data up to date.
+// Each round ends with its row added to the same evaluation table.
 //
-// Facts about Open Geo Service come from its docs (dhis2/open-geo-service main, 1 Dec 2026: web_interface.md,
-// workflows.md, importing_to_dhis2.md, plugins/rasters/era5_land_cds.yaml); about the guided setup from the Modeling
-// App (chap-frontend #355, GuidedSetupPage). Placeholders:
-// - Demo slides use `Feature` without a recording: "Recording to come" until the clips are made.
+// Sources: dengue and climate from Thomson and Mason (eds.), Climate Information for Public Health Action (Routledge
+// 2018, open access), page numbers as printed, shown on the slides. Open Geo Service from its docs (dhis2/open-geo-service
+// main, 1 Dec 2026: web_interface.md, workflows.md, importing_to_dhis2.md, plugins/rasters/era5_land_cds.yaml). The
+// guided setup from the Modeling App (chap-frontend #355, GuidedSetupPage). The Climate App from dhis2/climate-app.
+//
+// Placeholders:
+// - Demo slides use `Feature` without a recording: "Recording to come" until the clips or screenshots are made.
 // - `RoundsTable` shows the rounds without scores until the backtests have run on climate-demo-dev and are saved with
 //   `pnpm snapshot`. Never fill in scores by hand.
 
 const TITLE = 'Getting the data Chap needs with Open Geo Service';
 const LABEL = 'Session 4';
-const SUMMARY = 'Dengue in Laos: do more climate covariates, brought in with Open Geo Service, make a better model?';
+const SUMMARY = 'Dengue in Laos: moving beyond temperature and precipitation';
 
-export const PARTS = ['Where we left off', 'What else could matter for dengue', 'A new covariate with Open Geo Service', 'Did the new covariates help?'];
+export const PARTS = ['Where we left off', 'Other disease drivers', 'Variation within a day', 'What next'];
 
 type Slide = Presentation['slides'][number];
 
@@ -64,7 +66,7 @@ const pointsSlide = (part: number, title: string, lede: string | undefined, item
     ),
 });
 
-/** A step shown in the tool: a recording (or the live demo) on the left, what to notice on the right. */
+/** A step shown in the tool: a recording or screenshot (or the live demo) on the left, what to notice on the right. */
 const demoSlide = (part: number, title: string, caption: string, points: ReactNode[]): Slide => ({
     title,
     part,
@@ -77,19 +79,7 @@ const demoSlide = (part: number, title: string, caption: string, points: ReactNo
     ),
 });
 
-/** One question per slide, answered on phones through the QR code. */
-const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Slide[] =>
-    questions.map((question, index) => ({
-        title: `${kicker}: question ${index + 1}`,
-        part,
-        live: [question],
-        content: () => (
-            <>
-                <Heading kicker="Check" title={questions.length > 1 ? `${kicker}: question ${index + 1} of ${questions.length}` : kicker} />
-                <LivePoll question={question} />
-            </>
-        ),
-    }));
+const BOOK = <>Thomson and Mason (eds.), <em>Climate Information for Public Health Action</em></>;
 
 /**
  * Rows of Table 2.2, "Climate sensitive infectious diseases", in Thomson and Mason (eds.), Climate Information for
@@ -140,63 +130,94 @@ const DriversTable = ({ step }: { step: number }) => (
                 ))}
             </tbody>
         </table>
-        <p className="drivers-source">
-            From Table 2.2 in M. C. Thomson and S. J. Mason (eds.), <em>Climate Information for Public Health Action</em>, Routledge, 2018. Open access.
-        </p>
+        <p className="drivers-source">From Table 2.2 in M. C. Thomson and S. J. Mason (eds.), <em>Climate Information for Public Health Action</em>, Routledge, 2018. Open access.</p>
     </>
 );
 
-/** What each climate driver does for dengue, with the book's pages. */
+/** A table of one row per climate variable, revealed one row at a time. */
+const VariableTable = ({ step, header, rows }: { step: number; header: string; rows: { variable: string; text: string }[] }) => (
+    <>
+        <table className="drivers-table">
+            <thead>
+                <tr><th scope="col" /><th scope="col">{header}</th></tr>
+            </thead>
+            <tbody>
+                {rows.map((row, index) => (
+                    <tr key={row.variable} className={index > step ? 'reveal-hidden' : undefined} aria-hidden={index > step || undefined}>
+                        <th scope="row">{row.variable}</th>
+                        <td>{row.text}</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+        <p className="drivers-source">{BOOK}, pages as shown.</p>
+    </>
+);
+
+/** Round 2: what each climate driver does for dengue. Case Study 8.1 (p. 190, citing Brady et al. and Faull and Williams), section 4.2.3 (p. 67). */
 const MECHANISMS = [
-    {
-        covariate: 'Temperature',
-        does: 'Drives how fast young mosquitoes develop, how often adults feed and lay eggs, and how fast the virus develops inside the mosquito (p. 190).',
-    },
-    {
-        covariate: 'Rainfall',
-        does: 'Both drought and heavy rain can make breeding sites, indoors and outdoors (p. 190).',
-    },
-    {
-        covariate: 'Humidity',
-        does: 'In dry air, water evaporates faster, and mosquitoes may not survive (p. 67).',
-    },
+    { variable: 'Temperature', text: 'Drives how fast young mosquitoes develop, how often adults feed and lay eggs, and how fast the virus develops inside the mosquito (p. 190).' },
+    { variable: 'Rainfall', text: 'Both drought and heavy rain can make breeding sites, indoors and outdoors (p. 190).' },
+    { variable: 'Humidity', text: 'In dry air, water evaporates faster, and mosquitoes may not survive (p. 67).' },
+];
+
+/** Round 3: why the detail within a day matters. The thermal response curve (p. 47), Box 4.3 (p. 70), section 4.2.3 (p. 67), the SPI (p. 86). */
+const WITHIN_A_DAY = [
+    { variable: 'Temperature', text: 'Mosquitoes and the virus each have a lowest, a best and a highest temperature (p. 47). A monthly mean hides the hottest and the coolest hours.' },
+    { variable: 'Humidity', text: 'Relative humidity falls as the day heats up and rises at night. A daily average “may be quite meaningless” (p. 70). The driest hours are when mosquitoes may not survive (p. 67).' },
+    { variable: 'Rainfall', text: 'Open Geo Service has no lowest and highest within a day, so the monthly total stays. A rainfall index such as the SPI compares the last few months with what is usual (p. 86).' },
 ];
 
 /**
  * The rounds of the experiment, from simple to more detailed: each one a configured model with these covariates.
- * TODO(decide): rainfall in round 3 (Open Geo Service has no lowest and highest of the day for it), and whether a
- * round 4 adds a rainfall index such as SPI.
+ * TODO(decide): whether a round 4 adds a rainfall index such as SPI.
  */
 const ROUNDS = [
-    { round: 'Round 1', covariates: 'Mean temperature and rainfall' },
+    { round: 'Round 1', covariates: 'The simple setup: mean temperature and rainfall' },
     { round: 'Round 2', covariates: 'Round 1, with the mean relative humidity' },
-    { round: 'Round 3', covariates: 'Rainfall, with the lowest and highest of each day for temperature and relative humidity' },
+    { round: 'Round 3', covariates: 'Round 2, with the lowest and highest of each day for temperature and relative humidity' },
 ];
 
 /**
- * The evaluation table of the rounds, `shown` rows of it. Placeholder: the scores come from the backtests on
- * climate-demo-dev, saved in src/data/chap.json, once they have run.
+ * The evaluation table: the first `rounds` rows, with the last of them revealed at step 1 when `reveal` is set.
+ * Placeholder: the scores come from the backtests on climate-demo-dev, saved in src/data/chap.json, once they have run.
  */
-const RoundsTable = ({ shown }: { shown: number }) => (
+const RoundsTable = ({ rounds, step, reveal }: { rounds: number; step: number; reveal: boolean }) => (
     <>
         <table className="versus">
             <thead>
                 <tr><th scope="col" /><th scope="col">Covariates</th><th scope="col">CRPS</th><th scope="col">Against the baseline models</th></tr>
             </thead>
             <tbody>
-                {ROUNDS.map((row, index) => (
-                    <tr key={row.round} className={index >= shown ? 'reveal-hidden' : undefined} aria-hidden={index >= shown || undefined}>
-                        <th scope="row">{row.round}</th>
-                        <td>{row.covariates}</td>
-                        <td>To come</td>
-                        <td>To come</td>
-                    </tr>
-                ))}
+                {ROUNDS.slice(0, rounds).map((row, index) => {
+                    const hidden = reveal && index === rounds - 1 && step < 1;
+                    return (
+                        <tr key={row.round} className={hidden ? 'reveal-hidden' : undefined} aria-hidden={hidden || undefined}>
+                            <th scope="row">{row.round}</th>
+                            <td>{row.covariates}</td>
+                            <td>To come</td>
+                            <td>To come</td>
+                        </tr>
+                    );
+                })}
             </tbody>
         </table>
         <Note>Placeholder: the scores come from the evaluation on Chap, once it has run.</Note>
     </>
 );
+
+/** The results slide that ends each round: the earlier rounds, then this round's row. */
+const resultsSlide = (part: number, title: string, rounds: number): Slide => ({
+    title,
+    part,
+    steps: rounds > 1 ? 1 : 0,
+    content: ({ step }) => (
+        <>
+            <Heading title={title} lede="Dengue in Laos, every month, in one evaluation." />
+            <RoundsTable rounds={rounds} step={step} reveal={rounds > 1} />
+        </>
+    ),
+});
 
 export const presentation: Presentation = {
     slug: 'session-4',
@@ -218,45 +239,81 @@ export const presentation: Presentation = {
                     <Goals
                         step={step}
                         items={[
-                            <>Know how to choose covariates from the disease, and check that a model can use them.</>,
+                            <>Know how to choose covariates from the disease and the literature.</>,
                             <>Be able to follow the steps in Open Geo Service from a data source to values in DHIS2.</>,
-                            <>Know how to give the new covariates to a model in the guided setup of the Modeling App.</>,
+                            <>Know how to give new covariates to a model in the guided setup of the Modeling App.</>,
                             <>Be able to read from an evaluation whether the new covariates helped.</>,
                         ]}
                     />
                 </>
             ),
         },
-        // The same join slide as Sessions 1 to 3: the QR code opens this session's quizzes.
-        ...takeSlides(session1, ['There will be quizzes!'], undefined),
 
-        // Part 1: the same disease and evaluation as Sessions 2 and 3, and round 1 -------------------------------------
-        section(0, 'What have our models been given so far?'),
-        pointsSlide(0, 'Today’s experiment', 'Dengue again, as in Sessions 2 and 3, now with real cases from Laos, every month.', [
-            <><strong>Round 1:</strong> mean temperature and rainfall, what models have been given for a long time. Most of you have imported them with the Climate App.</>,
-            <><strong>Round 2:</strong> add the mean relative humidity, from Open Geo Service.</>,
-            <><strong>Round 3:</strong> the lowest and highest of each day, for temperature and humidity, instead of the means.</>,
-            <>Each round is a configured model in the same evaluation, next to the baseline models.</>,
+        // Part 1: the simple setup of earlier sessions, how it gets into DHIS2, and its results (round 1) ------------
+        section(0, 'And how to get the data using Open Geo Service'),
+        {
+            title: 'The setup we have used so far',
+            part: 0,
+            steps: 2,
+            content: ({ step }) => (
+                <>
+                    <Heading title="The setup we have used so far" lede="Dengue, as in Sessions 2 and 3, now with real cases from Laos, every month." />
+                    <Cards columns={3}>
+                        <Reveal step={step}>
+                            {[
+                                <Card key="cases" title="Cases"><p>Dengue cases for each org unit, every month.</p></Card>,
+                                <Card key="climate" title="Climate"><p>The mean temperature and the total rainfall of each month.</p></Card>,
+                                <Card key="population" title="Not climate"><p>The population of each org unit.</p></Card>,
+                            ]}
+                        </Reveal>
+                    </Cards>
+                </>
+            ),
+        },
+        // Placeholder: a recording or screenshots of the Climate App importing ERA5-Land temperature.
+        demoSlide(0, 'How it was done before: the Climate App', 'Climate App: importing ERA5-Land temperature', [
+            <>A DHIS2 app that takes the data from <strong>Google Earth Engine</strong>.</>,
+            <>Choose a dataset, such as ERA5-Land temperature or CHIRPS rainfall.</>,
+            <>Choose the period type and the dates, the data element and the org units.</>,
+            <>Review and import, once for each variable.</>,
         ]),
-        demoSlide(0, 'The guided setup in the Modeling App', 'Modeling App: Guided setup (experimental)', [
+        pointsSlide(0, 'Open Geo Service', 'The same job, run on your own server, for your country.', [
+            <>It fetches climate and other data and <strong>keeps it on your server</strong>.</>,
+            <>It works out a value for each <strong>org unit</strong> and sends the values to DHIS2.</>,
+            <>Fetching data and sending it to DHIS2 need <strong>operator access</strong>. Ask who has it in your country.</>,
+        ]),
+        demoSlide(0, 'Find temperature and rainfall', 'Open Geo Service: the Data sources page', [
+            <><strong>ERA5-Land</strong> has temperature and rainfall for every month, from 1950.</>,
+            <>Choose the start and the end date: as far back as your case data.</>,
+            <>Fetch both. They are kept on your server.</>,
+        ]),
+        demoSlide(0, 'Get your org units from DHIS2', 'Open Geo Service: org units fetched from DHIS2', [
+            <>Fetch them, to get the latest org units and boundaries from DHIS2.</>,
+            <>Each one keeps its DHIS2 id, so the values land on the right org unit.</>,
+        ]),
+        demoSlide(0, 'Set up a pipeline to DHIS2', 'Open Geo Service: the Pipelines page', [
+            <>Choose the dataset and your org units.</>,
+            <>Choose how the values inside each org unit are combined: the <strong>mean</strong>.</>,
+            <>Choose the DHIS2 data element. It has to exist in DHIS2 first.</>,
+            <>Run a <strong>dry run</strong> on a short range of dates: DHIS2 checks the values and stores nothing.</>,
+            <>Go live, then <strong>Run once</strong> for all the dates you need.</>,
+        ]),
+        // Placeholder: a screenshot of the Maps app. TODO(later): an interactive map block of the values per org unit.
+        demoSlide(0, 'See the values on a map in DHIS2', 'DHIS2 Maps: mean temperature for each org unit', [
+            <>Run the <strong>analytics tables</strong> first: the Maps app and the Modeling App read the values through them.</>,
+            <>Look at the months one by one: does the pattern make sense?</>,
+            <>Look for gaps and values that look wrong.</>,
+        ]),
+        demoSlide(0, 'The simple setup in the Modeling App', 'Modeling App: Guided setup (experimental)', [
             <><strong>Decision and data:</strong> say what the predictions should help decide, and import the cases and covariates from DHIS2.</>,
             <>The import starts with the columns most models read. Choose the DHIS2 data item for each.</>,
             <><strong>Evaluate:</strong> choose the backtest parameters, then the modeling packages and a configuration of each.</>,
             <>The baseline models run anyway. The evaluation table fills in as the models finish.</>,
         ]),
-        {
-            title: 'Round 1 in the evaluation table',
-            part: 0,
-            content: () => (
-                <>
-                    <Heading title="Round 1 in the evaluation table" lede="Dengue in Laos, every month." />
-                    <RoundsTable shown={1} />
-                </>
-            ),
-        },
+        resultsSlide(0, 'Results of the simple setup', 1),
 
-        // Part 2: from the disease to the covariates, and what the model can take --------------------------------------
-        section(1, 'Which covariates could help, and in what shape?'),
+        // Part 2, round 2: what the literature says, then the mean relative humidity added ---------------------------
+        section(1, 'What else drives dengue, and does it help the model?'),
         {
             title: 'Climate and environmental drivers',
             part: 1,
@@ -268,8 +325,6 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        // From the same book, page numbers as printed. Temperature and rainfall: Case Study 8.1 (p. 190, citing Brady et
-        // al. and Faull and Williams). Humidity: section 4.2.3 (p. 67).
         {
             title: 'How climate drives dengue',
             part: 1,
@@ -277,99 +332,72 @@ export const presentation: Presentation = {
             content: ({ step }) => (
                 <>
                     <Heading title="How climate drives dengue" lede="Dengue is spread by Aedes mosquitoes, which breed in water containers and are common in towns and cities." />
-                    <table className="drivers-table">
-                        <thead>
-                            <tr><th scope="col" /><th scope="col">What it does</th></tr>
-                        </thead>
-                        <tbody>
-                            {MECHANISMS.map((row, index) => (
-                                <tr key={row.covariate} className={index > step ? 'reveal-hidden' : undefined} aria-hidden={index > step || undefined}>
-                                    <th scope="row">{row.covariate}</th>
-                                    <td>{row.does}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                    <p className="drivers-source">Thomson and Mason (eds.), <em>Climate Information for Public Health Action</em>, pages as shown.</p>
+                    <VariableTable step={step} header="What it does" rows={MECHANISMS} />
                 </>
             ),
         },
-        pointsSlide(1, 'Check what the model can use', 'A covariate only helps if the configured model reads it.', [
-            <>Some modeling packages accept <strong>additional continuous covariates</strong> that you choose.</>,
-            <>In the guided setup: <strong>Set your own configuration…</strong> shows the field only for those packages.</>,
-            <>Write the covariate exactly as the column is called in the dataset.</>,
-        ]),
-        pointsSlide(1, 'Questions to answer before you import', undefined, [
-            <><strong>Which variable?</strong> For example the daily highs of temperature.</>,
+        pointsSlide(1, 'Questions to answer before you import', 'Humidity is the one driver the simple setup does not have.', [
+            <><strong>Which variable?</strong> The mean relative humidity.</>,
             <><strong>Which org units?</strong> The same level as your case data.</>,
             <><strong>Which periods?</strong> The same as your case data: months.</>,
             <><strong>Which years?</strong> All the years you have cases for. A backtest needs them.</>,
         ]),
-        ...quizSlides(1, 'Matching the data', MATCH_QUESTIONS),
-
-        // Part 3: one covariate, relative humidity, from the data source to DHIS2 -----------------------------------
-        section(2, 'How does relative humidity get from the data source into DHIS2?'),
-        pointsSlide(2, 'Open Geo Service', 'A service run on your own server, for your country.', [
-            <>It fetches climate and other data and <strong>keeps it on your server</strong>.</>,
-            <>It works out a value for each <strong>org unit</strong> and sends the values to DHIS2.</>,
-            <>Fetching data and sending it to DHIS2 need <strong>operator access</strong>. Ask who has it in your country.</>,
-        ]),
-        demoSlide(2, 'Fetch relative humidity from ERA5-Land', 'Open Geo Service: the Data sources page', [
+        demoSlide(1, 'Fetch relative humidity from ERA5-Land', 'Open Geo Service: the Data sources page', [
             <>Open Geo Service works out relative humidity from ERA5-Land’s hourly temperature and dewpoint, from 1950.</>,
-            <>Three datasets: the mean, the lowest and the highest of each day.</>,
-            <>Choose the start and the end date: as far back as your case data.</>,
-            <>The same for the daily highs and lows of temperature.</>,
+            <>It comes for <strong>every day</strong>, not every month.</>,
+            <>Fetch the daily mean, as far back as your case data.</>,
         ]),
-        demoSlide(2, 'Get your org units from DHIS2', 'Open Geo Service: org units fetched from DHIS2', [
-            <>Fetch them, to get the latest org units and boundaries from DHIS2.</>,
-            <>Each one keeps its DHIS2 id, so the values land on the right org unit.</>,
-        ]),
-        demoSlide(2, 'Make a monthly dataset from the daily one', 'Open Geo Service: a monthly dataset made from a daily one', [
+        demoSlide(1, 'Make a monthly dataset from the daily one', 'Open Geo Service: a monthly dataset made from a daily one', [
             <>Open Geo Service sends values for the dataset’s own period. It does not turn days into months on the way.</>,
             <>Make a new dataset with the <strong>mean of each month</strong>.</>,
             <>This is not on the web page yet: someone technical does it once, through the service’s API.</>,
         ]),
-        demoSlide(2, 'Set up a pipeline to DHIS2', 'Open Geo Service: the Pipelines page', [
-            <>Choose the monthly dataset and your org units.</>,
-            <>Choose how the values inside each org unit are combined: the <strong>mean</strong>.</>,
-            <>Choose the DHIS2 data element. It has to exist in DHIS2 first.</>,
-            <>Run a <strong>dry run</strong> on a short range of dates: DHIS2 checks the values and stores nothing.</>,
-            <>Go live, then <strong>Run once</strong> for all the dates you need.</>,
+        demoSlide(1, 'Send humidity to DHIS2', 'Open Geo Service: a pipeline for the monthly humidity', [
+            <>A pipeline as for temperature: the monthly dataset, the mean in each org unit, the data element.</>,
+            <>Dry run, go live, Run once.</>,
+            <>Run the analytics tables, and check the values on a map.</>,
         ]),
-        demoSlide(2, 'Check the values in DHIS2', 'DHIS2: the imported values for one org unit', [
-            <>Look at one org unit over several years.</>,
-            <>Look for gaps and values that look wrong.</>,
-            <>Check that the months match your case data.</>,
-            <>Run the <strong>analytics tables</strong>: the Modeling App reads the values only after that.</>,
+        demoSlide(1, 'Add humidity in the Modeling App','Modeling App: a configuration of your own, with humidity', [
+            <>New columns are new data, so <strong>start a new setup</strong> with the cases and all the covariates.</>,
+            <>Evaluate round 1 again in it, so both rounds share the same backtest.</>,
+            <><strong>Set your own configuration…</strong> and add humidity. The field shows only for modeling packages that accept extra covariates.</>,
+            <>Write the covariate exactly as the column is called in the dataset.</>,
         ]),
-        ...quizSlides(2, 'From the data source to DHIS2', PIPELINE_QUESTIONS),
+        resultsSlide(1, 'Results with humidity', 2),
 
-        // Part 4: rounds 2 and 3 in the guided setup, the table, and how to read it ----------------------------------
-        section(3, 'What does the evaluation say?'),
-        demoSlide(3, 'Rounds 2 and 3 in the guided setup', 'Modeling App: a configuration of your own, with more covariates', [
-            <>New columns are new data, so <strong>start a new setup</strong>: the cases and all the covariates.</>,
-            <>Evaluate the three rounds in it, so they share the same backtest.</>,
-            <>For each round: <strong>Set your own configuration…</strong>, and add its covariates.</>,
-        ]),
+        // Part 3, round 3: the lowest and highest of each day ------------------------------------------------------
+        section(2, 'Does it matter what happens within a day?'),
         {
-            title: 'The rounds side by side',
-            part: 3,
-            steps: ROUNDS.length - 1,
+            title: 'Why the lowest and highest of each day',
+            part: 2,
+            steps: WITHIN_A_DAY.length - 1,
             content: ({ step }) => (
                 <>
-                    <Heading title="The rounds side by side" lede="Dengue in Laos, every month, in one evaluation." />
-                    <RoundsTable shown={step + 1} />
+                    <Heading title="Why the lowest and highest of each day" lede="The same monthly mean can come from very different days." />
+                    <VariableTable step={step} header="What a monthly mean hides" rows={WITHIN_A_DAY} />
                 </>
             ),
         },
-        pointsSlide(3, 'Reading the table', 'As in Sessions 1 to 3.', [
+        demoSlide(2, 'Fetch the lowest and highest of each day', 'Open Geo Service: four daily datasets from ERA5-Land', [
+            <>Four datasets: the lowest and the highest temperature of each day, and the same for relative humidity.</>,
+            <>The same steps as for humidity: a monthly mean of each, a pipeline for each, the analytics tables.</>,
+            <>Four new data elements in DHIS2.</>,
+        ]),
+        demoSlide(2, 'Add them in the Modeling App','Modeling App: a configuration with the lowest and highest of each day', [
+            <>Start a new setup with all the covariates, and evaluate rounds 1 and 2 again in it.</>,
+            <><strong>Set your own configuration…</strong> with the four new columns.</>,
+        ]),
+        resultsSlide(2, 'Results with the lowest and highest of each day', 3),
+        pointsSlide(2, 'Reading the table', 'As in Sessions 1 to 3.', [
             <>Compare each round with the <strong>baseline models</strong>, using the CRPS.</>,
             <>Compare round 2 with round 1: does humidity help?</>,
             <>Compare round 3 with round 2: do the lowest and highest of each day add anything to the means?</>,
             <>Each round adds a model to the evaluation. Look at the <strong>selection bias</strong> under the table before you trust a small gain.</>,
             <>In an evaluation, Chap does not know the climate of the months it forecasts: it uses the usual values for that time of year. The covariates help through the months before.</>,
         ]),
-        ...quizSlides(3, 'Reading the rounds', ROUNDS_QUESTIONS),
+
+        // Part 4: what else to try, keeping the data up to date, and the close --------------------------------------
+        section(3, 'What else could you try?'),
         // Thomson and Mason (eds.): Aedes in towns and water containers (p. 190), elevation in malaria planning (p. 94),
         // immunity (p. 47), control efforts and travel (pp. 33-34).
         {
@@ -399,7 +427,7 @@ export const presentation: Presentation = {
                             ]}
                         </Reveal>
                     </Cards>
-                    <p className="drivers-source">Thomson and Mason (eds.), <em>Climate Information for Public Health Action</em>, pages 33, 34, 47, 94 and 190.</p>
+                    <p className="drivers-source">{BOOK}, pages 33, 34, 47, 94 and 190.</p>
                 </>
             ),
         },
@@ -415,7 +443,7 @@ export const presentation: Presentation = {
                     <Heading kicker="Summary" title="Take home" />
                     <Takeaways
                         items={[
-                            'Choose covariates from the disease, and check that the model can read them.',
+                            'Choose covariates from the disease and the literature, and check that the model can read them.',
                             'Import for the same org units, months and years as your case data.',
                             'Open Geo Service: fetch the data, make it monthly, set up a pipeline, dry run, go live.',
                             'Start simple, add detail one round at a time in one evaluation, and compare with the baseline models.',
@@ -424,14 +452,20 @@ export const presentation: Presentation = {
                 </>
             ),
         },
+        // Phones join here for the feedback: the deck has no quizzes before it.
         {
-            title: 'Leaderboard',
+            title: 'Your feedback',
             part: 3,
+            live: FEEDBACK_QUESTIONS,
             content: () => (
-                <>
-                    <Heading title="Leaderboard" />
-                    <LiveLeaderboard />
-                </>
+                <div className="live-join-slide">
+                    <div>
+                        <Heading kicker="Before you go" title="Your feedback" lede="Scan the code and answer two short questions." />
+                        <Note>Anonymous: no name is saved. On a laptop, open the link we paste in the chat.</Note>
+                        <LiveJoinedCount />
+                    </div>
+                    <LiveJoin />
+                </div>
             ),
         },
         ...FEEDBACK_QUESTIONS.map((question, index): Slide => ({

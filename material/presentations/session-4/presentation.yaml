@@ -9,7 +9,7 @@ audience: [district-health-officer, hmis-staff, epidemiologist]
 level: intro
 duration: 60 # minutes
 delivery: [live]
-data: either
+data: chap
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
 # elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
 # custom-data: "Invented quiz numbers, cleared with <who> on <date>"

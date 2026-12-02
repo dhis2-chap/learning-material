@@ -41,8 +41,8 @@ export const MATCH_QUESTIONS: QuizQuestion[] = [
     },
 ];
 
-/** After the step by step: the pipeline. */
-export const PIPELINE_QUESTIONS: QuizQuestion[] = [
+/** Round 1, after the first pipeline to DHIS2. */
+export const DRY_RUN_QUESTIONS: QuizQuestion[] = [
     {
         id: 's4-pipeline-dry-run',
         question: 'What does a dry run of a pipeline do?',
@@ -56,6 +56,10 @@ export const PIPELINE_QUESTIONS: QuizQuestion[] = [
             { label: 'It fetches the data from the source again', explanation: 'Fetching is a separate step. A dry run checks what would be sent to DHIS2.' },
         ],
     },
+];
+
+/** Round 2, after making a monthly dataset from the daily humidity. */
+export const MONTHLY_QUESTIONS: QuizQuestion[] = [
     {
         id: 's4-pipeline-monthly-from-daily',
         question: 'Your cases are monthly. Open Geo Service has relative humidity for every day. What do you do before the pipeline?',
@@ -74,24 +78,27 @@ export const PIPELINE_QUESTIONS: QuizQuestion[] = [
     },
 ];
 
-/** After the three rounds side by side: how much to trust a small gain. */
+/** Round 3, after reading the table: how much to trust a small gain. */
 export const ROUNDS_QUESTIONS: QuizQuestion[] = [
     {
-        id: 's4-rounds-small-gain',
-        question: 'Round 3 has a slightly lower CRPS than round 1. What do you conclude?',
+        id: 's4-rounds-small-gain-round-3',
+        question: 'Round 3 has a slightly lower CRPS than round 2. What do you conclude?',
         options: [
             {
                 label: 'It may help, but a small gain can be luck: check the selection bias first',
                 correct: true,
                 explanation: 'Every round is another model in the evaluation. The more you try, the better the best one looks by chance (Session 3).',
             },
-            { label: 'Relative humidity makes the forecasts better', explanation: 'A small gain among several models can be luck. Check the selection bias, and compare with the baseline model.' },
+            {
+                label: 'The lowest and highest of each day make the forecasts better',
+                explanation: 'A small gain among several models can be luck. Check the selection bias, and compare with the baseline models.',
+            },
             { label: 'Always use every covariate you can get', explanation: 'More covariates do not always help. Each one is also more data to keep up to date.' },
         ],
     },
 ];
 
-export const ALL_QUESTIONS: QuizQuestion[] = [...MATCH_QUESTIONS, ...PIPELINE_QUESTIONS, ...ROUNDS_QUESTIONS];
+export const ALL_QUESTIONS: QuizQuestion[] = [...MATCH_QUESTIONS, ...DRY_RUN_QUESTIONS, ...MONTHLY_QUESTIONS, ...ROUNDS_QUESTIONS];
 
 /** Feedback at the end of the webinar, the same two questions as Sessions 2 and 3. */
 export const FEEDBACK_QUESTIONS: LiveQuestion[] = [
