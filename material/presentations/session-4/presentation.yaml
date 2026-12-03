@@ -1,7 +1,7 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
 # material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
 # A series lists its material itself, in material/series/<slug>/series.md.
-title: "Getting the data Chap needs with Open Geo Service"
+title: "Getting data for modeling"
 label: "Session 4"
 # kind: practice # or guide, tool; leave out for slides
 summary: "Dengue in Laos: bring in more climate covariates with Open Geo Service, and see in an evaluation whether they make a better model."
