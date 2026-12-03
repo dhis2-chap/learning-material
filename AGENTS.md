@@ -92,7 +92,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Use Chap's terminology (see "Knowledge" below). Plain English, short sentences, no jargon a district health
   officer would not know without explaining it.
 - Run `pnpm check` after a functional change. Test logic (data conversion, metrics, scripts), not markup.
-- The repository is private. Do not change visibility, publish packages or add domains without the user's go-ahead.
+- The repository is public, and so is everything committed to it: no tokens, personal details, private links or
+  material from chap-first-brain. Do not change visibility, publish packages or add domains without the user's
+  go-ahead.
 
 ## Chap data
 
