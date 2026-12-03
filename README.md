@@ -249,4 +249,15 @@ Practice presentations save participants' answers through `/quiz-api` on the sam
 
 ## License
 
-GPL-3.0, the same as [chap-frontend](https://github.com/dhis2-chap/chap-frontend). See [LICENSE](LICENSE).
+The repository has two licenses, one for the material and one for the code.
+
+- **The material** is under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
+  (CC BY 4.0, see [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)): the text, figures, images and videos of the presentations,
+  topics and series in `material/`. You may copy, change and use it in your own teaching, also commercially, as long
+  as you give credit: name "Chap learning material", link to this repository or the site, and say if you changed it.
+- **The code** is under GPL-3.0 (see [LICENSE](LICENSE)), the same as
+  [chap-frontend](https://github.com/dhis2-chap/chap-frontend): `packages/`, `server/`, `scripts/`, `config/`,
+  `templates/` and the code that draws the slides in `material/`.
+
+What comes from others keeps its own terms: screenshots of other software, and data from other sources that the
+slides name.
