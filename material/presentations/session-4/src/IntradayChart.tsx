@@ -89,7 +89,7 @@ const PANELS = [
     { title: 'Relative humidity', chart: <BandPanel variable="humidity" min={0} max={100} ticks={[0, 50, 100]} unit="%" /> },
 ];
 
-/** The two panels, revealed one per step. */
+/** The two panels: those up to `step` show, so step 1 shows both. */
 export const IntradayChart = ({ step }: { step: number }) => (
     <div className="intraday">
         <p className="intraday-legend">

@@ -53,7 +53,9 @@ import round2Row from './images/results-round-2.png';
 import round3Row from './images/results-round-3.png';
 import round4Row from './images/results-round-4.png';
 import humiditySetupConfigure from './images/humidity-setup-configure.png';
-import humiditySetupCovariate from './images/humidity-setup-covariate.png';
+import humidityConfig from './images/humidity-config.png';
+import humidityIngestOpeneo from './images/humidity-ingest-openeo.png';
+import openeoLogin from './images/openeo-login.png';
 import humiditySetupDecision from './images/humidity-setup-decision.png';
 import orgUnitsFetch from './images/org-units-fetch.png';
 import { IntradayChart } from './IntradayChart';
@@ -302,10 +304,10 @@ const HUMIDITY = [
     { variable: 'Timing of cases', text: 'How long after the rains the cases come depends on temperature and humidity (p. 47).' },
 ];
 
-/** Round 3: why the detail within a day matters. The thermal response curve (p. 47), Box 4.3 (p. 70), section 4.2.3 (p. 67). */
+/** Round 3: why the detail within a day matters. The thermal response curve (p. 47), Figure 4.3 and Box 4.3 (pp. 69-70), section 4.2.3 (p. 67). */
 const WITHIN_A_DAY = [
-    { variable: 'Temperature', text: 'Mosquitoes and the virus each have a lowest, a best and a highest temperature (p. 47). A monthly mean hides the hottest and the coolest hours.' },
-    { variable: 'Humidity', text: 'Relative humidity falls as the day heats up and rises at night. A daily average “may be quite meaningless” (p. 70). The driest hours are when mosquitoes may not survive (p. 67).' },
+    { variable: 'Temperature', text: 'Mosquitoes and the virus each have a lowest, an optimal and a highest temperature for developing (p. 47).' },
+    { variable: 'Humidity', text: 'Humidity varies during the day (pp. 69–70). The driest hours are when mosquitoes may not survive (p. 67).' },
 ];
 
 /**
@@ -497,7 +499,7 @@ export const presentation: Presentation = {
             shot('fetch', <>Restart the server, open the provinces under <strong>Data sources</strong> and press <strong>Fetch</strong>.</>),
         ]),
         // Screenshots of the ogs-temperature pipeline on the Laos instance: its edit form and its page.
-        demoSlide(1, 'Set up a pipeline to DHIS2', {
+        demoSlide(1, 'Pipeline to push to DHIS2', {
             inputs: { src: pipelineInputs, caption: 'Open Geo Service: a pipeline takes the monthly temperature and the provinces' },
             dhis2: { src: pipelineDhis2, caption: 'Open Geo Service: the DHIS2 data element that gets the values' },
             run: { src: pipelineRun, caption: 'Open Geo Service: dry run passed, live, and one run delivered' },
@@ -543,17 +545,22 @@ export const presentation: Presentation = {
         },
         demoSlide(2, 'Fetch relative humidity from ERA5-Land', {
             ingest: { src: humidityIngest, caption: 'Open Geo Service: daily relative humidity, with the dates to fetch' },
+            openeo: { src: humidityIngestOpeneo, caption: 'Open Geo Service: the openEO editor, in the menu' },
         }, [
             <>Open Geo Service works out relative humidity from ERA5-Land’s hourly temperature and dewpoint, from 1950.</>,
-            <>It comes for <strong>every day</strong>, not every month.</>,
+            shot('openeo', <>It comes for <strong>every day</strong>, not every month.</>),
         ]),
-        codeSlide(2, 'Make a monthly dataset from the daily one', MONTHLY_SNIPPET, [
-            <>Open Geo Service sends values for the dataset’s own period. It does not turn days into months on the way.</>,
-            <><code>aggregate_temporal_period</code>, a standard openEO process, makes the <strong>mean of each month</strong>.</>,
+        // The openEO Web Editor, opened from the Laos instance's menu. TODO(screenshot): the process as a diagram in the
+        // editor's Visual Model, in place of the code.
+        demoSlide(2, 'Transforming daily humidity to monthly', {
+            login: { src: openeoLogin, caption: 'openEO Web Editor: log in to your Open Geo Service' },
+            process: { content: <pre className="code-snippet">{MONTHLY_SNIPPET}</pre>, caption: 'The process: the mean of each month' },
+        }, [
+            <>Open the <strong>openEO editor</strong> from the menu and log in. Without a login set up, proceed without logging in.</>,
+            shot('process', <><code>aggregate_temporal_period</code>, a standard openEO process, makes the <strong>mean of each month</strong>.</>),
             <>The result is a new dataset, saved and published on the server.</>,
-            <>This is not on the web page yet: someone technical runs it once, through the service’s API.</>,
         ]),
-        demoSlide(2, 'Send humidity to DHIS2', {
+        demoSlide(2, 'Pipeline to push to DHIS2', {
             inputs: { src: pipelineHumidityInputs, caption: 'Open Geo Service: a pipeline for the monthly humidity' },
         }, [
             <>A pipeline as for temperature, with the <strong>monthly humidity</strong> dataset.</>,
@@ -563,17 +570,28 @@ export const presentation: Presentation = {
             setup: { src: humiditySetupDecision, caption: 'Modeling App: a new setup, monthly, 2020 to 2024' },
             columns: { src: humiditySetupColumns, caption: 'Modeling App: the cases and the covariates, with humidity' },
             configure: { src: humiditySetupConfigure, caption: 'Modeling App: Evaluate, with Set your own configuration…' },
-            covariate: { src: humiditySetupCovariate, caption: 'Modeling App: humidity as an additional covariate' },
+            covariate: { src: humidityConfig, caption: 'Modeling App: the covariates of the configuration' },
         }, [
             shot('setup', <>Start a <strong>new setup</strong>.</>),
             shot('columns', <>Add a <strong>humidity</strong> column.</>),
             shot('configure', <><strong>Set your own configuration</strong>.</>),
-            shot('covariate', <>Add <strong>humidity</strong> as a covariate.</>),
+            shot('covariate', <>Keep rainfall and mean temperature, and add <strong>humidity</strong>.</>),
         ]),
         resultsSlide(2, 'Results with humidity', 2),
 
         // Part 4, round 3: the lowest and highest of each day ------------------------------------------------------
         section(3, 'Do the lowest and highest of each day help the model?'),
+        // Hourly ERA5-Land for one grid cell, read with Open Geo Service's plugins (custom-data in presentation.yaml).
+        {
+            title: 'One week in Vientiane Capital',
+            part: 3,
+            content: () => (
+                <>
+                    <Heading title="One week in Vientiane Capital" lede="Each hour from ERA5-Land for one grid cell, 9 to 15 May 2024, with the daily values Open Geo Service makes from them." />
+                    <IntradayChart step={1} />
+                </>
+            ),
+        },
         {
             title: 'Why the lowest and highest of each day',
             part: 3,
@@ -585,18 +603,6 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        // Hourly ERA5-Land for one grid cell, read with Open Geo Service's plugins (custom-data in presentation.yaml).
-        {
-            title: 'One week in Vientiane Capital',
-            part: 3,
-            steps: 1,
-            content: ({ step }) => (
-                <>
-                    <Heading title="One week in Vientiane Capital" lede="Each hour from ERA5-Land for one grid cell, 9 to 15 May 2024, with the daily values Open Geo Service makes from them." />
-                    <IntradayChart step={step} />
-                </>
-            ),
-        },
         // The same steps as round 2, shown once: the monthly means as one loop (the batch jobs that made them,
         // scripts/derive_monthly.ps1 in the Laos instance).
         demoSlide(3, 'Fetch the lowest and highest of each day', {
@@ -605,7 +611,7 @@ export const presentation: Presentation = {
             <>Four datasets: the lowest and the highest temperature of each day, and the same for relative humidity.</>,
             <>Compute monthly means from the daily values, as for humidity: one loop for all four.</>,
         ]),
-        demoSlide(3, 'Send them to DHIS2', {
+        demoSlide(3, 'Pipeline to push to DHIS2', {
             inputs: { src: pipelineDailyRangeInputs, caption: 'Open Geo Service: a pipeline for the lowest temperature of each day' },
         }, [
             <>A pipeline for each of the <strong>four</strong> monthly datasets.</>,
@@ -628,7 +634,7 @@ export const presentation: Presentation = {
         pointsSlide(4, 'Why towns matter for dengue', undefined, [
             <>Aedes mosquitoes are common in <strong>towns and cities</strong>, and breed in water containers (p. 190).</>,
             <>Cities are on average 1 to 3 °C <strong>warmer</strong> than the land around them, most of all at night (p. 101).</>,
-            <>The model already has the population of each org unit. Now it gets how many of them live in urban areas.</>,
+            <>We capture this by counting only the people living in <strong>urban areas</strong>, leaving out the rural population.</>,
         ]),
         codeSlide(4, 'Make an urban population dataset', URBAN_SNIPPET, [
             <><strong>Land cover</strong> marks the urban areas (class 190). <strong>WorldPop</strong> counts the people in each 100 m cell.</>,
@@ -636,7 +642,7 @@ export const presentation: Presentation = {
             <>Put land cover on WorldPop’s grid, keep the people in urban cells, and set the rest to 0.</>,
             <>The result is a new dataset for <strong>every year</strong>, run once through the API like the monthly means.</>,
         ]),
-        demoSlide(4, 'Send it to DHIS2 every year', {
+        demoSlide(4, 'Pipeline to push to DHIS2', {
             inputs: { src: pipelineUrbanInputs, caption: 'Open Geo Service: a pipeline for the urban population' },
         }, [
             <>A pipeline with the <strong>sum</strong> in each org unit, not the mean: people add up.</>,
@@ -653,6 +659,11 @@ export const presentation: Presentation = {
 
         // Part 6: what else to try, keeping the data up to date, and the close --------------------------------------
         section(5, 'What else could you try?'),
+        pointsSlide(5, 'An example, not a dengue model', undefined, [
+            <>Today showed a <strong>simple flow</strong>, not how to model dengue.</>,
+            <>The results are <strong>not an accurate analysis</strong> of dengue in Laos. Choosing covariates and building a good model is a more complex job for modelers.</>,
+            <>What it shows: how <strong>Open Geo Service</strong> gets the data you need, and how it reaches the <strong>Modeling App</strong>.</>,
+        ]),
         // Thomson and Mason (eds.): elevation in malaria planning (p. 94), immunity (p. 47), control efforts and travel
         // (pp. 33-34).
         {
@@ -661,7 +672,7 @@ export const presentation: Presentation = {
             steps: 1,
             content: ({ step }) => (
                 <>
-                    <Heading title="More you can try" />
+                    <Heading title="More you can try" lede="Get creative: compute your own datasets with the openEO processes that come with Open Geo Service." />
                     <Cards columns={2}>
                         <Reveal step={step}>
                             {[
@@ -697,9 +708,10 @@ export const presentation: Presentation = {
                     <Heading kicker="Summary" title="Take home" />
                     <Takeaways
                         items={[
-                            'Choose covariates from the disease and the literature, and check that the model can read them.',
+                            'Identify covariates for the disease based on domain experts and literature.',
                             'Import for the same org units, months and years as your case data.',
-                            'Open Geo Service: fetch the data, make it monthly, set up a pipeline, dry run, go live.',
+                            'If existing data does not match what you need, transform data using openEO or create your own plugins.',
+                            'Set up pipelines to push the data to DHIS2.',
                             'Start simple, add detail one round at a time in one evaluation, and compare with the baseline models.',
                         ]}
                     />
