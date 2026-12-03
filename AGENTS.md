@@ -99,7 +99,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 Slides show data from Chap Core master (https://climate-demo.dhis2.org/chap/master) unless the user picks stable
 (`--server stable`), a local Chap (`--server local`) or a url. The repository's `.env` (see `.env.example`) picks the
 server for both `pnpm snapshot` and `pnpm dev` (`CHAP_PROXY_TARGET`) and holds its token (`CHAP_TOKEN`; each server
-has its own). If the token is missing or refused, ask the user to add it; never write it yourself.
+has its own). If the token is missing or refused, ask the user to add it; never write it yourself. The team's tokens
+are for team members. Someone contributing from outside the team uses their own Chap Core (`--server local` or a
+url) and writes requests for the datasets and backtests that server has: the ids below are those of master.
 
 1. **Find data that fits.** `pnpm snapshot` (no slug) prints what the server has: every dataset (period type, org
    units, range, features), the backtests on it (model, splits, CRPS), and the prediction setups with their predictions
@@ -137,7 +139,10 @@ has its own). If the token is missing or refused, ask the user to add it; never 
 ## Knowledge: chap-first-brain
 
 The team's knowledge base is `dhis2-chap/chap-first-brain`, expected as a sibling clone at `../chap-first-brain`
-(override with `CHAP_FIRST_BRAIN`). Read it, never write to it from here. Useful entry points:
+(override with `CHAP_FIRST_BRAIN`). It is a private repository: use it only when the clone is there. When it is not,
+do not ask for access or try to fetch it; say that the check against it was skipped, take the terminology from
+`terminology.yaml` in dhis2-chap/user-stories, and continue from the code and the user. Read it, never write to it
+from here. Useful entry points:
 
 - `Vault-overviews/terminology.md`: names for Chap and its parts, working definitions ("model", "configured model", ...).
   It is a copy: the terms' one source is `terminology.yaml` in the public repo dhis2-chap/user-stories (see
@@ -195,5 +200,5 @@ pnpm sync:terminology        # bring in the team's terms from dhis2-chap/user-st
                              # (--check: fail if the saved copy is behind; a workflow runs the sync on a schedule)
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
-                             # a push to main deploys the site to NREC (.github/workflows/deploy.yml)
+                             # a push to main deploys the site to chap-sandbox (.github/workflows/deploy.yml)
 ```
