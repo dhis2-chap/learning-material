@@ -36,6 +36,7 @@ import urbanSetupColumn from './images/urban-setup-column.png';
 import round1Row from './images/results-round-1.png';
 import round2Row from './images/results-round-2.png';
 import round3Row from './images/results-round-3.png';
+import round4Row from './images/results-round-4.png';
 import humiditySetupConfigure from './images/humidity-setup-configure.png';
 import humiditySetupCovariate from './images/humidity-setup-covariate.png';
 import humiditySetupDecision from './images/humidity-setup-decision.png';
@@ -300,7 +301,7 @@ const ROUNDS: { round: string; covariates: string; row?: string }[] = [
     { round: 'Round 1', covariates: 'The simple setup: mean temperature and rainfall', row: round1Row },
     { round: 'Round 2', covariates: 'Round 1, with the mean relative humidity', row: round2Row },
     { round: 'Round 3', covariates: 'Round 2, with the lowest and highest of each day for temperature and relative humidity', row: round3Row },
-    { round: 'Round 4', covariates: 'Round 3, with the urban population' },
+    { round: 'Round 4', covariates: 'Round 3, with the urban population', row: round4Row },
 ];
 
 /**
