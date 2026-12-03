@@ -1,0 +1,19 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Models and probabilistic forecasts"
+label: "Part 1"
+# kind: practice # or guide, tool; leave out for slides
+summary: "What a model is in Chap: training, training again and predicting, and forecasts that give a range of values several periods ahead."
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intermediate
+duration: 60 # minutes
+delivery: [live]
+data: either
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+builds-on: []
+tags: []
+topics: []
+port: 5321

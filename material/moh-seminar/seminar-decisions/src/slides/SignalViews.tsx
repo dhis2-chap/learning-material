@@ -1,0 +1,239 @@
+import './views.css';
+import './signals.css';
+import { useMemo, useState } from 'react';
+import { buildPredictionSeries, UncertaintyAreaChart } from '@chap-blocks/ui';
+import { chap } from '../chap-data';
+import { exceedanceShare } from '../decisions';
+import { longWeek, shortWeek } from './periods';
+
+// Views of the latest forecast of the deck's snapshot against the levels of its signal policy: the province's
+// possible values for each week (`signals` in chap-data.ts) and the thresholds Chap worked out for them.
+
+const { policy, weeks } = chap.data.signals;
+
+type LevelParams = (typeof policy.levels)[number]['threshold'];
+
+const first = (value: number | number[] | null | undefined) => (Array.isArray(value) ? value[0] : value);
+
+/** A level's threshold in words, from its parameters (`SeasonalParams` and `PercentileParams` in chap-core). */
+export const describeThreshold = (params: LevelParams) => {
+    if (params.type === 'seasonal') {
+        const k = first('stdMultiplier' in params ? params.stdMultiplier : undefined) ?? 2;
+        return `average of the same week in earlier years + ${k} standard deviation${k === 1 ? '' : 's'}`;
+    }
+    const quantile = first('quantile' in params ? params.quantile : undefined) ?? 0.75;
+    return `${Math.round(quantile * 100)}th percentile of the same week in earlier years`;
+};
+
+export const LEVELS = policy.levels.map((level, index) => ({
+    index,
+    name: level.name,
+    required: level.exceedanceThreshold,
+    description: describeThreshold(level.threshold),
+}));
+
+/** The weeks of the forecast that have a threshold at this level, with the probability of crossing it. */
+export const weeksAt = (level: number) =>
+    weeks.flatMap((week) => {
+        const threshold = week.thresholds[level];
+        if (threshold === null || threshold === undefined) return [];
+        const above = week.values.filter(value => value > threshold).length;
+        return [{ period: week.period, values: week.values, threshold, above, share: exceedanceShare(week.values, threshold) }];
+    });
+
+export const percent = (share: number) => `${Math.round(share * 100)}%`;
+
+const LevelChips = ({ level, onChange }: { level: number; onChange: (level: number) => void }) => (
+    <div className="chips" role="radiogroup" aria-label="Level of the signal policy">
+        {LEVELS.map(item => (
+            <button key={item.name} type="button" role="radio" aria-checked={item.index === level}
+                className={item.index === level ? 'chip chip-on' : 'chip'} onClick={() => onChange(item.index)}>
+                {item.name}
+            </button>
+        ))}
+    </div>
+);
+
+/** The latest forecast with one dashed line per level of the signal policy, in the Modeling App's own chart. */
+export const ForecastWithThresholds = () => {
+    const { forecast } = chap.data;
+    const series = useMemo(() => buildPredictionSeries(forecast.entries, new Map(), 'disease_cases', forecast.actualCases)[0], [forecast]);
+    const lines = useMemo(() => LEVELS.map(level => ({
+        label: `${level.name}: ${level.description}`,
+        points: weeks.map(week => ({ period: week.period, value: week.thresholds[level.index] ?? null })),
+    })), []);
+    if (!series) return <p className="muted">This presentation has no forecast saved from Chap.</p>;
+    return (
+        <div className="stack decision-view signal-view">
+            <div className="signal-chart">
+                <UncertaintyAreaChart series={series} predictionTargetName="Cases" thresholdLines={lines} chartHeight={380} />
+            </div>
+            <p className="legend-line signal-legend">
+                <span><span className="key key-observed" /> reported cases (simulated)</span>
+                <span><span className="key key-median" /> median forecast, with the 50% and 80% bands</span>
+                <span><span className="key key-threshold" /> thresholds, lower line: {LEVELS[0]?.name}{LEVELS[1] ? `, upper line: ${LEVELS[1].name}` : ''}</span>
+            </p>
+        </div>
+    );
+};
+
+const DOTS = { width: 900, height: 330, left: 30, right: 30, top: 44, bottom: 52, bins: 45 };
+
+/** One week's possible values as dots along the case axis, with the threshold: count the dots to the right of it. */
+export const ValuesAboveThreshold = () => {
+    const [level, setLevel] = useState(0);
+    const options = useMemo(() => weeksAt(level), [level]);
+    // Start at the week most likely to cross the threshold, so there are dots on both sides of the line.
+    const likeliest = useMemo(() => options.reduce((best, week, index) => (week.share > options[best].share ? index : best), 0), [options]);
+    const [chosen, setChosen] = useState<string | null>(null);
+    const week = options.find(item => item.period === chosen) ?? options[likeliest];
+    if (!week) return <p className="muted">Chap has no threshold for the weeks of this forecast.</p>;
+
+    const max = Math.max(...week.values, week.threshold) * 1.08 || 1;
+    const plotWidth = DOTS.width - DOTS.left - DOTS.right;
+    const plotHeight = DOTS.height - DOTS.top - DOTS.bottom;
+    const x = (value: number) => DOTS.left + (value / max) * plotWidth;
+    const stacks = new Map<number, number>();
+    const placed = week.values.map((value) => {
+        const bin = Math.min(DOTS.bins - 1, Math.floor((value / max) * DOTS.bins));
+        const height = stacks.get(bin) ?? 0;
+        stacks.set(bin, height + 1);
+        return { value, bin, height };
+    });
+    const tallest = Math.max(...stacks.values());
+    const size = Math.min(plotWidth / DOTS.bins, plotHeight / tallest);
+    const baseline = DOTS.height - DOTS.bottom;
+    const ticks = Array.from({ length: 5 }, (_, index) => (max / 1.08) * (index / 4));
+    const required = LEVELS[level].required;
+    const raised = week.share >= required;
+    return (
+        <div className="stack decision-view signal-view">
+            <div className="toolbar">
+                <label className="decision-pick">
+                    Week
+                    <select value={week.period} onChange={event => setChosen(event.target.value)}>
+                        {options.map(item => <option key={item.period} value={item.period}>{longWeek(item.period)}</option>)}
+                    </select>
+                </label>
+                <span className="decision-pick">Level <LevelChips level={level} onChange={setLevel} /></span>
+            </div>
+            <div className="split split-wide">
+                <div className="split-main">
+                    <svg className="signal-svg" viewBox={`0 0 ${DOTS.width} ${DOTS.height}`} role="img"
+                        aria-label={`${week.above} of ${week.values.length} possible values are above the threshold of ${week.threshold} cases`}>
+                        <line className="axis" x1={DOTS.left} x2={DOTS.width - DOTS.right} y1={baseline} y2={baseline} />
+                        {ticks.map(tick => (
+                            <text key={tick} className="tick" x={x(tick)} y={baseline + 24} textAnchor="middle">{tick.toFixed(1)}</text>
+                        ))}
+                        <text className="tick" x={DOTS.width - DOTS.right} y={DOTS.height - 4} textAnchor="end">cases in {longWeek(week.period)}</text>
+                        {placed.map((dot, index) => (
+                            <circle key={index} className={dot.value > week.threshold ? 'dot-above' : 'dot-below'}
+                                cx={DOTS.left + (dot.bin + 0.5) * (plotWidth / DOTS.bins)} cy={baseline - (dot.height + 0.5) * size} r={size * 0.42} />
+                        ))}
+                        <line className="threshold" x1={x(week.threshold)} x2={x(week.threshold)} y1={DOTS.top - 14} y2={baseline} />
+                        <text className="label-strong" x={x(week.threshold)} y={DOTS.top - 22} textAnchor={x(week.threshold) > DOTS.width * 0.7 ? 'end' : 'start'}>
+                            threshold: {week.threshold} cases
+                        </text>
+                    </svg>
+                    <p className="legend-line signal-legend">
+                        <span><span className="key key-below" /> possible value at or below the threshold</span>
+                        <span><span className="key key-above" /> possible value above the threshold</span>
+                    </p>
+                </div>
+                <div className="metric-column">
+                    <div className="metric">
+                        <span className="metric-value">{week.above} of {week.values.length}</span>
+                        <span className="metric-label">possible values are above the threshold</span>
+                    </div>
+                    <div className="metric">
+                        <span className="metric-value">{percent(week.share)}</span>
+                        <span className="metric-label">probability that cases cross the threshold</span>
+                    </div>
+                    <div className="metric">
+                        <span className={raised ? 'metric-label signal-raised' : 'metric-label'}>
+                            {raised ? 'A signal is raised' : 'No signal'}: the level asks for {percent(required)}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+const BARS = { width: 900, height: 340, left: 64, right: 16, top: 30, bottom: 44 };
+
+/**
+ * Every week of the forecast: the probability of crossing the level's threshold as a bar, and the required
+ * probability as a line the participant moves. A bar that reaches the line raises a signal.
+ */
+export const SignalDemo = () => {
+    const [level, setLevel] = useState(0);
+    const policyValue = LEVELS[level].required;
+    const [chosen, setChosen] = useState<number | null>(null);
+    const required = chosen ?? policyValue;
+    const options = useMemo(() => weeksAt(level), [level]);
+    if (!options.length) return <p className="muted">Chap has no threshold for the weeks of this forecast.</p>;
+    const plotWidth = BARS.width - BARS.left - BARS.right;
+    const plotHeight = BARS.height - BARS.top - BARS.bottom;
+    const baseline = BARS.height - BARS.bottom;
+    const y = (share: number) => baseline - share * plotHeight;
+    const step = plotWidth / options.length;
+    const raised = options.filter(week => week.share >= required);
+    return (
+        <div className="stack decision-view signal-view">
+            <div className="toolbar">
+                <span className="decision-pick">Level <LevelChips level={level} onChange={(next) => { setLevel(next); setChosen(null); }} /></span>
+                <label className="decision-pick">
+                    Required probability
+                    <input type="range" min={5} max={95} step={5} value={Math.round(required * 100)}
+                        onChange={event => setChosen(Number(event.target.value) / 100)} />
+                    <output>{percent(required)}</output>
+                </label>
+                <button type="button" className="button" disabled={chosen === null || chosen === policyValue} onClick={() => setChosen(null)}>
+                    The policy’s value: {percent(policyValue)}
+                </button>
+            </div>
+            <div className="split split-wide">
+                <div className="split-main">
+                    <svg className="signal-svg" viewBox={`0 0 ${BARS.width} ${BARS.height}`} role="img"
+                        aria-label={`${raised.length} of ${options.length} weeks raise a signal when the required probability is ${percent(required)}`}>
+                        {[0, 0.25, 0.5, 0.75, 1].map(tick => (
+                            <g key={tick}>
+                                <line className={tick === 0 ? 'axis' : 'grid'} x1={BARS.left} x2={BARS.width - BARS.right} y1={y(tick)} y2={y(tick)} />
+                                <text className="tick" x={BARS.left - 10} y={y(tick) + 6} textAnchor="end">{percent(tick)}</text>
+                            </g>
+                        ))}
+                        {options.map((week, index) => {
+                            const fires = week.share >= required;
+                            const centre = BARS.left + (index + 0.5) * step;
+                            return (
+                                <g key={week.period}>
+                                    <rect className={fires ? 'bar-signal' : 'bar'} x={centre - step * 0.32} width={step * 0.64}
+                                        y={y(week.share)} height={Math.max(1, baseline - y(week.share))} />
+                                    <text className={fires ? 'label-bad' : undefined} x={centre} y={y(week.share) - 8} textAnchor="middle">{percent(week.share)}</text>
+                                    <text className="tick" x={centre} y={baseline + 26} textAnchor="middle">{shortWeek(week.period)}</text>
+                                </g>
+                            );
+                        })}
+                        <line className="required" x1={BARS.left} x2={BARS.width - BARS.right} y1={y(required)} y2={y(required)} />
+                    </svg>
+                    <p className="legend-line signal-legend">
+                        <span><span className="key key-below" /> probability of crossing the threshold</span>
+                        <span><span className="key key-required" /> required probability</span>
+                        <span><span className="key key-above" /> week that raises a signal</span>
+                    </p>
+                </div>
+                <div className="metric-column">
+                    <div className="metric">
+                        <span className={raised.length ? 'metric-value signal-raised' : 'metric-value'}>{raised.length} of {options.length}</span>
+                        <span className="metric-label">weeks raise a signal at the level “{LEVELS[level].name}”</span>
+                    </div>
+                    <div className="metric">
+                        <span className="metric-label">Threshold of this level</span>
+                        <p>The {LEVELS[level].description}.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};

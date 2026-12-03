@@ -1,0 +1,15 @@
+# A series is material taken together: a webinar series, a workshop, a course. This file holds what is shown above
+# the page; series.md is the page itself, with a heading per session and {{material <slug>}} where its material goes.
+# `links` is for what lives elsewhere and belongs to the whole series, such as the sign-up page or the Jira epic.
+# Each link's `kind` comes from material/vocabulary.yaml; links to private places (`private-links`) fail `pnpm check`.
+title: "Seminar on models and evaluation"
+summary: "A seminar for ministry of health staff on what a model is in Chap, how forecasts support decisions, and how to evaluate and compare models."
+# when: "Thursdays 13:00–14:00 Oslo time, from 12 November 2026"   # free text, shown under the title
+# order: 1                               # position on the front page; lower comes first
+links: []
+#  - kind: site
+#    url: https://...
+#    title: Sign up
+#  - kind: jira-epic
+#    key: CLIM-1234
+#    title: What the epic is about

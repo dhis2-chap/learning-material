@@ -1,0 +1,27 @@
+/* Training and predicting as two rows of theme.css's `.flow` (training.tsx). */
+.train-predict {
+    display: grid;
+    gap: 18px;
+}
+.train-predict-name {
+    margin: 0 0 6px !important;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+}
+.train-predict .flow-step {
+    padding: 16px 20px;
+}
+.train-predict .flow-step p {
+    font-size: 20px;
+    line-height: 1.35;
+}
+@media (max-width: 760px) {
+    .train-predict .flow {
+        grid-template-columns: 1fr;
+    }
+    .train-predict .flow-arrow {
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+}

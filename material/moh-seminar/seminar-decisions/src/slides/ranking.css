@@ -1,0 +1,75 @@
+/* The ranking of the org units in one week of the forecast. */
+.rank-view {
+    gap: 10px;
+}
+.rank-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.rank-svg text {
+    fill: var(--text);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+}
+.rank-svg .rank-out text {
+    fill: var(--muted);
+}
+.rank-svg .rank-bar {
+    fill: var(--accent);
+}
+.rank-svg .rank-out .rank-bar {
+    fill: #9bbdff;
+}
+.rank-svg .rank-band {
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+.rank-svg .rank-close .rank-band {
+    stroke: var(--observed);
+    stroke-width: 3;
+}
+.rank-svg .rank-close .rank-value {
+    fill: var(--observed);
+    font-weight: 700;
+}
+.rank-svg .rank-cut {
+    stroke: var(--bad);
+    stroke-width: 2;
+    stroke-dasharray: 7 5;
+}
+.rank-svg .rank-cut-median {
+    stroke: var(--bad);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+}
+.rank-svg .rank-cut-label {
+    fill: var(--bad);
+    font-weight: 700;
+}
+.rank-view .key-bar {
+    background: var(--accent);
+}
+.rank-view .key-band {
+    width: 22px;
+    height: 0;
+    border-top: 3px solid var(--ink);
+    border-radius: 0;
+}
+.rank-view .key-close {
+    width: 22px;
+    height: 0;
+    border-top: 3px solid var(--observed);
+    border-radius: 0;
+}
+.rank-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+.rank-check input {
+    width: 20px;
+    height: 20px;
+}

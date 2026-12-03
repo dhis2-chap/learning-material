@@ -1,0 +1,457 @@
+/* The plots of this deck (Plot.tsx) and the numbers and legends beside them, at projector size. */
+.stat-plot {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.stat-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.stat-zero {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+}
+.stat-tick {
+    font-size: 17px;
+    fill: var(--muted);
+}
+.stat-axis {
+    font-size: 18px;
+    fill: var(--muted);
+}
+.stat-week {
+    fill: var(--observed);
+    opacity: 0.4;
+}
+.stat-week-strong {
+    fill: var(--observed);
+}
+.stat-cases-line {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 2;
+}
+.stat-temperature-line {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 2;
+}
+.stat-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3.5;
+}
+.stat-curve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+}
+.stat-impossible {
+    fill: var(--bad-soft);
+}
+.stat-bar {
+    fill: var(--accent);
+    opacity: 0.75;
+}
+.stat-bar-second {
+    fill: var(--observed);
+    opacity: 0.8;
+}
+.stat-bar-over {
+    fill: var(--observed);
+    opacity: 0.8;
+}
+.stat-bar-under {
+    fill: var(--accent);
+    opacity: 0.75;
+}
+.stat-marker {
+    stroke: var(--bad);
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+}
+
+.stat-view .metric-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.stat-view .metric {
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+.stat-view .metric p {
+    margin: 4px 0 0;
+    color: var(--muted);
+}
+.stat-view .metric-value {
+    display: block;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.stat-view .metric-label {
+    display: block;
+    font-weight: 600;
+}
+.stat-view .legend-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 22px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+}
+.stat-view .key {
+    display: inline-block;
+    width: 18px;
+    height: 12px;
+    margin-right: 6px;
+    border-radius: 2px;
+}
+.stat-view .key-week {
+    width: 12px;
+    border-radius: 50%;
+    background: var(--observed);
+}
+.stat-view .key-line {
+    height: 4px;
+    vertical-align: middle;
+    background: var(--ink);
+}
+.stat-view .key-curve {
+    height: 4px;
+    vertical-align: middle;
+    background: var(--accent);
+}
+.stat-view .key-temperature {
+    height: 3px;
+    vertical-align: middle;
+    background: var(--muted);
+}
+.stat-view .key-bar {
+    background: var(--accent);
+    opacity: 0.75;
+}
+.stat-view .key-bar-second {
+    background: var(--observed);
+    opacity: 0.8;
+}
+.stat-view .key-impossible {
+    background: var(--bad-soft);
+    border: 1px solid var(--line);
+}
+.stat-view .muted {
+    font-size: 16px;
+    margin: 0;
+}
+.stat-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+.stat-pick input[type='range'] {
+    width: 240px;
+}
+.stat-pick output {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+.stat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* The closing table: one row per assumption, revealed one at a time. */
+.stat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 19px;
+}
+.stat-table th,
+.stat-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.stat-table th {
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 600;
+}
+.stat-range {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 7 6;
+}
+.stat-bar-muted {
+    fill: var(--muted);
+    opacity: 0.7;
+}
+.stat-view .key-range {
+    height: 0;
+    vertical-align: middle;
+    border-top: 2px dashed var(--ink);
+}
+.stat-view .key-bar-muted {
+    background: var(--muted);
+    opacity: 0.7;
+}
+.stat-error {
+    stroke: var(--bad);
+    stroke-width: 1.5;
+    opacity: 0.55;
+}
+.stat-chosen {
+    fill: var(--accent);
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+.stat-bar-label {
+    font-size: 17px;
+    font-weight: 600;
+    fill: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.stat-view .key-bar-third {
+    background: var(--ink);
+    opacity: 0.75;
+}
+.stat-bar-third {
+    fill: var(--ink);
+    opacity: 0.75;
+}
+.stat-view .key-error {
+    width: 3px;
+    height: 16px;
+    vertical-align: middle;
+    background: var(--bad);
+    opacity: 0.55;
+}
+.stat-view .key-marker {
+    height: 0;
+    vertical-align: middle;
+    border-top: 2px dashed var(--bad);
+}
+.stat-error-strong {
+    stroke: var(--bad);
+    stroke-width: 2.5;
+    opacity: 0.7;
+}
+.stat-point-label {
+    font-size: 14px;
+    fill: var(--muted);
+}
+.stat-scores {
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+.stat-scores th,
+.stat-scores td {
+    padding: 8px 8px;
+}
+.stat-scores td + td,
+.stat-scores th + th {
+    text-align: right;
+}
+.stat-scores .stat-current td {
+    font-weight: 700;
+    background: var(--accent-soft);
+}
+.stat-left-out {
+    fill: var(--surface, #fff);
+    stroke: var(--bad);
+    stroke-width: 4;
+}
+.stat-view .key-left-out {
+    width: 12px;
+    border-radius: 50%;
+    background: transparent;
+    border: 3px solid var(--bad);
+}
+.stat-point-label-strong {
+    font-size: 17px;
+    font-weight: 700;
+    fill: var(--ink);
+}
+.stat-predicted {
+    fill: var(--accent);
+    opacity: 0.85;
+}
+
+/* Nested cross-validation: the stages of the process, and the seasons in the role each has in the round shown. */
+.stat-nested {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.stat-stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    line-height: 1.3;
+}
+.stat-stages li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+}
+.stat-stages li span {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--line);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: center;
+    line-height: 26px;
+}
+.stat-stages .stat-stage-current {
+    border-color: var(--ink);
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-weight: 600;
+}
+.stat-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.stat-strip span {
+    padding: 4px 0;
+    border-radius: 4px;
+    text-align: center;
+    color: #fff;
+    background: var(--observed);
+}
+.stat-strip .stat-role-test,
+.stat-view .key-test {
+    background: var(--bad);
+}
+.stat-strip .stat-role-validation,
+.stat-view .key-validation {
+    background: var(--ink);
+}
+.stat-view .key-test,
+.stat-view .key-validation {
+    width: 12px;
+    border-radius: 50%;
+}
+.stat-view .key-predicted {
+    width: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+}
+.stat-test {
+    fill: var(--bad);
+}
+.stat-validation {
+    fill: var(--ink);
+}
+
+/* The table beside the nested rounds: one row for each season left out, filled in as the rounds are done. */
+.stat-table.stat-rounds {
+    align-self: start;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+.stat-rounds th,
+.stat-rounds td {
+    padding: 2px 8px;
+    height: 24px;
+}
+.stat-rounds th {
+    font-size: 14px;
+}
+.stat-rounds td:last-child,
+.stat-rounds th:last-child {
+    text-align: right;
+}
+.stat-rounds .stat-current td {
+    background: var(--accent-soft);
+    font-weight: 700;
+}
+.stat-rounds tfoot td:last-child {
+    padding-top: 8px;
+    border-bottom: 0;
+    font-size: 17px;
+    text-align: left;
+}
+.stat-view .stat-now {
+    margin: 6px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+    min-height: 2.8em;
+}
+
+/* Model selection: the eight candidate lines side by side, and the table of their scores. */
+.stat-candidates {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 18px;
+    margin-bottom: 12px;
+}
+.stat-candidates figure {
+    margin: 0;
+}
+.stat-candidates figcaption {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.stat-candidates svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.stat-candidates span {
+    font-size: 14px;
+    color: var(--muted);
+}
+.stat-candidate-frame {
+    fill: none;
+    stroke: var(--line);
+}
+.stat-table.stat-rounds-large {
+    font-size: 18px;
+}
+.stat-rounds-large th,
+.stat-rounds-large td {
+    height: 36px;
+}
+.stat-rounds-large th {
+    font-size: 15px;
+}
+
+.stat-candidates .stat-candidate-best .stat-candidate-frame {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+}

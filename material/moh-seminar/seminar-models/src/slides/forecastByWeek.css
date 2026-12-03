@@ -1,0 +1,111 @@
+/* The forecast as one column per period ahead (ForecastByWeek.tsx), with the text for the picked column beside it. */
+.by-week {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+.by-week-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.by-week-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.by-week-tick,
+.by-week-sublabel {
+    font-size: 17px;
+    fill: var(--muted);
+}
+.by-week-axis {
+    font-size: 18px;
+    fill: var(--muted);
+}
+.by-week-label {
+    font-size: 20px;
+    font-weight: 700;
+    fill: var(--ink);
+}
+.by-week-column {
+    cursor: pointer;
+    outline: none;
+}
+.by-week-hit {
+    fill: transparent;
+}
+.by-week-column:hover .by-week-hit,
+.by-week-column:focus-visible .by-week-hit {
+    fill: var(--soft);
+}
+.by-week-column-on .by-week-hit,
+.by-week-column-on:hover .by-week-hit {
+    fill: var(--accent-soft);
+}
+.by-week-80 {
+    fill: var(--accent);
+    opacity: 0.22;
+}
+.by-week-50 {
+    fill: var(--accent);
+    opacity: 0.5;
+}
+.by-week-median {
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+.by-week-caption {
+    margin: 4px 0 0 !important;
+    text-align: center;
+    font-size: 17px;
+    color: var(--muted);
+}
+.by-week-text {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--soft);
+}
+.by-week-text h3 {
+    margin-bottom: 14px;
+    font-size: 22px;
+}
+.by-week-text p {
+    font-size: 20px;
+    line-height: 1.4;
+}
+.by-week-text p:last-child {
+    margin-bottom: 0;
+}
+.by-week-compare {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: #384452;
+}
+.by-week-key {
+    display: inline-block;
+    width: 18px;
+    height: 14px;
+    margin-right: 4px;
+    border-radius: 3px;
+    background: var(--accent);
+    vertical-align: baseline;
+}
+.by-week-key-80 {
+    opacity: 0.22;
+}
+.by-week-key-50 {
+    opacity: 0.5;
+}
+.by-week-key-median {
+    height: 4px;
+    background: var(--ink);
+    vertical-align: middle;
+}
+@media (max-width: 760px) {
+    .by-week {
+        grid-template-columns: 1fr;
+    }
+}

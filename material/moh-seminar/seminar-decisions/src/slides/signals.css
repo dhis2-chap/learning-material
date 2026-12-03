@@ -1,0 +1,83 @@
+/* The slides on crossing a threshold: possible values counted above it, and the weeks that raise a signal. */
+.signal-view {
+    gap: 12px;
+}
+.signal-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.signal-svg .axis {
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+.signal-svg .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+}
+.signal-svg text {
+    fill: var(--text);
+    font-size: 17px;
+}
+.signal-svg .tick {
+    fill: var(--muted);
+}
+.signal-svg .dot-below {
+    fill: #9bbdff;
+}
+.signal-svg .dot-above,
+.signal-svg .bar-signal {
+    fill: var(--bad);
+}
+.signal-svg .bar {
+    fill: #9bbdff;
+}
+.signal-svg .threshold {
+    stroke: #212934;
+    stroke-width: 2.5;
+    stroke-dasharray: 7 5;
+}
+.signal-svg .required {
+    stroke: var(--bad);
+    stroke-width: 2.5;
+    stroke-dasharray: 7 5;
+}
+.signal-svg .label-strong {
+    font-weight: 700;
+}
+.signal-svg .label-bad {
+    fill: var(--bad);
+    font-weight: 700;
+}
+.signal-raised {
+    color: var(--bad);
+}
+.signal-legend .key-above {
+    background: var(--bad);
+}
+.signal-legend .key-below {
+    background: #9bbdff;
+}
+.signal-legend .key-threshold {
+    width: 22px;
+    height: 0;
+    border-top: 3px dashed #212934;
+    border-radius: 0;
+}
+.signal-legend .key-required {
+    width: 22px;
+    height: 0;
+    border-top: 3px dashed var(--bad);
+    border-radius: 0;
+}
+.signal-chart {
+    min-height: 380px;
+}
+.versus-cards .card h3 {
+    font-size: 24px;
+}
+.versus-cards .card li {
+    font-size: 20px;
+    margin: 8px 0;
+}

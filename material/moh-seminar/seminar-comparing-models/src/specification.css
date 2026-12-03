@@ -1,0 +1,69 @@
+/* The two slides on the evaluation specification: what it holds (a row of tiles) and the saved backtests under one. */
+.spec-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+.spec-tile {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+    background: var(--soft);
+}
+.spec-tile h3 {
+    margin: 0 0 4px;
+    font-size: 21px;
+}
+.spec-tile p {
+    margin: 0;
+    font-size: 18px;
+}
+.spec-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 19px;
+}
+.spec-table th,
+.spec-table td {
+    text-align: left;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--line);
+}
+.spec-table td:nth-child(n + 2),
+.spec-table th:nth-child(n + 2) {
+    text-align: right;
+}
+.spec-table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+/* Narrower than a projector: the table goes under the points instead of being cut off. */
+@media (max-width: 1400px) {
+    .spec-layout {
+        grid-template-columns: 1fr;
+    }
+}
+.spec-table caption {
+    caption-side: bottom;
+    text-align: left;
+    padding-top: 8px;
+    font-size: 16px;
+}
+@media (max-width: 760px) {
+    .spec-tiles,
+    .spec-layout {
+        grid-template-columns: 1fr;
+    }
+}
+.spec-callout {
+    margin-top: 24px;
+}
+.spec-callout .callout {
+    font-size: 22px;
+}
