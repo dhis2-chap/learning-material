@@ -7,6 +7,8 @@ recalculates.
 The site is at https://chap-sandbox.dhis2.org/learning-material/: every presentation, in folders by collection, with
 search.
 
+The material is free to reuse under CC BY 4.0, and the code is under GPL-3.0: see [License](#license).
+
 ## How this repository is meant to be used
 
 Most material here is written with an AI coding agent, such as Claude Code. The repository is set up for that:
@@ -249,7 +251,12 @@ Practice presentations save participants' answers through `/quiz-api` on the sam
 
 ## License
 
-The repository has two licenses, one for the material and one for the code.
+The repository has two licenses: CC BY 4.0 for the material and GPL-3.0 for the code.
+
+| What | License | Where |
+| --- | --- | --- |
+| The material: text, figures, images, videos | CC BY 4.0 | [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0) |
+| The code | GPL-3.0 | [LICENSE](LICENSE) |
 
 - **The material** is under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
   (CC BY 4.0, see [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)): the text, figures, images and videos of the presentations,

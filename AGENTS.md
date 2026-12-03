@@ -95,6 +95,10 @@ level filters. It is mainly where the team finds material; everything on it is p
 - The repository is public, and so is everything committed to it: no tokens, personal details, private links or
   material from chap-first-brain. Do not change visibility, publish packages or add domains without the user's
   go-ahead.
+- Two licenses: the material (text, figures, images and videos in `material/`) is CC BY 4.0
+  (`LICENSE-CC-BY-4.0`), and the code is GPL-3.0 (`LICENSE`), including the code that draws the slides. Only put in
+  material that can be shared under CC BY 4.0. Say where a screenshot of other software or data from another source
+  comes from; it keeps its own terms.
 
 ## Chap data
 
