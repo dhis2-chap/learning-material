@@ -56,8 +56,14 @@ import humiditySetupConfigure from './images/humidity-setup-configure.png';
 import humidityConfig from './images/humidity-config.png';
 import humidityIngestOpeneo from './images/humidity-ingest-openeo.png';
 import openeoLogin from './images/openeo-login.png';
+import openeoMonthlyModel from './images/openeo-monthly-model.png';
+import openeoDailyRangeModel from './images/openeo-daily-range-model.png';
+import openeoUrbanModel from './images/openeo-urban-model.png';
+import dailyMinIngest from './images/daily-min-ingest.png';
 import humiditySetupDecision from './images/humidity-setup-decision.png';
 import orgUnitsFetch from './images/org-units-fetch.png';
+import temperatureDataset from './images/temperature-dataset.png';
+import provincesDataset from './images/provinces-dataset.png';
 import { IntradayChart } from './IntradayChart';
 // The quiz questions in ./questions are left out of the deck for now; add them back deliberately where they help.
 import { FEEDBACK_QUESTIONS } from './questions';
@@ -134,43 +140,6 @@ const demoSlide = <K extends string>(
     ),
 });
 
-/**
- * A step done through Open Geo Service's openEO API: the Python snippet on the left, what it does on the right. Each
- * snippet builds the same process graph as the batch job that made the dataset in the Laos instance (checked with
- * scripts/snippets.py there; the client only adds `spatial_extent: null`, the whole extent).
- */
-const codeSlide = (part: number, title: string, code: string, points: ReactNode[]): Slide => ({
-    title,
-    part,
-    steps: points.length - 1,
-    content: ({ step }) => (
-        <>
-            <Heading kicker="Demo" title={title} />
-            <div className="split split-wide">
-                <pre className="code-snippet">{code}</pre>
-                <div className="split-main">
-                    <Points items={points} step={step} />
-                </div>
-            </div>
-        </>
-    ),
-});
-
-const MONTHLY_SNIPPET = `import openeo
-connection = openeo.connect("http://localhost:9000")
-
-daily = connection.load_collection(
-    "era5land_relative_humidity_daily",
-    temporal_extent=["2020-01-01", "2026-10-31"])
-
-monthly = daily.aggregate_temporal_period("month", reducer="mean")
-
-monthly.save_result("Zarr", options={
-    "dataset_id": "era5land_relative_humidity_monthly_mean",
-    "period_type": "monthly",
-    "publish": True,
-}).create_job().start()`;
-
 const CONNECTION_SNIPPET = `dhis2_connections:
   - id: climate-demo-dev
     url: https://climate.im.dhis2.org/climate-demo-dev
@@ -184,42 +153,6 @@ const TEMPLATE_SNIPPET = `- id: provinces
   params:
     connection: climate-demo-dev
     level: 2`;
-
-const LOWEST_HIGHEST_SNIPPET = `names = ["temperature_daily_min", "temperature_daily_max",
-         "relative_humidity_daily_min",
-         "relative_humidity_daily_max"]
-
-for name in names:
-    daily = connection.load_collection(f"era5land_{name}",
-        temporal_extent=["2020-01-01", "2026-10-31"])
-    monthly = daily.aggregate_temporal_period("month", reducer="mean")
-    monthly.save_result("Zarr", options={
-        "dataset_id": f"era5land_{name}_monthly_mean",
-        "period_type": "monthly",
-        "publish": True,
-    }).create_job().start()`;
-
-const URBAN_SNIPPET = `import openeo
-connection = openeo.connect("http://localhost:9000")
-
-land_cover = connection.load_collection(
-    "esacci_landcover_class_yearly",
-    temporal_extent=["2022-01-01", "2022-12-31"])
-land_cover = land_cover.reduce_dimension("t", reducer="first")
-
-people = connection.load_collection(
-    "worldpop_population_global2_100m",
-    temporal_extent=["2020-01-01", "2026-12-31"])
-
-not_urban = land_cover.resample_cube_spatial(people, method="near") != 190
-urban_people = people.mask(not_urban, replacement=0)
-
-urban_people.save_result("Zarr", options={
-    "dataset_id": "worldpop_urban_population_yearly",
-    "period_type": "yearly",
-    "publish": True,
-    "range": [0, "max"],
-}).create_job().start()`;
 
 const BOOK = <>Thomson and Mason (eds.), <em>Climate Information for Public Health Action</em></>;
 
@@ -406,7 +339,7 @@ export const presentation: Presentation = {
                 </ul>
             </>,
             <>It can also <strong>push</strong> data to DHIS2 and other systems, with a value for each <strong>org unit</strong>.</>,
-            <>It can be <strong>protected by authentication</strong>, so your climate data and your DHIS2 data stay safe.</>,
+            <><strong>Access can be limited</strong> by user and dataset, so your climate data and your DHIS2 data stay safe.</>,
         ]),
         // Screenshots: the Climate App's list of datasets to import (climate-demo-dev), and the Laos instance's Data sources.
         {
@@ -478,11 +411,13 @@ export const presentation: Presentation = {
             ingest: { src: findTemperatureIngest, caption: 'Open Geo Service: monthly temperature, with the dates to fetch' },
             precipitation: { src: findPrecipitationIngest, caption: 'Open Geo Service: monthly precipitation, the same dates' },
             population: { src: findPopulationIngest, caption: 'Open Geo Service: yearly population from WorldPop, the same years' },
+            dataset: { src: temperatureDataset, caption: 'Open Geo Service: the monthly temperature dataset, with its preview' },
         }, [
             shot('search', <><strong>ERA5-Land</strong> has temperature and rainfall for every month, from 1950.</>),
             shot('ingest', <>Choose the start and the end date: as far back as your case data.</>),
             shot('precipitation', <>Fetch both. They are kept on your server.</>),
             shot('population', <><strong>WorldPop</strong> has the population of every year: fetch it the same way.</>),
+            shot('dataset', <>Each one becomes a <strong>dataset</strong>, with a preview map.</>),
         ]),
         // The token screenshot is from DHIS2's User Profile app user guide (dhis2/user-profile-app, PR #1605, merged
         // 26 Nov 2026: docs/user/resources/images/personal_access_tokens/manage_tokens.png, the Sierra Leone demo). The
@@ -492,11 +427,13 @@ export const presentation: Presentation = {
             connection: { content: <pre className="code-snippet code-snippet-large">{CONNECTION_SNIPPET}</pre>, caption: 'geoservice.yaml on the server' },
             template: { content: <pre className="code-snippet code-snippet-large">{TEMPLATE_SNIPPET}</pre>, caption: 'plugins/vectors/provinces.yaml' },
             fetch: { src: orgUnitsFetch, caption: 'Open Geo Service: the provinces, fetched from DHIS2' },
+            dataset: { src: provincesDataset, caption: 'Open Geo Service: the provinces dataset, with their boundaries' },
         }, [
             shot('token', <>In DHIS2, under your profile, create a <strong>personal access token</strong>.</>),
             shot('connection', <>On the server, <strong>add your DHIS2 connection and token</strong>: the address in <code>geoservice.yaml</code>, the token as an environment variable.</>),
             shot('template', <><strong>Create a vector dataset</strong> template in <code>plugins/vectors/</code> that fetches org units from the DHIS2 connection.</>),
             shot('fetch', <>Restart the server, open the provinces under <strong>Data sources</strong> and press <strong>Fetch</strong>.</>),
+            shot('dataset', <>The provinces become a <strong>dataset</strong>, with their boundaries.</>),
         ]),
         // Screenshots of the ogs-temperature pipeline on the Laos instance: its edit form and its page.
         demoSlide(1, 'Pipeline to push to DHIS2', {
@@ -550,14 +487,14 @@ export const presentation: Presentation = {
             <>Open Geo Service works out relative humidity from ERA5-Land’s hourly temperature and dewpoint, from 1950.</>,
             shot('openeo', <>It comes for <strong>every day</strong>, not every month.</>),
         ]),
-        // The openEO Web Editor, opened from the Laos instance's menu. TODO(screenshot): the process as a diagram in the
-        // editor's Visual Model, in place of the code.
+        // The openEO Web Editor, opened from the Laos instance's menu. The process is the user's screenshot of its Visual
+        // Model, the three boxes stacked top to bottom (they run left to right in the editor) so they can be read.
         demoSlide(2, 'Transforming daily humidity to monthly', {
             login: { src: openeoLogin, caption: 'openEO Web Editor: log in to your Open Geo Service' },
-            process: { content: <pre className="code-snippet">{MONTHLY_SNIPPET}</pre>, caption: 'The process: the mean of each month' },
+            process: { src: openeoMonthlyModel, caption: 'openEO Web Editor: the process, from daily to monthly' },
         }, [
             <>Open the <strong>openEO editor</strong> from the menu and log in. Without a login set up, proceed without logging in.</>,
-            shot('process', <><code>aggregate_temporal_period</code>, a standard openEO process, makes the <strong>mean of each month</strong>.</>),
+            shot('process', <><code>aggregate_temporal_period</code>, a standard openEO process, computes the <strong>mean of each month</strong>.</>),
             <>The result is a new dataset, saved and published on the server.</>,
         ]),
         demoSlide(2, 'Pipeline to push to DHIS2', {
@@ -603,13 +540,14 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        // The same steps as round 2, shown once: the monthly means as one loop (the batch jobs that made them,
-        // scripts/derive_monthly.ps1 in the Laos instance).
+        // The same steps as round 2, shown once for the lowest temperature: the user's screenshot of the openEO Web
+        // Editor's Visual Model, the boxes in a staircase as on the humidity slide.
         demoSlide(3, 'Fetch the lowest and highest of each day', {
-            monthly: { content: <pre className="code-snippet">{LOWEST_HIGHEST_SNIPPET}</pre>, caption: 'A monthly mean of each, through the openEO API' },
+            ingest: { src: dailyMinIngest, caption: 'Open Geo Service: the lowest temperature of each day, with the dates to fetch' },
+            monthly: { src: openeoDailyRangeModel, caption: 'openEO Web Editor: the monthly mean of the lowest temperature of each day' },
         }, [
-            <>Four datasets: the lowest and the highest temperature of each day, and the same for relative humidity.</>,
-            <>Compute monthly means from the daily values, as for humidity: one loop for all four.</>,
+            <>Fetch the four <strong>daily</strong> datasets: the lowest and highest temperature and humidity of each day.</>,
+            shot('monthly', <>Compute <strong>monthly means</strong> from the daily values, as for humidity: the same process for each of the four.</>),
         ]),
         demoSlide(3, 'Pipeline to push to DHIS2', {
             inputs: { src: pipelineDailyRangeInputs, caption: 'Open Geo Service: a pipeline for the lowest temperature of each day' },
@@ -636,11 +574,15 @@ export const presentation: Presentation = {
             <>Cities are on average 1 to 3 °C <strong>warmer</strong> than the land around them, most of all at night (p. 101).</>,
             <>We capture this by counting only the people living in <strong>urban areas</strong>, leaving out the rural population.</>,
         ]),
-        codeSlide(4, 'Make an urban population dataset', URBAN_SNIPPET, [
+        // The user's screenshot of the openEO Web Editor's Visual Model, the boxes rearranged so they can be read: land
+        // cover top to bottom, WorldPop to the left, into resample (its grid) and mask (the people kept).
+        demoSlide(4, 'Make an urban population dataset', {
+            process: { src: openeoUrbanModel, caption: 'openEO Web Editor: the process for the urban population' },
+        }, [
             <><strong>Land cover</strong> marks the urban areas (class 190). <strong>WorldPop</strong> counts the people in each 100 m cell.</>,
             <>Land cover ends in 2022, so the urban areas as mapped in 2022 are used for every year.</>,
             <>Put land cover on WorldPop’s grid, keep the people in urban cells, and set the rest to 0.</>,
-            <>The result is a new dataset for <strong>every year</strong>, run once through the API like the monthly means.</>,
+            <>The result is a new dataset for <strong>every year</strong>, made once like the monthly means.</>,
         ]),
         demoSlide(4, 'Pipeline to push to DHIS2', {
             inputs: { src: pipelineUrbanInputs, caption: 'Open Geo Service: a pipeline for the urban population' },
@@ -664,8 +606,8 @@ export const presentation: Presentation = {
             <>The results are <strong>not an accurate analysis</strong> of dengue in Laos. Choosing covariates and building a good model is a more complex job for modelers.</>,
             <>What it shows: how <strong>Open Geo Service</strong> gets the data you need, and how it reaches the <strong>Modeling App</strong>.</>,
         ]),
-        // Thomson and Mason (eds.): elevation in malaria planning (p. 94), immunity (p. 47), control efforts and travel
-        // (pp. 33-34).
+        // From Thomson and Mason (eds.), not cited on the slide: elevation in malaria planning (p. 94), immunity (p. 47),
+        // control efforts and travel (pp. 33-34).
         {
             title: 'More you can try',
             part: 5,
@@ -678,21 +620,21 @@ export const presentation: Presentation = {
                             {[
                                 <Card key="geo" title="More from Open Geo Service">
                                     <ul>
-                                        <li><strong>Degree days</strong> and a <strong>rainfall index</strong> such as SPI, made through the API like the monthly mean.</li>
+                                        <li><strong>Thresholds</strong> of temperature and humidity, such as days above a temperature or degree days.</li>
+                                        <li><strong>Drought</strong> and a <strong>rainfall index</strong> such as SPI.</li>
                                         <li><strong>Elevation</strong> works mostly through temperature, which the model already has. It is used to plan malaria control.</li>
                                     </ul>
                                 </Card>,
                                 <Card key="beyond" title="Beyond climate">
                                     <ul>
                                         <li><strong>Immunity:</strong> how many people have already had the infection shapes each epidemic.</li>
-                                        <li><strong>Vector control</strong> and other control efforts, which also follow the seasons.</li>
+                                        <li><strong>Interventions</strong> and other control efforts, which also follow the seasons.</li>
                                         <li><strong>Travel</strong>, which brings the virus to new places.</li>
                                     </ul>
                                 </Card>,
                             ]}
                         </Reveal>
                     </Cards>
-                    <p className="drivers-source">{BOOK}, pages 33, 34, 47 and 94.</p>
                 </>
             ),
         },
