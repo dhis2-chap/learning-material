@@ -72,12 +72,15 @@ it from the sources (Jira, chap-first-brain), dating what you write under "Where
 ## 2. Gather knowledge before writing
 
 1. Read existing presentations and `packages/teaching/src/` so you reuse, not repeat.
-2. Read chap-first-brain at `${CHAP_FIRST_BRAIN:-../chap-first-brain}` (read-only):
+2. Read chap-first-brain at `${CHAP_FIRST_BRAIN:-../chap-first-brain}` (read-only). It is a private repository, so
+   this step is only for those who have a clone of it:
    - `Vault-overviews/terminology.md`: use these names and definitions; flag any slide wording that conflicts.
    - `Human-input/principles.md`: how the team writes.
    - Search for the topic: `grep -ril "<topic>" "$BRAIN" --include=*.md` and, for meeting notes,
      `grep -ril "<topic>" "$BRAIN/Archive/files/gdrive/meeting-notes"` (DVC; run its `ensure_archive.sh` first if empty).
-   If the vault is missing, say so and continue from the code and the user.
+   If the vault is missing, say so, do not ask for access or try to fetch it, and continue from the code and the
+   user. Take the terminology from `terminology.yaml` in the public repo dhis2-chap/user-stories instead (the
+   glossary's `material/guides/glossary/src/data/terminology.json` is a synced copy).
 3. For how Chap behaves (model templates, baselines, evaluation), check `vendor/chap-blocks` and, if present,
    `../chap-core`. Teach what the software does, not what it might do.
 4. The site is public: no personal names, partner-specific details or unpublished results unless the user says so.
@@ -140,6 +143,9 @@ software not backed by its code, wording that sounds generated rather than like 
 cut. The author of a deck is a poor judge of it, so do not skip this or do it yourself. Show the findings to the user
 with the deck and fix what they agree with. The first such review found a wrong baseline, a word the team does not
 use and an inconsistent claim about which model makes the forecast.
+
+Without a clone of chap-first-brain, run the same review with the terminology from dhis2-chap/user-stories in place
+of the vault's two files, and tell the user that the check against the vault was not made.
 
 ## 6. Verify
 

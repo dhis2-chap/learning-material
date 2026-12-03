@@ -1,0 +1,20 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Getting data for modeling"
+label: "Session 4"
+# kind: practice # or guide, tool; leave out for slides
+summary: "Dengue in Laos: bring in more climate covariates with Open Geo Service, and see in an evaluation whether they make a better model."
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intro
+duration: 60 # minutes
+delivery: [live]
+data: chap
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+custom-data: "The slide One week in Vientiane Capital shows hourly ERA5-Land temperature and relative humidity for the grid cell nearest Vientiane Capital (102.6 E, 18.0 N), 9 to 15 May 2024, with Open Geo Service's daily mean, lowest and highest for the same UTC days. Not Chap data: read from the CDS ERA5-Land store with Open Geo Service's own plugins (ERA5LandCDSHourlyPlugin, ERA5LandCDSDailyFromHourlyPlugin, ERA5LandCDSDailyRelHumPlugin), to show what a daily or monthly mean hides. The user asked for it on 2026-12-02. All other data slides use Chap data."
+builds-on: [session-1, session-2, session-3]
+tags: [data, climate-data, open-geo-service, webinar]
+topics: []
+port: 5321

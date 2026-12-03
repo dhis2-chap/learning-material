@@ -37,7 +37,11 @@ recording.
 
 ## Session 4, 3 December 2026
 
-Topic to be announced.
+**Getting the data Chap needs with Open Geo Service** How to get the climate and other data Chap needs with Open Geo
+Service.
+
+{{material session-4}}
+{{recording https://drive.google.com/file/d/1kKMK3WvRvfYqkh52lYFReQ_sES4cmPJX/view?usp=sharing, Recording of Session 4}}
 
 ## Session 5, 10 December 2026
 

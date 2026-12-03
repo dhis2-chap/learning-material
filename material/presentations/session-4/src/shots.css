@@ -1,0 +1,4 @@
+/* Screenshots in this deck reach close to the bottom of the slide, caption included (the theme stops at 52vh). */
+figure.video img {
+    max-height: 60vh;
+}

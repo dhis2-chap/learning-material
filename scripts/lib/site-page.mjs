@@ -101,6 +101,8 @@ const styles = `
       .links a { color: var(--accent); }
       .links .key { color: var(--muted); font-size: 13px; }
       .empty { color: var(--muted); }
+      footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+      footer a { color: var(--accent); }
       [hidden] { display: none !important; }
 `;
 
@@ -118,7 +120,8 @@ const shell = ({ up, title, description, body, script = '' }) => `<!doctype html
   <body>
     <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> learning material</a></header>
     <main>${body}
-    </main>${script}
+    </main>
+    <footer>The material is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: give credit to Chap learning material. The code is under GPL-3.0, in <a href="https://github.com/dhis2-chap/learning-material">dhis2-chap/learning-material</a>.</footer>${script}
   </body>
 </html>
 `;

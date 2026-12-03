@@ -1,0 +1,77 @@
+/* One week of hourly values with the daily mean, lowest and highest: two panels, each with its own axis. */
+.intraday {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.intraday-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0 0 4px;
+    font-size: 20px;
+    color: var(--muted);
+}
+.intraday-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.intraday-key {
+    display: inline-block;
+    width: 28px;
+    height: 12px;
+}
+.intraday-key-hourly {
+    height: 2px;
+    background: var(--accent);
+}
+.intraday-key-mean {
+    height: 3px;
+    background: var(--ink);
+}
+.intraday-key-band {
+    border-radius: 4px;
+    background: var(--accent-soft);
+}
+.intraday-figure {
+    margin: 0;
+}
+.intraday-figure figcaption {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.intraday-panel {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.intraday-axis line {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.intraday-axis text {
+    fill: var(--muted);
+    font-size: 18px;
+}
+.intraday-band {
+    fill: var(--accent-soft);
+}
+.intraday-mean {
+    stroke: var(--ink);
+    stroke-width: 3;
+}
+.intraday-hourly {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.intraday-hit {
+    fill: transparent;
+}
+.intraday-hit:hover {
+    fill: var(--line);
+    fill-opacity: 0.25;
+}

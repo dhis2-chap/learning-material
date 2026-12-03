@@ -1,0 +1,26 @@
+/* The results: the Modeling App's benchmark column header, then a row per round, its name to the left. */
+.round-rows {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 24px;
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 16px 0 24px;
+    background: #fff;
+}
+.round-rows strong {
+    font-size: 26px;
+    white-space: nowrap;
+}
+.round-rows img {
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+}
+.round-rows .round-missing {
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: 22px;
+}

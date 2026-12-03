@@ -798,6 +798,24 @@ td.off {
     border-radius: 50%;
     background: var(--accent);
 }
+/* A list inside a point: one small dot per line, not the browser's bullet beside the point's own. */
+.points li ul {
+    display: grid;
+    gap: 4px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.points li li {
+    padding-left: 22px;
+    font-size: 20px;
+}
+.points li li::before {
+    left: 6px;
+    width: 6px;
+    height: 6px;
+    background: var(--muted);
+}
 .points li .muted {
     font-size: 18px;
     margin: 4px 0 0;
@@ -1105,6 +1123,7 @@ td.off {
     min-width: 0;
 }
 .video video,
+.video img,
 .video-missing {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -1113,7 +1132,8 @@ td.off {
     background: var(--soft);
     box-shadow: 0 6px 20px rgba(21, 54, 78, 0.12);
 }
-.video video {
+.video video,
+.video img {
     display: block;
     width: auto;
     max-width: 100%;
@@ -1143,6 +1163,26 @@ td.off {
     background: var(--accent-soft);
     color: var(--accent);
     font-size: 20px;
+}
+.video img {
+    /* A screenshot keeps its own shape; the 16:10 frame is for placeholders and recordings. Not stretched to the
+       column's width (the figure is a flex column), so a tall screenshot has no empty bands beside it. */
+    align-self: flex-start;
+    aspect-ratio: auto;
+    height: auto;
+}
+.feature-shots {
+    display: grid;
+    min-width: 0;
+}
+/* All shots share one cell, so the column is as tall as the tallest; only the current one shows. */
+.feature-shot {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+}
+.feature-shot[data-current] {
+    visibility: visible;
 }
 .video figcaption {
     color: var(--muted);

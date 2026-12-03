@@ -25,7 +25,7 @@ export const SectionSlide = ({ part, of, title, question }: { part: number; of: 
     </div>
 );
 
-export const Heading = ({ kicker, title, lede }: { kicker?: string; title: ReactNode; lede?: string }) => (
+export const Heading = ({ kicker, title, lede }: { kicker?: string; title: ReactNode; lede?: ReactNode }) => (
     <header className="slide-heading">
         {kicker && <p className="eyebrow">{kicker}</p>}
         <h2>{title}</h2>
@@ -57,19 +57,25 @@ export const Card = ({ title, children }: { title: ReactNode; children: ReactNod
     <div className="card"><h3>{title}</h3>{children}</div>
 );
 
+/** A screenshot rather than a recording: an image file (as Vite names it, or inlined as a data URL). */
+export const isImage = (src: string) => /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(src) || src.startsWith('data:image/');
+
 /**
- * A short screen recording, e.g. from the Modeling app: `import clip from './videos/signal-review.mp4'`, then
- * `<Video src={clip} caption="…" />`. It plays muted and loops, so it runs while the presenter talks. Without `src`
- * it shows where the recording goes, so a deck can be drafted before the clips are made.
+ * A short screen recording or a screenshot, e.g. from the Modeling app: `import clip from './videos/signal-review.mp4'`
+ * (or `./images/setup.png`), then `<Video src={clip} caption="…" />`. A recording plays muted and loops, so it runs
+ * while the presenter talks. Without `src` it shows where the recording goes (`missing="Screenshot to come"` for a
+ * screenshot), so a deck can be drafted before the clips are made.
  */
-export const Video = ({ src, caption }: { src?: string; caption: string }) => (
+export const Video = ({ src, caption, missing = 'Recording to come' }: { src?: string; caption: string; missing?: string }) => (
     <figure className="video">
-        {src ? (
+        {src && isImage(src) ? (
+            <img src={src} alt={caption} />
+        ) : src ? (
             <video src={src} autoPlay muted loop playsInline controls aria-label={caption} />
         ) : (
-            <div className="video-missing" role="img" aria-label={`Recording to come: ${caption}`}>
-                <span className="video-missing-icon" aria-hidden="true">▶</span>
-                <span>Recording to come</span>
+            <div className="video-missing" role="img" aria-label={`${missing}: ${caption}`}>
+                <span className="video-missing-icon" aria-hidden="true">{missing.startsWith('Recording') ? '▶' : '▣'}</span>
+                <span>{missing}</span>
             </div>
         )}
         <figcaption>{caption}</figcaption>
@@ -77,17 +83,83 @@ export const Video = ({ src, caption }: { src?: string; caption: string }) => (
 );
 
 /**
- * A recording on the left and what to notice on the right, one point at a time: the layout of a slide that shows a
- * feature with a screen recording. The slide needs `steps: points.length - 1`.
+ * One of a slide's named pictures for `Feature`: a screenshot or recording (`src`), or anything else to show in its
+ * place (`content`, such as a code block). With neither, a "Screenshot to come" placeholder.
  */
-export const Feature = ({ caption, src, points, step }: { caption: string; src?: string; points: ReactNode[]; step: number }) => (
-    <div className="split split-wide">
-        <Video src={src} caption={caption} />
-        <div className="split-main">
-            <Points items={points} step={step} />
-        </div>
-    </div>
+export type Shot = { src?: string; content?: ReactNode; caption: string };
+
+const SHOT = Symbol('shot');
+
+/** A point that switches `Feature`'s picture to one of its `shots` when the point appears. */
+export type ShotPoint<K extends string = string> = { readonly [SHOT]: K; readonly content: ReactNode };
+
+/** Mark a point of a `Feature` with `shots`: from this point on, the picture is `shots[key]`. */
+export const shot = <K extends string>(key: K, content: ReactNode): ShotPoint<K> => ({ [SHOT]: key, content });
+
+const isShotPoint = (point: unknown): point is ShotPoint =>
+    typeof point === 'object' && point !== null && SHOT in point;
+
+/** The key of the picture to show at `step`: the last one a point named up to it, else the first of `shots`. */
+export const shotAt = (keys: string[], points: unknown[], step: number): string | undefined => {
+    let current: string | undefined = keys[0];
+    points.slice(0, step + 1).forEach(point => {
+        if (isShotPoint(point)) current = point[SHOT];
+    });
+    return current;
+};
+
+type FeatureProps<K extends string> = { points: (ReactNode | ShotPoint<NoInfer<K>>)[]; step: number } & (
+    | { caption: string; src?: string; shots?: never }
+    | { shots: Record<K, Shot>; caption?: never; src?: never }
 );
+
+/**
+ * A recording or screenshot on the left and what to notice on the right, one point at a time: the layout of a slide
+ * that shows a feature in the tool. The slide needs `steps: points.length - 1`.
+ *
+ * One picture: `caption` and `src`. Several: `shots`, a name for each, and `shot('name', <>…</>)` on the points that
+ * switch to it; the other points keep the picture showing. A name that `shots` does not have fails the typecheck.
+ */
+export const Feature = <K extends string>({ caption, src, shots, points, step }: FeatureProps<K>) => {
+    const items = points.map(point => (isShotPoint(point) ? point.content : point));
+    if (!shots) {
+        return (
+            <div className="split split-wide">
+                <Video src={src} caption={caption ?? ''} />
+                <div className="split-main">
+                    <Points items={items} step={step} />
+                </div>
+            </div>
+        );
+    }
+    const all = Object.entries(shots) as [K, Shot][];
+    const key = shotAt(all.map(([name]) => name), points, step) as K | undefined;
+    return (
+        <div className="split split-wide">
+            {/* Every shot is laid out in the same place and only the current one is visible, so the slide keeps the
+                height of its tallest shot: the deck fits it to the screen once, and the text does not change size
+                from point to point. It also loads every image up front, so switching does not flash. */}
+            <div className="feature-shots">
+                {all.map(([name, item]) => (
+                    <div key={name} className="feature-shot" aria-hidden={name !== key}
+                        data-current={name === key || undefined}>
+                        {item.content && !item.src ? (
+                            <figure className="video">
+                                {item.content}
+                                <figcaption>{item.caption}</figcaption>
+                            </figure>
+                        ) : (
+                            <Video src={item.src} caption={item.caption} missing="Screenshot to come" />
+                        )}
+                    </div>
+                ))}
+            </div>
+            <div className="split-main">
+                <Points items={items} step={step} />
+            </div>
+        </div>
+    );
+};
 
 export const Callout = ({ children }: { children: ReactNode }) => <div className="callout">{children}</div>;
 

@@ -1,0 +1,35 @@
+/* The table of climate-sensitive diseases: one row highlighted, the others dimmed. */
+.drivers-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 20px;
+}
+.drivers-table th,
+.drivers-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.drivers-table thead th {
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+}
+.drivers-table tbody tr {
+    transition: opacity 0.3s, background 0.3s;
+}
+.drivers-table tr.drivers-dim {
+    opacity: 0.35;
+}
+.drivers-table tr.drivers-focus {
+    background: var(--accent-soft);
+}
+.drivers-table tr.drivers-focus td:last-child {
+    color: var(--accent);
+    font-weight: 600;
+}
+.drivers-source {
+    margin-top: 14px;
+    font-size: 18px;
+    color: var(--muted);
+}
