@@ -1,5 +1,7 @@
 import './code.css';
 import './drivers.css';
+import './shots.css';
+import './results.css';
 import type { ReactNode } from 'react';
 import {
     Card,
@@ -26,7 +28,18 @@ import dhis2PersonalAccessTokens from './images/dhis2-personal-access-tokens.png
 import findDataSources from './images/find-data-sources.png';
 import findPrecipitationIngest from './images/find-precipitation-ingest.png';
 import findTemperatureIngest from './images/find-temperature-ingest.png';
-import humidityIngest from './images/humidity-ingest.png';import orgUnitsFetch from './images/org-units-fetch.png';
+import humidityIngest from './images/humidity-ingest.png';
+import humiditySetupColumns from './images/humidity-setup-columns.png';
+import dailyRangeSetupColumns from './images/daily-range-setup-columns.png';
+import resultsHeader from './images/results-header.png';
+import urbanSetupColumn from './images/urban-setup-column.png';
+import round1Row from './images/results-round-1.png';
+import round2Row from './images/results-round-2.png';
+import round3Row from './images/results-round-3.png';
+import humiditySetupConfigure from './images/humidity-setup-configure.png';
+import humiditySetupCovariate from './images/humidity-setup-covariate.png';
+import humiditySetupDecision from './images/humidity-setup-decision.png';
+import orgUnitsFetch from './images/org-units-fetch.png';
 import { IntradayChart } from './IntradayChart';
 // The quiz questions in ./questions are left out of the deck for now; add them back deliberately where they help.
 import { FEEDBACK_QUESTIONS } from './questions';
@@ -283,38 +296,41 @@ const WITHIN_A_DAY = [
  * The rounds of the experiment, from simple to more detailed: each one a configured model with these covariates.
  * TODO(decide): whether a round 5 adds a rainfall index such as SPI.
  */
-const ROUNDS = [
-    { round: 'Round 1', covariates: 'The simple setup: mean temperature and rainfall' },
-    { round: 'Round 2', covariates: 'Round 1, with the mean relative humidity' },
-    { round: 'Round 3', covariates: 'Round 2, with the lowest and highest of each day for temperature and relative humidity' },
+const ROUNDS: { round: string; covariates: string; row?: string }[] = [
+    { round: 'Round 1', covariates: 'The simple setup: mean temperature and rainfall', row: round1Row },
+    { round: 'Round 2', covariates: 'Round 1, with the mean relative humidity', row: round2Row },
+    { round: 'Round 3', covariates: 'Round 2, with the lowest and highest of each day for temperature and relative humidity', row: round3Row },
     { round: 'Round 4', covariates: 'Round 3, with the urban population' },
 ];
 
 /**
- * The evaluation table: the first `rounds` rows, with the last of them revealed at step 1 when `reveal` is set.
- * Placeholder: the scores come from the backtests on climate-demo-dev, saved in src/data/chap.json, once they have run.
+ * One row per round: the round, then its model run's row as the Modeling App shows it on the round's benchmark
+ * (climate-demo-dev), under the table's column header. The last round is revealed at step 1 when `reveal` is set.
  */
-const RoundsTable = ({ rounds, step, reveal }: { rounds: number; step: number; reveal: boolean }) => (
+const RoundsResults = ({ rounds, step, reveal }: { rounds: number; step: number; reveal: boolean }) => (
     <>
-        <table className="versus">
-            <thead>
-                <tr><th scope="col" /><th scope="col">Covariates</th><th scope="col">CRPS</th><th scope="col">Against the baseline models</th></tr>
-            </thead>
-            <tbody>
-                {ROUNDS.slice(0, rounds).map((row, index) => {
-                    const hidden = reveal && index === rounds - 1 && step < 1;
-                    return (
-                        <tr key={row.round} className={hidden ? 'reveal-hidden' : undefined} aria-hidden={hidden || undefined}>
-                            <th scope="row">{row.round}</th>
-                            <td>{row.covariates}</td>
-                            <td>To come</td>
-                            <td>To come</td>
-                        </tr>
-                    );
-                })}
-            </tbody>
-        </table>
-        <Note>Placeholder: the scores come from the evaluation on Chap, once it has run.</Note>
+        <div className="round-rows">
+            <span />
+            <img src={resultsHeader} alt="Modeling App: the benchmark's columns, CRPS to Coverage 10-90" />
+            {ROUNDS.slice(0, rounds).map((row, index) => {
+                const hidden = reveal && index === rounds - 1 && step < 1;
+                const className = hidden ? 'reveal-hidden' : undefined;
+                return [
+                    <strong key={`${row.round}-name`} className={className} aria-hidden={hidden || undefined}>{row.round}</strong>,
+                    row.row ? (
+                        <img key={`${row.round}-row`} src={row.row} className={className} aria-hidden={hidden || undefined}
+                            alt={`Modeling App: the scores of ${row.round}`} />
+                    ) : (
+                        <span key={`${row.round}-row`} className={className ? `round-missing ${className}` : 'round-missing'}>
+                            Scores to come
+                        </span>
+                    ),
+                ];
+            })}
+        </div>
+        {ROUNDS.slice(0, rounds).some(row => !row.row) && (
+            <Note>Placeholder: the scores come from the evaluation on Chap, once it has run.</Note>
+        )}
     </>
 );
 
@@ -325,8 +341,8 @@ const resultsSlide = (part: number, title: string, rounds: number): Slide => ({
     steps: rounds > 1 ? 1 : 0,
     content: ({ step }) => (
         <>
-            <Heading title={title} lede="Dengue in Laos, every month, in one evaluation." />
-            <RoundsTable rounds={rounds} step={step} reveal={rounds > 1} />
+            <Heading title={title} lede="Dengue in Laos, every month. Compared with seasonal shift persistence: positive is better." />
+            <RoundsResults rounds={rounds} step={step} reveal={rounds > 1} />
         </>
     ),
 });
@@ -516,11 +532,16 @@ export const presentation: Presentation = {
             <>Dry run, go live, Run once.</>,
             <>Run the analytics tables, and check the values on a map.</>,
         ]),
-        demoSlide(1, 'Add humidity in the Modeling App','Modeling App: a configuration of your own, with humidity', [
-            <>New columns are new data, so <strong>start a new setup</strong> with the cases and all the covariates.</>,
-            <>Evaluate round 1 again in it, so both rounds share the same backtest.</>,
-            <><strong>Set your own configuration…</strong> and add humidity. The field shows only for modeling packages that accept extra covariates.</>,
-            <>Write the covariate exactly as the column is called in the dataset.</>,
+        demoSlide(1, 'Add humidity in the Modeling App', {
+            setup: { src: humiditySetupDecision, caption: 'Modeling App: a new setup, monthly, 2020 to 2024' },
+            columns: { src: humiditySetupColumns, caption: 'Modeling App: the cases and the covariates, with humidity' },
+            configure: { src: humiditySetupConfigure, caption: 'Modeling App: Evaluate, with Set your own configuration…' },
+            covariate: { src: humiditySetupCovariate, caption: 'Modeling App: humidity as an additional covariate' },
+        }, [
+            shot('setup', <>Start a <strong>new setup</strong>.</>),
+            shot('columns', <>Add a <strong>humidity</strong> column.</>),
+            shot('configure', <><strong>Set your own configuration</strong>.</>),
+            shot('covariate', <>Add <strong>humidity</strong> as a covariate.</>),
         ]),
         resultsSlide(1, 'Results with humidity', 2),
 
@@ -558,9 +579,11 @@ export const presentation: Presentation = {
             <>Compute monthly means from the daily values, as for humidity: one loop for all four.</>,
             <>A pipeline for each, to four new data elements in DHIS2.</>,
         ]),
-        demoSlide(2, 'Add them in the Modeling App','Modeling App: a configuration with the lowest and highest of each day', [
-            <>Start a new setup with all the covariates, and evaluate rounds 1 and 2 again in it.</>,
-            <><strong>Set your own configuration…</strong> with the four new columns.</>,
+        demoSlide(2, 'Add them in the Modeling App', {
+            columns: { src: dailyRangeSetupColumns, caption: 'Modeling App: columns for the lowest and highest of each day' },
+        }, [
+            <>Repeat as for humidity.</>,
+            <>Add <strong>min and max</strong> for temperature and humidity.</>,
         ]),
         resultsSlide(2, 'Results with the lowest and highest of each day', 3),
 
@@ -586,9 +609,11 @@ export const presentation: Presentation = {
             <>The total population works the same way, from WorldPop itself.</>,
         ]),
         // TODO(check): that the Modeling App takes a yearly covariate next to monthly cases.
-        demoSlide(3, 'Add it in the Modeling App', 'Modeling App: a configuration with the urban population', [
-            <>Start a new setup with all the covariates, and evaluate rounds 1 to 3 again in it.</>,
-            <><strong>Set your own configuration…</strong> with the urban population.</>,
+        demoSlide(3, 'Add it in the Modeling App', {
+            column: { src: urbanSetupColumn, caption: 'Modeling App: a column for the urban population' },
+        }, [
+            <>Repeat as for humidity.</>,
+            <>Add one more covariate: <strong>urban population</strong>.</>,
         ]),
         resultsSlide(3, 'Results with the urban population', 4),
 

@@ -134,22 +134,25 @@ export const Feature = <K extends string>({ caption, src, shots, points, step }:
     }
     const all = Object.entries(shots) as [K, Shot][];
     const key = shotAt(all.map(([name]) => name), points, step) as K | undefined;
-    const current = key ? shots[key] : undefined;
     return (
         <div className="split split-wide">
+            {/* Every shot is laid out in the same place and only the current one is visible, so the slide keeps the
+                height of its tallest shot: the deck fits it to the screen once, and the text does not change size
+                from point to point. It also loads every image up front, so switching does not flash. */}
             <div className="feature-shots">
-                {current?.content && !current.src ? (
-                    <figure className="video">
-                        {current.content}
-                        <figcaption>{current.caption}</figcaption>
-                    </figure>
-                ) : (
-                    <Video src={current?.src} caption={current?.caption ?? ''} missing="Screenshot to come" />
-                )}
-                {/* Load the other images now, so switching to them does not flash. */}
-                {all.map(([name, other]) =>
-                    name !== key && other.src && isImage(other.src) ? <img key={name} src={other.src} alt="" hidden /> : null,
-                )}
+                {all.map(([name, item]) => (
+                    <div key={name} className="feature-shot" aria-hidden={name !== key}
+                        data-current={name === key || undefined}>
+                        {item.content && !item.src ? (
+                            <figure className="video">
+                                {item.content}
+                                <figcaption>{item.caption}</figcaption>
+                            </figure>
+                        ) : (
+                            <Video src={item.src} caption={item.caption} missing="Screenshot to come" />
+                        )}
+                    </div>
+                ))}
             </div>
             <div className="split-main">
                 <Points items={items} step={step} />

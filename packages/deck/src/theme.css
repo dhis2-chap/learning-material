@@ -1172,7 +1172,17 @@ td.off {
     height: auto;
 }
 .feature-shots {
+    display: grid;
     min-width: 0;
+}
+/* All shots share one cell, so the column is as tall as the tallest; only the current one shows. */
+.feature-shot {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+}
+.feature-shot[data-current] {
+    visibility: visible;
 }
 .video figcaption {
     color: var(--muted);
