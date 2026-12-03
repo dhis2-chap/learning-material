@@ -36,8 +36,16 @@ import ogsHome from './images/ogs-home.png';
 import climateAppDataSources from './images/climate-app-data-sources.png';
 import ogsDataSources from './images/ogs-data-sources.png';
 import pipelineDhis2 from './images/pipeline-dhis2.png';
+import basicSetupColumns from './images/basic-setup-columns.png';
+import basicSetupDecision from './images/basic-setup-decision.png';
+import basicSetupEvaluate from './images/basic-setup-evaluate.png';
 import pipelineInputs from './images/pipeline-inputs.png';
 import pipelineRun from './images/pipeline-run.png';
+import pipelineHumidityInputs from './images/pipeline-humidity-inputs.png';
+import pipelineDailyRangeInputs from './images/pipeline-daily-range-inputs.png';
+import pipelineUrbanInputs from './images/pipeline-urban-inputs.png';
+import dailyRangeConfig from './images/daily-range-config.png';
+import urbanConfig from './images/urban-config.png';
 import findPopulationIngest from './images/find-population-ingest.png';
 import urbanSetupColumn from './images/urban-setup-column.png';
 import round1Row from './images/results-round-1.png';
@@ -87,7 +95,7 @@ const section = (part: number, question: string): Slide => ({
 });
 
 /** A list revealed one point at a time. */
-const pointsSlide = (part: number, title: string, lede: string | undefined, items: ReactNode[], kicker?: string): Slide => ({
+const pointsSlide = (part: number, title: string, lede: ReactNode, items: ReactNode[], kicker?: string): Slide => ({
     title,
     part,
     steps: items.length - 1,
@@ -243,8 +251,8 @@ const DRIVERS = [
     },
 ];
 
-/** The table, then (step 1) the dengue row highlighted and the others dimmed. */
-const DriversTable = ({ step }: { step: number }) => (
+/** The table with the dengue row highlighted and the others dimmed. */
+const DriversTable = () => (
     <>
         <table className="drivers-table">
             <thead>
@@ -252,7 +260,7 @@ const DriversTable = ({ step }: { step: number }) => (
             </thead>
             <tbody>
                 {DRIVERS.map(row => (
-                    <tr key={row.disease} className={step < 1 ? undefined : row.focus ? 'drivers-focus' : 'drivers-dim'}>
+                    <tr key={row.disease} className={row.focus ? 'drivers-focus' : 'drivers-dim'}>
                         <th scope="row">{row.disease}</th>
                         <td>{row.transmission}</td>
                         <td><em>{row.pathogen}</em></td>
@@ -287,21 +295,17 @@ const VariableTable = ({ step, header, rows }: { step: number; header: string; r
 );
 
 /**
- * Round 2: how humidity affects dengue. Table 2.2 (p. 20), the lag between rains and cases (p. 47), section 4.2.3 (p. 67),
- * Figure 4.3 and Box 4.3 (pp. 69-70).
+ * Round 2: how humidity affects dengue. Section 4.2.3 (p. 67) and the lag between rains and cases (p. 47).
  */
 const HUMIDITY = [
-    { variable: 'A driver of dengue', text: 'With temperature and rainfall, humidity is one of the climate drivers of dengue (Table 2.2, p. 20).' },
     { variable: 'Mosquito survival', text: 'In dry air, water evaporates faster, and mosquitoes may not survive (p. 67).' },
     { variable: 'Timing of cases', text: 'How long after the rains the cases come depends on temperature and humidity (p. 47).' },
-    { variable: 'Moves with temperature', text: 'Relative humidity falls as the day heats up and rises at night. A model has to account for temperature too (pp. 69–70).' },
 ];
 
-/** Round 3: why the detail within a day matters. The thermal response curve (p. 47), Box 4.3 (p. 70), section 4.2.3 (p. 67), the SPI (p. 86). */
+/** Round 3: why the detail within a day matters. The thermal response curve (p. 47), Box 4.3 (p. 70), section 4.2.3 (p. 67). */
 const WITHIN_A_DAY = [
     { variable: 'Temperature', text: 'Mosquitoes and the virus each have a lowest, a best and a highest temperature (p. 47). A monthly mean hides the hottest and the coolest hours.' },
     { variable: 'Humidity', text: 'Relative humidity falls as the day heats up and rises at night. A daily average “may be quite meaningless” (p. 70). The driest hours are when mosquitoes may not survive (p. 67).' },
-    { variable: 'Rainfall', text: 'Open Geo Service has no lowest and highest within a day, so the monthly total stays. A rainfall index such as the SPI compares the last few months with what is usual (p. 86).' },
 ];
 
 /**
@@ -372,17 +376,16 @@ export const presentation: Presentation = {
         },
         {
             title: 'What you will be able to do',
-            steps: 3,
+            steps: 2,
             content: ({ step }) => (
                 <>
                     <Heading kicker="Today" title="By the end of this session you will…" />
                     <Goals
                         step={step}
                         items={[
-                            <>Know how to choose covariates from the disease and the literature.</>,
                             <>Be able to follow the steps in Open Geo Service from a data source to values in DHIS2.</>,
-                            <>Know how to give new covariates to a model in the guided setup of the Modeling App.</>,
-                            <>Be able to read from an evaluation whether the new covariates helped.</>,
+                            <>Know how to modify or combine data sources to make new datasets.</>,
+                            <>Know how to give new covariates to a model in the decision support setup of the Modeling App.</>,
                         ]}
                     />
                 </>
@@ -393,7 +396,13 @@ export const presentation: Presentation = {
         section(0, 'Overview and quickstart'),
         pointsSlide(0, 'What Open Geo Service does', 'Runs on your own server, for your country.', [
             <>It fetches climate and other data and <strong>keeps it on your server</strong>.</>,
-            <>You can <strong>pull</strong> data from it and ask for complex analyses – similar to Google Earth Engine.</>,
+            <>You can <strong>pull</strong> data on demand, through your own apps or code.</>,
+            <>
+                You can <strong>transform</strong> the data and ask for complex analyses.
+                <ul>
+                    <li>Builds on <strong>openEO</strong>, an open standard and tools for processing geospatial data – similar to Google Earth Engine.</li>
+                </ul>
+            </>,
             <>It can also <strong>push</strong> data to DHIS2 and other systems, with a value for each <strong>org unit</strong>.</>,
             <>It can be <strong>protected by authentication</strong>, so your climate data and your DHIS2 data stay safe.</>,
         ]),
@@ -411,8 +420,8 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        pointsSlide(0, 'Set up Open Geo Service', 'Step by step: dhis2.github.io/open-geo-service/setup_guide', [
-            <><strong>Install it</strong> on a server, with uv or Docker.</>,
+        pointsSlide(0, 'Set up Open Geo Service', <>Step by step: <a href="https://dhis2.github.io/open-geo-service/setup_guide/" target="_blank" rel="noreferrer">dhis2.github.io/open-geo-service/setup_guide</a></>, [
+            <><strong>Install it</strong> on a server, with <code>uv</code> or Docker.</>,
             <>
                 <strong>Set your country</strong> in <code>geoservice.yaml</code>:
                 <ul>
@@ -423,9 +432,9 @@ export const presentation: Presentation = {
             <>
                 <strong>Register with the data providers</strong> that need an account, and add their keys:
                 <ul>
-                    <li>Copernicus Climate Data Store: daily temperature, humidity and rain, heat stress and land cover</li>
-                    <li>Earth Data Hub: monthly temperature and rain (faster), and elevation</li>
-                    <li>Copernicus Data Space: how green the vegetation is (NDVI)</li>
+                    <li><u>Copernicus Climate Data Store</u>: daily temperature, humidity and rain, heat stress and land cover</li>
+                    <li><u>Earth Data Hub</u>: monthly temperature and rain (faster), and elevation</li>
+                    <li><u>Copernicus Data Space</u>: how green the vegetation is (NDVI)</li>
                 </ul>
             </>,
             <><strong>Start it</strong> by typing <code>uv run geoservice</code>, then open <code>http://localhost:9000</code> in your browser.</>,
@@ -497,17 +506,16 @@ export const presentation: Presentation = {
             shot('dhis2', <>Choose the DHIS2 <strong>data element</strong>. It has to exist in DHIS2 first.</>),
             shot('run', <>Check with a <strong>dry run</strong>, go live, then <strong>Run once</strong> for your dates.</>),
         ]),
-        // Placeholder: a screenshot of the Maps app. TODO(later): an interactive map block of the values per org unit.
-        demoSlide(1, 'See the values on a map in DHIS2', 'DHIS2 Maps: mean temperature for each org unit', [
-            <>Run the <strong>analytics tables</strong> first: the Maps app and the Modeling App read the values through them.</>,
-            <>Look at the months one by one: does the pattern make sense?</>,
-            <>Look for gaps and values that look wrong.</>,
-        ]),
-        demoSlide(1, 'The simple setup in the Modeling App', 'Modeling App: Guided setup (experimental)', [
-            <><strong>Decision and data:</strong> say what the predictions should help decide, and import the cases and covariates from DHIS2.</>,
-            <>The import starts with the columns most models read. Choose the DHIS2 data item for each.</>,
-            <><strong>Evaluate:</strong> choose the backtest parameters, then the modeling packages and a configuration of each.</>,
-            <>The baseline models run anyway. The evaluation table fills in as the models finish.</>,
+        // Screenshots of the Webinar S4 setup in the Modeling App's decision support setup (climate-demo-dev); the
+        // columns are the user's own screenshot of the same setup, without the humidity row.
+        demoSlide(1, 'The simple setup in the Modeling App', {
+            setup: { src: basicSetupDecision, caption: 'Modeling App: the setup, monthly, 2020 to 2024' },
+            columns: { src: basicSetupColumns, caption: 'Modeling App: the cases, population, rainfall and mean temperature' },
+            evaluate: { src: basicSetupEvaluate, caption: 'Modeling App: CHAP-EWARS evaluated as it is' },
+        }, [
+            shot('setup', <>Start a <strong>new setup</strong>.</>),
+            shot('columns', <>Add the <strong>columns</strong>.</>),
+            shot('evaluate', <><strong>Evaluate</strong> CHAP-EWARS: it reads rainfall and temperature by default.</>),
         ]),
         resultsSlide(1, 'Results of the simple setup', 1),
 
@@ -516,22 +524,20 @@ export const presentation: Presentation = {
         {
             title: 'Climate and environmental drivers',
             part: 2,
-            steps: 1,
-            content: ({ step }) => (
+            content: () => (
                 <>
                     <Heading title="Climate and environmental drivers" lede="Start from the disease: what drives it tells you which covariates to look for." />
-                    <DriversTable step={step} />
+                    <DriversTable />
                 </>
             ),
         },
         {
             title: 'How humidity affects dengue',
             part: 2,
-            steps: HUMIDITY.length - 1,
-            content: ({ step }) => (
+            content: () => (
                 <>
                     <Heading title="How humidity affects dengue" lede="Humidity is the amount of water vapour in the air (p. 67)." />
-                    <VariableTable step={step} header="What the book says" rows={HUMIDITY} />
+                    <VariableTable step={HUMIDITY.length} header="What the book says" rows={HUMIDITY} />
                 </>
             ),
         },
@@ -540,7 +546,6 @@ export const presentation: Presentation = {
         }, [
             <>Open Geo Service works out relative humidity from ERA5-Land’s hourly temperature and dewpoint, from 1950.</>,
             <>It comes for <strong>every day</strong>, not every month.</>,
-            <>Fetch the daily mean, as far back as your case data.</>,
         ]),
         codeSlide(2, 'Make a monthly dataset from the daily one', MONTHLY_SNIPPET, [
             <>Open Geo Service sends values for the dataset’s own period. It does not turn days into months on the way.</>,
@@ -548,10 +553,11 @@ export const presentation: Presentation = {
             <>The result is a new dataset, saved and published on the server.</>,
             <>This is not on the web page yet: someone technical runs it once, through the service’s API.</>,
         ]),
-        demoSlide(2, 'Send humidity to DHIS2', 'Open Geo Service: a pipeline for the monthly humidity', [
-            <>A pipeline: the monthly dataset, the mean in each org unit, the data element.</>,
-            <>Dry run, go live, Run once.</>,
-            <>Run the analytics tables, and check the values on a map.</>,
+        demoSlide(2, 'Send humidity to DHIS2', {
+            inputs: { src: pipelineHumidityInputs, caption: 'Open Geo Service: a pipeline for the monthly humidity' },
+        }, [
+            <>A pipeline as for temperature, with the <strong>monthly humidity</strong> dataset.</>,
+            <>Then run the analytics tables in DHIS2.</>,
         ]),
         demoSlide(2, 'Add humidity in the Modeling App', {
             setup: { src: humiditySetupDecision, caption: 'Modeling App: a new setup, monthly, 2020 to 2024' },
@@ -598,13 +604,19 @@ export const presentation: Presentation = {
         }, [
             <>Four datasets: the lowest and the highest temperature of each day, and the same for relative humidity.</>,
             <>Compute monthly means from the daily values, as for humidity: one loop for all four.</>,
-            <>A pipeline for each, to four new data elements in DHIS2.</>,
+        ]),
+        demoSlide(3, 'Send them to DHIS2', {
+            inputs: { src: pipelineDailyRangeInputs, caption: 'Open Geo Service: a pipeline for the lowest temperature of each day' },
+        }, [
+            <>A pipeline for each of the <strong>four</strong> monthly datasets.</>,
+            <>Each sends to a new data element in DHIS2.</>,
         ]),
         demoSlide(3, 'Add them in the Modeling App', {
             columns: { src: dailyRangeSetupColumns, caption: 'Modeling App: columns for the lowest and highest of each day' },
+            config: { src: dailyRangeConfig, caption: 'Modeling App: the covariates of the configuration' },
         }, [
-            <>Repeat as for humidity.</>,
-            <>Add <strong>min and max</strong> for temperature and humidity.</>,
+            <>Add the same covariates as before.</>,
+            shot('config', <>Then add <strong>min and max</strong> for temperature and humidity.</>),
         ]),
         resultsSlide(3, 'Results with the lowest and highest of each day', 3),
 
@@ -624,17 +636,18 @@ export const presentation: Presentation = {
             <>Put land cover on WorldPop’s grid, keep the people in urban cells, and set the rest to 0.</>,
             <>The result is a new dataset for <strong>every year</strong>, run once through the API like the monthly means.</>,
         ]),
-        demoSlide(4, 'Send it to DHIS2 every year', 'Open Geo Service: a pipeline for the urban population', [
-            <>A <strong>yearly</strong> data element in DHIS2.</>,
+        demoSlide(4, 'Send it to DHIS2 every year', {
+            inputs: { src: pipelineUrbanInputs, caption: 'Open Geo Service: a pipeline for the urban population' },
+        }, [
             <>A pipeline with the <strong>sum</strong> in each org unit, not the mean: people add up.</>,
-            <>The total population works the same way, from WorldPop itself.</>,
+            <>It sends to a <strong>yearly</strong> data element in DHIS2.</>,
         ]),
-        // TODO(check): that the Modeling App takes a yearly covariate next to monthly cases.
         demoSlide(4, 'Add it in the Modeling App', {
             column: { src: urbanSetupColumn, caption: 'Modeling App: a column for the urban population' },
+            config: { src: urbanConfig, caption: 'Modeling App: the covariates of the configuration' },
         }, [
-            <>Repeat as for humidity.</>,
-            <>Add one more covariate: <strong>urban population</strong>.</>,
+            <>Add the same covariates as before.</>,
+            shot('config', <>Then add <strong>urban population</strong>.</>),
         ]),
         resultsSlide(4, 'Results with the urban population', 4),
 
@@ -673,8 +686,8 @@ export const presentation: Presentation = {
             ),
         },
         pointsSlide(5, 'Keeping the data up to date', 'For forecasts every month, new climate data has to keep coming in.', [
-            <>Open Geo Service can fetch new data on a <strong>schedule</strong>.</>,
-            <>A pipeline then sends the new values to DHIS2 by itself. The operator sets this up.</>,
+            <><strong>Schedules</strong> automate pulling new data into Open Geo Service.</>,
+            <><strong>Pipelines</strong> automate sending it on to DHIS2, after each update.</>,
         ]),
         {
             title: 'Take home',

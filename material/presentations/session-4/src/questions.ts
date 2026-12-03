@@ -100,7 +100,7 @@ export const ROUNDS_QUESTIONS: QuizQuestion[] = [
 
 export const ALL_QUESTIONS: QuizQuestion[] = [...MATCH_QUESTIONS, ...DRY_RUN_QUESTIONS, ...MONTHLY_QUESTIONS, ...ROUNDS_QUESTIONS];
 
-/** Feedback at the end of the webinar, the same two questions as Sessions 2 and 3. */
+/** Feedback at the end of the webinar: the pace, as in Sessions 2 and 3, and what was unclear or missing. */
 export const FEEDBACK_QUESTIONS: LiveQuestion[] = [
     {
         id: 's4-feedback-pace',
@@ -108,8 +108,8 @@ export const FEEDBACK_QUESTIONS: LiveQuestion[] = [
         options: [{ label: 'Too slow' }, { label: 'About right' }, { label: 'Too fast' }],
     },
     {
-        id: 's4-feedback-unclear',
-        question: 'What was unclear today?',
+        id: 's4-feedback-unclear-or-missing',
+        question: 'What was unclear or missing today?',
         help: 'A few words is enough. Anonymous.',
     },
 ];
