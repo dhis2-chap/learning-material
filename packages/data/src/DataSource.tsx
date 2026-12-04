@@ -130,10 +130,13 @@ export const DataSourceButton = () => {
         }
     };
 
-    const label = state.dataset.source === 'chap' ? `Chap: ${state.dataset.name}` : 'Synthetic data';
+    // Short in the top bar; the dataset's name is in the tooltip and the panel.
+    const chap = state.dataset.source === 'chap';
+    const label = chap ? 'Data: Chap' : 'Data: synthetic';
+    const about = chap ? `Chap: ${state.dataset.name}` : 'Synthetic data';
     return (
         <details className="data-source">
-            <summary className="icon-button" title="Where the numbers on the slides come from">
+            <summary className="icon-button" title={`${about}. Where the numbers on the slides come from`}>
                 {state.status === 'loading' ? 'Loading…' : label}
             </summary>
             <div className="data-source-panel">

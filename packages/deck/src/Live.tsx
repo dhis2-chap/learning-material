@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { encode } from 'uqr';
 import chapIcon from './assets/chap-icon.svg';
-import { usePresentationSlug } from './context';
+import { useExporting, usePresentationSlug } from './context';
 import {
     fetchCurrentQuestion,
     fetchLeaderboard,
@@ -176,7 +176,10 @@ const useLeaderboard = (presentation: string, code: string, limit: number, every
  * The standings of the live quiz so far, e.g. on a slide after the last question. A right answer gives 1000 points and
  * a little more when it is fast; a question counts once its answer has been shown. Names are made up by the service.
  */
-export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) => {
+export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) =>
+    useExporting() ? <p className="export-live-note">In the live session, the leaderboard of the quiz shows here.</p> : <PresenterLeaderboard limit={limit} />;
+
+const PresenterLeaderboard = ({ limit }: { limit: number }) => {
     const presentation = usePresentationSlug() ?? '';
     const code = useRoomCode(presentation);
     const { board, offline } = useLeaderboard(presentation, code, limit, 5000);
@@ -205,8 +208,37 @@ const peopleText = (count: number) => (count === 1 ? '1 answer' : `${count} answ
  * `figure` (a chart, a picture) shows under the question on the presenter's screen only; phones show the text.
  */
 export const LivePoll = ({ question, figure }: { question: LiveQuestion; figure?: ReactNode }) => {
+    const exporting = useExporting();
     const code = selfPacedCodeFromUrl();
+    if (exporting) return <ExportedPoll question={question} figure={figure} />;
     return code ? <SelfPacedPoll question={question} code={code} /> : <PresenterPoll question={question} figure={figure} />;
+};
+
+/**
+ * In an export (PDF, PowerPoint): the question and its options, without answers, counts or a QR code, and without
+ * telling the answers service anything.
+ */
+const ExportedPoll = ({ question, figure }: { question: LiveQuestion; figure?: ReactNode }) => {
+    const options = question.options ?? [];
+    return (
+        <div className="live live-exported">
+            <div className="live-main">
+                <p className="quiz-question">{question.question}</p>
+                {figure && <div className="live-figure">{figure}</div>}
+                {options.length > 0 && (
+                    <ol className="live-bars">
+                        {options.map((option, index) => (
+                            <li key={option.label} className="live-bar">
+                                <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
+                                <span className="live-bar-label">{option.label}</span>
+                            </li>
+                        ))}
+                    </ol>
+                )}
+                <p className="live-status">{options.length > 0 ? 'Answered on phones in the live session.' : `Answered on phones in the live session${question.help ? `: ${question.help}` : '.'}`}</p>
+            </div>
+        </div>
+    );
 };
 
 /** On the slide of someone going through the deck on their own: the question to answer, as on a phone. */
@@ -298,7 +330,11 @@ const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: 
  * Just the QR code and link, large: put it on an early slide so people have the page open before the first question.
  * Phones show "waiting" until the presenter reaches a `LivePoll`.
  */
-export const LiveJoin = () => (selfPacedCodeFromUrl() ? null : <PresenterJoin />);
+export const LiveJoin = () => {
+    const exporting = useExporting();
+    if (exporting) return <p className="export-live-note">In the live session, a QR code here lets people join from their phones.</p>;
+    return selfPacedCodeFromUrl() ? null : <PresenterJoin />;
+};
 
 const PresenterJoin = () => {
     const presentation = usePresentationSlug() ?? '';
@@ -319,7 +355,9 @@ const MAX_NAMES = 50;
  * opens the page. Until an answer has been shown the service lists people in the order they joined, the first
  * `MAX_NAMES` of them: in a larger room the number keeps counting, and no more names come.
  */
-export const LiveJoinedCount = () => {
+export const LiveJoinedCount = () => (useExporting() ? null : <JoinedCount />);
+
+const JoinedCount = () => {
     const presentation = usePresentationSlug() ?? '';
     const code = useRoomCode(presentation);
     const { board, offline } = useLeaderboard(presentation, code, MAX_NAMES, 2000);

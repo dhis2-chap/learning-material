@@ -14,7 +14,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `kind`, `topics`, ...), `src/slides.tsx` (the content), `src/main.tsx`, `src/chap-data.ts` and `src/data/chap.json` (what it takes from Chap) |
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
 | `material/series/<slug>/` | One series, material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links) and `series.md`, the page, written by hand: a heading per session with its date, a few lines, what to do first, `{{material <slug>, <slug>}}` where its cards go, and `{{recording <url>, <title>}}` for a recording kept elsewhere. Served at `/series/<slug>/` |
-| `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, `LiveJoinedCount`, `LiveLeaderboard`, ...), `theme.css`, `takeSlides` and `reuseSlides`, `createSharedState` |
+| `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, `LiveJoinedCount`, `LiveLeaderboard`, ...), `theme.css`, `takeSlides` and `reuseSlides`, `createSharedState`, and the export to PDF and PowerPoint (`Export.tsx`, `exporting.ts`, `?export`) |
 | `packages/data` | One data format for synthetic and Chap Core data, the synthetic example, the Chap loader, saved Chap data (`defineChapData`, `readChapData`), the shared Chap dataset (`CHAP_REQUESTS`, its snapshot in `src/data/chap.json`, `ChapDataProvider`, `useChapData`) and the data switch (`DataSourceProvider`, `DataSourceButton`, `useCaseSeries`, `useDataset`) |
 | `packages/slides` | The slide library: stand-alone slides (`latestForecast`, `backtestAgainstActual`, `modelsByCrps`, `alertsRaised`, ...) that show the Chap data saved with the presentation they are in. Browse them at `for-trainers/slide-library` |
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
@@ -66,6 +66,9 @@ level filters. It is mainly where the team finds material; everything on it is p
 - Slide `content` is a render function called by the deck, not a component: never call hooks in it directly.
   Put hooks in a component and render `<MySlide />`.
 - Every view imports its own CSS (packages declare `sideEffects`, so a CSS import in a barrel `index.ts` is dropped).
+- On export (PDF, PowerPoint) every slide is drawn at once, at its last step, on a 1280 × 720 page. A block that talks
+  to a service when shown, plays, or shows what this browser saved checks `useExporting()` and shows a still version
+  then, as `LivePoll`, `Quiz` and `Video` do. Check a new kind of slide with `pnpm export <slug>`.
 - Never put tokens in code, `.env` files that get committed, or `VITE_*` variables. The Chap token lives in each
   person's uncommitted `.env` (`CHAP_TOKEN`), read only by `pnpm snapshot` and the dev proxy. In the browser, tokens are typed into the
   data switch (session storage) and live only in the browser session.
@@ -202,6 +205,9 @@ pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
                              # run src/chap-data.ts against Chap and save src/data/chap.json
 pnpm snapshot data           # refresh the shared snapshot in packages/data (not material already made)
 pnpm snapshot                # what the Chap server has: datasets, backtests, setups, predictions, alerts
+pnpm export <slug>|<collection>|--all [--pdf] [--pptx] [--every-step]
+                             # save presentations as PDF and PowerPoint in exports/ (the deck's Export button does
+                             # the same in the browser)
 pnpm sync:terminology        # bring in the team's terms from dhis2-chap/user-stories for the glossary page
                              # (--check: fail if the saved copy is behind; a workflow runs the sync on a schedule)
 pnpm check                   # typecheck, lint, tests, build every presentation and the site

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { useExporting } from './context';
+import { VideoStill } from './VideoStill';
 
 /** The common slide building blocks. Prefer these over one-off markup so every presentation looks the same. */
 
@@ -66,21 +68,27 @@ export const isImage = (src: string) => /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$
  * while the presenter talks. Without `src` it shows where the recording goes (`missing="Screenshot to come"` for a
  * screenshot), so a deck can be drafted before the clips are made.
  */
-export const Video = ({ src, caption, missing = 'Recording to come' }: { src?: string; caption: string; missing?: string }) => (
-    <figure className="video">
-        {src && isImage(src) ? (
-            <img src={src} alt={caption} />
-        ) : src ? (
-            <video src={src} autoPlay muted loop playsInline controls aria-label={caption} />
-        ) : (
-            <div className="video-missing" role="img" aria-label={`${missing}: ${caption}`}>
-                <span className="video-missing-icon" aria-hidden="true">{missing.startsWith('Recording') ? '▶' : '▣'}</span>
-                <span>{missing}</span>
-            </div>
-        )}
-        <figcaption>{caption}</figcaption>
-    </figure>
-);
+export const Video = ({ src, caption, missing = 'Recording to come' }: { src?: string; caption: string; missing?: string }) => {
+    // In an export a recording is a still of its last moments (VideoStill).
+    const exporting = useExporting();
+    return (
+        <figure className="video">
+            {src && isImage(src) ? (
+                <img src={src} alt={caption} />
+            ) : src && exporting ? (
+                <VideoStill src={src} caption={caption} />
+            ) : src ? (
+                <video src={src} autoPlay muted loop playsInline controls aria-label={caption} />
+            ) : (
+                <div className="video-missing" role="img" aria-label={`${missing}: ${caption}`}>
+                    <span className="video-missing-icon" aria-hidden="true">{missing.startsWith('Recording') ? '▶' : '▣'}</span>
+                    <span>{missing}</span>
+                </div>
+            )}
+            <figcaption>{caption}</figcaption>
+        </figure>
+    );
+};
 
 /**
  * One of a slide's named pictures for `Feature`: a screenshot or recording (`src`), or anything else to show in its

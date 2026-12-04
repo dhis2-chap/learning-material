@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { usePresentationSlug } from './context';
+import { useExporting, usePresentationSlug } from './context';
 import type { QuizQuestion } from './Quiz';
-import { cleanSessionCode, recordText, startOver, useMyAnswers, useSessionCode } from './responses';
+import { cleanSessionCode, recordText, startOver, useMyAnswers, useSessionCode, type MyAnswers } from './responses';
 
 /** The code a trainer gives the room (or puts in the link as `?session=`), so answers can be read per workshop. */
 export const SessionCode = () => {
@@ -31,7 +31,10 @@ export const SessionCode = () => {
 /** A free-text question. Sent when the participant presses the button; they can send a better answer later. */
 export const OpenQuestion = ({ id, question, help }: { id: string; question: string; help?: string }) => {
     const presentation = usePresentationSlug();
-    const saved = useMyAnswers(presentation ?? '')[id]?.text ?? '';
+    // An export shows the question empty, not what this browser sent.
+    const exporting = useExporting();
+    const mine = useMyAnswers(presentation ?? '');
+    const saved = exporting ? '' : (mine[id]?.text ?? '');
     const [text, setText] = useState(saved);
     const changed = text.trim() !== saved.trim();
     return (
@@ -57,7 +60,9 @@ export const OpenQuestion = ({ id, question, help }: { id: string; question: str
 /** Each question with how this person did on their first try, and the explanation of the right answer. */
 export const MyAnswersSummary = ({ questions }: { questions: QuizQuestion[] }) => {
     const presentation = usePresentationSlug() ?? '';
-    const answers = useMyAnswers(presentation);
+    const exporting = useExporting();
+    const mine = useMyAnswers(presentation);
+    const answers: MyAnswers = exporting ? {} : mine;
     const answered = questions.filter(question => answers[question.id]?.picks.length);
     const firstRight = answered.filter(question => answers[question.id].picks[0].correct).length;
     return (

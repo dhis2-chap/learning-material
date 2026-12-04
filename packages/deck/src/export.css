@@ -1,0 +1,185 @@
+/* Export: every slide on its own 1280 × 720 page (Export.tsx). The frame is exactly one page in size, so viewport
+   units (52vh) and media queries give the same layout on screen, in the PDF and in the PowerPoint pictures. */
+/* This file is loaded only on the export pages (Export.tsx is imported when the URL asks for it), so printing the
+   deck itself is not changed. The page size must be the default page's: print media queries measure that one. */
+@page {
+    size: 1280px 720px;
+    margin: 0;
+}
+
+html.exporting,
+html.exporting body,
+html.exporting #root {
+    height: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.export-deck {
+    display: grid;
+    justify-content: center;
+    gap: 16px; /* no padding: the preview on the export page is one page tall and starts with the first */
+}
+.export-sheet {
+    width: 1280px;
+    height: 720px;
+}
+.export-deck .slide.export-page {
+    position: relative;
+    width: 1280px;
+    max-width: none;
+    height: 720px;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+}
+/* The preview shows the pages as they are saved: no clicking links or controls in it (scrolling still works), and no
+   scroll bar taking width from the 1280-pixel page where scroll bars take room (Windows). */
+.export-deck .export-page > * {
+    pointer-events: none;
+}
+html.exporting {
+    scrollbar-width: none;
+}
+html.exporting::-webkit-scrollbar {
+    display: none;
+}
+/* Nothing moves on a page: no slide entering, no bars growing, no pulsing dot. */
+.export-deck *,
+.export-deck *::before,
+.export-deck *::after {
+    animation: none !important;
+    transition: none !important;
+}
+/* The chart menu (☰, download the chart) does nothing on paper. */
+.export-deck .highcharts-contextbutton,
+.export-deck .highcharts-exporting-group {
+    display: none;
+}
+.export-slice {
+    overflow: hidden;
+}
+.export-page-number {
+    position: absolute;
+    right: 48px;
+    bottom: 10px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+}
+.deck-title .export-page-number,
+.deck-section .export-page-number {
+    color: rgba(255, 255, 255, 0.7);
+}
+.video-still-pending {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+}
+/* What only happens in a live session (a QR code to join, the leaderboard), named in its place. */
+.export-live-note {
+    display: grid;
+    place-items: center;
+    min-height: 160px;
+    padding: 24px;
+    border: 2px dashed var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 20px;
+    text-align: center;
+}
+.live.live-exported {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media print {
+    html.exporting,
+    html.exporting body {
+        background: white;
+    }
+    .export-deck {
+        display: block;
+        padding: 0;
+    }
+    .export-sheet {
+        break-after: page;
+        break-inside: avoid;
+    }
+    .export-deck .slide.export-page {
+        box-shadow: none;
+    }
+}
+
+/* The export page around the frame: buttons, then the preview. */
+.export-shell {
+    min-height: 100%;
+    padding-bottom: 32px;
+}
+.export-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 16px 24px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+.export-back {
+    font-size: 15px;
+    white-space: nowrap;
+}
+.export-heading {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+.export-heading h1 {
+    margin: 0 0 2px;
+    color: var(--ink);
+    font-size: 20px;
+}
+.export-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+.export-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+.export-warning {
+    margin: 16px auto 0;
+    max-width: 1280px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--warn-soft);
+    font-size: 15px;
+}
+.export-preview {
+    margin: 16px auto 0;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(21, 54, 78, 0.2);
+}
+.export-preview iframe {
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+    background: #e9eef3;
+}
+@media print {
+    .export-shell::before {
+        content: 'Use Save as PDF on the export page to print the slides.';
+    }
+    .export-bar,
+    .export-preview,
+    .export-warning {
+        display: none;
+    }
+}

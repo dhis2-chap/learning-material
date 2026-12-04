@@ -4,6 +4,8 @@ import { CssReset, CssVariables } from '@dhis2/ui';
 import chapIcon from './assets/chap-icon.svg';
 import { PresentationSlug } from './context';
 import { EditText } from './EditText';
+import { everyStepFromUrl, exportModeFromUrl, exportQuery } from './exporting';
+import { fitZoom } from './fit';
 import { LiveRespond } from './Live';
 import { Pen } from './Pen';
 import { SlideFeedback } from './SlideFeedback';
@@ -30,9 +32,83 @@ const useIsFullscreen = () => {
     return fullscreen;
 };
 
+/** How much of the session title stays in the top bar before parts shorten or Export leaves it. */
+const TITLE_MIN_WIDTH = 120;
+
+/** Sum of widths, with `gap` between them. */
+const across = (widths: number[], gap: number) =>
+    widths.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, widths.length - 1);
+
+/**
+ * Makes room in the top bar `bar` for the Export link `item`. First the session title shortens (…), down to
+ * TITLE_MIN_WIDTH; then the parts show only their numbers, except the current part (`compactParts`); only then does
+ * Export leave the bar (`fits` false: absolute and hidden, so the bar looks as it would without it).
+ * Every width is worked out for the full layout, whatever is shown now, so the choice does not flip back and forth.
+ */
+const useRoomInBar = () => {
+    const bar = useRef<HTMLElement>(null);
+    const item = useRef<HTMLAnchorElement>(null);
+    const [fits, setFits] = useState(false);
+    const [compactParts, setCompactParts] = useState(false);
+    useLayoutEffect(() => {
+        const header = bar.current;
+        const extra = item.current;
+        if (!header || !extra) return;
+        const measure = () => {
+            const style = getComputedStyle(header);
+            const gap = parseFloat(style.columnGap) || 0;
+            const room = header.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            const items = Array.from(header.children).filter(
+                (child): child is HTMLElement => child !== extra && child instanceof HTMLElement && child.offsetParent !== null,
+            );
+            const width = (child: HTMLElement) => {
+                // The brand, with the title at most TITLE_MIN_WIDTH: a squeezed brand reports less than it draws.
+                if (child.classList.contains('brand')) {
+                    const inBrand = Array.from(child.children) as HTMLElement[];
+                    const title = child.querySelector<HTMLElement>('.brand-session');
+                    const widths = inBrand.filter(el => el.offsetParent !== null).map(el =>
+                        el === title ? Math.min(el.scrollWidth + el.offsetWidth - el.clientWidth, TITLE_MIN_WIDTH) : el.offsetWidth);
+                    return across(widths, parseFloat(getComputedStyle(child).columnGap) || 0);
+                }
+                return child.offsetWidth;
+            };
+            const parts = items.find(child => child.classList.contains('parts'));
+            const fixed = across(items.filter(child => child !== parts).map(width), gap) + (parts ? gap : 0);
+            // The parts with every name, and with only the current one; hidden names are still measured (theme.css).
+            let partsFull = 0;
+            let partsCompact = 0;
+            if (parts) {
+                const links = Array.from(parts.children) as HTMLElement[];
+                const linkGap = links[0] ? parseFloat(getComputedStyle(links[0]).columnGap) || 0 : 0;
+                const partsGap = parseFloat(getComputedStyle(parts).columnGap) || 0;
+                const full: number[] = [];
+                const short: number[] = [];
+                for (const link of links) {
+                    const label = link.querySelector<HTMLElement>('.part-label');
+                    const labelWidth = label ? label.offsetWidth + linkGap : 0;
+                    const withName = link.classList.contains('part-short') ? link.offsetWidth + labelWidth : link.offsetWidth;
+                    full.push(withName);
+                    short.push(link.getAttribute('aria-current') !== null ? withName : withName - labelWidth);
+                }
+                partsFull = across(full, partsGap);
+                partsCompact = across(short, partsGap);
+            }
+            const withExport = fixed + gap + extra.offsetWidth + 2;
+            const compact = Boolean(parts) && withExport + partsFull > room;
+            setCompactParts(compact);
+            setFits(withExport + (compact ? partsCompact : partsFull) <= room);
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(header);
+        for (const child of Array.from(header.children)) observer.observe(child);
+        return () => observer.disconnect();
+    });
+    return { bar, item, fits, compactParts };
+};
+
 /** Below this width the deck is read on a phone, where scrolling is better than tiny text. */
 const FIT_MIN_WIDTH = 761;
-const FIT_MARGIN = 4;
 const MIN_ZOOM = 0.5;
 
 /**
@@ -59,16 +135,7 @@ const useFitToStage = (key: unknown, enabled = true) => {
             const room = stage.clientHeight
                 - parseFloat(getComputedStyle(stage).paddingTop) - parseFloat(getComputedStyle(stage).paddingBottom)
                 - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom);
-            // A narrower zoom gives the content more width, which can change its height (a picture that scales
-            // with the width), so measure again a few times. The margin keeps rounding from adding a scroll bar.
-            let zoom = 1;
-            for (let attempt = 0; attempt < 4; attempt += 1) {
-                const needed = content.scrollHeight * zoom;
-                if (needed <= room - FIT_MARGIN) break;
-                zoom = Math.max(MIN_ZOOM, zoom * (room - FIT_MARGIN) / needed);
-                content.style.zoom = String(zoom);
-                if (zoom === MIN_ZOOM) break;
-            }
+            fitZoom(content, room, MIN_ZOOM);
         };
         const schedule = () => {
             cancelAnimationFrame(frame);
@@ -104,6 +171,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
     const [pen, setPen] = useState(false);
     const [penClears, setPenClears] = useState(0);
     const fitRef = useFitToStage(`${current}:${step}`, !slide.scroll);
+    const topbar = useRoomInBar();
     const go = (next: number, nextStep = 0) => {
         if (next >= 0 && next < slides.length) window.location.hash = slideHref(next, nextStep);
     };
@@ -125,6 +193,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
             else if (event.key === 'End') go(slides.length - 1);
             else if (event.key === 'f' || event.key === 'F') toggleFullscreen();
             else if (event.key === 'p' || event.key === 'P') setPen(on => !on);
+            else if (event.key === 'e' || event.key === 'E') window.open(exportQuery(), '_blank', 'noopener');
             else if (pen && (event.key === 'c' || event.key === 'C')) setPenClears(count => count + 1);
             else if (pen && event.key === 'Escape') setPen(false);
             else return;
@@ -137,7 +206,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
     return (
         <div className={`deck deck-${kind}${pen ? ' deck-pen' : ''}`}>
             {pen && <Pen clearKey={current} clearCount={penClears} />}
-            <header className="topbar">
+            <header ref={topbar.bar} className="topbar">
                 <a href="../" className="brand" title="All presentations">
                     <img className="chap-mark" src={chapIcon} alt="" />
                     <strong>Chap</strong>
@@ -147,9 +216,15 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                     {parts.map((part, position) => {
                         const first = slides.findIndex(item => item.part === position);
                         return (
-                            <a key={part} href={slideHref(Math.max(first, 0))} aria-current={slide.part === position ? 'step' : undefined}>
+                            <a
+                                key={part}
+                                href={slideHref(Math.max(first, 0))}
+                                className={topbar.compactParts && slide.part !== position ? 'part-short' : undefined}
+                                title={topbar.compactParts && slide.part !== position ? part : undefined}
+                                aria-current={slide.part === position ? 'step' : undefined}
+                            >
                                 <span className="part-number">{position + 1}</span>
-                                {part}
+                                <span className="part-label">{part}</span>
                             </a>
                         );
                     })}
@@ -165,6 +240,19 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                 >
                     Pen
                 </button>
+                {/* Only when the bar has room for it; E opens the export page in any case. */}
+                <a
+                    ref={topbar.item}
+                    className={`icon-button export-button${topbar.fits ? '' : ' export-button-hidden'}`}
+                    href={exportQuery()}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Save the slides as PDF or PowerPoint (E)"
+                    aria-hidden={!topbar.fits || undefined}
+                    tabIndex={topbar.fits ? undefined : -1}
+                >
+                    Export
+                </a>
                 <button type="button" className="icon-button" onClick={toggleFullscreen} title="Full screen (F)">
                     {fullscreen ? 'Exit full screen' : 'Full screen'}
                 </button>
@@ -224,15 +312,22 @@ export const renderPresentation = (
     // so the same root renders again even when this module was reloaded too.
     const container = document.getElementById('root') as HTMLElement & { reactRoot?: Root };
     container.reactRoot ??= createRoot(container);
-    // A participant who scanned a live QR code gets the phone page with the questions, not the slides; with
-    // `&view=deck` they get the slides and answer on the question slides.
-    const liveCode = selfPacedCodeFromUrl() ? null : liveCodeFromUrl();
-    const page = liveCode ?<LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} />);
-    container.reactRoot.render(
+    const render = (page: ReactNode) => container.reactRoot!.render(
         <React.StrictMode>
             <CssReset />
             <CssVariables theme spacers colors elevations />
             {page}
         </React.StrictMode>,
     );
+    // `?export`: the export page, `?export=frame` the pages it saves (exporting.ts). Loaded only when asked for.
+    const exportMode = exportModeFromUrl();
+    if (exportMode) {
+        void import('./Export').then(({ ExportFrame, ExportShell }) =>
+            render(exportMode === 'frame' ? wrap(<ExportFrame presentation={presentation} everyStep={everyStepFromUrl()} />) : <ExportShell presentation={presentation} />));
+        return;
+    }
+    // A participant who scanned a live QR code gets the phone page with the questions, not the slides; with
+    // `&view=deck` they get the slides and answer on the question slides.
+    const liveCode = selfPacedCodeFromUrl() ? null : liveCodeFromUrl();
+    render(liveCode ? <LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} />));
 };

@@ -1,5 +1,5 @@
 export { Deck, renderPresentation } from './Deck';
-export { usePresentationSlug } from './context';
+export { useExporting, usePresentationSlug } from './context';
 export { MyAnswersSummary, OpenQuestion, SessionCode } from './Practice';
 export { LiveJoin, LiveJoinedCount, LiveLeaderboard, LivePoll, QrCode, type LiveQuestion } from './Live';
 export { Quiz, type QuizOption, type QuizQuestion } from './Quiz';

@@ -67,7 +67,32 @@ Then edit `material/presentations/session-2/src/slides.tsx`, using:
 
 During `pnpm dev`, "Edit text" in the deck saves changes to slide text back to the source file.
 
-Keys: ← → move, F full screen, N speaker notes.
+Keys: ← → move, F full screen, P pen, E export.
+
+## Export to PDF, PowerPoint or Google Slides
+
+**Export** in the deck's top bar, or the E key, opens the export page (`?export` after the presentation's address).
+The button shows only when the top bar has room for it; E always works. The page has every slide on its own 16:9
+page, at its last step so every point shows. A slide too long for one page (a long list of answers) continues on the
+next pages.
+
+**Save as PDF** prints the pages (choose "Save as PDF" in the print window); the PDF keeps the text as text.
+**Download PowerPoint** makes a `.pptx` with a picture of each slide and the slide's text in its speaker notes; Google
+Slides opens it with File, Import slides, and so does Keynote. **A page for every step** gives one page per press of
+the arrow key instead, to present from the file.
+
+From the command line, with Chrome installed (or `pnpm exec playwright install chromium`):
+
+```sh
+pnpm export session-1                     # exports/session-1.pdf and exports/session-1.pptx
+pnpm export presentations --pdf           # every presentation in a collection, PDF only
+pnpm export --all --every-step            # everything, a page per reveal step
+pnpm export session-1 --url http://127.0.0.1:5190/learning-material   # from a running pnpm dev
+```
+
+It builds each presentation and draws the same pages as the Export button, in a headless browser. On export, live
+questions show their question and options without answers or a QR code, quizzes show no picks, and recordings show a
+still from their end.
 
 ## What needs access
 
