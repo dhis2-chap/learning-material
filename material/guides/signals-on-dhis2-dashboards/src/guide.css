@@ -1,0 +1,91 @@
+/* A screenshot from DHIS2 or the Modeling App, sized like the deck's recordings (theme.css, .video). */
+.screenshot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.screenshot img,
+.screenshot-missing {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    /* Short enough that the heading, the screenshot and its caption fit the slide without the deck zooming out. */
+    max-height: 52vh;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(21, 54, 78, 0.12);
+}
+.screenshot a {
+    display: block;
+    max-width: 100%;
+    cursor: zoom-in;
+}
+.screenshot-missing {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-style: dashed;
+    box-shadow: none;
+    background: var(--soft);
+    color: var(--muted);
+}
+.screenshot figcaption {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* The data elements the import page asks for. */
+.data-elements {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 19px;
+}
+.data-elements th,
+.data-elements td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.data-elements thead th {
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+}
+.data-elements tbody th {
+    width: 32%;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* What is supported: lists read from the back of a room. */
+.supported .card {
+    font-size: 20px;
+}
+.supported .card ul {
+    margin: 0;
+    padding-left: 22px;
+}
+.supported .card li + li {
+    margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+    .supported .card {
+        font-size: 17px;
+    }
+    .data-elements {
+        font-size: 16px;
+    }
+    .data-elements th,
+    .data-elements td {
+        padding: 8px 10px;
+    }
+    .data-elements tbody th {
+        white-space: normal;
+    }
+}

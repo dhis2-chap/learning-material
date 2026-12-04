@@ -1,0 +1,19 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Forecasts and signals on a DHIS2 dashboard"
+label: "Guide"
+kind: guide
+summary: "How to import a prediction run from the Modeling App into DHIS2, show its forecast and signals on a dashboard, and what is supported today."
+audience: [hmis-staff, implementer, trainer]
+level: intro
+duration: 10 # minutes
+delivery: [self-paced]
+data: chap
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+builds-on: []
+tags: [dhis2, import, dashboards, signals, signal policies, forecasts, data elements, modeling-app]
+topics: []
+port: 5327
