@@ -5,7 +5,9 @@
   "version": "0.1.0",
   "type": "module",
   "exports": {
-    "./slides": "./src/slides.tsx"
+    "./slides": "./src/slides.tsx",
+    "./plot": "./src/slides/Plot.tsx",
+    "./regression": "./src/regression.ts"
   },
   "scripts": {
     "dev": "vite",

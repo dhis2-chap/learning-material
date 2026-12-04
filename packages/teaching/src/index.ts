@@ -12,6 +12,7 @@ export * from './BacktestViews';
 export * from './BaselineViews';
 export * from './EvaluationViews';
 export * from './MetricViews';
+export { ErrorsPlayground, RegressionMetricPlayground, type RegressionSetting } from './MetricPlayground';
 export * from './chapScores';
 export * from './ChapMetricViews';
 export * from './MetricGuide';

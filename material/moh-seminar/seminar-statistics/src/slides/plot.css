@@ -192,20 +192,33 @@
     font-size: 16px;
     font-weight: 600;
 }
-.stat-range {
+.stat-range-line {
     fill: none;
     stroke: var(--ink);
     stroke-width: 2;
     stroke-dasharray: 7 6;
+}
+.stat-view .key-range-line {
+    height: 0;
+    vertical-align: middle;
+    border-top: 2px dashed var(--ink);
+}
+/* The shaded ranges, in the blues Chap uses for the 80% and the 50% range of a forecast. */
+.stat-range {
+    fill: #c4dcf2;
+}
+.stat-range-inner {
+    fill: #9bbdff;
 }
 .stat-bar-muted {
     fill: var(--muted);
     opacity: 0.7;
 }
 .stat-view .key-range {
-    height: 0;
-    vertical-align: middle;
-    border-top: 2px dashed var(--ink);
+    background: #c4dcf2;
+}
+.stat-view .key-range-inner {
+    background: #9bbdff;
 }
 .stat-view .key-bar-muted {
     background: var(--muted);
@@ -454,4 +467,163 @@
 .stat-candidates .stat-candidate-best .stat-candidate-frame {
     stroke: var(--ink);
     stroke-width: 2.5;
+}
+
+/* Uncertainty: samples from the two ways to sample, and the range of each season. */
+.stat-sample-normal {
+    fill: var(--accent);
+    opacity: 0.6;
+}
+.stat-sample-drawn {
+    fill: var(--ink);
+    opacity: 0.6;
+}
+.stat-view .key-sample-normal,
+.stat-view .key-sample-drawn {
+    width: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.7;
+}
+.stat-view .key-sample-drawn {
+    background: var(--ink);
+}
+/* The 80% range of one season, in the same blue as the shaded 80% range. */
+.stat-range-bar {
+    stroke: #c4dcf2;
+    stroke-width: 12;
+}
+.stat-range-bar-inner {
+    stroke: #9bbdff;
+    stroke-width: 12;
+}
+.stat-view .key-range-bar,
+.stat-view .key-range-bar-inner {
+    width: 8px;
+    height: 18px;
+    vertical-align: middle;
+    background: #c4dcf2;
+}
+.stat-view .key-range-bar-inner {
+    background: #9bbdff;
+}
+.stat-table.stat-scores-small {
+    font-size: 17px;
+}
+.stat-scores-small th,
+.stat-scores-small td {
+    height: 34px;
+}
+.stat-scores-small td + td,
+.stat-scores-small th + th {
+    text-align: right;
+}
+.stat-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+/* The regression tree as questions and answers. */
+.stat-tree {
+    display: flex;
+    justify-content: center;
+    font-size: 18px;
+    margin: 8px 0 16px;
+}
+.stat-tree-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.stat-tree-question {
+    padding: 10px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    font-weight: 600;
+    background: var(--accent-soft);
+}
+.stat-tree-branches {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+.stat-tree-branches > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.stat-tree-answer {
+    color: var(--muted);
+    font-size: 16px;
+}
+.stat-tree-leaf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.stat-tree-leaf strong {
+    font-size: 30px;
+    line-height: 1.1;
+}
+.stat-tree-leaf span {
+    color: var(--muted);
+    font-size: 15px;
+}
+.stat-table.stat-kinds {
+    font-size: 18px;
+}
+.stat-kinds td:nth-child(n + 4),
+.stat-kinds th:nth-child(n + 4) {
+    text-align: right;
+}
+
+/* Two plots side by side, with points coloured by a season's share of the whole error. */
+.stat-side-by-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+.stat-side-by-side figure {
+    margin: 0;
+}
+.stat-side-by-side figcaption {
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+.stat-share {
+    stroke: var(--ink);
+    stroke-width: 1;
+}
+.stat-share-0 { fill: color-mix(in srgb, var(--bad) 6%, white); }
+.stat-share-1 { fill: color-mix(in srgb, var(--bad) 25%, white); }
+.stat-share-2 { fill: color-mix(in srgb, var(--bad) 45%, white); }
+.stat-share-3 { fill: color-mix(in srgb, var(--bad) 65%, white); }
+.stat-share-4 { fill: color-mix(in srgb, var(--bad) 85%, white); }
+.stat-share-5 { fill: color-mix(in srgb, var(--bad) 100%, black 15%); }
+.stat-view .key-share {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--ink);
+}
+.stat-view .key-share.stat-share-0 { background: color-mix(in srgb, var(--bad) 6%, white); }
+.stat-view .key-share.stat-share-1 { background: color-mix(in srgb, var(--bad) 25%, white); }
+.stat-view .key-share.stat-share-2 { background: color-mix(in srgb, var(--bad) 45%, white); }
+.stat-view .key-share.stat-share-3 { background: color-mix(in srgb, var(--bad) 65%, white); }
+.stat-view .key-share.stat-share-4 { background: color-mix(in srgb, var(--bad) 85%, white); }
+.stat-view .key-share.stat-share-5 { background: color-mix(in srgb, var(--bad) 100%, black 15%); }
+
+.stat-view .stat-formula {
+    margin: 6px 0 10px;
+    font-size: 30px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }

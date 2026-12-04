@@ -1,7 +1,7 @@
 ## Preparation
 
-**From linear regression to the models in Chap** Training, predicting, validating, testing and uncertainty, shown on
-linear regression with real malaria data, and what changes for the models in Chap. For those who want to connect the
+**From linear regression to the models in Chap** Training, predicting and validating, for one kind of model after
+another on real malaria data: from a straight line to machine learning, and how the choices between them are tested. For those who want to connect the
 statistics they know to the rest of the seminar.
 
 {{material seminar-statistics}}

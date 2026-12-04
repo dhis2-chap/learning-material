@@ -102,10 +102,11 @@ describe('seminar-statistics: what the slides say about the saved data', () => {
 
     it('the ranges hold about the share of the seasons they are said to hold', () => {
         const [wide, narrow] = data.RANGES;
-        expect(wide.inside / data.SEASON_COUNT).toBeGreaterThan(0.88);
+        expect(wide.inside / data.SEASON_COUNT).toBeGreaterThan(0.65);
+        expect(wide.inside / data.SEASON_COUNT).toBeLessThan(0.9);
         expect(narrow.width).toBeLessThan(wide.width);
-        expect(narrow.inside / data.SEASON_COUNT).toBeGreaterThan(0.65);
-        expect(narrow.inside / data.SEASON_COUNT).toBeLessThan(0.9);
+        expect(narrow.inside / data.SEASON_COUNT).toBeGreaterThan(0.35);
+        expect(narrow.inside / data.SEASON_COUNT).toBeLessThan(0.65);
     });
 
     it('eight covariates fit the training data better and unseen seasons worse, and ridge does not beat one covariate', () => {

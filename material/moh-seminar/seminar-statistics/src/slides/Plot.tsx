@@ -10,6 +10,7 @@ export type Mark =
     | { kind: 'curve'; data: XY[]; className: string }
     | { kind: 'bars'; data: (XY & { width: number })[]; className: string }
     | { kind: 'area'; from: number; to: number; className: string }
+    | { kind: 'band'; data: { x: number; low: number; high: number }[]; className: string }
     | { kind: 'marker'; x: number; className: string }
     | { kind: 'segments'; data: { x: number; from: number; to: number }[]; className: string }
     | { kind: 'labels'; data: (XY & { text: string })[]; className: string };
@@ -76,6 +77,10 @@ export const Plot = ({
                     }
                     if (mark.kind === 'curve') {
                         return <polyline key={index} className={mark.className} points={mark.data.map(point => `${x(point.x).toFixed(1)},${y(point.y).toFixed(1)}`).join(' ')} />;
+                    }
+                    if (mark.kind === 'band') {
+                        const edge = (side: 'low' | 'high') => mark.data.map(point => `${x(point.x).toFixed(1)},${y(point[side]).toFixed(1)}`);
+                        return <polygon key={index} className={mark.className} points={[...edge('high'), ...edge('low').reverse()].join(' ')} />;
                     }
                     if (mark.kind === 'segments') {
                         return mark.data.map((segment, at) => <line key={`${index}-${at}`} className={mark.className} x1={x(segment.x)} x2={x(segment.x)} y1={y(segment.from)} y2={y(segment.to)} />);

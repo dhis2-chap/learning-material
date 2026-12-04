@@ -19,6 +19,7 @@ import {
     type Metric,
     type MetricId,
 } from './metrics';
+import { AXIS_MAX, NumberLine, ScoreCurve, Slider } from './MetricPlayground';
 import { useChoices } from './store';
 
 const testYearOf = (year: string) => TEST_YEARS.find(item => item.year === year) ?? TEST_YEARS[0];
@@ -26,83 +27,8 @@ const backtestOf = (data: CaseSeries, baselineId: string, year: TestYear) =>
     backtest(data.cases, BASELINES.find(item => item.id === baselineId)!.forecast, year.splits, BACKTEST_HORIZON);
 const signedPercent = (share: number) => (Number.isFinite(share) ? `${share >= 0 ? '+' : '−'}${Math.abs(Math.round(share * 100))}%` : '–');
 
-/** A labelled range input. */
-const Slider = ({ label, value, min, max, step, onChange, display }: {
-    label: string; value: number; min: number; max: number; step: number; onChange: (value: number) => void; display: string;
-}) => (
-    <label className="slider">
-        <span className="slider-label">{label}</span>
-        <input type="range" min={min} max={max} step={step} value={value} onChange={event => onChange(Number(event.target.value))} />
-        <span className="slider-value">{display}</span>
-    </label>
-);
-
 // ---------------------------------------------------------------------------------------------------------------
 // One forecast, one real value: the "try it" slide of every metric guide.
-
-const AXIS_MAX = 300;
-const WIDTH = 640;
-const PAD = 24;
-const xOf = (cases: number) => PAD + (Math.min(cases, AXIS_MAX) / AXIS_MAX) * (WIDTH - 2 * PAD);
-
-/** The forecast as a number line: light band 10–90%, dark band 25–75%, middle line, and the real value. */
-const NumberLine = ({ forecast, observed, metric }: { forecast: Quantiles; observed: number; metric: Metric }) => {
-    const y = 34;
-    const inside = observed >= forecast.quantile_low && observed <= forecast.quantile_high;
-    const showMiss = metric.id === 'mae' || metric.id === 'rmse' || metric.id === 'mape';
-    const miss = Math.round(Math.abs(observed - forecast.median));
-    const showWinkler = metric.id === 'winkler_score_25_75_log1p';
-    const edge = observed > forecast.quantile_mid_high ? forecast.quantile_mid_high : forecast.quantile_mid_low;
-    const outsideMiddle = observed > forecast.quantile_mid_high || observed < forecast.quantile_mid_low;
-    return (
-        <svg className="number-line" viewBox={`0 0 ${WIDTH} 96`} role="img" aria-label="The forecast and the real value on a line of case counts">
-            <rect x={xOf(forecast.quantile_low)} y={y - 14} width={xOf(forecast.quantile_high) - xOf(forecast.quantile_low)} height={28}
-                className={metric.id === 'coverage_10_90' ? (inside ? 'band-light band-hit' : 'band-light band-miss') : 'band-light'} />
-            <rect x={xOf(forecast.quantile_mid_low)} y={y - 14} width={xOf(forecast.quantile_mid_high) - xOf(forecast.quantile_mid_low)} height={28}
-                className={showWinkler ? 'band-dark band-focus' : 'band-dark'} />
-            <line x1={xOf(forecast.median)} x2={xOf(forecast.median)} y1={y - 20} y2={y + 20} className="median-line" />
-            {showMiss && <line x1={xOf(forecast.median)} x2={xOf(observed)} y1={y + 26} y2={y + 26} className="miss-line" />}
-            {showMiss && miss > 0 && (
-                <text x={Math.min(Math.max((xOf(forecast.median) + xOf(observed)) / 2, PAD + 40), WIDTH - PAD - 40)} y={y + 41} className="miss-text" textAnchor="middle">
-                    {miss} cases off
-                </text>
-            )}
-            {showWinkler && outsideMiddle && <line x1={xOf(edge)} x2={xOf(observed)} y1={y + 26} y2={y + 26} className="penalty-line" />}
-            <circle cx={xOf(observed)} cy={y} r={7} className="observed-dot" />
-            <line x1={PAD} x2={WIDTH - PAD} y1={78} y2={78} className="axis" />
-            {[0, 50, 100, 150, 200, 250, 300].map(tick => (
-                <text key={tick} x={xOf(tick)} y={92} className="tick" textAnchor="middle">{tick}</text>
-            ))}
-        </svg>
-    );
-};
-
-/** The score for every possible real value, with the current one marked. */
-const ScoreCurve = ({ forecast, observed, metric }: { forecast: Quantiles; observed: number; metric: Metric }) => {
-    const height = 130;
-    const cap = metric.id === 'mape' ? 150 : Infinity;
-    const xs = Array.from({ length: 151 }, (_, i) => i * 2);
-    const values = xs.map(x => Math.min(cap, metric.point(forecast, x)));
-    const finite = values.filter(Number.isFinite);
-    const top = Math.max(...finite, metric.goal === 'target' ? 1 : 0) || 1;
-    const yOf = (value: number) => 10 + (1 - value / top) * (height - 30);
-    const path = xs
-        .map((x, i) => (Number.isFinite(values[i]) ? `${xOf(x)},${yOf(values[i])}` : null))
-        .filter(Boolean)
-        .join(' ');
-    const current = Math.min(cap, metric.point(forecast, observed));
-    return (
-        <svg className="score-curve" viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={`${metric.name} for every possible real value`}>
-            <line x1={PAD} x2={WIDTH - PAD} y1={yOf(0)} y2={yOf(0)} className="axis" />
-            <polyline points={path} className="curve" />
-            {Number.isFinite(current) && <circle cx={xOf(observed)} cy={yOf(current)} r={6} className="observed-dot" />}
-            <text x={PAD} y={height - 4} className="tick">{metric.goal === 'target' ? '0 = outside' : '0 = perfect'}</text>
-            <text x={WIDTH - PAD} y={height - 4} className="tick" textAnchor="end">
-                {metric.goal === 'target' ? '1 = inside the light band' : metric.id === 'mape' ? 'capped at 150% here' : 'higher = worse'}
-            </text>
-        </svg>
-    );
-};
 
 /** The period a forecast covers, as the slides name it: the made-up district is monthly, Chap's data on master weekly. */
 export type PeriodUnit = 'month' | 'week';

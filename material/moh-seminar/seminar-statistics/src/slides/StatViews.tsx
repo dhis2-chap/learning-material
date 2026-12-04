@@ -13,11 +13,11 @@ import { curveOf, Plot, type Mark } from './Plot';
 // shows beside it.
 
 const COVARIATE_LABELS = SINGLE.map(item => item.label);
-const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
-const TEMPERATURE_AXIS = 'Mean temperature in January, °C';
-const PEAK_AXIS = 'Peak incidence, cases per 1,000';
+export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+export const TEMPERATURE_AXIS = 'Mean temperature in January, °C';
+export const PEAK_AXIS = 'Peak incidence, cases per 1,000';
 
-const View = ({ plot, legend, children }: { plot: ReactNode; legend: ReactNode; children: ReactNode }) => (
+export const View = ({ plot, legend, children }: { plot: ReactNode; legend: ReactNode; children: ReactNode }) => (
     <div className="split split-wide stat-view">
         <div className="split-main">
             {plot}
@@ -71,8 +71,10 @@ export const SeasonPeaks = () => {
     );
 };
 
-const COUNTRY_X: [number, number] = [Math.floor(Math.min(...SEASON_MEANS.map(row => row.temperature)) * 2) / 2, Math.ceil(Math.max(...SEASON_MEANS.map(row => row.temperature)) * 2) / 2];
-const COUNTRY_Y: [number, number] = [Math.floor(Math.min(...SEASON_MEANS.map(row => row.peak)) / 10) * 10, Math.ceil((Math.max(...SEASON_MEANS.map(row => row.peak)) + 2) / 10) * 10];
+export const COUNTRY_X: [number, number] = [Math.floor(Math.min(...SEASON_MEANS.map(row => row.temperature)) * 2) / 2, Math.ceil(Math.max(...SEASON_MEANS.map(row => row.temperature)) * 2) / 2];
+export const COUNTRY_Y: [number, number] = [Math.floor(Math.min(...SEASON_MEANS.map(row => row.peak)) / 10) * 10, Math.ceil((Math.max(...SEASON_MEANS.map(row => row.peak)) + 2) / 10) * 10];
+/** The classes of the shaded ranges, widest first, in the blues Chap uses for the 80% and 50% ranges of a forecast. */
+const RANGE_STYLES = ['stat-range', 'stat-range-inner'];
 const countryAt = (temperature: number) => linePrediction(COUNTRY_LINE, temperature);
 const seasonKey = <span><span className="key key-week" /> one season, the mean over the districts</span>;
 
@@ -80,16 +82,12 @@ const seasonKey = <span><span className="key key-week" /> one season, the mean o
  * The whole country, one point for each season: the mean peak incidence against the mean January temperature.
  * `show` picks what the slide is about: the fitted line, its errors, or a prediction read off it.
  */
-export const CountryLine = ({ show, step = 0 }: { show: 'points' | 'line' | 'errors' | 'predict' | 'range'; step?: number }) => {
+export const CountryLine = ({ show }: { show: 'points' | 'line' | 'errors' | 'predict' | 'range' }) => {
     const [temperature, setTemperature] = useState(23);
-    const range = RANGES[Math.min(step, RANGES.length - 1)];
     const marks: Mark[] = [
         ...(show === 'errors' ? [{ kind: 'segments', className: 'stat-error-strong', data: SEASON_MEANS.map((row, index) => ({ x: row.temperature, from: COUNTRY_FITTED[index], to: row.peak })) } as Mark] : []),
         ...(show === 'range'
-            ? [
-                { kind: 'curve', data: curveOf(value => countryAt(value) - range.width, COUNTRY_X, 2), className: 'stat-range' } as Mark,
-                { kind: 'curve', data: curveOf(value => countryAt(value) + range.width, COUNTRY_X, 2), className: 'stat-range' } as Mark,
-            ]
+            ? RANGES.map((range, index) => ({ kind: 'band', className: RANGE_STYLES[index], data: COUNTRY_X.map(value => ({ x: value, low: countryAt(value) - range.width, high: countryAt(value) + range.width })) } as Mark))
             : []),
         ...(show === 'points' ? [] : [{ kind: 'curve', data: curveOf(countryAt, COUNTRY_X, 2), className: 'stat-line' } as Mark]),
         { kind: 'points', data: SEASON_MEANS.map(row => ({ x: row.temperature, y: row.peak })), className: 'stat-week-strong', radius: 7 },
@@ -104,7 +102,7 @@ export const CountryLine = ({ show, step = 0 }: { show: 'points' | 'line' | 'err
             legend={(
                 <>
                     {seasonKey}{show !== 'points' && lineKey}
-                    {show === 'range' && <span><span className="key key-range" /> the range said to hold {percent(range.share)} of the seasons</span>}
+                    {show === 'range' && RANGES.map((range, index) => <span key={range.share}><span className={`key key-${RANGE_STYLES[index].slice(5)}`} /> the range said to hold {percent(range.share)} of the seasons</span>)}
                     {show === 'errors' && <span><span className="key key-error" /> the error for one season</span>}
                     {show === 'predict' && <span><span className="key key-bar" /> the prediction</span>}
                 </>
@@ -120,10 +118,11 @@ export const CountryLine = ({ show, step = 0 }: { show: 'points' | 'line' | 'err
             )}
             {show === 'range' && (
                 <>
-                    <Metric value={`±${one(range.width)}`} label={`cases per 1,000: the range said to hold ${percent(range.share)} of the seasons, the same width everywhere`} />
-                    <Metric value={`${range.inside} of ${SEASON_COUNT}`} label={`seasons fall inside it: ${percent(range.inside / SEASON_COUNT)}`}>
-                        <p>The range comes from the spread of the errors and the normal distribution.</p>
-                    </Metric>
+                    {RANGES.map(range => (
+                        <Metric key={range.share} value={`±${one(range.width)}`} label={`cases per 1,000: the range said to hold ${percent(range.share)} of the seasons, the same width everywhere`}>
+                            <p>{range.inside} of {SEASON_COUNT} seasons fall inside it: {percent(range.inside / SEASON_COUNT)}.</p>
+                        </Metric>
+                    ))}
                 </>
             )}
             {show === 'line' && (

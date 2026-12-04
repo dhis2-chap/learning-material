@@ -4,9 +4,12 @@
   "license": "GPL-3.0-only",
   "version": "0.1.0",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./metric-playground": "./src/MetricPlayground.tsx"
   },
   "dependencies": {
     "@chap-blocks/ui": "workspace:*",

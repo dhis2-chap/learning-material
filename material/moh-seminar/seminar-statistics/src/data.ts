@@ -171,7 +171,7 @@ export const SINGLE_NESTED_PICKS = COVARIATES.map((covariate, at) => ({ ...covar
 // Uncertainty: the ranges linear regression gives around the line, and how many seasons fall inside each ------------
 const errorSpread = spread(COUNTRY_ERRORS);
 /** A range said to hold `share` of the outcomes: the line plus and minus `width`, from the normal distribution. */
-export const RANGES = [{ share: 0.95, factor: 1.96 }, { share: 0.8, factor: 1.2816 }].map(({ share, factor }) => {
+export const RANGES = [{ share: 0.8, factor: 1.2816 }, { share: 0.5, factor: 0.6745 }].map(({ share, factor }) => {
     const width = factor * errorSpread;
     return { share, width, inside: COUNTRY_ERRORS.filter(value => Math.abs(value) <= width).length };
 });
