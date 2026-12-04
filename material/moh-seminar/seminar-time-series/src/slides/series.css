@@ -1,0 +1,33 @@
+/* What this deck adds to the plots of the session before (plot.css): many small points, and bars with a name each. */
+.series-cloud {
+    fill: var(--observed);
+    opacity: 0.25;
+}
+.series-diagonal {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 7 6;
+}
+.series-bar {
+    fill: var(--accent);
+}
+.series-bar-reference {
+    fill: var(--observed);
+}
+.series-bar-label {
+    font-size: 20px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+.stat-view .key-diagonal {
+    height: 0;
+    vertical-align: middle;
+    border-top: 2px dashed var(--ink);
+}
+.stat-view .key-series-bar {
+    background: var(--accent);
+}
+.stat-view .key-series-reference {
+    background: var(--observed);
+}

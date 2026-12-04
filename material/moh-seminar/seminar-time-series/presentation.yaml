@@ -1,0 +1,20 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "From regression to time series models"
+label: "Preparation 2"
+# kind: practice # or guide, tool; leave out for slides
+summary: "Why cases over time are different from other data: what goes wrong when every district and month is treated as one more point, and how to validate a model of a time series."
+audience: [district-health-officer, hmis-staff, epidemiologist]
+level: intermediate
+duration: 20 # minutes
+delivery: [live]
+data: chap
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+custom-data: "Real data, not from Chap: for each of the 27 districts of Malawi and each month from 2005 to 2023, the malaria cases, the population, the rainfall (CHIRPS v3) and the mean temperature (ERA5-Land), taken from the public repository dhis2/climate-health-data (folder mwi; cases from Elling et al. 2025, CC BY 4.0) and saved in src/data/malawi-months.json. Used so the session continues the example of the preparation session before it, on real case data. Cleared by Knut on 2026-12-04. The Chap snapshot in src/data/chap.json is not shown on any slide."
+builds-on: [seminar-statistics]
+tags: []
+topics: []
+port: 5327
