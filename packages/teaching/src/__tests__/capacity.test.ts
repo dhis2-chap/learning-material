@@ -1,16 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { nextMonths, seriesFromDataset, type PresentationDataset } from '@learning-material/data';
-import saved from '../../../data/src/data/chap.json';
+import { SYNTHETIC_DISTRICT, nextMonths } from '@learning-material/data';
 import { capacitySetup, fitCapacity, type CapacitySetup } from '../capacity';
 
 const setupOf = (result: ReturnType<typeof capacitySetup>): CapacitySetup => {
     if ('problem' in result) throw new Error(result.problem);
     return result;
-};
-
-const chapSeries = () => {
-    const entry = (saved as { data: { dataset: PresentationDataset } }).data.dataset;
-    return seriesFromDataset(entry);
 };
 
 describe('model capacity', () => {
@@ -30,21 +24,21 @@ describe('model capacity', () => {
         expect(fit.testError).toBeLessThan(1e-6);
     });
 
-    // The same numbers numpy's least squares gives on the shared Chap snapshot (dataset 5, province XKGgynPS1WZ), so the
-    // deck's story holds: the training miss always shrinks, the held-out miss shrinks and then grows, and the
-    // flexible model's band becomes too narrow.
-    it('matches numpy on the saved Chap data', () => {
-        const setup = setupOf(capacitySetup(chapSeries()));
+    // The same numbers numpy's least squares gives on the synthetic district that Session 1 shows, so the demo's
+    // story holds: the training miss shrinks, the held-out miss shrinks and then grows, and the flexible model's band
+    // becomes too narrow.
+    it('matches numpy on the synthetic district', () => {
+        const setup = setupOf(capacitySetup(SYNTHETIC_DISTRICT));
         const expected: Record<number, [number, number, number]> = {
-            1: [3.9907, 4.2179, 0.75],
-            13: [3.9202, 3.8631, 0.7308],
-            78: [3.2446, 3.7627, 0.7115],
-            156: [2.6049, 8.2303, 0.3077],
+            1: [36.442, 28.4171, 0.75],
+            9: [13.3028, 20.0009, 0.5833],
+            18: [9.0741, 98.7775, 0.0833],
         };
         for (const [past, [train, test, coverage]] of Object.entries(expected)) {
             const fit = fitCapacity(setup, Number(past));
-            expect(fit.trainError).toBeCloseTo(train, 3);
-            expect(fit.testError).toBeCloseTo(test, 3);
+            // Within half a percent: the solver's tiny stabilising term moves the flexible fits a little.
+            expect(Math.abs(fit.trainError / train - 1)).toBeLessThan(0.005);
+            expect(Math.abs(fit.testError / test - 1)).toBeLessThan(0.005);
             expect(fit.testCoverage).toBeCloseTo(coverage, 3);
         }
         const fits = setup.steps.map(step => fitCapacity(setup, step));
@@ -53,6 +47,6 @@ describe('model capacity', () => {
         const best = fits.reduce((bestFit, fit) => (fit.testError < bestFit.testError ? fit : bestFit));
         expect(best.pastPeriods).toBeGreaterThan(fits[0].pastPeriods);
         expect(best.pastPeriods).toBeLessThan(fits.at(-1)!.pastPeriods);
-        expect(setup.steps.at(-1)).toBe(156);
+        expect(setup.steps.at(-1)).toBe(18);
     });
 });
