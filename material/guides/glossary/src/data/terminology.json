@@ -2,8 +2,8 @@
   "source": {
     "repo": "dhis2-chap/user-stories",
     "path": "terminology.yaml",
-    "commit": "13526b737d74d5ecf9b0eef7923ad864650d92d9",
-    "date": "2026-11-20T09:24:43Z"
+    "commit": "c3780135e8cd372efdf9574d6fdee5c33e8fe16f",
+    "date": "2026-12-03T11:53:05Z"
   },
   "terms": [
     {
@@ -415,10 +415,11 @@
       "term": "Calibration",
       "group": "Evaluation",
       "status": "proposed",
-      "definition": "How well a model's stated uncertainty matches reality. A well-calibrated model's 90% prediction interval covers the true outcome 90% of the time.",
+      "definition": "How well a model's stated uncertainty matches reality. For a well-calibrated model, the 80% band holds the reported value about 80% of the time.",
       "details": "A poorly calibrated model is systematically overconfident (intervals too narrow) or underconfident (too wide). Chap's evaluation framework measures calibration explicitly.",
       "see_also": [
         "probabilistic-forecast",
+        "80-band",
         "evaluation"
       ]
     },
