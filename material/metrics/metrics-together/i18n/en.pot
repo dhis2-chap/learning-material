@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: metrics-together\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/slides.tsx
+msgid "Do they agree?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "All six, for {length} configured models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Why they disagree"
+msgstr ""
+
+#: src/slides.tsx
+msgid "They disagree because they ask different questions"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Middle line only"
+msgstr ""
+
+#: src/slides.tsx
+msgid "MAE, RMSE and MAPE ignore the band. {ARIMA}’s middle line is closer on average, but {MULTISTEP}’s biggest misses are a little smaller, so RMSE picks it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The band too"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Winkler also scores the band, and CRPS scores all the predicted values. They pick {ARIMA}, though its band caught fewer real values ("
+msgstr ""
+
+#: src/slides.tsx
+msgid ") than {MULTISTEP}’s ("
+msgstr ""
+
+#: src/slides.tsx
+msgid "Coverage alone"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Coverage rewards a wide band, so it picks"
+msgstr ""
+
+#: src/slides.tsx
+msgid "). On CRPS, {aheadOfWidest} configured models score better."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Disagreement is information, not a problem. Ask which question matters for the decision, and never rank by coverage alone."
+msgstr ""

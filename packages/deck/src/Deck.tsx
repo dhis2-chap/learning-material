@@ -30,6 +30,27 @@ const useIsFullscreen = () => {
     return fullscreen;
 };
 
+/** The language of this build and the others it is built in; tests and other bundlers have neither. */
+const siteLang = typeof __SITE_LANG__ === 'string' ? __SITE_LANG__ : null;
+const siteLangs = typeof __SITE_LANGS__ === 'object' && __SITE_LANGS__ ? __SITE_LANGS__ : [];
+/** A translated deck is one folder below the English one: `<slug>/fr/`. */
+const HOME = siteLang ? '../../' : '../';
+
+/** Links to the same slide in the other languages of the deck. Each language is written in its own language. */
+const Languages = () => {
+    const others = ['en', ...siteLangs].filter(lang => lang !== (siteLang ?? 'en'));
+    if (!siteLangs.length) return null;
+    return (
+        <>
+            {others.map(lang => (
+                <a key={lang} className="icon-button" lang={lang} href={`${siteLang ? '../' : './'}${lang === 'en' ? '' : `${lang}/`}${window.location.hash}`}>
+                    {new Intl.DisplayNames([lang], { type: 'language' }).of(lang)}
+                </a>
+            ))}
+        </>
+    );
+};
+
 /** Below this width the deck is read on a phone, where scrolling is better than tiny text. */
 const FIT_MIN_WIDTH = 761;
 const FIT_MARGIN = 4;
@@ -138,7 +159,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
         <div className={`deck deck-${kind}${pen ? ' deck-pen' : ''}`}>
             {pen && <Pen clearKey={current} clearCount={penClears} />}
             <header className="topbar">
-                <a href="../" className="brand" title="All presentations">
+                <a href={HOME} className="brand" title="All presentations">
                     <img className="chap-mark" src={chapIcon} alt="" />
                     <strong>Chap</strong>
                     <span className="brand-session">{presentation.label} · {presentation.title}</span>
@@ -155,7 +176,8 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                     })}
                 </nav>
                 {actions}
-                {import.meta.env.DEV && <EditText />}
+                <Languages />
+                {import.meta.env.DEV && !siteLang && <EditText />}
                 <button
                     type="button"
                     className="icon-button"

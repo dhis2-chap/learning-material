@@ -1,0 +1,247 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: session-1\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+#: src/slides.tsx
+msgid "Demo: model capacity"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo"
+msgstr ""
+
+#: src/slides.tsx
+msgid "How many past months should the model use?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Each forecast is made 3 months ahead from the months before. Move the slider and compare the fit on the training years with the forecasts for the year the model never saw."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A small model made for this session, not one of Chap’s"
+msgstr ""
+
+#: src/slides.tsx
+msgid ", on the synthetic {name}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo: from package to forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "From package to forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Pick a package. Watch what each stage adds, and which choices you make yourself."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The steps you do not see"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Often you never configure or train anything. The steps happen anyway."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Configuring can be automatic.</strong> Most packages come with default choices, so you get a configured model without deciding anything. Some packages have only one possible configuration."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Training can hide inside predicting.</strong> Some packages train every time they forecast, as one step. You never press “train”, but the model still learned from your data first."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>So why have modeling packages at all?</strong> The developer cannot know your districts, data and questions. A package is a flexible starting point; the configuration tailors it to your case."
+msgstr ""
+
+#: src/slides.tsx
+msgid "How a backtest works"
+msgstr ""
+
+#: src/slides.tsx
+msgid "How Chap tests a model: the backtest"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Pretend it is an earlier date. Hide what came after, forecast it, then compare with what was really reported."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The model never sees the months it is tested on. Repeating from several starting points shows whether it is good in general, not lucky once."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Reading the evaluation plot"
+msgstr ""
+
+#: src/slides.tsx
+msgid "This is the plot Chap shows for every evaluation. Here a simple baseline model, seasonal shift persistence, tested on 2025."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Good and bad"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Close is not enough, and neither is a wide band. Read the line and the band together."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Four baseline models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Chap’s four baseline models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Each is a simple rule a person could follow with pen and paper. Each pays attention to something different."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo: how they predict"
+msgstr ""
+
+#: src/slides.tsx
+msgid "How do they actually predict?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Pick a rule and a month. The numbers are the district’s own."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What makes a baseline"
+msgstr ""
+
+#: src/slides.tsx
+msgid "What makes a model a baseline"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Common sense, written down. Chap runs them in every evaluation, without being asked."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What a baseline is"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A rule a person could follow with <strong>pen and paper</strong>. It uses only past cases: no rainfall, no temperature. It needs <strong>no configuration</strong>, so it is always there to compare with."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What real models add"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Climate data such as rainfall and temperature, with their delays. Patterns learned across many districts."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Comparison models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Not every model you compare with is a baseline. A <strong>comparison model</strong> can be as advanced as yours. It is just the one you measure against."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What a metric is"
+msgstr ""
+
+#: src/slides.tsx
+msgid "One number that says how the forecasts compared with what really happened."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The definition"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Take the forecast samples and the real values for every month and district in the backtest. A metric turns all of that into <strong>one number</strong>, the same way every time."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Why we want one"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Numbers can be <strong>compared and ranked</strong>. The same metric on the same backtest treats every model alike, and shows how much better one is than another."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Deterministic"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Probabilistic"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Looks at"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The middle line only"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The whole forecast: line and band"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Examples"
+msgstr ""
+
+#: src/slides.tsx
+msgid "MAE, RMSE"
+msgstr ""
+
+#: src/slides.tsx
+msgid "CRPS, coverage"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Misses"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Whether the model was honest about how unsure it was"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Nothing of the forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Outbreak metrics"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Outbreak metrics: did it warn in time?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "One forecast, 6 months ahead, from March 2024: the start of the outbreak. Compare the baselines."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Ranking org units"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Ranking org units: which districts first?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Six made-up districts. Did the forecast put them in the right order of cases per person, to decide where help goes first?"
+msgstr ""

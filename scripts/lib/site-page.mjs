@@ -103,12 +103,14 @@ const styles = `
       .empty { color: var(--muted); }
       footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; line-height: 1.5; }
       footer a { color: var(--accent); }
+      .languages { margin: -0.4rem 0 1rem; font-size: 0.95rem; }
+      .languages a { color: var(--accent); }
       [hidden] { display: none !important; }
 `;
 
 /** The page around any content: head, header bar and styles. `up` is the relative path to the site root. */
-const shell = ({ up, title, description, body, script = '' }) => `<!doctype html>
-<html lang="en">
+const shell = ({ up, title, description, body, script = '', lang = 'en' }) => `<!doctype html>
+<html lang="${lang}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -141,16 +143,23 @@ const kindIcon = kind => `<svg class="kind-icon" viewBox="0 0 24 24" aria-hidden
 const SHORT_DELIVERY = { live: 'Live', 'self-paced': 'Self-paced' };
 
 /**
+ * The words of the pages are English. A page in another language (a translated series) passes `t`, which gives the
+ * translation of a text or the text itself; `pnpm i18n extract` lists every text this file passes to `t` in material/i18n/en.pot.
+ * `t('Live')` and `t('Self-paced')` are the short words above.
+ */
+const english = text => text;
+
+/**
  * A presentation's card: what it is (icon and kind), its label, title and summary, one line with length and how it is
  * run, and the series and topics it belongs to (`onSeries` leaves out the chip of the series page it is on).
  * Audience, level and tags stay out of sight: the filter and the search use them.
  */
-const presentationCard = ({ item, up, vocabulary, collections, topics, onSeries }) => {
+const presentationCard = ({ item, up, vocabulary, collections, topics, onSeries, t = english }) => {
     const hrefOf = other => `${up}${other.path}/`;
     const collection = collections.find(other => other.slug === item.collection);
     const kind = item.kind ?? 'slides';
     const kindName = vocabulary.kind?.[kind] ?? 'Slides';
-    const meta = [kindName, `${item.duration} min`, item.delivery.map((value, index) => { const word = SHORT_DELIVERY[value] ?? vocabulary.delivery[value]; return index ? word.toLowerCase() : word; }).join(' or ')];
+    const meta = [kindName, `${item.duration} ${t('min')}`, item.delivery.map((value, index) => { const word = SHORT_DELIVERY[value] ? t(SHORT_DELIVERY[value]) : vocabulary.delivery[value]; return index ? word.toLowerCase() : word; }).join(` ${t('or')} `)];
     const audience = item.audience.map(value => vocabulary.audience[value]);
     const onTopics = (item.topics ?? []).map(slug => topics.find(topic => topic.slug === slug)).filter(Boolean);
     const inSeries = seriesOf(item, collections.series).filter(series => series.slug !== onSeries);
@@ -172,13 +181,13 @@ const presentationCard = ({ item, up, vocabulary, collections, topics, onSeries 
 };
 
 /** A recording kept elsewhere, as a card on a series page: it opens in a new tab, and says where it goes. */
-const recordingCard = ({ url, title }) => {
+const recordingCard = ({ url, title }, t = english) => {
     const host = URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, '') : '';
     return `
           <article class="card kind-recording">
-            <p class="label">${kindIcon('recording')}<span>Recording</span></p>
+            <p class="label">${kindIcon('recording')}<span>${t('Recording')}</span></p>
             <h3><a href="${attr(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a></h3>
-            <p class="meta">${escapeHtml(['Video', host && `opens on ${host}`].filter(Boolean).join(' · '))}</p>
+            <p class="meta">${escapeHtml([t('Video'), host && `${t('opens on')} ${host}`].filter(Boolean).join(' · '))}</p>
           </article>`;
 };
 
@@ -430,11 +439,23 @@ export function renderSeriesListPage({ collections }) {
  * where a `{{material slug, slug}}` line puts it, and a recording as a card where a `{{recording url, title}}` line
  * puts it. Material that was not built is left out.
  */
-export function renderSeriesPage({ collections, vocabulary, series }) {
-    const up = '../../';
+/**
+ * @param {{ collections: any, vocabulary: any, series: any, lang?: string, t?: (text: string) => string, languages?: string[] }} page
+ * `lang` and `t` for the page in another language (see `translateSeries`); `languages` lists the ones to link to.
+ */
+export function renderSeriesPage({ collections, vocabulary, series, lang, t = english, languages = [] }) {
+    // A translated page is one folder below the English one: /series/<slug>/<lang>/.
+    const up = lang ? '../../../' : '../../';
+    const names = new Intl.DisplayNames(['en'], { type: 'language' });
+    const own = code => new Intl.DisplayNames([code], { type: 'language' }).of(code);
+    const others = ['en', ...languages].filter(code => code !== (lang ?? 'en'));
+    const switcher = languages.length
+        ? `
+      <p class="languages">${others.map(code => `<a lang="${attr(code)}" title="${attr(names.of(code))}" href="${attr(`${lang ? '../' : './'}${code === 'en' ? '' : `${code}/`}`)}">${escapeHtml(own(code))}</a>`).join(' · ')}</p>`
+        : '';
     const topics = collections.topics ?? [];
     const groups = linkGroups(series.links, vocabulary);
-    const card = item => presentationCard({ item, up, vocabulary, collections, topics, onSeries: series.slug });
+    const card = item => presentationCard({ item, up, vocabulary, collections, topics, onSeries: series.slug, t });
     // Blocks that follow each other share a row of cards: a session's material, then its recording.
     const rows = [];
     for (const part of series.parts) {
@@ -444,7 +465,7 @@ export function renderSeriesPage({ collections, vocabulary, series }) {
         else rows.push({ kind: 'cards', blocks: [part] });
     }
     const cardsOf = block =>
-        block.kind === 'recording' ? [recordingCard(block)] : block.slugs.map(slug => series.presentations.find(item => item.slug === slug)).filter(Boolean).map(card);
+        block.kind === 'recording' ? [recordingCard(block, t)] : block.slugs.map(slug => series.presentations.find(item => item.slug === slug)).filter(Boolean).map(card);
     const content = rows
         .map(row => {
             if (row.kind === 'markdown') return `
@@ -458,8 +479,8 @@ ${marked.parse(row.text, { async: false })}
         })
         .join('');
     const body = `
-      <p class="crumb"><a href="${up}">All folders</a> / <a href="${up}${SERIES}/">Series</a> / ${escapeHtml(series.title)}</p>
-      <h1>${escapeHtml(series.title)}</h1>${series.when ? `
+      <p class="crumb"><a href="${up}">${t('All folders')}</a> / <a href="${up}${SERIES}/">${t('Series')}</a> / ${escapeHtml(series.title)}</p>
+      <h1>${escapeHtml(series.title)}</h1>${switcher}${series.when ? `
       <p class="when">${escapeHtml(series.when)}</p>` : ''}
       <p class="lede">${escapeHtml(series.summary)}</p>${
           groups
@@ -472,5 +493,5 @@ ${marked.parse(row.text, { async: false })}
           `
       <p class="empty">Nothing here yet. Write series.md, with <code>{{material &lt;slug&gt;}}</code> where the material goes.</p>`
       }`;
-    return shell({ up, title: `${series.title} · Chap learning material`, description: series.summary, body });
+    return shell({ up, title: `${series.title} · Chap learning material`, description: series.summary, body, lang });
 }

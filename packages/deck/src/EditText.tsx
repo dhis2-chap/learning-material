@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import './edit-text.css';
 
+// i18n-skip-file: only shown in `pnpm dev`, to the person editing the English text.
+
 /** The text in the clicked element nearest the pointer, and the caret offset in it. */
 const textAt = (event: MouseEvent) => {
     const position = document.caretPositionFromPoint?.(event.clientX, event.clientY);

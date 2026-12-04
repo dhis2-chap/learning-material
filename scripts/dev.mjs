@@ -1,12 +1,18 @@
 // pnpm dev: every presentation in one dev server, with the overview page (config/vite.all.config.ts).
 // pnpm dev <slug>: start one presentation's dev server. An unknown slug lists them by collection.
+// pnpm dev --lang fr: the same, in French (what is translated; the rest stays English).
 // Options after it go to Vite, e.g. `pnpm dev session-1 --host` so phones on the same wifi can open live questions.
 import { spawn } from 'node:child_process';
 import { listCollections } from './lib/presentations.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const collections = await listCollections(root);
-const args = process.argv.slice(2);
+// `--lang fr` serves the material in that language (config/i18n): a saved translation shows at once.
+const given = process.argv.slice(2);
+const at = given.findIndex(arg => arg === '--lang' || arg.startsWith('--lang='));
+const lang = at < 0 ? undefined : given[at].includes('=') ? given[at].split('=')[1] : given[at + 1];
+const args = at < 0 ? given : given.filter((_, index) => index !== at && (given[at].includes('=') || index !== at + 1));
+if (lang) process.env.SITE_LANG = lang;
 const slug = args.find(arg => !arg.startsWith('-'));
 const viteArgs = args.filter(arg => arg !== slug);
 const match = collections.flatMap(collection => collection.presentations).find(item => item.slug === slug);

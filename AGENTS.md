@@ -20,6 +20,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `packages/teaching` | Teaching logic and views reused across sessions: the four baselines, backtest and metrics, template playground |
 | `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, the thumbs and comments readers leave under each slide (read there too), and live answers from phones (`LivePoll`, codes `LIVE-…`) with the live quiz leaderboard. Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
+| `config/i18n`, `scripts/i18n.ts` | Translations: finds the texts in the source, keeps the gettext catalogs (`i18n/en.pot`, `i18n/<lang>.po` next to each package), and builds a deck in another language. See "Translations" |
 | `templates/presentation` | What `pnpm new` copies |
 | `templates/topic` | What `pnpm new:topic` copies |
 | `.claude/skills/new-presentation` | The skill for writing a tailored presentation |
@@ -178,6 +179,32 @@ shows a synced copy of it, `src/data/terminology.json`; its `src/terms.ts` only 
 - A failed run of the sync workflow means the glossary no longer follows the source: the source is broken, or a term
   the glossary shows was removed there. Fix it at the source, or take the `id` out of `GLOSSARY_IDS`.
 
+## Translations
+
+Material is written in English and translated without rewriting it: the English text is the key, as in gettext, and
+the catalogs are the `.pot`/`.po` files Transifex takes. `languages: [fr]` in a `presentation.yaml` or `series.yaml`
+(languages from `material/vocabulary.yaml`) has it translated.
+
+- `pnpm i18n extract` finds the texts in the source (`config/i18n/units.ts`: JSX text with its bold words and
+  `{values}` as one text, and strings that read as text) and writes `i18n/en.pot` next to each package: the deck's
+  own, and those of what it shows from elsewhere (only the slides it takes from another deck, the deck chrome, the
+  views it uses). It brings each `i18n/<lang>.po` in step: a changed English text keeps its old translation as a
+  `fuzzy` guess, which is not shown until someone confirms it. Run it after changing text in translated material;
+  `pnpm i18n check` (part of `pnpm check`) says when it is needed, and `pnpm i18n status` how far each language is.
+- Translate by filling `msgstr` in `<lang>.po`. Keep the tags and `{names}` of the English text; the check fails
+  on one that is missing or unknown. One English text has one translation in all catalogs (a slide another deck takes
+  by its title is found under the same title). Never edit `en.pot` by hand.
+- `pnpm build` also builds every translated deck into `dist/<lang>/`, served at `/<collection>/<slug>/<lang>/`, and a
+  translated series gets `/series/<slug>/<lang>/`. Text without a translation shows in English. `pnpm dev --lang fr`
+  serves everything in French at the usual paths, and shows a saved translation at once ("Edit text" is off there:
+  text is edited in English).
+- When the rules get a string wrong, mark it in the source: `/* i18n */ 'week'` is text all the same,
+  `/* i18n-skip */ 'Some Key'` is not, and a file with `// i18n-skip-file` has none. A sentence that code builds from
+  pieces reaches the translator in pieces: write it as one JSX text or one template instead.
+- Texts inside chap-blocks components (`vendor/`) are not listed here; they are translated in chap-blocks.
+- Transifex: `.tx/config` (written by `pnpm i18n extract`) lists every catalog as a resource. Nothing is pushed or
+  pulled until the team sets up the project; then `tx push -s` and `tx pull` replace editing the `.po` files by hand.
+
 ## Working with the user
 
 - Several sessions and people work on one checkout. `git status` may show commits not yet pushed and edits made in the
@@ -204,6 +231,9 @@ pnpm snapshot data           # refresh the shared snapshot in packages/data (not
 pnpm snapshot                # what the Chap server has: datasets, backtests, setups, predictions, alerts
 pnpm sync:terminology        # bring in the team's terms from dhis2-chap/user-stories for the glossary page
                              # (--check: fail if the saved copy is behind; a workflow runs the sync on a schedule)
+pnpm i18n extract            # list the texts of translated material in i18n/en.pot and update i18n/<lang>.po
+pnpm i18n status             # how far each translation has come (pnpm i18n check: fail on a broken translation)
+pnpm dev --lang fr           # the site in French, as far as it is translated
 pnpm check                   # typecheck, lint, tests, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to chap-sandbox (.github/workflows/deploy.yml)

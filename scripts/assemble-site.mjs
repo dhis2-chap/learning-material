@@ -7,6 +7,7 @@
 import { copyFile, cp, mkdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { escapeHtml, listCollections, SERIES, TOPICS } from './lib/presentations.mjs';
+import { loadTranslations, translateSeries } from './lib/translations.mjs';
 import { renderPage, renderSeriesListPage, renderSeriesPage, renderTopicPage, renderTopicsPage } from './lib/site-page.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -58,7 +59,15 @@ await mkdir(join(site, SERIES), { recursive: true });
 await writeFile(join(site, SERIES, 'index.html'), renderSeriesListPage({ collections: built }));
 for (const item of built.series) {
     await mkdir(join(site, item.path), { recursive: true });
-    await writeFile(join(site, item.path, 'index.html'), renderSeriesPage({ collections: built, vocabulary, series: item }));
+    const languages = item.languages ?? [];
+    await writeFile(join(site, item.path, 'index.html'), renderSeriesPage({ collections: built, vocabulary, series: item, languages }));
+    // The page in each language the series is translated into, at site/series/<slug>/<lang>/.
+    for (const lang of languages) {
+        const { translate } = await loadTranslations(root, lang);
+        await mkdir(join(site, item.path, lang), { recursive: true });
+        await writeFile(join(site, item.path, lang, 'index.html'), renderSeriesPage({ ...translateSeries({ series: item, collections: built, vocabulary, lang, translate }), languages }));
+        console.log(`site/${item.path}/${lang}`);
+    }
     const assets = join(root, 'material', item.path, 'assets');
     if ((await stat(assets).catch(() => null))?.isDirectory()) await cp(assets, join(site, item.path, 'assets'), { recursive: true });
     console.log(`site/${item.path}`);

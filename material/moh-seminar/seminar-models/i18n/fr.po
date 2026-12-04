@@ -1,0 +1,437 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: seminar-models\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Models and probabilistic forecasts"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Part 1"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "What a model is in Chap: training, training again and predicting, and forecasts that give a range of values several periods ahead."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What a model is"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Probabilistic forecasts"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Forecasting several periods ahead"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Seminar on models and evaluation · {LABEL}"
+msgstr ""
+
+#: src/slides.tsx
+msgid "What you will be able to do"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Part 1 of 4"
+msgstr ""
+
+#: src/slides.tsx
+msgid "By the end of this part you can…"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Say what a <strong>modeling package</strong>, a <strong>configured model</strong> and a <strong>trained model</strong> are, and when a model is trained again."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Read a <strong>probabilistic forecast</strong>: the median, the 50% band and the 80% band."
+msgstr "Lire une <strong>prévision probabiliste</strong> : la médiane, la bande à 50 % et la bande à 80 %."
+
+#: src/slides.tsx
+msgid "Explain what it means that one forecast covers <strong>several periods ahead</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "When someone says “the model”, which thing do they mean?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Check: training"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check"
+msgstr "Vérification rapide"
+
+#: src/slides.tsx
+msgid "Which model made the forecast?"
+msgstr "Quel modèle a fait la prévision ?"
+
+#: src/slides.tsx
+msgid "Last month you made a forecast in Chap. This month new case numbers have come in, and you ask for a new forecast with the same configured model. What happens?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The trained model from last month is used again, as it was"
+msgstr ""
+
+#: src/slides.tsx
+msgid "No. Chap trains the configured model again when it makes a new forecast."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The configured model is trained again, on all the data including the new numbers, and then predicts"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Yes. The configured model is the same, the trained model is new."
+msgstr ""
+
+#: src/slides.tsx
+msgid "You have to configure the model again first"
+msgstr "Il faut d'abord reconfigurer le modèle"
+
+#: src/slides.tsx
+msgid "No. The choices in the configured model stay the same. Only the training is done again."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Why does a forecast give a band and not one number?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A forecast is not one number"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Nobody can know next month’s cases exactly."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>One number hides how sure the model is.</strong> “40 cases” can mean “almost certainly between 35 and 45” or “anything from 5 to 200”."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>A probabilistic forecast gives many possible values</strong> for each period: numbers of cases the model thinks could happen."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>A plot shows them as a median and bands.</strong> Where the model is unsure, the bands are wide."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Chap requires this of every model.</strong>"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo: reading one week of the forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Reading one {PERIOD} of the forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same forecast, one column per {PERIOD}. Pick a {PERIOD} and say what the forecast tells you about it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What does the band say?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "There will be 20 cases"
+msgstr ""
+
+#: src/slides.tsx
+msgid "No. 20 is the middle of the possible values: half of them are below, half above."
+msgstr ""
+
+#: src/slides.tsx
+msgid "There cannot be more than 45 cases"
+msgstr ""
+
+#: src/slides.tsx
+msgid "8 of every 10 possible values are between 10 and 45"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Yes. And 1 in 10 is below 10, 1 in 10 above 45."
+msgstr ""
+
+#: src/slides.tsx
+msgid "How far ahead does one forecast look?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "One forecast, several periods ahead"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A forecast is made at one time, for more than one period."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Each period ahead has its own possible values</strong>: its own median and its own bands. 1 {PERIOD} ahead and 3 {PERIOD}s ahead are separate answers."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Further ahead gives more time to act.</strong> Ordering supplies or planning a campaign takes longer than one {PERIOD}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Further ahead is usually harder.</strong> More can happen between now and then that the model cannot know."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>When you use a forecast, say how far ahead it is.</strong> “The forecast for {PERIOD} 3” means little without “made 1 {PERIOD} before” or “made 3 {PERIOD}s before”."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo: near and far in one forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Near and far in one forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "This forecast covers {FORECAST_PERIODS} {PERIOD}s. Pick a {PERIOD} and compare it with the first one."
+msgstr "Cette prévision couvre {FORECAST_PERIODS} {PERIOD}s. Choisissez une {PERIOD} et comparez-la à la première."
+
+#: src/slides.tsx
+msgid "How far ahead Chap forecasts"
+msgstr ""
+
+#: src/slides.tsx
+msgid "You choose the number of periods."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>In a forecast</strong> you choose how many periods ahead Chap forecasts. The forecast on the last slide was made for {FORECAST_PERIODS} {PERIOD}s."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>In a backtest</strong> the model forecasts the same number of periods ahead from every pretended now-point. Chap’s default is 12 periods for weekly data and 3 for monthly data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>A wider band further ahead is not guaranteed.</strong> The band shows how unsure the model says it is. Whether it is right, near and far ahead, is what an evaluation must show."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Evaluate a model as far ahead as you plan to use its forecasts. Part 3 of the seminar is about evaluation."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Check: periods ahead"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Two forecasts for the same month"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A forecast made in March covers April, May and June. A forecast made in May also covers June. Which statement is right?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The two forecasts for June should be the same"
+msgstr ""
+
+#: src/slides.tsx
+msgid "No. The forecast made in May has seen two more months of data, and is made 1 month ahead, not 3."
+msgstr ""
+
+#: src/slides.tsx
+msgid "They are two different forecasts for June: one made 3 months ahead, one made 1 month ahead"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Yes. That is why we say how far ahead a forecast was made."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Only the forecast made in May is a real forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "No. Both are forecasts. The one made in March gave more time to act."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Take home"
+msgstr "À retenir"
+
+#: src/slides.tsx
+msgid "Summary"
+msgstr ""
+
+#: src/slides.tsx
+msgid "“The model” can be a modeling package, a configured model or a trained model. The trained model makes the forecast."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Chap trains the configured model again for every new forecast. A backtest trains once unless you ask for more."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A forecast is many possible values for each period. Read the median together with the 50% and 80% bands."
+msgstr ""
+
+#: src/slides.tsx
+msgid "One forecast covers several periods ahead. Always say how far ahead."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Next, Part 2: how to make decisions from a forecast like this."
+msgstr ""
+
+#: src/forecast.ts
+msgid "week {0}, {1}"
+msgstr ""
+
+#: src/forecast.ts
+msgid "W{0}"
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "The forecast, one column per {unit} ahead"
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "Cases"
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "<strong>Median: {0} cases.</strong> Half of the possible values are below it, half above."
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "<strong>50% band: {0} to {1}.</strong> Half of the possible values are in here."
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "<strong>80% band: {0} to {1}.</strong> 8 of every 10 possible values are in here."
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "1 in 10 possible values is above"
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid ", and 1 in 10 below {0}"
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "<strong>Median: {0} cases.</strong>"
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "<strong>80% band: {0} to {1}</strong>, {2} cases wide."
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "1 {unit} ahead: median {0}, 80% band {1} to {2}, {3} cases wide."
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "The forecast saved with this presentation has no values to show."
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "Periods"
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "ahead. Click a column."
+msgstr ""
+
+#: src/slides/ForecastByWeek.tsx
+msgid "The latest forecast saved from Chap for one province. The case numbers are simulated."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "Training"
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "Historical data: cases and covariates for every period up to now."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "The configured model learns patterns from it, for example how cases follow the season or the rainfall."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "A trained model."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "Predicting"
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "The data up to now, and the climate for the periods ahead."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "The trained model works out what is likely to come next."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "A forecast: possible values for each period ahead."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "Training and predicting"
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "Two different jobs. Training is done first, predicting uses what training gave."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "The climate for the periods ahead is not known yet. For models that use climate, Chap fills it in: by default with what is usual for that time of year in each place."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "When a model is trained again"
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "A trained model is tied to the data it learned from."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "<strong>Every new forecast starts with training.</strong> When you ask Chap for a forecast, it trains the configured model on all the data it has, then predicts. So the model has always learned from the latest data."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "<strong>A backtest trains once, unless you ask for more.</strong> The model is trained on the data before the first pretended now-point. That one trained model then forecasts from every now-point."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "<strong>At each now-point it still gets the data up to that point.</strong> It forecasts from the newest numbers, but what it has learned is from the first training."
+msgstr ""
+
+#: src/slides/training.tsx
+msgid "<strong>You can ask for more training runs</strong> in a backtest. Chap spreads them evenly over the now-points. That is closer to real use, and takes longer."
+msgstr ""

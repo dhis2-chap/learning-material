@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chapConnection } from '../packages/data/src/servers.ts';
 import { chapAppConfig } from '../vendor/chap-blocks/deploy/vite-app.config';
 import { editTextPlugin } from './edit-text';
+import { languagesOf, siteLanguage, translatePlugin } from './i18n/plugin';
 
 /**
  * Vite settings for one presentation. Reuses chap-blocks' app config (React, the /chap-api
@@ -73,7 +74,17 @@ export const presentationConfig = ({ port, extend }: { port: number; extend?: Pa
                 }),
         };
         const proxy = { ...resolved.server?.proxy, '/chap-api': chapApi, '/quiz-api': { target: process.env.QUIZ_API_TARGET ?? 'http://127.0.0.1:8787', changeOrigin: true } };
-        const define = { ...resolved.define, __LIVE_LAN_HOST__: JSON.stringify(env.command === 'serve' ? lanAddress() : null) };
-        return { ...resolved, define, plugins: [...(resolved.plugins ?? []), editTextPlugin()], server: { ...resolved.server, proxy } };
+        // `SITE_LANG=fr` builds (or serves) the deck in that language: see i18n/plugin.ts. The deck links to its other
+        // languages when it is built on its own, from its own folder; `pnpm dev` serves one language at a time.
+        const lang = siteLanguage();
+        const define = {
+            ...resolved.define,
+            __LIVE_LAN_HOST__: JSON.stringify(env.command === 'serve' ? lanAddress() : null),
+            __SITE_LANG__: JSON.stringify(lang ?? null),
+            __SITE_LANGS__: JSON.stringify(env.command === 'build' ? languagesOf(process.cwd()) : []),
+        };
+        // Text is edited in the English source, so "Edit text" is off while another language is shown.
+        const plugins = [...(resolved.plugins ?? []), ...(lang ? [translatePlugin(lang)] : [editTextPlugin()])];
+        return { ...resolved, define, plugins, server: { ...resolved.server, proxy } };
     };
 };

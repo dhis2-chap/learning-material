@@ -1,0 +1,664 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: seminar-decisions\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Decisions from probabilistic forecasts"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Part 2"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "How a probabilistic forecast supports decisions: the probability of crossing a threshold, and ranking districts or facilities."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Crossing a threshold"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Ranking districts and facilities"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>{name}</strong>: the {description}, with a required probability of {0}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What you will be able to do"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Today"
+msgstr ""
+
+#: src/slides.tsx
+msgid "By the end of this session you can…"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Explain that the probability of crossing a threshold is the share of the forecast’s possible values above it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Say how a signal policy turns that probability into a signal, and what changes when it asks for a lower or a higher probability."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Rank org units by forecast cases per person, and tell when the order is too uncertain to rely on."
+msgstr ""
+
+#: src/slides.tsx
+msgid "One forecast, different decisions"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A probabilistic forecast gives many possible values for each week. What you read from them depends on the decision."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Should we prepare for unusually many cases?</strong> Read the probability that cases cross a threshold."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Where should a limited resource go first?</strong> Read the order of the org units."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Both read the same forecast, in different ways."
+msgstr ""
+
+#: src/slides.tsx
+msgid "How good the forecast must be depends on the decision and on the place. There is no single limit for “good enough”."
+msgstr ""
+
+#: src/slides.tsx
+msgid "How likely is it that cases pass the number where you would act?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A threshold says what unusually many cases is"
+msgstr ""
+
+#: src/slides.tsx
+msgid "One number of cases for each org unit and each week (or month)."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Chap works it out from the cases reported in the <strong>same week in earlier years</strong>, so the threshold follows the season."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Seasonal:</strong> the average of those weeks plus a number of standard deviations: 2 unless you choose another number."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Percentile:</strong> a percentile of those weeks in the most recent complete years: the 75th unless you choose another. This is the endemic channel used in malaria surveillance."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Which of the two, and how high, is a choice you make when you set up a signal policy."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The forecast and the thresholds"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same forecast, with the two thresholds of the signal policy of this prediction setup."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The median is below both thresholds every week. In some weeks, part of the bands is above them. The case numbers are simulated."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Count the possible values above the threshold"
+msgstr ""
+
+#: src/slides.tsx
+msgid "One week of the forecast as 99 possible values. The share above the threshold is the probability that cases cross it: the exceedance probability."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The 99 values are the forecast’s 1% to 99% quantiles. Chap counts its samples in the same way."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A signal policy turns the probability into a signal"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A signal policy has one or more levels. Each level has a threshold and a required probability."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A level raises a signal for a week when the probability of crossing its threshold is <strong>at least the required probability</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "When several levels are reached, the signal gets the most severe of them."
+msgstr ""
+
+#: src/slides.tsx
+msgid "In this prediction setup:"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A signal is reviewed in the Modeling App, and approved or declined, before it is used."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo: move the required probability"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Each bar is one week of the forecast: the probability that cases cross the threshold. A week raises a signal when its bar reaches the red line."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A lower or a higher required probability"
+msgstr ""
+
+#: src/slides.tsx
+msgid "More weeks raise a signal."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Fewer outbreaks come without a signal."
+msgstr ""
+
+#: src/slides.tsx
+msgid "More signals are false alarms."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Fewer weeks raise a signal."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Fewer signals are false alarms."
+msgstr ""
+
+#: src/slides.tsx
+msgid "More outbreaks come without a signal."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Which is right depends on the decision: what does it cost to act when nothing happens, and what does it cost to be unprepared? Part 3 shows how to measure both on past data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check: is a signal raised?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Is a signal raised?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "In {0}, {above} of the {length} possible values are above the threshold of the level “{1}”. The level has a required probability of {2}. Is a signal raised?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Yes"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The probability is {0}, which is at least {1}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The probability is {0}, which is less than {1}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "No"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The probability is {0}, which is at least {1}, so a signal is raised."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The probability is {0}, which is less than {1}. The same week would raise a signal if the level asked for {2}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Yes, because some of the possible values are above the threshold"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Some is not enough. The level asks for at least {0} of the possible values above the threshold."
+msgstr ""
+
+#: src/slides.tsx
+#: src/slides/SignalViews.tsx
+msgid "Chap has no threshold for the weeks of this forecast."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Where should a limited resource go first?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A ranking only asks for the order"
+msgstr ""
+
+#: src/slides.tsx
+msgid "An org unit is a place in DHIS2: a province, a district or a facility."
+msgstr ""
+
+#: src/slides.tsx
+msgid "When there is only enough for some org units, the question is <strong>which ones first</strong>, not how many cases each will have."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A forecast can be far off in the number of cases and still put the org units in the right order."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Rank by <strong>cases per person</strong>. By cases alone, a large org unit comes first just because it is large."
+msgstr ""
+
+#: src/slides.tsx
+msgid "So a ranking per person needs a population for every org unit in the dataset."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Demo: rank the org units of the forecast"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The median forecast for one week in every org unit of the prediction setup. Switch between cases and cases per {people} people."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The median gives an order, the bands say how sure it is"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Two org units next to each other in the list often have <strong>bands that overlap</strong>. The forecast cannot tell which of them will have more cases."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What matters is the line between those that get the resource and those that do not: how many org units just below it could belong above it?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "If many could, the forecast supports “these are among the highest”, not an exact top list."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same ranking. Orange marks an org unit below the red line whose band reaches above the median of the last one above the line."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Ranking facilities"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same reading works for facilities, when the forecast is made for each facility."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The order comes from the forecast for each facility, as for the org units in the demo."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A ranking per person needs a population for each facility: the people it serves."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check: overlapping bands"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Overlapping bands"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The one ranked higher will have more cases per person"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Its median is higher, but the bands say that either of them could end up with more."
+msgstr ""
+
+#: src/slides.tsx
+msgid "It cannot tell them apart: use what else you know to choose"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Which of the two comes first has to be decided from something else, such as local knowledge."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The forecast is wrong and should not be used"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Overlapping bands are not an error. They show how unsure the forecast is."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Take home"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Summary"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same forecast answers different questions. <strong>Which one you ask depends on the decision.</strong>"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The <strong>probability of crossing a threshold</strong> is the share of the forecast’s possible values above it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A <strong>signal policy</strong> sets the thresholds and the required probability. Lower gives more signals and more false alarms, higher gives fewer of both."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A <strong>ranking</strong> uses only the order of the org units, by cases per person. Where bands overlap, the order is not known."
+msgstr ""
+
+#: src/slides/periods.ts
+msgid "W{0}"
+msgstr ""
+
+#: src/slides/periods.ts
+msgid "week {0} of {1}"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Vientiane Capital"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Phongsali"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Louangnamtha"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Oudomxai"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Bokeo"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Louangphabang"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Houaphan"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Xainyabouli"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Xiangkhouang"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Vientiane"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Bolikhamxai"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Khammouan"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Savannakhet"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Salavan"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Xekong"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Champasak"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Attapu"
+msgstr ""
+
+#: src/slides/provinces.ts
+msgid "Xaisomboun"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "A ranking needs at least two org units"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "with a population"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+#: src/slides/SignalViews.tsx
+msgid "Week"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "ahead"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "Rank by"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+#: src/slides/SignalViews.tsx
+msgid "Cases"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "Cases per {people} people"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "Enough for"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "How many org units the resource covers"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "Show the 80% band"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "median forecast cases"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "median forecast cases per {people} people"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "median forecast"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid ", cases per {people} people"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid ", cases"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "80% band"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "band reaches above number {top}’s median"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+#: src/slides/SignalViews.tsx
+msgid "of"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "org units below the line have a band that reaches above number {top}’s median"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "the org unit with most people: its place by cases, then by cases per {people} people"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "Above the red line"
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "The {0} org units a resource that is enough for {top} would go to."
+msgstr ""
+
+#: src/slides/RankingViews.tsx
+msgid "The org units are the provinces of Laos. The case numbers are simulated."
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "{0}th percentile of the same week in earlier years"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "Level of the signal policy"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "This presentation has no forecast saved from Chap."
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "reported cases (simulated)"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "median forecast, with the 50% and 80% bands"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "thresholds, lower line:"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid ", upper line: {0}"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "Level"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "{above} of {length} possible values are above the threshold of {threshold} cases"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "cases in"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "threshold: {threshold} cases"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "possible value at or below the threshold"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "possible value above the threshold"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "possible values are above the threshold"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "probability that cases cross the threshold"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "A signal is raised"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "No signal"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid ": the level asks for"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "Required probability"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "The policy’s value:"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "{length} of {0} weeks raise a signal when the required probability is {1}"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "probability of crossing the threshold"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "required probability"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "week that raises a signal"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "weeks raise a signal at the level “{0}”"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "Threshold of this level"
+msgstr ""
+
+#: src/slides/SignalViews.tsx
+msgid "The {0}."
+msgstr ""

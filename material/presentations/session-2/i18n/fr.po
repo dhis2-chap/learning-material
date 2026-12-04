@@ -1,0 +1,625 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: session-2\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+#: src/slides/compareMetrics.tsx
+msgid "How Chap compares a metric with a baseline"
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "Not every metric can be compared in the same way. Each metric has its own rule."
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "MAE, RMSE, CRPS, Winkler score"
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "How much lower is the score than the baseline’s, as a share?"
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "CRPS {0} against {1}:<br/>1 − {0} ÷ {1} = <strong>{2} better</strong>"
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "Coverage"
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "How much closer to the target is the score than the baseline’s? The baseline’s distance minus the model’s."
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "Coverage 10-90, target {0}:<br/>baseline {1} is {2} points short, model {3} is {4} short.<br/>{2} − {4} = <strong>{5} points closer</strong>"
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "At {0} or above counts as on target."
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "<strong>In both:</strong> above 0 means better than the baseline, 0 the same, below 0 worse."
+msgstr ""
+
+#: src/slides/compareMetrics.tsx
+msgid "Example: <code>{model}</code> against seasonal shift persistence, simulated cases."
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "CRPS: MAE for many samples"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "Week {week}: the model's {length} possible values and their distance to the {reported} cases reported"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "Week {week}, zoomed in"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "MAE measured from the median only. CRPS measures from every point, so the spread counts too."
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "CRPS for week {week}, in cases"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid ", if {current} were reported"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid ", band × {0}"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "<strong>Distance</strong>, the average distance from the {length} points to what was reported:"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "Minus <strong>spread</strong>, half the average distance between the points themselves:"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "The spread depends only on the forecast. Spread-out points are always some distance from what was reported; taking the spread away corrects for that."
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "All {length} weeks: CRPS <strong>{0}</strong>, MAE {1}. With all points on one spot, the two are the same."
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "Move what was reported: <strong>{current}</strong> cases"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "Band width: <strong>× {0}</strong>"
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "What was reported changes only the distance. The band changes both parts; with no band, CRPS is as MAE."
+msgstr ""
+
+#: src/slides/crps.tsx
+msgid "Reset"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+#: src/slides/leaveOneOut.tsx
+msgid "{0} / span {length}"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+#: src/slides/leaveOneOut.tsx
+msgid "Training data"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "leaked"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "The weeks the model forecasts"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "A backtest"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "The model sees only the weeks before."
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "With data leakage"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "The model has seen the answers."
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "Data leakage"
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "A model may only train on data from before the weeks it forecasts."
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "<strong>A backtest:</strong> the model trains on the weeks before. Its forecast is compared with what was reported."
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "<strong>Data leakage:</strong> the forecast weeks are also in the training data. The score looks better than the model is."
+msgstr ""
+
+#: src/slides/dataLeakage.tsx
+msgid "<strong>How it happens:</strong> for example, a model is trained on the whole dataset, then tested on its last weeks."
+msgstr ""
+
+#: src/slides/forecastChart.tsx
+msgid "forecast week"
+msgstr ""
+
+#: src/slides/forecastChart.tsx
+#: src/slides/winnerNextYear.tsx
+msgid "cases"
+msgstr ""
+
+#: src/slides/forecastChart.tsx
+msgid "← what the model saw"
+msgstr ""
+
+#: src/slides/forecastChart.tsx
+#: src/slides/winnerNextYear.tsx
+msgid "forecast →"
+msgstr ""
+
+#: src/slides/glossary.tsx
+msgid "<strong>New: a glossary.</strong> The terms we use are explained on one page:"
+msgstr ""
+
+#: src/slides/glossary.tsx
+msgid "open the glossary →"
+msgstr ""
+
+#: src/slides/glossary.tsx
+msgid "On the front page of the learning material, under Guides."
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "<strong>Leave-one-out</strong>"
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "One round. The model has seen what came after."
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "Training data from after"
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "left out, then forecast"
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "Leave-one-out cross-validation"
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "One way data leakage happens: a common way of testing a model that does not fit forecasting."
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "<strong>How it works:</strong> leave one month out, train on all the others, forecast the one left out. Repeat for every month."
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "<strong>Why it leaks:</strong> the model has trained on the months after the one it forecasts. A real forecast never has those."
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "<strong>What it does:</strong> the score looks better than the model is."
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "Later months tell the model about the year"
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "Demo"
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "The model from the Overfitting slide in Session 2, which now also learns one number per year: how high cases are that year. It is tested on half of an outbreak year. Switch to let it train on the months after, as leave-one-out does."
+msgstr ""
+
+#: src/slides/leaveOneOut.tsx
+msgid "A small model made for teaching, not one of Chap’s, on the synthetic {name}."
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "Working out the MAE metric by hand"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "Week"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "Median"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "Reported"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "How far off"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+#: src/slides/plotOrMetric.tsx
+msgid "median"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+#: src/slides/plotOrMetric.tsx
+msgid "reported"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "how far off: the distance from the median to what was reported"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "MAE: mean absolute error, in cases"
+msgstr ""
+
+#: src/slides/maeByHand.tsx
+msgid "On average, the median was <strong>{0} cases</strong> off. The band does not matter for MAE."
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "Configured models compared with the baseline model"
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "Baseline model (seasonal shift persistence)"
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "Coverage 10-90"
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "Backtests on Chap, on the same dataset. The cases are simulated."
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "One row per configured model, one column per metric. The best score in each column is in bold."
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "The same table, compared with the baseline model. Green is better than the baseline model, red is worse."
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "The top one on CRPS: <strong>{model}</strong>, {0} better than the baseline model."
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "Configured models"
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "compared with the baseline model"
+msgstr ""
+
+#: src/slides/modelsAgainstBaseline.tsx
+msgid "The table you get in the Modeling App after evaluating every configured model."
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Modeling package"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "The model’s code, with choices still open. It cannot forecast yet."
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "A regression package"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Configured model"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Covariates and hyperparameters chosen."
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Rainfall and temperature as covariates"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Trained model"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Has learned from historical data. This is what makes the forecast."
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Has learned how cases follow rainfall and temperature"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Forecast"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Cases ahead, as many possible values, not one number."
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "The model terms in one picture"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Recap"
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "Chap’s screens still say <em>model template</em> for a modeling package."
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "<strong>Backtest:</strong> go back in the historical data, let a model forecast ahead from there, and compare with what was reported."
+msgstr ""
+
+#: src/slides/modelTerms.tsx
+msgid "<strong>Evaluation:</strong> finding out how well one or more models work. A wider word than backtest: usually by backtesting, read through metrics and plots."
+msgstr ""
+
+#: src/slides/plotOrMetric.compute.ts
+msgid "week {0}"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "What a plot shows and what a metric shows"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "Plots"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "80% band"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "outside the band"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "A plot shows <strong>where and when</strong> a model is off."
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "Here: outside the 80% band in {0}."
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "One org unit, one split, simulated cases."
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "This backtest has {splits} plots like it for every org unit: too many to read at once."
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "Metrics"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "Model"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "CRPS"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "MAE"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "A metric is <strong>one number</strong> you can compare."
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "Lower is better. Each number covers all org units"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "and all {splits} splits"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid ". The marked row is the model in the plot."
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "What does the plot show that a number does not? And why do we still need the number?"
+msgstr ""
+
+#: src/slides/plotOrMetric.tsx
+msgid "Use both: <strong>metrics to compare, plots to understand.</strong>"
+msgstr ""
+
+#: src/slides/readingBands.tsx
+msgid "Reading the bands"
+msgstr ""
+
+#: src/slides/readingBands.tsx
+msgid "An invented forecast for {length} weeks, to show what the band means."
+msgstr ""
+
+#: src/slides/readingBands.tsx
+msgid "<strong>A model does not give one number.</strong> Each blue point is a number of cases the model thinks could happen that week: here {SAMPLES_PER_WEEK} per week."
+msgstr ""
+
+#: src/slides/readingBands.tsx
+msgid "<strong>The 80% band</strong> (light) is drawn so that 8 of every 10 points are inside it: {samplesInside} of {samples} here. It is wide where the model is unsure."
+msgstr ""
+
+#: src/slides/readingBands.tsx
+msgid "<strong>The 50% band</strong> (dark) holds half of the points: {samplesInsideMid} of {samples}. The line is the median."
+msgstr ""
+
+#: src/slides/readingBands.tsx
+msgid "<strong>What was reported</strong> (orange) is inside the light band in {reportedInside} of {length} weeks. If the model is honest about how unsure it is, we expect about 8 in 10."
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "When trying many models is risky"
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "Risky"
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "Most of the models you try are no better than the baseline model."
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "You keep trying new models until one is better."
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "That model has most likely been lucky."
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "Less risky"
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "Several models are each clearly better than the baseline model."
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "A new model that is better than these is likely to be good, as long as you:"
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "only try models you expect to do well"
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "remember that the score of the best model is likely to be too optimistic"
+msgstr ""
+
+#: src/slides/whenRisky.tsx
+msgid "A simple model like seasonal shift persistence is often quite good. It is easier to go wrong when you try many advanced models."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Baseline, no shift"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Evaluation on <strong>{year}</strong>"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "models (shifted variants of one baseline model), each shifting every forecast a little up or down. The table shows the best {0} in {year}."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Green is better than no shift, red is worse."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Best in {year}: <strong>{0}</strong>"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid ", {0} better than no shift"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid ". In {1}:"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "the best again"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "number <strong>{nextRank}</strong> of"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "A shifted model won in {length} of {0} years. The next year it beat no shift in only <strong>{stillBetter}</strong>. The winner was mostly lucky."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Baseline model"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "The median forecast of the baseline model, and of the same model with every forecast shifted up and shifted down"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "← reported cases"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Median forecasts made on Chap for one province, {0} weeks ahead. The cases are simulated and weekly; the experiment uses Thailand’s monthly cases."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "<strong>The baseline model</strong> is seasonal shift persistence, the baseline model from Session 1."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "<strong>We make 20 other models by shifting this baseline model:</strong> the same model with every forecast moved a fixed percentage up or down."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "<strong>{length} configurations:</strong> one with no shift, and {0} shifted, from {1}% lower to {2}% higher. A shift uses no new data."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "<strong>The experiment:</strong> evaluate all {length} on one year, pick the best, and see how that pick does the year after. Repeat for every year from {0} to {1}."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "An experiment with 21 different models"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Monthly dengue cases per province in Thailand, forecast one month ahead."
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "The best model, one year later"
+msgstr ""
+
+#: src/slides/winnerNextYear.tsx
+msgid "Evaluate many configurations on one year, pick the best, and see how it does the year after. Monthly dengue cases per province in Thailand, one month ahead."
+msgstr ""

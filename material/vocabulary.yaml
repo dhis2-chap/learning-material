@@ -34,6 +34,11 @@ data:
   chap: Chap Core data
   either: Synthetic or Chap Core data
 
+# The languages material can be translated into, besides English. `languages: [fr]` in presentation.yaml or
+# series.yaml has it translated: `pnpm i18n extract` lists its texts in i18n/en.pot, and i18n/fr.po holds the French.
+language:
+  fr: Français
+
 # Topics (material/topics/<slug>/topic.yaml) use these. A topic's status says how actively the team works on it.
 topic-status:
   exploring: Exploring

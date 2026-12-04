@@ -1,0 +1,369 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: seminar-comparing-models\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Baseline models and comparing many models"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Part 4"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "What a baseline model is, how to tell whether a model is better than it, and what to watch for when evaluating many models."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Baseline models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Evaluating many models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Better or worse than the baseline model"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Say which baseline model, which metric and which data.</strong> “20% better” means nothing without them."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Worse than, or the same as, the baseline model:</strong> the model is not worth its extra data and effort. It should not go into a prediction setup."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>A little better:</strong> it may have been lucky on these periods. Look at the evaluation plots, and at more than one metric."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Clearly better:</strong> whether that is good enough depends on the decision the forecast is for, and on the place."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What to do with the comparison once you have it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Every model you add is one more chance to be lucky"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>A score is partly how good the model is, and partly luck.</strong> The periods in the evaluation happened to suit some models better than others."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>One model, one comparison:</strong> luck alone seldom puts it clearly ahead of the baseline model."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Many models, many comparisons:</strong> the more there are, the more likely that one of them is ahead by luck. That is the one you pick."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>We call the result selection bias:</strong> how much better the model you picked looks in the evaluation than it can be expected to do on new data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Why the winner of the experiment did not stay the winner."
+msgstr ""
+
+#: src/slides.tsx
+msgid "In statistics this is known as the problem of multiple comparisons, or multiple testing."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What to do when you evaluate many models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Decide which configured models to try before you look at any score.</strong> A few that you expect to do well, not every one you can make."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Evaluate them under one evaluation specification,</strong> with the baseline models."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Read the best score as too optimistic.</strong> The more models and the less data, the more so."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Ask whether the best model is still clearly better than the baseline model</strong> if its lead is somewhat smaller than it looks."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Follow the model once it is in use.</strong> Its forecasts for new periods are the test that counts."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Chap is getting a way to estimate the selection bias from the evaluation you already have. It is not in a released version yet."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What the four parts add up to"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Part 1.</strong> A model in Chap is trained on past data and gives a forecast as a range of possible values, several periods ahead."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Part 2.</strong> That range is what a decision is made from: how likely cases are to cross a threshold, and which districts come first."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Part 3.</strong> A backtest shows how a model would have done. Read the evaluation plots and the metrics together."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Part 4.</strong> A score means something only next to a baseline model, and the best of many models looks better than it is."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The seminar"
+msgstr ""
+
+#: src/slides.tsx
+msgid "You evaluate the models on your own data. The question is always the same: is this model good enough for the decision it supports?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "What you will be able to do"
+msgstr ""
+
+#: src/slides.tsx
+msgid "This part"
+msgstr ""
+
+#: src/slides.tsx
+msgid "By the end of this part you can…"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Say what a baseline model is, and read whether a model is better or worse than one."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Say when the scores of two models can be compared, and what an evaluation specification is."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Explain why the best of many models looks better than it is, and what to do about it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What would a sensible person guess, with only past case numbers?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check: baseline models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A model that is a little worse than the baseline model"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Do not put it into use: keep the baseline model, or look for a better model"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Right. The model does not beat a simple rule that uses only past cases, so it is not worth its extra data and effort."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Use the model anyway, because it uses climate data"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Using more data does not make a forecast better. The comparison says that here it did not."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Change the split points until the model is ahead"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Then you have picked the evaluation that suits the model. Its score would say little about new data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "When can models be compared, and how far can you trust the best one?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check: many models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The best of five, or the best of fifty"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Team A’s"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Right. With 50 models it is more likely that the best one was partly lucky, so its lead says less about new data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Team B’s"
+msgstr ""
+
+#: src/slides.tsx
+msgid "More models give more chances to find a good one, but also more chances that the best one was lucky. Its score is more optimistic."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The score is the same, but not how far it can be trusted. That depends on how many models the best one was picked from."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Take home"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Summary"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A <strong>baseline model</strong> follows a simple rule and uses only past cases. Chap runs the baseline models in every evaluation."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A score means something only <strong>next to a baseline model</strong>. A model that does not beat it is not worth using."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Compare models only under the <strong>same evaluation specification</strong>: the same data, split points and periods ahead."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The <strong>best of many models looks better than it is</strong>. Try few models, and read the best score as too optimistic."
+msgstr ""
+
+#: src/specification.tsx
+msgid "The dataset"
+msgstr ""
+
+#: src/specification.tsx
+msgid "The same places and the same periods for every model."
+msgstr ""
+
+#: src/specification.tsx
+msgid "What is forecast"
+msgstr ""
+
+#: src/specification.tsx
+msgid "For example the disease cases."
+msgstr ""
+
+#: src/specification.tsx
+msgid "The split points"
+msgstr ""
+
+#: src/specification.tsx
+msgid "How many there are, and how far apart."
+msgstr ""
+
+#: src/specification.tsx
+msgid "How far ahead"
+msgstr ""
+
+#: src/specification.tsx
+msgid "The number of periods each forecast covers."
+msgstr ""
+
+#: src/specification.tsx
+msgid "How often the model is trained"
+msgstr ""
+
+#: src/specification.tsx
+msgid "Once, or again at later split points."
+msgstr ""
+
+#: src/specification.tsx
+msgid "The weather after each split point"
+msgstr ""
+
+#: src/specification.tsx
+msgid "Where the model gets the weather for the periods it forecasts."
+msgstr ""
+
+#: src/specification.tsx
+msgid "What an evaluation specification holds"
+msgstr ""
+
+#: src/specification.tsx
+msgid "Everything that decides what a model is scored on, apart from the model itself."
+msgstr ""
+
+#: src/specification.tsx
+msgid "Change any one of these, and you have another evaluation specification."
+msgstr ""
+
+#: src/specification.tsx
+msgid "<strong>Scores can only be compared within one evaluation specification.</strong> The same data, the same split points and the same number of periods ahead for every model."
+msgstr ""
+
+#: src/specification.tsx
+msgid "<strong>Chap can evaluate several configured models together,</strong> all under one specification."
+msgstr ""
+
+#: src/specification.tsx
+msgid "<strong>Chap runs the baseline models itself,</strong> once for each specification, so they are always there to compare with."
+msgstr ""
+
+#: src/specification.tsx
+msgid "<strong>A score from another specification does not belong in the table.</strong> An easier year or a shorter forecast gives a better score to any model."
+msgstr ""
+
+#: src/specification.tsx
+msgid "Compare models only under the same evaluation specification"
+msgstr ""
+
+#: src/specification.tsx
+msgid "Configured model"
+msgstr ""
+
+#: src/specification.tsx
+msgid "Split points"
+msgstr ""
+
+#: src/specification.tsx
+msgid "CRPS"
+msgstr ""
+
+#: src/specification.tsx
+msgid "Baseline model (seasonal shift persistence)"
+msgstr ""
+
+#: src/specification.tsx
+msgid "backtests on Chap, on one dataset"
+msgstr ""
+
+#: src/specification.tsx
+msgid ", each with {0} split points"
+msgstr ""
+
+#: src/specification.tsx
+msgid ". Before comparing, check that the rest of their evaluation specification is the same too. The cases are simulated."
+msgstr ""

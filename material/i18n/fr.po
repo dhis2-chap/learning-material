@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: site\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "Live"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "Self-paced"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "min"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "or"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "Recording"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "Video"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "opens on"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "All folders"
+msgstr ""
+
+#. Shown on the pages around the presentations
+#: scripts/lib/site-page.mjs
+msgid "Series"
+msgstr ""
+
+#: material/vocabulary.yaml
+msgid "Slides"
+msgstr ""
+
+#: material/vocabulary.yaml
+msgid "Practice"
+msgstr ""
+
+#: material/vocabulary.yaml
+msgid "Extra material"
+msgstr ""
+
+#: material/vocabulary.yaml
+msgid "Guide"
+msgstr ""
+
+#: material/vocabulary.yaml
+msgid "Tool"
+msgstr ""
+
+#: material/vocabulary.yaml
+msgid "Presented live"
+msgstr ""
+
+#: material/vocabulary.yaml
+msgid "Self-paced from a link"
+msgstr ""

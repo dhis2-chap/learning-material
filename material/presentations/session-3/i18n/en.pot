@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: session-3\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/slides/certainty.tsx
+msgid "reported, inside the 80% band"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "reported, outside"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "median"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "80% band"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "Invented forecasts."
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "Too certain"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "About right"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "Too certain and too uncertain"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "Inside the band: <strong>{inside} of {length} weeks</strong>"
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "The share inside the band is called coverage: Coverage 10-90 in Chap. Far below 80%, the model is too certain, and what is reported comes as a surprise."
+msgstr ""
+
+#: src/slides/certainty.tsx
+msgid "A band can also be too wide. Then nearly every week is inside, over many weeks. That is less often a problem."
+msgstr ""
+
+#: src/slides/crpsExamples.data.ts
+msgid "Narrow band"
+msgstr ""
+
+#: src/slides/crpsExamples.data.ts
+msgid "Wider band"
+msgstr ""
+
+#: src/slides/crpsExamples.data.ts
+msgid "Very wide band"
+msgstr ""
+
+#: src/slides/crpsExamples.tsx
+msgid "forecast weeks →"
+msgstr ""
+
+#: src/slides/crpsExamples.tsx
+msgid "cases"
+msgstr ""

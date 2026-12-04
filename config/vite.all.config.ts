@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ConfigEnv, Plugin, UserConfig } from 'vite';
 import { listCollections, SERIES, TOPICS } from '../scripts/lib/presentations.mjs';
+import { loadTranslations, translateSeries } from '../scripts/lib/translations.mjs';
+import { siteLanguage } from './i18n/plugin';
 import { renderPage, renderSeriesListPage, renderSeriesPage, renderTopicPage, renderTopicsPage } from '../scripts/lib/site-page.mjs';
 import { presentationConfig } from './vite';
 
@@ -12,6 +14,8 @@ import { presentationConfig } from './vite';
  */
 const repo = join(import.meta.dirname, '..');
 export const ALL_PORT = 5190;
+/** `pnpm dev --lang fr`: every deck and the series pages in that language, at the usual paths. */
+const lang = siteLanguage();
 
 const allPresentations = (): Plugin => ({
     name: 'learning-material:all-presentations',
@@ -48,7 +52,7 @@ const allPresentations = (): Plugin => ({
                           : first === SERIES && !second
                             ? renderSeriesListPage({ collections })
                             : series
-                              ? renderSeriesPage({ collections, vocabulary, series })
+                              ? renderSeriesPage(lang ? { ...translateSeries({ series, collections, vocabulary, lang, translate: (await loadTranslations(repo, lang)).translate, folder: false }), lang: undefined } : { collections, vocabulary, series })
                               : !second && (!first || collections.some(collection => collection.slug === first))
                                 ? renderPage({ collections, vocabulary, depth: first ? 1 : 0, only: first })
                                 : undefined;

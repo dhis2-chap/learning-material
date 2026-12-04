@@ -249,6 +249,13 @@ export const withoutComments = text => text.replace(/\/\*[\s\S]*?\*\//g, '').rep
 export const packagesImported = code =>
     [...code.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"](@learning-material\/[a-z0-9-]+)/g)].map(([, name]) => name);
 
+/** `languages: [fr]` has material translated (see `pnpm i18n`): a list of languages from the vocabulary, without English. */
+function checkLanguages(at, languages, vocabulary) {
+    if (languages === undefined) return [];
+    if (!Array.isArray(languages)) return [`${at}: languages is a list, e.g. [fr]`];
+    return languages.filter(lang => !(lang in (vocabulary.language ?? {}))).map(lang => `${at}: language "${lang}" is not in vocabulary.yaml`);
+}
+
 /** What is wrong with the metadata, one line per problem. */
 export function checkMetadata(collections, vocabulary, topics = [], series = []) {
     const problems = [];
@@ -276,6 +283,7 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
         if (Array.isArray(item.series) ? item.series.length : item.series !== undefined) {
             problems.push(`${at}: remove series. A series lists its material in material/${SERIES}/<slug>/series.md, with a line {{material ${item.slug}}}`);
         }
+        problems.push(...checkLanguages(at, item.languages, vocabulary));
         problems.push(...checkCustomData(at, item, vocabulary));
         for (const name of item.undeclared ?? []) problems.push(`${item.path}/package.json: src imports ${name} but does not list it. Add "${name}": "workspace:*" to dependencies and run pnpm install`);
     }
@@ -293,6 +301,7 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
         const page = `${item.path}/series.md`;
         for (const key of ['title', 'summary']) if (typeof item[key] !== 'string' || !item[key].trim()) problems.push(`${at}: needs ${key}`);
         if (item.when !== undefined && typeof item.when !== 'string') problems.push(`${at}: when is text, e.g. "Thursdays 13:00–14:00 Oslo time, from 12 November 2026"`);
+        problems.push(...checkLanguages(at, item.languages, vocabulary));
         if (item.items !== undefined) problems.push(`${at}: items are gone. Put material from elsewhere in series.md as a Markdown link, where it belongs in the series`);
         if (item.links.length && !vocabulary['link-kind']) problems.push(`${at}: vocabulary.yaml needs link-kind before a series can have links`);
         else problems.push(...checkLinks(at, item.links, vocabulary, `${item.path}/assets/`));

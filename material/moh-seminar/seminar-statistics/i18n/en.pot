@@ -1,0 +1,1445 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: seminar-statistics\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "From linear regression to the models in Chap"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Preparation"
+msgstr ""
+
+#. Shown on the card of this presentation
+#: presentation.yaml
+#: src/slides.tsx
+msgid "Training, predicting, validating, testing and uncertainty, shown on linear regression, and what changes for the models in Chap."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The plan and the example"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Training and predicting"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Validating and testing"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Uncertainty"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Flexible models"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Count data"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Training</strong> a model."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Predicting</strong> with a model."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Validating</strong> a model."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Testing</strong> a model."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Uncertainty.</strong>"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Non-linearities</strong> and machine learning."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The relation is a <strong>straight line</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The errors around the line follow a <strong>normal distribution</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The <strong>spread</strong> of the errors is the same everywhere."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The errors are <strong>independent</strong> of each other."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Training"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Find the line with the smallest squared errors"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A model is trained on the history of cases and climate. Part 1 shows how"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Predicting"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Read the value off the line"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A forecast: many possible values for each period ahead"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Validating"
+msgstr ""
+
+#: src/slides.tsx
+#: src/slides/StatViews.tsx
+msgid "R squared on seasons not used in training"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Backtesting: forecast from earlier points in the history and compare with what was reported"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Testing"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Nested cross-validation: the choice of model is tested too"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same care when many models are evaluated. Part 4 comes back to it"
+msgstr ""
+
+#: src/slides.tsx
+msgid "One range, the same width everywhere"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The possible values of the forecast give the range. CRPS judges it"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Non-linearities and machine learning"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Products of covariates, ridge and lasso, machine learning"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Some modeling packages use machine learning, such as a random forest"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Breaks the normal errors and the equal spread"
+msgstr ""
+
+#: src/slides.tsx
+msgid "CHAP-EWARS uses the negative binomial. The MSTL modeling packages forecast the logarithm of the cases"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Seminar on models and evaluation · {LABEL}"
+msgstr ""
+
+#: src/slides.tsx
+msgid "What you will be able to do after the seminar"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The whole seminar"
+msgstr ""
+
+#: src/slides.tsx
+msgid "By the end of the seminar you can…"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Judge the <strong>evaluations of several models</strong> and decide which of them, if any, to use for prediction."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Say <strong>how good</strong> the model can be expected to be at a given task."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Make sure it works <strong>as well in practice</strong> as it did in the evaluation."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What does the seminar ask of you, and where does this session start?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "What the seminar will ask of you"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Some of the ideas are advanced."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Probabilistic metrics</strong>, such as CRPS and log-CRPS."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Multiple comparisons</strong>, or multiple testing: what happens when many models are tried."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Reading <strong>evaluation plots</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Models for data that is spread over <strong>both places and time</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "This session starts with simpler problems"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The models in Chap forecast case counts for several periods ahead, as a range of values. In statistical terms: <strong>probabilistic, multi-horizon time series models for count data</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Regression and classification are <strong>simpler problems</strong> that you know."
+msgstr ""
+
+#: src/slides.tsx
+msgid "We use them to show what is <strong>the same</strong> for the models in Chap, and what is <strong>different</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Six ideas, first in linear regression"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Together they are the backbone for the concepts used in Chap."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The example: the peak of each malaria season"
+msgstr ""
+
+#: src/slides.tsx
+msgid "For each district of Malawi and each season we take the incidence in the peak month. The mean over the {length} districts gives one number for the country and the season."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The regressions in this session are simple ones, made for teaching. They are not results about malaria in Malawi."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The covariates: weather before the peak"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Climate data can be summed up over a month or over a year. Each season gets rainfall and temperature over 1, 3, 6 and 12 months. The {SEASON_LEFT_OUT} season is left out, because its reported curve has no peak."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What does a model do when it is trained, and when it predicts?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Training: finding the best line"
+msgstr ""
+
+#: src/slides.tsx
+msgid "With one covariate the line is easy to see. With two it is a flat surface over the two. With more it works the same way, though nobody can draw it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The best line has the smallest squared errors"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The error of a season is how far its point lies from the line. Training squares the errors and makes their sum as small as it can, so large errors count more."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Why squared errors: what linear regression assumes"
+msgstr ""
+
+#: src/slides.tsx
+msgid "If these hold, the line with the smallest squared errors is also the line that makes the observed data most probable: the maximum likelihood fit."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Predicting: reading a value off the line"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A new season comes with its own covariates. The prediction is the place on the fitted line for those values."
+msgstr ""
+
+#: src/slides.tsx
+msgid "How do we know whether a model is good, and whether the best of several is as good as it looks?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Validating: are the predictions close to the real values?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "For the line through the {length} seasons, measured on the training data for now. The mean peak is {0} cases per 1,000."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>RMSE {rmse}</strong>: the root of the mean squared error. It is the measure the model was trained on, and the one that fits the assumption of normal errors."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>MAE {mae}</strong>: the mean absolute error. Every error counts by its size."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>R squared {r2}</strong>: the share of the squared error that the model takes away, compared with guessing the mean for every row. It is the squared error on a scale where 1 is perfect and 0 is no better than the mean."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Three ways to work out R squared"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>On the training data.</strong> How well the model fits the rows it was trained on. This is biased: the model has already seen the answers."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Adjusted R squared.</strong> A correction for the number of covariates. It takes knowing exactly how the model works, so it exists for linear regression and few other models."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>On data not used in training</strong> (cross-validation). Leave one season out, train on the rest, predict the season left out, and repeat for every season. This is the one that matters most for us."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Model selection: which covariate should the line use?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "So far the line used the mean temperature in January. That was one choice among several."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Eight candidate models.</strong> A straight line on rainfall or on temperature, summed up over the 1, 3, 6 or 12 months up to January."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Equally flexible.</strong> Every candidate is a line with one covariate, so the R squared on the training data compares them fairly. None gains from being able to bend more."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>The rule:</strong> choose the line with the highest R squared on the training data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>The check:</strong> the best of eight has also had some luck. Cross-validation tests the whole procedure: in each round the choice is made again without the season left out."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Eight simple models to choose from"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Every candidate is a straight line with one covariate, fitted to all the seasons. The one with the highest R squared on the training data is framed."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Cross-validation checks the choice, round by round"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A more flexible curve: better on the training data, worse on new seasons"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same {length} seasons. A curve of higher degree adds the square, the cube and higher powers of the temperature as covariates, so it can bend more."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Cross-validation round by round, for the curve of degree 6"
+msgstr ""
+
+#: src/slides.tsx
+msgid "In each round one season is left out, the curve is fitted to the others, and it predicts the season it has not seen. The errors of all the rounds together give the R squared on unseen seasons."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Validation compares models: which months of weather to use"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A straight line on each of the eight covariates, one at a time. Rainfall and temperature are summed up over the 1, 3, 6 or 12 months up to January."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Testing: the best of many models looks better than it is"
+msgstr ""
+
+#: src/slides.tsx
+msgid "We seldom try one model. With eight covariates there are <strong>{count} ways</strong> to pick some of them."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Each model's validation score is partly skill and <strong>partly luck</strong> with these seasons."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The model with the best score is likely to have had <strong>good luck</strong>, so its score is too optimistic."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The answer is <strong>test data</strong>: data that is used neither to train the models nor to choose between them."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Many models tried: the score of the best one"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Every way to use some of the eight covariates: {count} models, each cross-validated on the {SEASON_COUNT} seasons."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Nested cross-validation: the choice is tested too"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A test set kept aside costs seasons we cannot spare. Nested cross-validation lets every season be test data once."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Leave one season out</strong> as test data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Choose the model without it:</strong> cross-validate all {count} models on the other {0} seasons and take the best."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Test the chosen model</strong> on the season left out."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Repeat for every season.</strong> The errors together give a score that had no part in any choice."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Nested cross-validation round by round"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Fewer models to choose from: the choice holds up"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same nested cross-validation, with only the eight models that use one covariate each."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check: which number to trust"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Which number says how good the model is?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A team tries 40 models and reports the cross-validated R squared of the best one, 0.35. What can you expect when that model is used on next year's data?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "About 0.35: cross-validation uses data the model has not seen"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Each model was scored on unseen data, but the best one was picked by that score. Picking uses the data once more."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Probably somewhat lower than 0.35"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Yes. The best of 40 is partly the luckiest of 40. Test data that had no part in the choice, or nested cross-validation, gives the honest number."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Higher than 0.35, since the model gets more data"
+msgstr ""
+
+#: src/slides.tsx
+msgid "More data can help a little, but the score was chosen as the highest of 40, which pulls the other way."
+msgstr ""
+
+#: src/slides.tsx
+msgid "How sure is the model, and how do we judge whether it is right about that?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Linear regression gives a range around the line"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Normal errors with the same spread everywhere are built into the model, so an estimate of the uncertainty comes with it: a range for any share of the outcomes we ask for."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Judging uncertainty takes a metric of its own"
+msgstr ""
+
+#: src/slides.tsx
+msgid "RMSE and R squared judge only the middle of the prediction: its <strong>accuracy</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A good range is also <strong>calibrated</strong>: a range said to hold 80% of the outcomes holds about 80% of them, at low levels and at high ones."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The most common metric that rewards both is <strong>CRPS</strong>. Part 3 of the seminar explains it."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What if the relation is not a straight line?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Regression does not have to be a straight line"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The strong assumptions belong to linear regression, not to regression as such."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A covariate can act along a <strong>curve</strong>, and two covariates can act <strong>together</strong>: rain may matter more when it is warm."
+msgstr ""
+
+#: src/slides.tsx
+msgid "A linear regression can hold this with <strong>new covariates</strong>: the square of each one, and the product of each pair."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Our eight covariates then become <strong>{WITH_SQUARES_AND_PRODUCTS}</strong>, more than the {SEASON_COUNT} seasons we have. The number of models to choose between grows faster still."
+msgstr ""
+
+#: src/slides.tsx
+msgid "More parameters: a closer fit and worse predictions"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same {SEASON_COUNT} seasons, with January temperature alone and with all eight weather covariates. A model with many parameters can follow chance patterns in the training data: overfitting."
+msgstr ""
+
+#: src/slides.tsx
+msgid "1 covariate"
+msgstr ""
+
+#: src/slides.tsx
+msgid "8 covariates"
+msgstr ""
+
+#: src/slides.tsx
+msgid "8, ridge"
+msgstr ""
+
+#: src/slides.tsx
+msgid "{WITH_SQUARES_AND_PRODUCTS}, ridge"
+msgstr ""
+
+#: src/slides.tsx
+msgid "{0} and {1}"
+msgstr ""
+
+#: src/slides.tsx
+msgid "R squared with 8 covariates: on the training data, and on seasons not used in training"
+msgstr ""
+
+#: src/slides.tsx
+msgid "on seasons not used in training, with ridge regression: 8 and {WITH_SQUARES_AND_PRODUCTS} covariates"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Ridge holds the coefficients back. With more covariates than seasons, plain linear regression has no single answer, and ridge still gives one. Neither beats the single covariate ({0})."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Two ways to a more flexible model"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>The classic way:</strong> keep linear regression, add curves and interactions as new covariates, and hold the coefficients back with regularization, such as ridge or lasso."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Machine learning:</strong> models such as random forests find curves and interactions themselves."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Both are <strong>validated the same way</strong>: by their predictions on data not used in training."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The more models that are tried, the more the best score is helped by luck. <strong>A test set is needed.</strong>"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Quick check: a model that fits closely"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Is the closer fit a better model?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A model with 8 covariates has an R squared of {0} on its training data. A model with one covariate has {1}. Which one predicts next season better?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The one with 8 covariates: it explains more"
+msgstr ""
+
+#: src/slides.tsx
+msgid "It explains more of the data it was trained on. That says little about new data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "You cannot tell from these numbers"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Yes. Only predictions on data not used in training can tell. In this session the large model did far worse there: {0} against {1}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The one with one covariate: simple models are always better"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Not always. A flexible model can be better when there is enough data. Validation on unseen data decides."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What changes when the outcome is a number of cases?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Case counts: the spread grows with the level"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Now the cases themselves, not the incidence: the cases of the whole country in each month of the year, over the years."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Count distributions tie the spread to the mean"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Linear regression assumes the same variance everywhere. Count data breaks that assumption."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Poisson:</strong> the variance equals the mean. More cases, more spread, but seldom enough spread for disease data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Negative binomial:</strong> a Poisson with extra spread. The variance is higher than the mean, by an amount the model estimates."
+msgstr ""
+
+#: src/slides.tsx
+msgid "In Chap, the <strong>CHAP-EWARS</strong> modeling package uses the negative binomial. The <strong>MSTL</strong> modeling packages do it another way: they forecast the logarithm of the cases."
+msgstr ""
+
+#: src/slides.tsx
+msgid "What this means when we judge a model"
+msgstr ""
+
+#: src/slides.tsx
+msgid "We expect a model to miss by <strong>more cases when the number is high</strong>."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same miss means different things: 100 cases off is small when 1,200 were expected, and large when 100 were."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The uncertainty must <strong>grow with the expected number of cases</strong>, which depends on the covariates. There are many ways to estimate it, and they need to be judged too."
+msgstr ""
+
+#: src/slides.tsx
+msgid "How forecasts of counts are judged"
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same ideas as for linear regression, with other tools."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>On periods not used in training</strong>, and later than the training data: backtesting."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>With the whole forecast</strong>, not one number: metrics such as CRPS reward a forecast that is close and honest about its uncertainty."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Calibration is checked on its own:</strong> does the 80% band hold about 80% of what was reported?"
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>On a scale where places can be compared:</strong> on the logarithm of the cases, or against a baseline model, so that the largest places do not decide the result alone."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Part 3 of the seminar is about evaluating forecasts, and Part 4 about baseline models."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The same ideas for the models in Chap"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Idea"
+msgstr ""
+
+#: src/slides.tsx
+msgid "In linear regression"
+msgstr ""
+
+#: src/slides.tsx
+msgid "For the models in Chap"
+msgstr ""
+
+#: src/slides.tsx
+msgid "Where the data comes from"
+msgstr ""
+
+#: src/slides.tsx
+msgid "All plots show Malawi as a whole: the mean or the sum over {length} districts (Likoma has no case data), worked out from the open dataset at github.com/dhis2/climate-health-data (folder mwi)."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Malaria cases:</strong> Elling et al. (2025), Malawi Malaria Incidence 2005–2023, doi.org/10.5281/zenodo.17161438, CC BY 4.0. The values are the authors' processed case counts, with their adjustment for underreporting in 2013 and 2014."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Rainfall:</strong> CHIRPS v3, UCSB Climate Hazards Center, doi.org/10.15780/G2JQ0P, CC BY 4.0; Funk et al. (2026), doi.org/10.1038/s41597-026-07096-4."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Temperature:</strong> ERA5-Land, Copernicus Climate Change Service / ECMWF, monthly aggregation by Google Earth Engine; Muñoz Sabater (2019), doi.org/10.24381/cds.68d2bb30, Licence to Use Copernicus Products. Contains modified Copernicus Climate Change Service information (2005–2023). The European Commission and ECMWF are not responsible for uses of the Copernicus data."
+msgstr ""
+
+#: src/slides.tsx
+msgid "<strong>Population and district boundaries:</strong> WorldPop, University of Southampton, CC BY 4.0; the product changes in 2021. National Statistics Office of Malawi and OCHA ROSEA, through geoBoundaries, CC BY 3.0 IGO."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The slides show simple regressions made for teaching. They are not results about malaria in Malawi. The {SEASON_LEFT_OUT} season is left out, and the months from {from} to {to} in the plot of monthly cases: the curve has no seasonal peak there, in the period the authors adjusted for underreporting."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Take home"
+msgstr ""
+
+#: src/slides.tsx
+msgid "A model is trained, predicts, and is validated on data it has not seen. On the data it was trained on, a model with 8 covariates reached an R squared of {0}. On unseen seasons it reached {1}."
+msgstr ""
+
+#: src/slides.tsx
+msgid "The best of many models looks better than it is: {0} for the best of {count} here, and {1} when the choice was tested too. Only data kept out of the choice says how good a model is."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Case counts break the assumptions of linear regression, and the uncertainty is part of the answer. The models in Chap, and the metrics that judge them, take that into account."
+msgstr ""
+
+#: src/slides.tsx
+msgid "Next: Part 1, what a model is in Chap and how to read a probabilistic forecast."
+msgstr ""
+
+#: src/data.ts
+msgid "Rainfall in January"
+msgstr ""
+
+#: src/data.ts
+msgid "Rain 1"
+msgstr ""
+
+#: src/data.ts
+msgid "Rainfall, November to January"
+msgstr ""
+
+#: src/data.ts
+msgid "Rain 3"
+msgstr ""
+
+#: src/data.ts
+msgid "Rainfall, August to January"
+msgstr ""
+
+#: src/data.ts
+msgid "Rain 6"
+msgstr ""
+
+#: src/data.ts
+msgid "Rainfall, February to January"
+msgstr ""
+
+#: src/data.ts
+msgid "Rain 12"
+msgstr ""
+
+#: src/data.ts
+msgid "Mean temperature in January"
+msgstr ""
+
+#: src/data.ts
+msgid "Temp. 1"
+msgstr ""
+
+#: src/data.ts
+msgid "Mean temperature, November to January"
+msgstr ""
+
+#: src/data.ts
+msgid "Temp. 3"
+msgstr ""
+
+#: src/data.ts
+msgid "Mean temperature, August to January"
+msgstr ""
+
+#: src/data.ts
+msgid "Temp. 6"
+msgstr ""
+
+#: src/data.ts
+msgid "Mean temperature, February to January"
+msgstr ""
+
+#: src/data.ts
+msgid "Temp. 12"
+msgstr ""
+
+#: src/data.ts
+msgid "January"
+msgstr ""
+
+#: src/data.ts
+msgid "February"
+msgstr ""
+
+#: src/data.ts
+msgid "March"
+msgstr ""
+
+#: src/data.ts
+msgid "April"
+msgstr ""
+
+#: src/data.ts
+msgid "May"
+msgstr ""
+
+#: src/data.ts
+msgid "June"
+msgstr ""
+
+#: src/data.ts
+msgid "July"
+msgstr ""
+
+#: src/data.ts
+msgid "August"
+msgstr ""
+
+#: src/data.ts
+msgid "September"
+msgstr ""
+
+#: src/data.ts
+msgid "October"
+msgstr ""
+
+#: src/data.ts
+msgid "November"
+msgstr ""
+
+#: src/data.ts
+msgid "December"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Mean temperature in January, °C"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Peak incidence, cases per 1,000"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Malawi, the mean over {length} districts, seasons {first} to {last} without {SEASON_LEFT_OUT}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "linear regression"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Year (the mark is January)"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Cases per 1,000"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Monthly malaria incidence in {district} district, with the peak of each season marked"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "monthly incidence in {district} district"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the peak of the season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "seasons, each with one number: the mean of the peaks of the {length} districts"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The peak is the highest monthly incidence from February to June"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Most often it falls in {0}: {count} of {length} times. Incidence is the cases of the month for each 1,000 people."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "one season, the mean over the districts"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The mean peak incidence of each season against the mean temperature in January, for the whole country"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the range said to hold {0} of the seasons"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the error for one season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the prediction"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "{0} to {1}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "cases per 1,000 people in the peak month, over the seasons"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Eight covariates for each season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Rainfall and mean temperature over the 1, 3, 6 and 12 months that end in January, just before the peak. The plot shows one of them."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "cases per 1,000: the range said to hold {0} of the seasons, the same width everywhere"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "{inside} of {SEASON_COUNT}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "seasons fall inside it: {0}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The range comes from the spread of the errors and the normal distribution."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "cases per 1,000 for each degree warmer: the slope of the line in this teaching example"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Training means finding this line"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Of all straight lines, it is the one that lies closest to the {length} points."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "cases per 1,000: the RMSE, the root of the mean squared error"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "of the squared error comes from one season, {season}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "An error twice as large counts four times as much."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "January temperature"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "°C"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "cases per 1,000: the predicted mean peak"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The model answers with the height of the line at that temperature."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Straight line"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Degree 2"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Degree 4"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Degree 6"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The mean peak incidence of each season against January temperature, with a curve of degree {degree}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "a curve of degree {degree}: {degree} covariates made from the temperature"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Training data"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Adjusted"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Unseen seasons"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Degree {degree}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Unseen seasons: each season is predicted by a curve fitted to the other {0}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Zero is as good as guessing the mean of the other seasons. Below zero is worse than that."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Cross-validation round with season {season} left out: the curve fitted to the other seasons and its prediction"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the {0} seasons trained on"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the season left out"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the curve of degree {ROUND_DEGREE} fitted without it"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "its prediction"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the error"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "is left out in this round. Its real mean peak was {0} cases per 1,000"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "is what the curve predicts: {0} off"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The prediction is far outside the plot."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The straight line fitted to the same {0} seasons predicts {1}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared on the training data, adjusted and cross-validated, for each model"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared on the training data"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "adjusted R squared"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The covariate, and how many months up to January it sums up"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared on unseen seasons"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared on unseen seasons for a linear regression on each covariate alone"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared on seasons not used in training, for a line on that covariate alone"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "for the best one: {label}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "for the worst one: {label}"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The same weather, summed up over different months, gives very different models. Measured the same way, they can be compared."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "{0} or lower"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Number of models"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "How many of the 255 models have each cross-validated R squared"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the {count} models"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the best one"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared on unseen seasons for the best of the {count} models"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "It uses {length} of the 8 covariates. The model in the middle has {0}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Can we report this score?"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Every model was scored on seasons it had not seen. But this score is also the reason the model was chosen."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Mean cases in that month of the year"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Spread of those cases over the years"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The spread of the monthly cases against their mean, one point for each month of the year"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "one month of the year"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the spread of a Poisson with the same mean every year"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "cases in {name}, the month with the fewest"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "in {name}, the month with the most"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The spread is the standard deviation over {years} years. Its correlation with the mean is {0}. A Poisson with the same expected number every year would give ±{1}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Leave one season out as test data"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Choose the model on the other seasons, by cross-validation"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Test the chosen model on the season left out"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Repeat for every season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "one with {length} covariates"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Every season has been the test season once. The errors together give the score."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "{season} is left out as test data. It has no part in anything until a model is chosen."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Outer round {0} of {length}: {season} is left out. The choice starts again without it, and {1} is training data again."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Inner round {0} of {length}: each of the {models} models is trained on the {1} training seasons and predicts {season}. {2} stays out."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "After all {length} inner rounds the best of the {models} models, {chosen}, scores {0}. It is chosen without {season}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The chosen model, trained on the {length} seasons, predicts {0} for {season}. The real peak was {1}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "After its {length} inner rounds the best model is {chosen}. It predicts {0} for {season}. The real peak was {1}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The seasons, each in the role it has in this round"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Peak, cases per 1,000"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The real peak of each season, coloured by its role in this round, and the predictions of the chosen models"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "test: left out of everything"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "validation: left out of this inner round"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the real peak of the season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "prediction for a test season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Malawi, the mean over {length} districts, seasons {first} to {last} without {SEASON_LEFT_OUT}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land. R and T: rainfall and temperature over that many months up to January."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Season left out"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Model chosen"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Error on that season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared: <strong>{0}</strong> when the model was chosen on all the seasons, <strong>{1}</strong> from nested cross-validation. {different} different models were chosen."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared: <strong>{0}</strong> when the model was chosen on all the seasons, <strong>{1}</strong> from nested cross-validation. With {count} models it fell from {2} to {3}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Peak incidence against {0}, with the fitted line"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "<strong>R squared {0}</strong> · {1} to"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "one season: its mean peak incidence (up) against the covariate (across)"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the line fitted to all {SEASON_COUNT} seasons"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Leave one season out"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Fit the eight lines to the other seasons and choose the highest R squared"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The chosen line predicts the season left out"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Every season has been left out once. The errors together give the score of the whole procedure, the choice included."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "{season} is left out. It has no part in the choice or in the training."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Round {0}: {season} is left out."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The chosen line, fitted without {season}, predicts {0} for it. The real peak was {1}."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The seasons, with the one left out in this round marked"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared, training data"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared on the training seasons for each of the eight lines, with season {season} left out"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The seasons against {0}, the line fitted without season {season} and its prediction for that season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "The real peak of each season and the prediction of the line chosen without that season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the line chosen in this round"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the other seven"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the seasons trained on"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the chosen line"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "the prediction of the line chosen without that season"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "Line chosen"
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "R squared: <strong>{0}</strong> on the training data for the line chosen on all the seasons, <strong>{1}</strong> for the procedure on unseen seasons."
+msgstr ""
+
+#: src/slides/StatViews.tsx
+msgid "{short} was chosen in {count} rounds"
+msgstr ""

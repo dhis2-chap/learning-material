@@ -1,0 +1,809 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: teaching\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+#: src/backtest.ts
+msgid "2025 · a normal year"
+msgstr ""
+
+#: src/backtest.ts
+msgid "2024 · an outbreak year"
+msgstr ""
+
+#: src/BacktestViews.tsx
+msgid "Test year"
+msgstr ""
+
+#: src/BacktestViews.tsx
+msgid "Round"
+msgstr ""
+
+#: src/BacktestViews.tsx
+msgid "Data the model may use"
+msgstr ""
+
+#: src/BacktestViews.tsx
+msgid "Jan 2020 –"
+msgstr ""
+
+#: src/BacktestViews.tsx
+msgid "the model may use it"
+msgstr ""
+
+#: src/BacktestViews.tsx
+msgid "hidden, forecast, then compared"
+msgstr ""
+
+#: src/BacktestViews.tsx
+msgid "not used in this round"
+msgstr ""
+
+#: src/baselines.ts
+msgid "Seasonal shift persistence"
+msgstr ""
+
+#: src/baselines.ts
+msgid "Start from the last month we saw, then rise or fall the way cases usually changed at this time of year."
+msgstr ""
+
+#: src/baselines.ts
+msgid "The default baseline in Chap. Follows the current level, so it reacts quickly to an unusual year."
+msgstr ""
+
+#: src/baselines.ts
+msgid "Seasonal median"
+msgstr ""
+
+#: src/baselines.ts
+msgid "For each month, take the middle value of that same month in earlier years."
+msgstr ""
+
+#: src/baselines.ts
+msgid "Captures the season well, but ignores whether this year is higher or lower than usual."
+msgstr ""
+
+#: src/baselines.ts
+msgid "Global median"
+msgstr ""
+
+#: src/baselines.ts
+msgid "Take the middle value of every month we have seen, and forecast that every month."
+msgstr ""
+
+#: src/baselines.ts
+msgid "A flat line. No season at all, so peaks and quiet months are both missed."
+msgstr ""
+
+#: src/baselines.ts
+msgid "Persistence"
+msgstr ""
+
+#: src/baselines.ts
+msgid "Forecast the last month we saw, unchanged. Allow for how much cases have changed over the same number of months before."
+msgstr ""
+
+#: src/baselines.ts
+msgid "Follows the current level but ignores the season, so it is always a step behind when cases rise or fall."
+msgstr ""
+
+#: src/BaselineViews.tsx
+msgid "time of year"
+msgstr ""
+
+#: src/BaselineViews.tsx
+msgid "latest month"
+msgstr ""
+
+#: src/BaselineViews.tsx
+msgid "Baseline model"
+msgstr ""
+
+#: src/BaselineViews.tsx
+msgid "Chap default"
+msgstr ""
+
+#: src/capacity.ts
+msgid "This view needs weekly or monthly data."
+msgstr ""
+
+#: src/capacity.ts
+msgid "This view needs at least four years of data: three to train on and one held out."
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Real cases, the model's fit on the {unit}s it trained on and its forecasts for the {unit}s it is tested on, using {pastPeriods} past {unit}s"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "← trained on these years"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "validation"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "test"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "held out: never seen →"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "tested on"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "trained on too"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Typical miss on the training years and on the held-out year, by number of past weeks used"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "past {unit}s used"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "training"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "held out"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "with later {unit}s"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Too little data for this view."
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Past {unit}s used"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "What the model trains on"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Backtest"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Later {unit}s in training"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Real cases"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Fit on the training"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Forecast, {CAPACITY_HORIZON} {unit}s ahead"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Bands: 50% and 80% intervals"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "Typical miss, in cases"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "off on the training years"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "off on the {unit}s it is tested on. Trained on the years before only:"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "off on the held-out year, from"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "of"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "s inside the 80% band"
+msgstr ""
+
+#: src/CapacityViews.tsx
+msgid "numbers learned from the data"
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "Actual values"
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "The orange line: the truth. What was really reported, month by month."
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "Median prediction"
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "The blue line: the model’s middle forecast, made before the month happened."
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "The dark band. The model expects half of the real values inside it."
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "The light band. The model expects about 8 in 10 real values inside it. A wide band means the model is unsure: that width is the spread."
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "This data has no monthly cases to test on in {testYear}. Pick the synthetic district to see the plot."
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "Evaluation"
+msgstr ""
+
+#: src/ChapEvaluationPlot.tsx
+msgid "To judge it, compare blue with orange: close, and most orange points inside the band. Each blue point was forecast 1 to 3 months ahead; Chap shows one split period at a time, here the four of {testYear} are joined."
+msgstr ""
+
+#: src/ChapMetricViews.tsx
+msgid "Chap’s own scores. Each backtest forecast {periods} {unit}s ahead from {splits} points in time, for {orgUnits} org units in “{dataset}”. The cases are simulated."
+msgstr ""
+
+#: src/ChapMetricViews.tsx
+#: src/stages.ts
+msgid "Configured model"
+msgstr ""
+
+#: src/ChapMetricViews.tsx
+msgid "★ best in the column: the lowest score, or for coverage reaching Chap’s 80% target (or coming closest)."
+msgstr ""
+
+#: src/chapScores.ts
+#: src/metrics.ts
+msgid "{0} cases"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Take the middle value."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Take the middle: halfway between {0} and {1}."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Forecast for {0}: <strong>{1} cases</strong>"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "· light band {0}–"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Look up the same month in every earlier year:"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "The band is the spread of those years."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Put all <strong>{count}</strong> months seen in order, from quietest to busiest."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "The middle one is <strong>{0}</strong>. That is the forecast for every month ahead: a flat line."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Start from the last month seen: <strong>{0}, {1} cases</strong>. Keep that as the middle of the forecast: a flat line from where we are."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "For the band, look at every"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "pair of neighbouring months"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "pair of months {monthsAhead} apart"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "in the past ({count} of them, at any time of year) and how much cases changed between them. The further ahead, the wider."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Start from the last month seen: <strong>{0}, {1} cases</strong>."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "In earlier years, how did cases change from"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "to"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "The middle change is <strong>×{0}</strong>, so {1} × {0} ≈ {2}. The band comes from the smaller and larger changes."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Month to forecast"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+#: src/OutbreakViews.tsx
+msgid "Cases"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "No worked example for this month."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Close and honest"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "The blue follows the orange, and most orange points sit inside the band."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "A step behind"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "It carries the last month forward: the blue is flat for the three months of each forecast, so it only rises after cases have risen."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Honest, but vague"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "The band catches the truth only because it is very wide. Hard to act on."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "Misses the outbreak"
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "It expects a usual year, so it stays low while cases rise."
+msgstr ""
+
+#: src/EvaluationViews.tsx
+msgid "cases off on average · {1}% inside the light band"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Score of the whole forecast"
+msgstr ""
+
+#: src/metrics.ts
+msgid "How good was the whole forecast: all the predicted values, not only the middle line?"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Middle band: tight and right"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Was the middle band narrow, and did the real value land inside it?"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Cases off, on average"
+msgstr ""
+
+#: src/metrics.ts
+msgid "How many cases was the middle line off, on average?"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Cases off, big misses counted more"
+msgstr ""
+
+#: src/metrics.ts
+msgid "How far off was the middle line, when big misses count extra?"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Percent off, on average"
+msgstr ""
+
+#: src/metrics.ts
+msgid "How far off was the middle line, as a share of what really happened?"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Coverage 10-90"
+msgstr ""
+
+#: src/metrics.ts
+msgid "Inside the light band"
+msgstr ""
+
+#: src/ModelStages.tsx
+msgid "Example package"
+msgstr ""
+
+#: src/ModelStages.tsx
+msgid "Chap’s screens still say <em>model template</em> for a modeling package."
+msgstr ""
+
+#: src/ModelStages.tsx
+msgid "<code>ewars_template</code>"
+msgstr ""
+
+#: src/ModelStages.tsx
+msgid "Open choices. Click to decide:"
+msgstr ""
+
+#: src/ModelStages.tsx
+msgid "Climate data to use"
+msgstr ""
+
+#: src/ModelStages.tsx
+msgid "Precision"
+msgstr ""
+
+#: src/ModelStages.tsx
+#: src/stages.ts
+msgid "Season per district"
+msgstr ""
+
+#: src/outbreak.ts
+msgid "Alert"
+msgstr ""
+
+#: src/outbreak.ts
+msgid "Sensitivity"
+msgstr ""
+
+#: src/outbreak.ts
+msgid "Share of outbreaks that were alerted: TP / (TP + FN)."
+msgstr ""
+
+#: src/outbreak.ts
+msgid "Positive predictive value: share of alerts that were outbreaks, TP / (TP + FP)."
+msgstr ""
+
+#: src/outbreak.ts
+msgid "Specificity"
+msgstr ""
+
+#: src/outbreak.ts
+msgid "Share of non-outbreaks that were not alerted: TN / (TN + FP)."
+msgstr ""
+
+#: src/outbreak.ts
+msgid "Harmonic mean of sensitivity and PPV: 2TP / (2TP + FP + FN)."
+msgstr ""
+
+#: src/OutbreakViews.tsx
+msgid "This dataset has too few earlier years to set an outbreak threshold."
+msgstr ""
+
+#: src/OutbreakViews.tsx
+#: src/RankingViews.tsx
+msgid "Last month seen"
+msgstr ""
+
+#: src/OutbreakViews.tsx
+#: src/RankingViews.tsx
+msgid "Baseline"
+msgstr ""
+
+#: src/OutbreakViews.tsx
+msgid "real cases"
+msgstr ""
+
+#: src/OutbreakViews.tsx
+msgid "forecast (50% signal line)"
+msgstr ""
+
+#: src/OutbreakViews.tsx
+msgid "threshold: average of earlier years + {STD_MULTIPLIER} SD"
+msgstr ""
+
+#: src/OutbreakViews.tsx
+msgid "alert: half the forecast above"
+msgstr ""
+
+#: src/OutbreakViews.tsx
+msgid "<strong>{tp} of {0}</strong> outbreak months warned of, <strong>{fp}</strong> false"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "not defined"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "Districts ordered by forecast and by real cases"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "Forecast order"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "Real order"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "{name}: {0} cases forecast, {1} people"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "{name}: {0} cases, {1} people"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "A ranking needs at least two org units with enough history."
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "Months ahead"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "Ranking in {0},"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "ahead"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "Org unit ranking: the average over the {length} months"
+msgstr ""
+
+#: src/RankingViews.tsx
+msgid "Ranked by cases per {0} people, so a big district does not top the list just by being big. 1: the right order. 0: no better than random. Only the order counts, not how close the numbers are."
+msgstr ""
+
+#: src/stages.ts
+msgid "Modeling package"
+msgstr ""
+
+#: src/stages.ts
+msgid "The model’s code, with choices still open."
+msgstr ""
+
+#: src/stages.ts
+msgid "Every choice made. This is what Chap trains, and what a score belongs to."
+msgstr ""
+
+#: src/stages.ts
+msgid "Trained model"
+msgstr ""
+
+#: src/stages.ts
+msgid "The configured model after learning from past data. This is what makes the forecast."
+msgstr ""
+
+#: src/stages.ts
+msgid "Forecast"
+msgstr ""
+
+#: src/stages.ts
+msgid "Many samples, shown as a band. Not one number."
+msgstr ""
+
+#: src/stages.ts
+msgid "You choose"
+msgstr ""
+
+#: src/stages.ts
+msgid "Automatic"
+msgstr ""
+
+#: src/stages.ts
+msgid "Chap does it"
+msgstr ""
+
+#: src/stages.ts
+msgid "Done before you got it"
+msgstr ""
+
+#: src/stages.ts
+msgid "Flexible regression"
+msgstr ""
+
+#: src/stages.ts
+msgid "A statistical model that can use climate data. You pick which data and how it is fitted."
+msgstr ""
+
+#: src/stages.ts
+msgid "Seasonal median baseline"
+msgstr ""
+
+#: src/stages.ts
+msgid "A simple rule: each month gets the middle value of the same month in earlier years."
+msgstr ""
+
+#: src/stages.ts
+msgid "Transmission model"
+msgstr ""
+
+#: src/stages.ts
+msgid "Equations for how infection moves between people and mosquitoes, set up by its developers."
+msgstr ""
+
+#: src/stages.ts
+msgid "Rainfall"
+msgstr ""
+
+#: src/stages.ts
+msgid "Temperature"
+msgstr ""
+
+#: src/stages.ts
+msgid "Humidity"
+msgstr ""
+
+#: src/stages.ts
+msgid "climate effects barely held back"
+msgstr ""
+
+#: src/stages.ts
+msgid "climate effects held back a little"
+msgstr ""
+
+#: src/stages.ts
+msgid "climate effects held back strongly"
+msgstr ""
+
+#: src/stages.ts
+msgid "1 month back"
+msgstr ""
+
+#: src/stages.ts
+msgid "up to {nLags} months back"
+msgstr ""
+
+#: src/stages.ts
+msgid "Open choices: which climate data, how many months back, how hard to hold effects back, and one season or one per district."
+msgstr ""
+
+#: src/stages.ts
+msgid "Uses {0}, {1}."
+msgstr ""
+
+#: src/stages.ts
+msgid "Uses no climate data, only past cases."
+msgstr ""
+
+#: src/stages.ts
+msgid "Precision {precision}: {help}."
+msgstr ""
+
+#: src/stages.ts
+msgid "Each district gets its own season."
+msgstr ""
+
+#: src/stages.ts
+msgid "One season shape for all districts."
+msgstr ""
+
+#: src/stages.ts
+msgid "{nLags} mo. back"
+msgstr ""
+
+#: src/stages.ts
+msgid "Precision {precision}"
+msgstr ""
+
+#: src/stages.ts
+msgid "Shared season"
+msgstr ""
+
+#: src/stages.ts
+msgid "The default choices keep the package name."
+msgstr ""
+
+#: src/stages.ts
+msgid "Fitted on {TRAINING_YEARS}"
+msgstr ""
+
+#: src/stages.ts
+msgid "Learned how cases follow {0} in the months before, and the usual season."
+msgstr ""
+
+#: src/stages.ts
+msgid "Learned the usual season, and how cases in one month follow the months before."
+msgstr ""
+
+#: src/stages.ts
+msgid "{FORECAST_YEAR}: a band for each month"
+msgstr ""
+
+#: src/stages.ts
+msgid "Chap draws many samples from the fitted model. Their spread is the band."
+msgstr ""
+
+#: src/stages.ts
+msgid "Nothing to choose. One rule, no climate data."
+msgstr ""
+
+#: src/stages.ts
+msgid "No open choices"
+msgstr ""
+
+#: src/stages.ts
+msgid "Only one configuration exists, so Chap makes it for you. You never see this step."
+msgstr ""
+
+#: src/stages.ts
+msgid "Remembers {TRAINING_YEARS}"
+msgstr ""
+
+#: src/stages.ts
+msgid "Training is just storing the history: the middle value of each month across past years."
+msgstr ""
+
+#: src/stages.ts
+msgid "{FORECAST_YEAR}: the same months of past years"
+msgstr ""
+
+#: src/stages.ts
+msgid "The band comes from how much the same month varied between years."
+msgstr ""
+
+#: src/stages.ts
+msgid "Equations with biting rate, incubation time and more. The developers set them."
+msgstr ""
+
+#: src/stages.ts
+msgid "Biting rate: fixed"
+msgstr ""
+
+#: src/stages.ts
+msgid "Incubation time: fixed"
+msgstr ""
+
+#: src/stages.ts
+msgid "Every choice was made by the developers. You get it ready to use."
+msgstr ""
+
+#: src/stages.ts
+msgid "Calibrated earlier, outside Chap"
+msgstr ""
+
+#: src/stages.ts
+msgid "The developers tuned it on data from elsewhere. Chap does not run a training step."
+msgstr ""
+
+#: src/stages.ts
+msgid "Some packages do the fitting inside the predict step instead, each time you ask for a forecast."
+msgstr ""
+
+#: src/stages.ts
+msgid "{FORECAST_YEAR}: the equations run forward"
+msgstr ""
+
+#: src/stages.ts
+msgid "Many runs with slightly different starting points. Their spread is the band."
+msgstr ""

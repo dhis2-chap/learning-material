@@ -1,0 +1,93 @@
+# Written by pnpm i18n extract; do not edit. The project (o:hisp-uio:p:chap-learning-material) is set in scripts/i18n.ts.
+[main]
+host = https://app.transifex.com
+
+[o:hisp-uio:p:chap-learning-material:r:seminar-comparing-models]
+file_filter = material/moh-seminar/seminar-comparing-models/i18n/<lang>.po
+source_file = material/moh-seminar/seminar-comparing-models/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:seminar-decisions]
+file_filter = material/moh-seminar/seminar-decisions/i18n/<lang>.po
+source_file = material/moh-seminar/seminar-decisions/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:seminar-evaluation]
+file_filter = material/moh-seminar/seminar-evaluation/i18n/<lang>.po
+source_file = material/moh-seminar/seminar-evaluation/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:seminar-models]
+file_filter = material/moh-seminar/seminar-models/i18n/<lang>.po
+source_file = material/moh-seminar/seminar-models/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:seminar-statistics]
+file_filter = material/moh-seminar/seminar-statistics/i18n/<lang>.po
+source_file = material/moh-seminar/seminar-statistics/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:metrics-together]
+file_filter = material/metrics/metrics-together/i18n/<lang>.po
+source_file = material/metrics/metrics-together/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:session-1]
+file_filter = material/presentations/session-1/i18n/<lang>.po
+source_file = material/presentations/session-1/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:session-2]
+file_filter = material/presentations/session-2/i18n/<lang>.po
+source_file = material/presentations/session-2/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:session-3]
+file_filter = material/presentations/session-3/i18n/<lang>.po
+source_file = material/presentations/session-3/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:data]
+file_filter = packages/data/i18n/<lang>.po
+source_file = packages/data/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:deck]
+file_filter = packages/deck/i18n/<lang>.po
+source_file = packages/deck/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:slides]
+file_filter = packages/slides/i18n/<lang>.po
+source_file = packages/slides/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:teaching]
+file_filter = packages/teaching/i18n/<lang>.po
+source_file = packages/teaching/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:series-moh-seminar]
+file_filter = material/series/moh-seminar/i18n/<lang>.po
+source_file = material/series/moh-seminar/i18n/en.pot
+source_lang = en
+type = PO
+
+[o:hisp-uio:p:chap-learning-material:r:site]
+file_filter = material/i18n/<lang>.po
+source_file = material/i18n/en.pot
+source_lang = en
+type = PO

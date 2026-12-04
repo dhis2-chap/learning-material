@@ -14,6 +14,7 @@ data: chap
 # elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
 # custom-data: "Invented quiz numbers, cleared with <who> on <date>"
 custom-data: "Real data, not from Chap: for Malawi as a whole and the malaria seasons 2006 to 2023 (without 2013), the mean over 27 districts of the incidence in the peak month, with rainfall (CHIRPS v3) and temperature (ERA5-Land) over the months before it, and the monthly cases of the country, worked out from the public repository dhis2/climate-health-data (folder mwi; cases from Elling et al. 2025, CC BY 4.0) and saved in src/data/malawi-seasons.json. Used so the session shows the points on real case data. Asked for by Knut on 2026-12-03. The Chap snapshot in src/data/chap.json is not shown on any slide."
+languages: [fr]
 builds-on: []
 tags: []
 topics: []

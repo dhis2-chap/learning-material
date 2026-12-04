@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: series-moh-seminar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: series.yaml
+msgid "Seminar on models and evaluation"
+msgstr ""
+
+#: series.yaml
+msgid "A seminar for ministry of health staff on what a model is in Chap, how forecasts support decisions, and how to evaluate and compare models."
+msgstr ""
+
+#: series.md
+msgid "Preparation"
+msgstr ""
+
+#: series.md
+msgid "**From linear regression to the models in Chap** Training, predicting, validating, testing and uncertainty, shown on linear regression with real malaria data, and what changes for the models in Chap. For those who want to connect the statistics they know to the rest of the seminar."
+msgstr ""
+
+#: series.md
+msgid "Part 1"
+msgstr ""
+
+#: series.md
+msgid "**Models and probabilistic forecasts** What a model is in Chap: how it is trained, trained again and used to predict. We look at forecasts that give a range of values, not one number, and that reach several periods ahead."
+msgstr ""
+
+#: series.md
+msgid "Part 2"
+msgstr ""
+
+#: series.md
+msgid "**Decisions from probabilistic forecasts** How a forecast with a range of values supports a decision: the probability that cases cross a threshold, and ranking districts or facilities."
+msgstr ""
+
+#: series.md
+msgid "Builds on Part 1."
+msgstr ""
+
+#: series.md
+msgid "Part 3"
+msgstr ""
+
+#: series.md
+msgid "**Evaluating models** What to evaluate in a forecast, and how. We look at overfitting, at backtesting and what it can tell you on a small dataset, and at reading evaluation plots and metrics together."
+msgstr ""
+
+#: series.md
+msgid "Builds on Part 2."
+msgstr ""
+
+#: series.md
+msgid "Part 4"
+msgstr ""
+
+#: series.md
+msgid "**Baseline models and comparing many models** What a baseline model is and how to tell whether a model is better than it. We end with what to watch for when you evaluate many models."
+msgstr ""
+
+#: series.md
+msgid "Builds on Part 3."
+msgstr ""

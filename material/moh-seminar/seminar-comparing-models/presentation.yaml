@@ -13,6 +13,7 @@ data: either
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
 # elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
 # custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+languages: [fr]
 builds-on: [seminar-evaluation]
 tags: []
 topics: []
