@@ -85,3 +85,17 @@
 .guess-reveal p {
     margin: 0;
 }
+.open-app {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 14px 0;
+}
+.open-app .button {
+    font-size: 18px;
+}
+.open-app-status {
+    color: var(--muted);
+    font-size: 18px;
+}

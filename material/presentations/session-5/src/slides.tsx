@@ -9,6 +9,7 @@ import { chap } from './chap-data';
 import { modelsByCrps } from '@learning-material/slides';
 import { CONCEPT_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, GUESS, SETUP_FEEDBACK } from './questions';
 import { DecisionName, LabelPicker } from './LabelPicker';
+import { OpenModelingApp } from './OpenModelingApp';
 import { ProgressCheck } from './ProgressCheck';
 import type { Task } from './progress';
 
@@ -40,6 +41,20 @@ function feedbackSlide(part: number, title: string, feedback: typeof DATA_FEEDBA
     };
 }
 
+/**
+ * Where to go on when a task did not work: the trainer's Example setup on the training instance, which has its data
+ * imported and its evaluation finished. Each task depends on the one before, so nobody stays stuck.
+ */
+const STUCK: Record<Task, string> = {
+    data: N_('In the Modeling App, open another setup and choose Example, the trainer’s setup. Its data is imported and its evaluation has finished, so you can do Tasks 2 and 3 by reading it. Do not change it. In the feedback, choose “Continued with the Example”.'),
+    evaluate: N_('If your evaluation failed or is still running, open the Example setup and read its comparison with a baseline instead. Yours may finish while you do. In the feedback, choose “Continued with the Example”.'),
+    setup: N_('Decide from the Example setup’s evaluation instead, without creating a prediction setup for it. In the feedback, choose “Decided using the Example”.'),
+};
+
+const Stuck = ({ task }: { task: Task }) => (
+    <Hint title={i18n.t('Didn’t manage?')}><p>{i18n.t(STUCK[task])}</p></Hint>
+);
+
 function checkSlide(part: number, task: Task, title: string, lede: string): Slide {
     return {
         title,
@@ -48,6 +63,7 @@ function checkSlide(part: number, task: Task, title: string, lede: string): Slid
             <>
                 <Heading kicker={i18n.t('What the training Chap saved')} title={i18n.t(title)} lede={i18n.t(lede)} />
                 <ProgressCheck task={task} />
+                <Stuck task={task} />
                 <Note>{i18n.t('The team sees what Chap saved for each label, and when it was checked here. It shows us where people get stuck.')}</Note>
             </>
         ),
@@ -87,7 +103,7 @@ export const presentation: Presentation = {
                     <Heading title={i18n.t('Before you start')} lede={i18n.t('Allow about 30 minutes, plus time for Chap to run your evaluation. Keep this workbook open in a second tab.')} />
                     <Cards columns={2}>
                         <Card title={i18n.t('Signing in')}>
-                            <p>{i18n.t('Sign in to the training DHIS2 with the login in your invitation, then open the Modeling App. Everyone uses the same login, so work only in the decision support setup that starts with your label.')}</p>
+                            <p>{i18n.t('Each task has a button that signs you in to the training DHIS2 and opens the Modeling App. Everyone shares one login, so work only in the decision support setup that starts with your label.')}</p>
                         </Card>
                         <Card title={i18n.t('Your feedback')}>
                             <p>{i18n.t('Try each task before opening its hint. On the next slide, tell us how it went, even if you stopped. The team receives the answers you send with a random browser ID. Leave personal details out of comments.')}</p>
@@ -121,10 +137,12 @@ export const presentation: Presentation = {
                         i18n.t('Use monthly dengue case counts for Lao provinces, January 2020 to December 2024. Include rainfall and air temperature.'),
                         i18n.t('Import the training data. Check which places and months made it into your dataset.'),
                     ]} />
+                    <OpenModelingApp target="new" />
                     <Hint title={i18n.t('Hint for finding and importing the data')}>
                         <p>{i18n.t('Look for “Decision support setup (experimental)” and start a new setup.')}</p>
-                        <p>{i18n.t('Choose the Province level. Match disease_cases to Dengue cases (any), rainfall to Precipitation (CHIRPS), and mean_temperature to Air temperature (ERA5-Land). Remove the unused population column.')}</p>
+                        <p>{i18n.t('Choose the Province level. Match disease_cases to “NCLE: 7. Dengue cases (any)”, rainfall to “CCH - Precipitation (CHIRPS)” and mean_temperature to “CCH - Air temperature (ERA5-Land)”. Remove the unused population column.')}</p>
                     </Hint>
+                    <Stuck task="data" />
                 </>
             ),
         },
@@ -153,10 +171,11 @@ export const presentation: Presentation = {
                         i18n.t('Use the modeling package and configuration named in your invitation. Set the forecast horizon to two months and start one evaluation.'),
                         i18n.t('Find the comparison with a baseline. For one metric, note the two model names and the value shown. Did your configured model do better, worse or about the same?'),
                     ]} />
+                    <OpenModelingApp target="setups" />
                     <Hint title={i18n.t('Hint for reading the scores')}>
                         <p>{i18n.t('In the evaluation table, look for “Compare with baseline”. When it is on, a positive value means your model did better on that metric, a negative value means it did worse, and zero means a tie.')}</p>
                     </Hint>
-                    <Note>{rich(i18n.t('If your job is queued, leave it running. You can inspect the trainer’s Example setup without changing it, or try the <example>saved example</example>. Return to your own setup for Task 3.'), { example: exampleLink() })}</Note>
+                    <Stuck task="evaluate" />
                 </>
             ),
         },
@@ -178,9 +197,11 @@ export const presentation: Presentation = {
                             <p>{i18n.t('Do not create a prediction setup. Pick one reason from the baseline comparison or the forecast plot that you would give your team.')}</p>
                         </Card>
                     </Cards>
+                    <OpenModelingApp target="setups" />
                     <Hint title={i18n.t('Hint for checking the model')}>
                         <p>{i18n.t('Continue from the evaluation to “Create prediction setup”. Choose a model in the table to see its forecasts. For this exercise you can leave signals and DHIS2 output empty.')}</p>
                     </Hint>
+                    <Stuck task="setup" />
                 </>
             ),
         },

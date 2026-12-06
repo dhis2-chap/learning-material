@@ -11,6 +11,7 @@ const progress = options([
     N_('Finished with help'),
     N_('Got partway'),
     N_('Could not start'),
+    N_('Continued with the Example'),
 ]);
 const ease = options([N_('1 (very difficult)'), '2', '3', '4', '5', '6', N_('7 (very easy)')]);
 
@@ -40,7 +41,7 @@ export const SETUP_FEEDBACK = feedback('setup',
     N_('What did you decide about your prediction setup?'),
     N_('How easy or difficult was it to decide whether to use the model?'),
     N_('What evidence shaped your decision? What else did you want the app to show you? (Optional)'),
-    options([N_('Created my prediction setup'), N_('Decided against using this model'), N_('Got partway'), N_('Could not start')]),
+    options([N_('Created my prediction setup'), N_('Decided against using this model'), N_('Got partway'), N_('Could not start'), N_('Decided using the Example')]),
 );
 
 /**

@@ -64,3 +64,14 @@ describe('task checks', () => {
         expect(oks('setup', report({ setups: [{ name: 'W17 dengue staffing', model: 'monthly_webinar', created: null }] }))).toEqual([true]);
     });
 });
+
+describe('opening the Modeling App', () => {
+    it('links a new setup with the decision name, and the setups list otherwise', async () => {
+        const { appLink, sameSite } = await import('../appLink');
+        expect(appLink('https://dhis2.example/training', 'new', 'Heron42 dengue staffing'))
+            .toBe('https://dhis2.example/training/apps/dhis2-chapmodeling-app#/guided/data?import=true&name=Heron42%20dengue%20staffing');
+        expect(appLink('https://dhis2.example/training', 'setups')).toBe('https://dhis2.example/training/apps/dhis2-chapmodeling-app#/guided');
+        expect(sameSite('chap-sandbox.dhis2.org', 'climate.im.dhis2.org')).toBe(true);
+        expect(sameSite('chap-learning-materials.edvinas.no', 'climate.im.dhis2.org')).toBe(false);
+    });
+});

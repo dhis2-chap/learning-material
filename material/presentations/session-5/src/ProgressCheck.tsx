@@ -124,7 +124,7 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
                     <p className="progress-stage">{i18n.t(STAGE_TEXT[shown.stage])}</p>
                     {task === 'evaluate' && <GuessReveal report={shown} guess={guess} />}
                     <ul className="progress-items">
-                        {taskChecks(shown, task).map(item => (
+                        {taskChecks({ ...shown, label }, task).map(item => (
                             <li key={item.text} className={item.ok ? 'progress-ok' : 'progress-todo'}>
                                 <span className="progress-mark" aria-label={item.ok ? i18n.t('Done') : i18n.t('To check')}>{item.ok ? '✓' : '!'}</span>
                                 {item.text}

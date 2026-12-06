@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { i18n, useExporting } from '@learning-material/deck';
+import { decisionName } from './appLink';
 import { cleanLabel, isLabel, suggestLabel, usePracticeLabel } from './label';
 import './progress.css';
 
@@ -59,5 +60,5 @@ export const LabelPicker = () => {
 export const DecisionName = () => {
     const [label] = usePracticeLabel();
     const exporting = useExporting();
-    return <strong>{i18n.t('{{label}} dengue staffing', { label: !exporting && isLabel(label) ? label : 'Heron42' })}</strong>;
+    return <strong>{decisionName(!exporting && isLabel(label) ? label : 'Heron42')}</strong>;
 };

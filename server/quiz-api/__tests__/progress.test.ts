@@ -172,4 +172,16 @@ describe('the progress routes', () => {
             .toEqual([['EXAMPLE', 'evaluated', 0], ['W4', 'evaluated', 0], ['W17', 'setup', 0], ['W99', 'none', 1], ['W170', 'imported', 0]]);
         expect(labels[3].sessions).toEqual(['WEBINAR-5']);
     });
+
+    it('gives the training login only when the server has one', async () => {
+        const db = openDatabase(':memory:');
+        const login = { url: 'https://dhis2.example/training', username: 'learner', password: 'pw' };
+        server = createServer(createApp({ db, trainingLogin: login }));
+        await new Promise<void>(resolve => server!.listen(0, '127.0.0.1', resolve));
+        const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/quiz-api`;
+        expect(await (await fetch(`${base}/training-login`)).json()).toEqual(login);
+        server.close();
+        const off = await start();
+        expect((await fetch(`${off.base}/training-login`)).status).toBe(503);
+    });
 });

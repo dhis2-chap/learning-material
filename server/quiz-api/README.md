@@ -50,6 +50,7 @@ got where, next to their task feedback. Chap Core is read at most every 15 secon
 | `PORT` | `8787` | |
 | `CHAP_PROGRESS_URL` | none | The training Chap Core, e.g. `https://chap-learning.edvinas.no`. With the token, switches on `/progress`. |
 | `CHAP_PROGRESS_TOKEN` | none | A Chap Core named token with the `viewer` tier. Never an analyst or admin token. |
+| `TRAINING_DHIS2_URL`, `TRAINING_DHIS2_USERNAME`, `TRAINING_DHIS2_PASSWORD` | none | The shared participant login of a training DHIS2, which the workbook's "Open the Modeling App" signs in with. Public by design while a training runs: an account with the Modeling App only, changed or removed when the training ends. |
 
 ```sh
 # Locally, from the repository root (results key "dev"); presentations started with `pnpm dev` forward /quiz-api here.
@@ -106,6 +107,9 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
 - `GET /quiz-api/progress/all?presentation=<slug>` with `Authorization: Bearer <RESULTS_KEY>`: every label found in
   Chap Core or checked from the workbook, with when it was imported, evaluated and made a prediction setup, and how
   many browsers checked it.
+- `GET /quiz-api/training-login`: no key. `{ url, username, password }` of the training DHIS2's shared login, `503`
+  when the server has none. The workbook signs in with it from the same site (dhis2.org, on the DHIS2 CORS allowlist),
+  as chap.dhis2.org's "Try the demo" does.
 - `GET /quiz-api/health`.
 
 To export everything: `sqlite3 answers.db -csv -header "SELECT * FROM answers" > answers.csv`.

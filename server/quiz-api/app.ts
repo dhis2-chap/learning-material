@@ -441,11 +441,16 @@ export interface AppOptions {
     answersPerMinute?: number;
     /** Reads the training Chap Core for progress checks. Without it, they are switched off. */
     chap?: ChapReader;
+    /**
+     * The shared participant login on a training DHIS2, which the workbook signs in with. Public by design while a
+     * training runs (anyone who opens the workbook can use it), so it must be an account with the Modeling App only.
+     */
+    trainingLogin?: { url: string; username: string; password: string };
     now?: () => number;
 }
 
 /** The request handler. Paths are the same with or without the /quiz-api prefix, so a proxy may strip it or not. */
-export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, now = Date.now }: AppOptions) => {
+export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, trainingLogin, now = Date.now }: AppOptions) => {
     const insertAnswer = 'INSERT INTO answers (received_at, presentation, session, participant, question, attempt, choice, label, correct, text)';
     const insert = db.prepare(`${insertAnswer} VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const sameQuestion = 'presentation = ? AND session = ? AND participant = ? AND question = ?';
@@ -604,6 +609,15 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, now = 
                         report.stage, presentation, report.label, participant, session);
                 }
                 return send(res, 200, report);
+            }
+
+            // The training DHIS2's shared login, for the workbook's "Open the Modeling App". Kept out of the public
+            // repository so it can be changed or switched off when the training ends.
+            if (path === '/training-login' && req.method === 'GET') {
+                if (!trainingLogin) return send(res, 503, { error: 'no training login: set TRAINING_DHIS2_URL, _USERNAME and _PASSWORD on the server' });
+                const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
+                if (!allowCheck(address)) return send(res, 429, { error: 'too many requests, wait a minute' });
+                return send(res, 200, trainingLogin);
             }
 
             // Every practice label in the training Chap Core, with who checked it from the workbook. For trainers.
