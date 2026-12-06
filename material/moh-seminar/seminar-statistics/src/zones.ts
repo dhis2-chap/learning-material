@@ -1,6 +1,7 @@
 import { DISTRICTS, ROWS, SEASON_LEFT_OUT } from './data';
 import { RANGE_SHARE } from './more';
 import { mean, regressionFit, solve, spread } from './regression';
+import { N_ } from '@learning-material/deck/i18n';
 
 // An example for the part on counts: the districts grouped into five zones, so that the same model meets small and
 // large numbers of cases. The zones are made for this example from where the districts lie; they are not an official
@@ -8,11 +9,11 @@ import { mean, regressionFit, solve, spread } from './regression';
 // month, and its population the sum of theirs (worked back from cases and incidence, as in more.ts).
 
 export const ZONES = [
-    { name: 'Lower Shire', districts: ['Chikwawa', 'Nsanje'] },
-    { name: 'North', districts: ['Chitipa', 'Karonga', 'Rumphi', 'Mzimba', 'Nkhata Bay'] },
-    { name: 'Lakeshore', districts: ['Nkhotakota', 'Salima', 'Mangochi', 'Balaka', 'Machinga'] },
-    { name: 'South highlands', districts: ['Zomba', 'Chiradzulu', 'Blantyre', 'Thyolo', 'Mulanje', 'Phalombe', 'Mwanza', 'Neno'] },
-    { name: 'Central', districts: ['Kasungu', 'Ntchisi', 'Dowa', 'Mchinji', 'Lilongwe', 'Dedza', 'Ntcheu'] },
+    { name: N_('Lower Shire'), districts: ['Chikwawa', 'Nsanje'] },
+    { name: N_('North'), districts: ['Chitipa', 'Karonga', 'Rumphi', 'Mzimba', 'Nkhata Bay'] },
+    { name: N_('Lakeshore'), districts: ['Nkhotakota', 'Salima', 'Mangochi', 'Balaka', 'Machinga'] },
+    { name: N_('South highlands'), districts: ['Zomba', 'Chiradzulu', 'Blantyre', 'Thyolo', 'Mulanje', 'Phalombe', 'Mwanza', 'Neno'] },
+    { name: N_('Central'), districts: ['Kasungu', 'Ntchisi', 'Dowa', 'Mchinji', 'Lilongwe', 'Dedza', 'Ntcheu'] },
 ];
 /** Districts of the data that no zone has, or that a zone names twice: empty when the zones cover the country once. */
 export const ZONE_GAPS = [...DISTRICTS, ...ZONES.flatMap(zone => zone.districts)].filter((district, _, all) => all.filter(item => item === district).length !== 2);

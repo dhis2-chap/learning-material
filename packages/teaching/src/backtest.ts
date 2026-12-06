@@ -1,6 +1,7 @@
 import type { HighChartsData } from '@chap-blocks/ui';
 import type { Forecaster, Quantiles } from './baselines';
 import type { MonthlyCases } from '@learning-material/data';
+import { N_ } from '@learning-material/deck/i18n';
 
 export interface BacktestPoint {
     period: string;
@@ -65,8 +66,8 @@ export interface TestYear {
 export const BACKTEST_HORIZON = 3;
 
 export const TEST_YEARS: TestYear[] = [
-    { year: '2025', label: '2025 · a normal year', splits: ['202501', '202504', '202507', '202510'] },
-    { year: '2024', label: '2024 · an outbreak year', splits: ['202401', '202404', '202407', '202410'] },
+    { year: '2025', label: N_('2025 · a normal year'), splits: ['202501', '202504', '202507', '202510'] },
+    { year: '2024', label: N_('2024 · an outbreak year'), splits: ['202401', '202404', '202407', '202410'] },
 ];
 
 /**

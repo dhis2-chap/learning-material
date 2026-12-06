@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { scoredPeriods } from '../ShortDatasetPicture';
+import { scoredPeriods } from '../scoredPeriods';
 
 // The deck's blocks need a browser to be imported (chap-blocks pulls in DHIS2 UI and maps), and the tests here run in
 // Node. So this reads the sources as text: every title this deck takes from another presentation must be written in
@@ -37,7 +37,7 @@ describe('seminar-evaluation', () => {
     });
 
     it('has no title twice', () => {
-        const own = [...slides.matchAll(/^\s+title: '([^']+)'/gm)].map(([, title]) => title);
+        const own = [...slides.matchAll(/^\s+title: (?:N_\()?'([^']+)'/gm)].map(([, title]) => title);
         const titles = [...own, ...taken.map(item => item.title)];
         expect(new Set(titles).size).toBe(titles.length);
     });

@@ -1,0 +1,407 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.786Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.787Z\n"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "All presentations"
+msgstr "All presentations"
+
+msgid "Parts"
+msgstr "Parts"
+
+msgid "Draw on the slide (P). C clears, Esc stops. Nothing is saved."
+msgstr "Draw on the slide (P). C clears, Esc stops. Nothing is saved."
+
+msgid "Pen"
+msgstr "Pen"
+
+msgid "Save the slides as PDF or PowerPoint (E)"
+msgstr "Save the slides as PDF or PowerPoint (E)"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Full screen (F)"
+msgstr "Full screen (F)"
+
+msgid "Exit full screen"
+msgstr "Exit full screen"
+
+msgid "Full screen"
+msgstr "Full screen"
+
+msgid "{{number}} of {{total}}: {{title}}"
+msgstr "{{number}} of {{total}}: {{title}}"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Step {{step}} of {{steps}}"
+msgstr "Step {{step}} of {{steps}}"
+
+msgid "← → to move · F full screen · P pen"
+msgstr "← → to move · F full screen · P pen"
+
+msgid "Next point"
+msgstr "Next point"
+
+msgid "The end"
+msgstr "The end"
+
+msgid "Could not save."
+msgstr "Could not save."
+
+msgid "Removed from {{file}} ({{places}} places)"
+msgstr "Removed from {{file}} ({{places}} places)"
+
+msgid "Saved in {{file}} ({{places}} places)"
+msgstr "Saved in {{file}} ({{places}} places)"
+
+msgid "Removed from {{file}}"
+msgstr "Removed from {{file}}"
+
+msgid "Saved in {{file}}"
+msgstr "Saved in {{file}}"
+
+msgid "Could not save: is pnpm dev running?"
+msgstr "Could not save: is pnpm dev running?"
+
+msgid ""
+"Click a text on the slide to change it. Enter or a click elsewhere saves, "
+"Shift+Enter adds a line, Esc cancels. Deleting all of a text removes it. "
+"Alt+click changes only one part of a sentence with bold words."
+msgstr ""
+"Click a text on the slide to change it. Enter or a click elsewhere saves, "
+"Shift+Enter adds a line, Esc cancels. Deleting all of a text removes it. "
+"Alt+click changes only one part of a sentence with bold words."
+
+msgid "Done editing"
+msgstr "Done editing"
+
+msgid "Edit text"
+msgstr "Edit text"
+
+msgid "{{title}} (continued)"
+msgstr "{{title}} (continued)"
+
+msgid "Export · {{label}} · Chap"
+msgstr "Export · {{label}} · Chap"
+
+msgid "← Back to the slides"
+msgstr "← Back to the slides"
+
+msgid "Export {{label}} · {{title}}"
+msgstr "Export {{label}} · {{title}}"
+
+msgid "{{pages}} pages, 16:9; scroll the preview to see them."
+msgstr "{{pages}} pages, 16:9; scroll the preview to see them."
+
+msgid "Drawing the pages…"
+msgstr "Drawing the pages…"
+
+msgid ""
+"For a PDF, choose Save as PDF as the destination in the print window. "
+"PowerPoint keeps each slide as a picture, with its text in the speaker "
+"notes; Google Slides opens it with File, Import slides."
+msgstr ""
+"For a PDF, choose Save as PDF as the destination in the print window. "
+"PowerPoint keeps each slide as a picture, with its text in the speaker "
+"notes; Google Slides opens it with File, Import slides."
+
+msgid "A page for every step"
+msgstr "A page for every step"
+
+msgid "Save as PDF"
+msgstr "Save as PDF"
+
+msgid "Making PowerPoint…"
+msgstr "Making PowerPoint…"
+
+msgid "Download PowerPoint"
+msgstr "Download PowerPoint"
+
+msgid ""
+"The PowerPoint file could not be made in this browser. Try Chrome or Edge, "
+"or save as PDF."
+msgstr ""
+"The PowerPoint file could not be made in this browser. Try Chrome or Edge, "
+"or save as PDF."
+
+msgid "Cut off at the bottom: {{titles}}."
+msgstr "Cut off at the bottom: {{titles}}."
+
+msgid "The pages to export"
+msgstr "The pages to export"
+
+msgid "QR code for {{text}}"
+msgstr "QR code for {{text}}"
+
+msgid "Scan to answer on your phone"
+msgstr "Scan to answer on your phone"
+
+msgid "Scan to answer, or open <link/>"
+msgstr "Scan to answer, or open <link/>"
+
+msgid "Copied"
+msgstr "Copied"
+
+msgid "Copy link for the chat"
+msgstr "Copy link for the chat"
+
+msgid "Start a new room. Answers so far stay saved but are no longer shown."
+msgstr "Start a new room. Answers so far stay saved but are no longer shown."
+
+msgid ""
+"Start a new room with a new code? Answers so far stay saved, but are no "
+"longer shown here."
+msgstr ""
+"Start a new room with a new code? Answers so far stay saved, but are no "
+"longer shown here."
+
+msgid "New room"
+msgstr "New room"
+
+msgid ""
+"Phones cannot open this local address. Restart with <code>pnpm dev "
+"--host</code> (same wifi), or use the hosted site."
+msgstr ""
+"Phones cannot open this local address. Restart with <code>pnpm dev "
+"--host</code> (same wifi), or use the hosted site."
+
+msgid "Leaderboard"
+msgstr "Leaderboard"
+
+msgid "Nobody has joined yet."
+msgstr "Nobody has joined yet."
+
+msgid "{{players}} people playing. Your own place is on your phone."
+msgstr "{{players}} people playing. Your own place is on your phone."
+
+msgid "In the live session, the leaderboard of the quiz shows here."
+msgstr "In the live session, the leaderboard of the quiz shows here."
+
+msgid "Cannot reach the answers service."
+msgstr "Cannot reach the answers service."
+
+msgid "{{count}} answers"
+msgid_plural "{{count}} answers"
+msgstr[0] "{{count}} answer"
+msgstr[1] "{{count}} answers"
+
+msgid "Answered on phones in the live session."
+msgstr "Answered on phones in the live session."
+
+msgid "Answered on phones in the live session: {{help}}"
+msgstr "Answered on phones in the live session: {{help}}"
+
+msgid "Answers appear here as people send them."
+msgstr "Answers appear here as people send them."
+
+msgid "Hide the answer"
+msgstr "Hide the answer"
+
+msgid "Show the answer"
+msgstr "Show the answer"
+
+msgid "In the live session, a QR code here lets people join from their phones."
+msgstr "In the live session, a QR code here lets people join from their phones."
+
+msgid "people connected"
+msgid_plural "people connected"
+msgstr[0] "person connected"
+msgstr[1] "people connected"
+
+msgid "Send the new answer"
+msgstr "Send the new answer"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Not sent. Check your connection and try again."
+msgstr "Not sent. Check your connection and try again."
+
+msgid "Sending…"
+msgstr "Sending…"
+
+msgid "The answer has been shown."
+msgstr "The answer has been shown."
+
+msgid "Right: {{points}} points."
+msgstr "Right: {{points}} points."
+
+msgid "Right."
+msgstr "Right."
+
+msgid "Not right this time."
+msgstr "Not right this time."
+
+msgid "Sent. Your first answer counts."
+msgstr "Sent. Your first answer counts."
+
+msgid "Sent. You can change your answer."
+msgstr "Sent. You can change your answer."
+
+msgid "Sent. A new answer replaces this one."
+msgstr "Sent. A new answer replaces this one."
+
+msgid "Answer · {{label}} · Chap"
+msgstr "Answer · {{label}} · Chap"
+
+msgid "Cannot reach the answers service. This page keeps trying."
+msgstr "Cannot reach the answers service. This page keeps trying."
+
+msgid "Waiting for the next question. Keep this page open: it changes by itself."
+msgstr "Waiting for the next question. Keep this page open: it changes by itself."
+
+msgid "Connecting…"
+msgstr "Connecting…"
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid "← Previous"
+msgstr "← Previous"
+
+msgid "Back to live"
+msgstr "Back to live"
+
+msgid "Live now"
+msgstr "Live now"
+
+msgid "{{position}} of {{total}}"
+msgstr "{{position}} of {{total}}"
+
+msgid "Waiting"
+msgstr "Waiting"
+
+msgid "Next →"
+msgstr "Next →"
+
+msgid ""
+"Cannot reach the answers service. Check your connection; this page keeps "
+"trying."
+msgstr ""
+"Cannot reach the answers service. Check your connection; this page keeps "
+"trying."
+
+msgid "You are <strong>{{name}}</strong>"
+msgstr "You are <strong>{{name}}</strong>"
+
+msgid "{{score}} points · place {{rank}} of {{players}}"
+msgstr "{{score}} points · place {{rank}} of {{players}}"
+
+msgid ""
+"Anonymous: your name here is made up. Only a random number for this phone "
+"and your answers are saved."
+msgstr ""
+"Anonymous: your name here is made up. Only a random number for this phone "
+"and your answers are saved."
+
+msgid "Session code (if your trainer gave you one)"
+msgstr "Session code (if your trainer gave you one)"
+
+msgid "e.g. MW-2026-11"
+msgstr "e.g. MW-2026-11"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Your answers are saved under {{code}}."
+msgstr "Your answers are saved under {{code}}."
+
+msgid "No code: your answers are still saved, without a session."
+msgstr "No code: your answers are still saved, without a session."
+
+msgid "Sent. Thank you."
+msgstr "Sent. Thank you."
+
+msgid "You have not answered any questions yet."
+msgstr "You have not answered any questions yet."
+
+msgid ""
+"Right on the first try: {{right}} of {{answered}} ({{missing}} not "
+"answered)."
+msgstr ""
+"Right on the first try: {{right}} of {{answered}} ({{missing}} not "
+"answered)."
+
+msgid "Right on the first try: {{right}} of {{answered}}."
+msgstr "Right on the first try: {{right}} of {{answered}}."
+
+msgid "Right first time."
+msgstr "Right first time."
+
+msgid "First pick: {{label}}."
+msgstr "First pick: {{label}}."
+
+msgid "Not answered."
+msgstr "Not answered."
+
+msgid "The answer is <strong>{{answer}}</strong>."
+msgstr "The answer is <strong>{{answer}}</strong>."
+
+msgid ""
+"Clear your answers on this device, so someone else can start fresh? Answers "
+"already sent stay saved."
+msgstr ""
+"Clear your answers on this device, so someone else can start fresh? Answers "
+"already sent stay saved."
+
+msgid "Start over on this device"
+msgstr "Start over on this device"
+
+msgid "Discuss in pairs, then pick an answer."
+msgstr "Discuss in pairs, then pick an answer."
+
+msgid "Pick the answer you think is right. If it is wrong, you can try again."
+msgstr "Pick the answer you think is right. If it is wrong, you can try again."
+
+msgid "Yes."
+msgstr "Yes."
+
+msgid "Not quite. Try another."
+msgstr "Not quite. Try another."
+
+msgid "This slide was clear"
+msgstr "This slide was clear"
+
+msgid "This slide was not clear"
+msgstr "This slide was not clear"
+
+msgid "Comment"
+msgstr "Comment"
+
+msgid "Comment or question on this slide"
+msgstr "Comment or question on this slide"
+
+msgid "Could not send it. Try again."
+msgstr "Could not send it. Try again."
+
+msgid "Anonymous. The Chap team reads it."
+msgstr "Anonymous. The Chap team reads it."
+
+msgid "Part {{part}} of {{of}}"
+msgstr "Part {{part}} of {{of}}"
+
+msgid "Recording to come"
+msgstr "Recording to come"
+
+msgid "Screenshot to come"
+msgstr "Screenshot to come"
+
+msgid "{{missing}}: {{caption}}"
+msgstr "{{missing}}: {{caption}}"
+
+msgid "…"
+msgstr "…"
+
+msgid "<strong>Everything is online</strong>: see <link>the site</link>."
+msgstr "<strong>Everything is online</strong>: see <link>the site</link>."

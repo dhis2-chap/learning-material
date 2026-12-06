@@ -1,5 +1,6 @@
 import './model-stages.css';
 import { Fragment, useState } from 'react';
+import { i18n, rich } from '@learning-material/deck';
 import {
     DEFAULT_REGRESSION_CHOICES,
     EXAMPLES,
@@ -26,7 +27,7 @@ export const ModelStages = ({ initialExample = 'regression' }: { initialExample?
     const [exampleId, setExampleId] = useState<ExampleId>(initialExample);
     const [choices, setChoices] = useState<RegressionChoices>(DEFAULT_REGRESSION_CHOICES);
     const example = exampleById(exampleId);
-    const fills = stageFills(exampleId, choices);
+    const fills = stageFills(exampleId, choices, { t: (text, values) => i18n.t(text, values) });
 
     const toggleCovariate = (key: CovariateKey) =>
         setChoices(current => ({
@@ -37,7 +38,7 @@ export const ModelStages = ({ initialExample = 'regression' }: { initialExample?
     return (
         <div className="model-stages">
             <div className="toolbar">
-                <div className="chips" role="radiogroup" aria-label="Example package">
+                <div className="chips" role="radiogroup" aria-label={i18n.t('Example package')}>
                     {EXAMPLES.map(item => (
                         <button
                             key={item.id}
@@ -47,11 +48,11 @@ export const ModelStages = ({ initialExample = 'regression' }: { initialExample?
                             className={item.id === exampleId ? 'chip chip-on' : 'chip'}
                             onClick={() => setExampleId(item.id)}
                         >
-                            {item.label}
+                            {i18n.t(item.label)}
                         </button>
                     ))}
                 </div>
-                <p className="muted model-stages-summary">{example.summary}</p>
+                <p className="muted model-stages-summary">{i18n.t(example.summary)}</p>
             </div>
 
             <div className="flow flow-4">
@@ -64,10 +65,10 @@ export const ModelStages = ({ initialExample = 'regression' }: { initialExample?
                         )}
                         <div className={`flow-step stage-card stage-${stage.key}`}>
                             <div className="stage-head">
-                                <p className="eyebrow">{stage.title}</p>
-                                <span className={`stage-mode stage-mode-${fills[stage.key].mode}`}>{MODE_LABELS[fills[stage.key].mode]}</span>
+                                <p className="eyebrow">{i18n.t(stage.title)}</p>
+                                <span className={`stage-mode stage-mode-${fills[stage.key].mode}`}>{i18n.t(MODE_LABELS[fills[stage.key].mode])}</span>
                             </div>
-                            <p className="stage-line">{stage.line}</p>
+                            <p className="stage-line">{i18n.t(stage.line)}</p>
                             {exampleId === 'regression' && stage.key === 'package' ? (
                                 <OpenChoices choices={choices} onCovariate={toggleCovariate} onChange={change => setChoices(current => ({ ...current, ...change }))} />
                             ) : (
@@ -79,7 +80,7 @@ export const ModelStages = ({ initialExample = 'regression' }: { initialExample?
             </div>
 
             <p className="muted model-stages-note">
-                Chap’s screens still say <em>model template</em> for a modeling package.
+                {rich(i18n.t('Chap’s screens still say <em>model template</em> for a modeling package.'))}
             </p>
         </div>
     );
@@ -137,10 +138,10 @@ const OpenChoices = ({
 }) => (
     <>
         <p className="stage-headline">
-            <code>ewars_template</code>
+            <code>{'ewars_template'}</code>
         </p>
-        <p className="stage-detail">Open choices. Click to decide:</p>
-        <div className="stage-chips" role="group" aria-label="Climate data to use">
+        <p className="stage-detail">{i18n.t('Open choices. Click to decide:')}</p>
+        <div className="stage-chips" role="group" aria-label={i18n.t('Climate data to use')}>
             {REGRESSION_COVARIATES.map(covariate => (
                 <button
                     key={covariate.key}
@@ -149,13 +150,13 @@ const OpenChoices = ({
                     className={choices.covariates.includes(covariate.key) ? 'chip chip-on stage-choice' : 'chip stage-choice'}
                     onClick={() => onCovariate(covariate.key)}
                 >
-                    {covariate.label}
+                    {i18n.t(covariate.label)}
                 </button>
             ))}
         </div>
-        <Segmented label="Months back (n_lags)" values={LAG_CHOICES} value={choices.nLags as (typeof LAG_CHOICES)[number]} format={String} onPick={nLags => onChange({ nLags })} />
+        <Segmented label={i18n.t('Months back (n_lags)')} values={LAG_CHOICES} value={choices.nLags as (typeof LAG_CHOICES)[number]} format={String} onPick={nLags => onChange({ nLags })} />
         <Segmented
-            label="Precision"
+            label={i18n.t('Precision')}
             values={PRECISION_CHOICES.map(item => item.value)}
             value={choices.precision}
             format={String}
@@ -168,7 +169,7 @@ const OpenChoices = ({
                 className={choices.regionSeasonal ? 'chip chip-on stage-choice' : 'chip stage-choice'}
                 onClick={() => onChange({ regionSeasonal: !choices.regionSeasonal })}
             >
-                Season per district
+                {i18n.t('Season per district')}
             </button>
         </div>
     </>

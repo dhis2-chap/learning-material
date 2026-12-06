@@ -1,6 +1,6 @@
 import './coverage.css';
 import './baselineReminder.css';
-import { Heading, Points, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, Points, rich, type Slide } from '@learning-material/deck';
 import { chap } from '../chap-data';
 
 // What a baseline model is and why a model should beat it, with one comparison from the backtests saved with this
@@ -22,11 +22,11 @@ const Against = ({ hidden }: { hidden: boolean }) => {
     const { baseline, model, better } = found;
     const rows = [
         { label: <code>{model.model}</code>, crps: model.crps },
-        { label: 'Seasonal shift persistence (baseline model)', crps: baseline.crps },
+        { label: i18n.t('Seasonal shift persistence (baseline model)'), crps: baseline.crps },
     ];
     return (
         <div className={hidden ? 'baseline-against reveal-hidden' : 'baseline-against'} aria-hidden={hidden || undefined}>
-            <h3>CRPS on the same backtest: lower is better</h3>
+            <h3>{i18n.t('CRPS on the same backtest: lower is better')}</h3>
             <div className="coverage-rows">
                 {rows.map((row, index) => (
                     <div key={index} style={{ display: 'contents' }}>
@@ -38,28 +38,28 @@ const Against = ({ hidden }: { hidden: boolean }) => {
                     </div>
                 ))}
             </div>
-            <p className="baseline-better"><strong>{Math.round(better * 100)}% better</strong> than the baseline model.</p>
-            <p className="muted">Two backtests on Chap, {model.splits} splits each. The case numbers are simulated.</p>
+            <p className="baseline-better">{rich(i18n.t('<strong>{{percent}}% better</strong> than the baseline model.', { percent: Math.round(better * 100) }))}</p>
+            <p className="muted">{i18n.t('Two backtests on Chap, {{splits}} splits each. The case numbers are simulated.', { splits: model.splits })}</p>
         </div>
     );
 };
 
 const ITEMS = [
-    <><strong>A baseline model</strong> is a model that follows a simple rule. It uses only past cases, no covariates such as rainfall or temperature.</>,
-    <><strong>A score alone says little.</strong> “CRPS 6.9”: is that good? It depends on how hard the place is to forecast.</>,
-    <><strong>So compare with a baseline model</strong> on the same data. Always say which one.</>,
-    <><strong>A model should beat the baseline.</strong> If it does not, it is not worth its extra data and effort.</>,
+    N_('<strong>A baseline model</strong> is a model that follows a simple rule. It uses only past cases, no covariates such as rainfall or temperature.'),
+    N_('<strong>A score alone says little.</strong> “CRPS 6.9”: is that good? It depends on how hard the place is to forecast.'),
+    N_('<strong>So compare with a baseline model</strong> on the same data. Always say which one.'),
+    N_('<strong>A model should beat the baseline.</strong> If it does not, it is not worth its extra data and effort.'),
 ];
 
 export const baselineReminder: Slide = {
-    title: 'Baseline models: a reminder',
+    title: N_('Baseline models: a reminder'),
     part: 0,
     steps: ITEMS.length - 1,
     content: ({ step }) => (
         <>
-            <Heading title="Baseline models: a reminder" />
+            <Heading title={i18n.t('Baseline models: a reminder')} />
             <div className="baseline-layout">
-                <Points step={step} items={ITEMS} />
+                <Points step={step} items={ITEMS.map(item => rich(i18n.t(item)))} />
                 <Against hidden={step < 2} />
             </div>
         </>

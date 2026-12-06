@@ -3,6 +3,7 @@ import { BACKTEST_HORIZON, backtest, type BacktestPoint } from './backtest';
 import { QUANTILE_LEVELS, type Forecaster, type Quantiles } from './baselines';
 import type { QuantileKey } from '@chap-blocks/ui';
 import type { OutbreakMetricsTableProps } from '@chap-blocks/ui/tables';
+import { N_ } from '@learning-material/deck/i18n';
 
 /**
  * Outbreak metrics as chap-core computes them (`chap_core/assessment/outbreak_metrics/scoring.py`), for one level of
@@ -107,18 +108,21 @@ export const outbreakMetrics = ({ tp, fp, fn, tn }: Confusion) => ({
     f1: ratio(2 * tp, 2 * tp + fp + fn),
 });
 
-/** The one level of the demo's alert policy. */
-export const LEVEL = 'Alert';
+/** The one level of the demo's alert policy. English, as a key; translate it where it is shown. */
+export const LEVEL = N_('Alert');
 
 type MetricInfo = OutbreakMetricsTableProps['metrics'][number];
 const binary = (id: string, displayName: string, description: string): MetricInfo => ({ id, displayName, description, kind: 'binary' as MetricInfo['kind'] });
 
-/** The four the modeling app shows first, with chap-core's names and descriptions (`outbreak_metrics/binary.py`). */
+/**
+ * The four the modeling app shows first, with chap-core's names and descriptions (`outbreak_metrics/binary.py`).
+ * Marked for translation; translate them where they are shown.
+ */
 export const OUTBREAK_METRIC_CATALOG: MetricInfo[] = [
-    binary('sensitivity', 'Sensitivity', 'Share of outbreaks that were alerted: TP / (TP + FN).'),
-    binary('ppv', 'PPV', 'Positive predictive value: share of alerts that were outbreaks, TP / (TP + FP).'),
-    binary('specificity', 'Specificity', 'Share of non-outbreaks that were not alerted: TN / (TN + FP).'),
-    binary('f1', 'F1', 'Harmonic mean of sensitivity and PPV: 2TP / (2TP + FP + FN).'),
+    binary('sensitivity', N_('Sensitivity'), N_('Share of outbreaks that were alerted: TP / (TP + FN).')),
+    binary('ppv', N_('PPV'), N_('Positive predictive value: share of alerts that were outbreaks, TP / (TP + FP).')),
+    binary('specificity', N_('Specificity'), N_('Share of non-outbreaks that were not alerted: TN / (TN + FP).')),
+    binary('f1', N_('F1'), N_('Harmonic mean of sensitivity and PPV: 2TP / (2TP + FP + FN).')),
 ];
 
 /** One row of Chap's outbreak-metrics response, for a one-level policy over every horizon. */

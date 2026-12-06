@@ -3,6 +3,7 @@ import './capacity.css';
 import { useMemo, useState } from 'react';
 import { getPeriodNameFromId } from '@chap-blocks/ui';
 import type { CaseSeries } from '@learning-material/data';
+import { i18n } from '@learning-material/deck';
 import { CAPACITY_HORIZON, capacityGrid, capacitySetup, fitCapacity, type CapacityFit, type CapacityGrid, type CapacitySetup, type CapacitySplitFit } from './capacity';
 
 const CHART = { width: 760, height: 260, left: 44, right: 12, top: 22, bottom: 30 };
@@ -19,6 +20,8 @@ const tickStep = (max: number, count: number) => {
 const area = (xs: number[], low: number[], high: number[]) =>
     `M${xs.map((x, index) => `${x},${high[index]}`).join(' L')} L${[...xs].reverse().map((x, index) => `${x},${low[low.length - 1 - index]}`).join(' L')} Z`;
 const line = (xs: number[], ys: number[]) => xs.map((x, index) => `${x},${ys[index]}`).join(' ');
+/** The text for weekly data or the one for monthly data: each is a whole sentence, so it can be translated. */
+const byUnit = (unit: string, week: string, month: string) => (unit === 'week' ? week : month);
 
 /**
  * Real cases, the fit on the last two training years and the forecasts for the held-out periods, each with its bands.
@@ -54,7 +57,11 @@ const CapacityChart = ({ setup, fit, height = CHART.height }: { setup: CapacityS
 
     return (
         <svg className="capacity-chart" viewBox={`0 0 ${CHART.width} ${height}`} role="img"
-            aria-label={`Real cases, the model's fit on the ${setup.unit}s it trained on and its forecasts for the ${setup.unit}s it is tested on, using ${fit.pastPeriods} past ${setup.unit}s`}>
+            aria-label={byUnit(
+                setup.unit,
+                i18n.t("Real cases, the model's fit on the weeks it trained on and its forecasts for the weeks it is tested on, using {{periods}} past weeks", { periods: fit.pastPeriods }),
+                i18n.t("Real cases, the model's fit on the months it trained on and its forecasts for the months it is tested on, using {{periods}} past months", { periods: fit.pastPeriods }),
+            )}>
             <rect x={splitX} y={CHART.top} width={endX - splitX} height={plotHeight} className="capacity-heldout" />
             {ticks.map(tick => (
                 <g key={tick}>
@@ -74,20 +81,20 @@ const CapacityChart = ({ setup, fit, height = CHART.height }: { setup: CapacityS
             ))}
             <polyline points={line(points.map((_, index) => xOf(index)), points.map(point => yOf(point.actual)))} className="capacity-actual" />
             <line x1={splitX} x2={splitX} y1={CHART.top - 4} y2={CHART.top + plotHeight} className="capacity-split" />
-            <text x={splitX - 8} y={CHART.top - 8} className="capacity-label" textAnchor="end">← trained on these years</text>
+            <text x={splitX - 8} y={CHART.top - 8} className="capacity-label" textAnchor="end">{i18n.t('← trained on these years')}</text>
             {validation >= 0 ? (
                 <>
                     <line x1={testX} x2={testX} y1={CHART.top - 4} y2={CHART.top + plotHeight} className="capacity-split" />
-                    <text x={(splitX + testX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">validation</text>
-                    <text x={(testX + endX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">test</text>
+                    <text x={(splitX + testX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">{i18n.t('validation')}</text>
+                    <text x={(testX + endX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">{i18n.t('test')}</text>
                 </>
             ) : after < 0 ? (
-                <text x={splitX + 8} y={CHART.top - 8} className="capacity-label">held out: never seen →</text>
+                <text x={splitX + 8} y={CHART.top - 8} className="capacity-label">{i18n.t('held out: never seen →')}</text>
             ) : (
                 <>
                     <line x1={endX} x2={endX} y1={CHART.top - 4} y2={CHART.top + plotHeight} className="capacity-split" />
-                    <text x={(splitX + endX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">tested on</text>
-                    <text x={(endX + CHART.width - CHART.right) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">trained on too</text>
+                    <text x={(splitX + endX) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">{i18n.t('tested on')}</text>
+                    <text x={(endX + CHART.width - CHART.right) / 2} y={CHART.top - 8} className="capacity-label" textAnchor="middle">{i18n.t('trained on too')}</text>
                 </>
             )}
         </svg>
@@ -114,7 +121,7 @@ const ErrorCurves = ({ fits, leakFits = [], current, unit }: {
     const at = fits.findIndex(fit => fit.pastPeriods === current);
     const best = fits.reduce((bestIndex, fit, index) => (fit.testError < fits[bestIndex].testError ? index : bestIndex), 0);
     return (
-        <svg className="capacity-curve" viewBox={`0 0 ${CURVE.width} ${CURVE.height}`} role="img" aria-label="Typical miss on the training years and on the held-out year, by number of past weeks used">
+        <svg className="capacity-curve" viewBox={`0 0 ${CURVE.width} ${CURVE.height}`} role="img" aria-label={i18n.t('Typical miss on the training years and on the held-out year, by number of past weeks used')}>
             {ticks.map(tick => (
                 <g key={tick}>
                     <line x1={CURVE.left} x2={CURVE.width - CURVE.right} y1={yOf(tick)} y2={yOf(tick)} className="capacity-grid" />
@@ -126,16 +133,16 @@ const ErrorCurves = ({ fits, leakFits = [], current, unit }: {
                     <text key={fit.pastPeriods} x={xOf(index)} y={CURVE.height - 22} className="capacity-tick" textAnchor="middle">{fit.pastPeriods}</text>
                 )
             ))}
-            <text x={CURVE.left + plotWidth / 2} y={CURVE.height - 4} className="capacity-tick" textAnchor="middle">past {unit}s used</text>
+            <text x={CURVE.left + plotWidth / 2} y={CURVE.height - 4} className="capacity-tick" textAnchor="middle">{byUnit(unit, i18n.t('past weeks used'), i18n.t('past months used'))}</text>
             <line x1={xOf(best)} x2={xOf(best)} y1={CURVE.top} y2={CURVE.top + plotHeight} className="capacity-best" />
             <polyline points={line(xs, fits.map(fit => yOf(fit.trainError)))} className="capacity-curve-train" />
             <polyline points={line(xs, fits.map(fit => yOf(fit.testError)))} className="capacity-curve-test" />
-            <text x={CURVE.width - CURVE.right} y={yOf(fits.at(-1)!.trainError) + 16} className="capacity-curve-label capacity-value-train" textAnchor="end">training</text>
-            <text x={xOf(fits.length - 1) - 10} y={yOf(fits.at(-1)!.testError) + 4} className="capacity-curve-label capacity-value-test" textAnchor="end">held out</text>
+            <text x={CURVE.width - CURVE.right} y={yOf(fits.at(-1)!.trainError) + 16} className="capacity-curve-label capacity-value-train" textAnchor="end">{i18n.t('training')}</text>
+            <text x={xOf(fits.length - 1) - 10} y={yOf(fits.at(-1)!.testError) + 4} className="capacity-curve-label capacity-value-test" textAnchor="end">{i18n.t('held out')}</text>
             {leakFits.length === fits.length && (
                 <>
                     <polyline points={line(xs, leakFits.map(fit => yOf(fit.testError)))} className="capacity-curve-leak" />
-                    <text x={xOf(fits.length - 1) - 10} y={yOf(leakFits.at(-1)!.testError) - 8} className="capacity-curve-label capacity-value-leak" textAnchor="end">with later {unit}s</text>
+                    <text x={xOf(fits.length - 1) - 10} y={yOf(leakFits.at(-1)!.testError) - 8} className="capacity-curve-label capacity-value-leak" textAnchor="end">{byUnit(unit, i18n.t('with later weeks'), i18n.t('with later months'))}</text>
                     {at >= 0 && <circle cx={xOf(at)} cy={yOf(leakFits[at].testError)} r={6} className="capacity-dot-leak" />}
                 </>
             )}
@@ -174,7 +181,7 @@ export const CapacitySlider = ({ data, initial = 4, futureSwitch = false, yearEf
     }, [setup, futureSwitch, yearEffect]);
     const [index, setIndex] = useState(() => Math.max(0, fits.findIndex(fit => fit.pastPeriods >= initial)));
     const [leak, setLeak] = useState(false);
-    if ('problem' in setup || fits.length === 0) return <p className="muted">{'problem' in setup ? setup.problem : 'Too little data for this view.'}</p>;
+    if ('problem' in setup || fits.length === 0) return <p className="muted">{'problem' in setup ? i18n.t(setup.problem) : i18n.t('Too little data for this view.')}</p>;
     const at = Math.min(index, fits.length - 1);
     const fit = (leak ? halves.leak : fits)[at];
     const heldOutFrom = getPeriodNameFromId(setup.periods[setup.testStart]);
@@ -183,15 +190,21 @@ export const CapacitySlider = ({ data, initial = 4, futureSwitch = false, yearEf
         <div className="capacity">
             <div className="capacity-controls">
                 <label className="slider capacity-slider">
-                    <span className="slider-label">Past {setup.unit}s used</span>
+                    <span className="slider-label">{byUnit(setup.unit, i18n.t('Past weeks used'), i18n.t('Past months used'))}</span>
                     <input type="range" min={0} max={fits.length - 1} step={1} value={at}
                         onChange={event => setIndex(Number(event.target.value))} />
-                    <span className="slider-value">{fit.pastPeriods} {fit.pastPeriods === 1 ? setup.unit : `${setup.unit}s`}</span>
+                    <span className="slider-value">
+                        {byUnit(
+                            setup.unit,
+                            i18n.t('{{count}} weeks', { count: fit.pastPeriods, defaultValue: '{{count}} week', defaultValue_plural: '{{count}} weeks' }),
+                            i18n.t('{{count}} months', { count: fit.pastPeriods, defaultValue: '{{count}} month', defaultValue_plural: '{{count}} months' }),
+                        )}
+                    </span>
                 </label>
                 {futureSwitch && (
-                    <div className="segmented" role="group" aria-label="What the model trains on">
-                        <button type="button" className={leak ? 'segment' : 'segment segment-on'} aria-pressed={!leak} onClick={() => setLeak(false)}>Backtest</button>
-                        <button type="button" className={leak ? 'segment segment-on' : 'segment'} aria-pressed={leak} onClick={() => setLeak(true)}>Later {setup.unit}s in training</button>
+                    <div className="segmented" role="group" aria-label={i18n.t('What the model trains on')}>
+                        <button type="button" className={leak ? 'segment' : 'segment segment-on'} aria-pressed={!leak} onClick={() => setLeak(false)}>{i18n.t('Backtest')}</button>
+                        <button type="button" className={leak ? 'segment segment-on' : 'segment'} aria-pressed={leak} onClick={() => setLeak(true)}>{byUnit(setup.unit, i18n.t('Later weeks in training'), i18n.t('Later months in training'))}</button>
                     </div>
                 )}
             </div>
@@ -199,24 +212,49 @@ export const CapacitySlider = ({ data, initial = 4, futureSwitch = false, yearEf
                 <div>
                     <CapacityChart setup={setup} fit={fit} />
                     <ul className="capacity-legend">
-                        <li><span className="swatch capacity-swatch-actual" />Real cases</li>
-                        <li><span className="swatch capacity-swatch-train" />Fit on the training {leak ? 'data' : 'years'}</li>
-                        <li><span className="swatch capacity-swatch-test" />Forecast, {CAPACITY_HORIZON} {setup.unit}s ahead</li>
-                        <li><span className="swatch capacity-swatch-band" />Bands: 50% and 80% intervals</li>
+                        <li><span className="swatch capacity-swatch-actual" />{i18n.t('Real cases')}</li>
+                        <li><span className="swatch capacity-swatch-train" />{leak ? i18n.t('Fit on the training data') : i18n.t('Fit on the training years')}</li>
+                        <li>
+                            <span className="swatch capacity-swatch-test" />
+                            {byUnit(
+                                setup.unit,
+                                i18n.t('Forecast, {{periods}} weeks ahead', { periods: CAPACITY_HORIZON }),
+                                i18n.t('Forecast, {{periods}} months ahead', { periods: CAPACITY_HORIZON }),
+                            )}
+                        </li>
+                        <li><span className="swatch capacity-swatch-band" />{i18n.t('Bands: 50% and 80% intervals')}</li>
                     </ul>
                 </div>
                 <div className="capacity-side">
-                    <p className="capacity-side-title">Typical miss, in cases</p>
+                    <p className="capacity-side-title">{i18n.t('Typical miss, in cases')}</p>
                     {leak
                         ? <ErrorCurves fits={halves.honest} leakFits={halves.leak} current={fit.pastPeriods} unit={setup.unit} />
                         : <ErrorCurves fits={fits} current={fit.pastPeriods} unit={setup.unit} />}
                     <dl className="capacity-numbers">
-                        <div><dt className="capacity-value-train">{miss(fit.trainError)}</dt><dd>off on the training years</dd></div>
+                        <div><dt className="capacity-value-train">{miss(fit.trainError)}</dt><dd>{i18n.t('off on the training years')}</dd></div>
                         {leak
-                            ? <div><dt className="capacity-value-leak">{miss(fit.testError)}</dt><dd>off on the {setup.unit}s it is tested on. Trained on the years before only: {miss(halves.honest[at].testError)}</dd></div>
-                            : <div><dt className="capacity-value-test">{miss(fit.testError)}</dt><dd>off on the held-out year, from {heldOutFrom}</dd></div>}
-                        <div><dt className={leak ? 'capacity-value-leak' : 'capacity-value-test'}>{percent(fit.testCoverage)}</dt><dd>of {leak ? 'those' : 'held-out'} {setup.unit}s inside the 80% band</dd></div>
-                        <div><dt>{fit.parameters}</dt><dd>numbers learned from the data</dd></div>
+                            ? (
+                                <div>
+                                    <dt className="capacity-value-leak">{miss(fit.testError)}</dt>
+                                    <dd>
+                                        {byUnit(
+                                            setup.unit,
+                                            i18n.t('off on the weeks it is tested on. Trained on the years before only: {{miss}}', { miss: miss(halves.honest[at].testError) }),
+                                            i18n.t('off on the months it is tested on. Trained on the years before only: {{miss}}', { miss: miss(halves.honest[at].testError) }),
+                                        )}
+                                    </dd>
+                                </div>
+                            )
+                            : <div><dt className="capacity-value-test">{miss(fit.testError)}</dt><dd>{i18n.t('off on the held-out year, from {{heldOutFrom}}', { heldOutFrom })}</dd></div>}
+                        <div>
+                            <dt className={leak ? 'capacity-value-leak' : 'capacity-value-test'}>{percent(fit.testCoverage)}</dt>
+                            <dd>
+                                {leak
+                                    ? byUnit(setup.unit, i18n.t('of those weeks inside the 80% band'), i18n.t('of those months inside the 80% band'))
+                                    : byUnit(setup.unit, i18n.t('of held-out weeks inside the 80% band'), i18n.t('of held-out months inside the 80% band'))}
+                            </dd>
+                        </div>
+                        <div><dt>{fit.parameters}</dt><dd>{i18n.t('numbers learned from the data')}</dd></div>
                     </dl>
                 </div>
             </div>
@@ -265,11 +303,21 @@ const MissHeatmap = ({ grid, value, label, scale, picked, best, selected, onSele
     const star = centre(best);
     return (
         <svg className="capacity-heat" viewBox={`0 0 ${HEAT.width} ${HEAT.height}`} role="img"
-            aria-label={`Typical miss on ${label} for every number of past ${unit}s and ridge penalty`}>
+            aria-label={byUnit(
+                unit,
+                i18n.t('Typical miss on {{year}} for every number of past weeks and ridge penalty', { year: label }),
+                i18n.t('Typical miss on {{year}} for every number of past months and ridge penalty', { year: label }),
+            )}>
             {grid.fits.map((row, rowIndex) => row.map((fit, column) => (
                 <rect key={`${rowIndex}-${column}`} x={xOf(column) + 1} y={yOf(rowIndex) + 1} width={cellWidth - 2} height={cellHeight - 2} rx={2}
                     fill={scale(value(fit))} className="capacity-heat-cell" onClick={() => onSelect({ row: rowIndex, column })}>
-                    <title>{`Penalty ${grid.penalties[rowIndex]}, ${grid.steps[column]} past ${unit}s: off by ${miss(value(fit))} on ${label}`}</title>
+                    <title>
+                        {byUnit(
+                            unit,
+                            i18n.t('Penalty {{penalty}}, {{periods}} past weeks: off by {{miss}} on {{year}}', { penalty: grid.penalties[rowIndex], periods: grid.steps[column], miss: miss(value(fit)), year: label }),
+                            i18n.t('Penalty {{penalty}}, {{periods}} past months: off by {{miss}} on {{year}}', { penalty: grid.penalties[rowIndex], periods: grid.steps[column], miss: miss(value(fit)), year: label }),
+                        )}
+                    </title>
                 </rect>
             )))}
             <rect x={xOf(selected.column)} y={yOf(selected.row)} width={cellWidth} height={cellHeight} rx={3} className="capacity-heat-selected" />
@@ -283,7 +331,7 @@ const MissHeatmap = ({ grid, value, label, scale, picked, best, selected, onSele
                     <text key={step} x={xOf(column) + cellWidth / 2} y={HEAT.top + plotHeight + 14} className="capacity-tick" textAnchor="middle">{step}</text>
                 )
             ))}
-            <text x={HEAT.left + plotWidth / 2} y={HEAT.height - 6} className="capacity-tick" textAnchor="middle">past {unit}s used</text>
+            <text x={HEAT.left + plotWidth / 2} y={HEAT.height - 6} className="capacity-tick" textAnchor="middle">{byUnit(unit, i18n.t('past weeks used'), i18n.t('past months used'))}</text>
         </svg>
     );
 };
@@ -303,8 +351,8 @@ export const CapacityGridView = ({ data }: { data: CaseSeries }) => {
     const picked = cells.length > 0 ? lowest('validationError') : undefined;
     const best = cells.length > 0 ? lowest('testError') : undefined;
     const [chosen, setChosen] = useState<GridCell | undefined>(undefined);
-    if ('problem' in setup) return <p className="muted">{setup.problem}</p>;
-    if (!grid || !picked || !best) return <p className="muted">This view needs at least five years of data: three to train on, one to validate on and one to test on.</p>;
+    if ('problem' in setup) return <p className="muted">{i18n.t(setup.problem)}</p>;
+    if (!grid || !picked || !best) return <p className="muted">{i18n.t('This view needs at least five years of data: three to train on, one to validate on and one to test on.')}</p>;
     const selected = chosen ?? picked;
     const fit = grid.fits[selected.row][selected.column];
     const validationScale = rankScale(cells.map(cell => cell.fit.validationError));
@@ -312,7 +360,15 @@ export const CapacityGridView = ({ data }: { data: CaseSeries }) => {
     const year = (start: number) => setup.periods[start].slice(0, 4);
     const validationYear = year(setup.testStart - setup.periodsPerYear);
     const testYear = year(setup.testStart);
-    const settings = (cell: GridCell) => `${grid.steps[cell.column]} past ${grid.steps[cell.column] === 1 ? setup.unit : `${setup.unit}s`}, penalty ${grid.penalties[cell.row]}`;
+    const settings = (cell: GridCell) => {
+        const count = grid.steps[cell.column];
+        const penalty = grid.penalties[cell.row];
+        return byUnit(
+            setup.unit,
+            i18n.t('{{count}} past weeks, penalty {{penalty}}', { count, penalty, defaultValue: '{{count}} past week, penalty {{penalty}}', defaultValue_plural: '{{count}} past weeks, penalty {{penalty}}' }),
+            i18n.t('{{count}} past months, penalty {{penalty}}', { count, penalty, defaultValue: '{{count}} past month, penalty {{penalty}}', defaultValue_plural: '{{count}} past months, penalty {{penalty}}' }),
+        );
+    };
     const same = picked.row === best.row && picked.column === best.column;
     const heat = { grid, picked, best, selected, onSelect: setChosen, unit: setup.unit };
 
@@ -320,26 +376,46 @@ export const CapacityGridView = ({ data }: { data: CaseSeries }) => {
         <div className="capacity capacity-grid">
             <div className="capacity-heats">
                 <div>
-                    <p className="capacity-side-title capacity-value-validation">Validation: typical miss on {validationYear}</p>
+                    <p className="capacity-side-title capacity-value-validation">{i18n.t('Validation: typical miss on {{year}}', { year: validationYear })}</p>
                     <MissHeatmap {...heat} scale={validationScale} value={item => item.validationError} label={validationYear} />
                 </div>
                 <div>
-                    <p className="capacity-side-title capacity-value-test">Test: typical miss on {testYear}</p>
+                    <p className="capacity-side-title capacity-value-test">{i18n.t('Test: typical miss on {{year}}', { year: testYear })}</p>
                     <MissHeatmap {...heat} scale={testScale} value={item => item.testError} label={testYear} />
                 </div>
             </div>
             <ul className="capacity-legend">
-                <li>Rows: ridge penalty, how strongly the model is held back from leaning on any one past {setup.unit}. Darker: a larger miss than the other settings on that year.</li>
-                <li><span className="capacity-key-ring" />Pick on validation: {settings(picked)}, off by {miss(picked.fit.validationError)} on {validationYear} and {miss(picked.fit.testError)} on {testYear}</li>
-                {!same && <li><span className="capacity-key-star">★</span>Best on test: {settings(best)}, off by {miss(best.fit.testError)} on {testYear}</li>}
+                <li>
+                    {byUnit(
+                        setup.unit,
+                        i18n.t('Rows: ridge penalty, how strongly the model is held back from leaning on any one past week. Darker: a larger miss than the other settings on that year.'),
+                        i18n.t('Rows: ridge penalty, how strongly the model is held back from leaning on any one past month. Darker: a larger miss than the other settings on that year.'),
+                    )}
+                </li>
+                <li>
+                    <span className="capacity-key-ring" />
+                    {i18n.t('Pick on validation: {{settings}}, off by {{validationMiss}} on {{validationYear}} and {{testMiss}} on {{testYear}}', {
+                        settings: settings(picked),
+                        validationMiss: miss(picked.fit.validationError),
+                        validationYear,
+                        testMiss: miss(picked.fit.testError),
+                        testYear,
+                    })}
+                </li>
+                {!same && (
+                    <li>
+                        <span className="capacity-key-star">★</span>
+                        {i18n.t('Best on test: {{settings}}, off by {{testMiss}} on {{testYear}}', { settings: settings(best), testMiss: miss(best.fit.testError), testYear })}
+                    </li>
+                )}
             </ul>
             <div className="capacity-grid-detail">
                 <CapacityChart setup={setup} fit={fit} height={200} />
                 <dl className="capacity-numbers">
-                    <div><dt className="capacity-value-train">{miss(fit.trainError)}</dt><dd>off on the training years</dd></div>
-                    <div><dt className="capacity-value-validation">{miss(fit.validationError)}</dt><dd>off on {validationYear}, validation</dd></div>
-                    <div><dt className="capacity-value-test">{miss(fit.testError)}</dt><dd>off on {testYear}, test</dd></div>
-                    <p className="capacity-pick">Chart: {settings(selected)}. Click a square to see another.</p>
+                    <div><dt className="capacity-value-train">{miss(fit.trainError)}</dt><dd>{i18n.t('off on the training years')}</dd></div>
+                    <div><dt className="capacity-value-validation">{miss(fit.validationError)}</dt><dd>{i18n.t('off on {{year}}, validation', { year: validationYear })}</dd></div>
+                    <div><dt className="capacity-value-test">{miss(fit.testError)}</dt><dd>{i18n.t('off on {{year}}, test', { year: testYear })}</dd></div>
+                    <p className="capacity-pick">{i18n.t('Chart: {{settings}}. Click a square to see another.', { settings: settings(selected) })}</p>
                 </dl>
             </div>
         </div>

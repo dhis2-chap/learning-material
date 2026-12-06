@@ -1,5 +1,6 @@
 import { QUANTILE_LEVELS, type Quantiles } from './baselines';
 import type { BacktestPoint } from './backtest';
+import { i18n, N_ } from '@learning-material/deck/i18n';
 
 /**
  * Chap's headline evaluation metrics (`HEADLINE_METRIC_IDS` in the modeling app), computed as chap-core does in
@@ -119,8 +120,8 @@ export const METRICS: Metric[] = [
     {
         id: 'crps_log1p',
         name: 'CRPS (log1p)',
-        plain: 'Score of the whole forecast',
-        question: 'How good was the whole forecast: all the predicted values, not only the middle line?',
+        plain: N_('Score of the whole forecast'),
+        question: N_('How good was the whole forecast: all the predicted values, not only the middle line?'),
         goal: 'lower',
         point: (forecast, observed) => crps(forecast, observed, log1p),
         aggregate: mean,
@@ -130,8 +131,8 @@ export const METRICS: Metric[] = [
     {
         id: 'winkler_score_25_75_log1p',
         name: 'Winkler 25-75 (log1p)',
-        plain: 'Middle band: tight and right',
-        question: 'Was the middle band narrow, and did the real value land inside it?',
+        plain: N_('Middle band: tight and right'),
+        question: N_('Was the middle band narrow, and did the real value land inside it?'),
         goal: 'lower',
         point: (forecast, observed) => winkler2575(forecast, observed, log1p),
         aggregate: mean,
@@ -141,28 +142,28 @@ export const METRICS: Metric[] = [
     {
         id: 'mae',
         name: 'MAE',
-        plain: 'Cases off, on average',
-        question: 'How many cases was the middle line off, on average?',
+        plain: N_('Cases off, on average'),
+        question: N_('How many cases was the middle line off, on average?'),
         goal: 'lower',
         point: absoluteError,
         aggregate: mean,
-        format: value => `${round(value)} cases`,
+        format: value => i18n.t('{{value}} cases', { value: round(value) }),
     },
     {
         id: 'rmse',
         name: 'RMSE',
-        plain: 'Cases off, big misses counted more',
-        question: 'How far off was the middle line, when big misses count extra?',
+        plain: N_('Cases off, big misses counted more'),
+        question: N_('How far off was the middle line, when big misses count extra?'),
         goal: 'lower',
         point: absoluteError,
         aggregate: values => Math.sqrt(mean(values.map(value => value * value))),
-        format: value => `${round(value)} cases`,
+        format: value => i18n.t('{{value}} cases', { value: round(value) }),
     },
     {
         id: 'mape',
         name: 'MAPE',
-        plain: 'Percent off, on average',
-        question: 'How far off was the middle line, as a share of what really happened?',
+        plain: N_('Percent off, on average'),
+        question: N_('How far off was the middle line, as a share of what really happened?'),
         goal: 'lower',
         point: percentError,
         aggregate: mean,
@@ -171,8 +172,8 @@ export const METRICS: Metric[] = [
     {
         id: 'coverage_10_90',
         name: 'Coverage 10-90',
-        plain: 'Inside the light band',
-        question: 'How often did the real value land inside the light band (10–90%)?',
+        plain: N_('Inside the light band'),
+        question: N_('How often did the real value land inside the light band (10–90%)?'),
         goal: 'target',
         target: 0.8,
         point: inside1090,

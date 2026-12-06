@@ -1,3 +1,4 @@
+import { i18n, N_ } from '@learning-material/deck';
 import './flow-diagrams.css';
 
 /**
@@ -31,19 +32,23 @@ const Markers = () => (
     </defs>
 );
 
+/** The text of a box, one SVG line per line of the translated text (translators break the lines with \n). */
+const linesOf = (text: string): string[] => i18n.t(text).split('\n');
+
 interface Step {
     page: string;
-    lines: [string, ...string[]];
+    /** The box's text, its lines separated by \n; the first line is bold. */
+    text: string;
     perPackage?: boolean;
 }
 
 const TODAY: Step[] = [
-    { page: 'Climate app / OCS', lines: ['1 Import rainfall', 'into a DHIS2', 'data element'] },
-    { page: 'Models page', lines: ['2 Configure each', 'package to accept', 'rainfall'], perPackage: true },
-    { page: 'Datasets page', lines: ['3 Build a dataset', 'and map each column', 'to a data item'] },
-    { page: 'Evaluate page', lines: ['4 Start an', 'evaluation and pick', 'backtest settings'], perPackage: true },
-    { page: 'Compare page', lines: ['5 Compare', 'evaluations'] },
-    { page: 'Predict page', lines: ['6 Set up a', 'prediction'] },
+    { page: N_('Climate app / OCS'), text: N_('1 Import rainfall\ninto a DHIS2\ndata element') },
+    { page: N_('Models page'), text: N_('2 Configure each\npackage to accept\nrainfall'), perPackage: true },
+    { page: N_('Datasets page'), text: N_('3 Build a dataset\nand map each column\nto a data item') },
+    { page: N_('Evaluate page'), text: N_('4 Start an\nevaluation and pick\nbacktest settings'), perPackage: true },
+    { page: N_('Compare page'), text: N_('5 Compare\nevaluations') },
+    { page: N_('Predict page'), text: N_('6 Set up a\nprediction') },
 ];
 
 const BOX_W = 160;
@@ -56,16 +61,18 @@ export const TodayFlow = () => (
         className="flow-diagram"
         viewBox="0 0 1100 206"
         role="img"
-        aria-label="Six manual steps today: import rainfall in the Climate app, configure each modeling package, build a dataset and map columns, start an evaluation per package, compare, set up a prediction."
+        aria-label={i18n.t(
+            'Six manual steps today: import rainfall in the Climate app, configure each modeling package, build a dataset and map columns, start an evaluation per package, compare, set up a prediction.',
+        )}
     >
         <Markers />
         <path className="fd-dash" d="M95 58 C95 8, 455 8, 455 56" markerEnd="url(#fd-head-warn)" />
         <text className="fd-tw" x="275" y="12" textAnchor="middle">
-            same data element, linked by hand
+            {i18n.t('same data element, linked by hand')}
         </text>
         <path className="fd-dash" d="M275 58 C275 50, 455 50, 455 56" />
         <text className="fd-tw" x="335" y="46" textAnchor="middle">
-            covariate names must match
+            {i18n.t('covariate names must match')}
         </text>
         {TODAY.map((step, index) => {
             const x = boxX(index);
@@ -73,9 +80,9 @@ export const TodayFlow = () => (
                 <g key={step.page}>
                     <rect className="fd-box" x={x} y={58} width={BOX_W} height={100} rx={6} />
                     <text className="fd-tm" x={x + 12} y={78}>
-                        {step.page}
+                        {i18n.t(step.page)}
                     </text>
-                    {step.lines.map((line, lineIndex) => (
+                    {linesOf(step.text).map((line, lineIndex) => (
                         <text key={line} className={lineIndex === 0 ? 'fd-tb' : 'fd-t'} x={x + 12} y={100 + lineIndex * 18}>
                             {line}
                         </text>
@@ -84,7 +91,7 @@ export const TodayFlow = () => (
                         <>
                             <rect className="fd-badge" x={x + 66} y={149} width={84} height={18} rx={9} />
                             <text className="fd-badge-t" x={x + 108} y={162} textAnchor="middle">
-                                × per package
+                                {i18n.t('× per package')}
                             </text>
                         </>
                     )}
@@ -94,7 +101,7 @@ export const TodayFlow = () => (
         })}
         <path className="fd-arrow" d="M10 180V186H1070V180" style={{ stroke: 'var(--line)' }} />
         <text className="fd-t" x="540" y="202" textAnchor="middle">
-            All six steps are done by the same person, who has to understand models, data elements and backtesting.
+            {i18n.t('All six steps are done by the same person, who has to understand models, data elements and backtesting.')}
         </text>
     </svg>
 );
@@ -105,7 +112,9 @@ export const ProposedFlow = () => (
         className="flow-diagram"
         viewBox="0 0 1100 356"
         role="img"
-        aria-label="Proposed flow: a data setup person chooses target, covariates, sources and modeling packages; OCS or CAPS lists and imports climate sources; Chap configures, tunes and backtests each model and notifies; a reviewer reads ranked results and promotes one model to predictions."
+        aria-label={i18n.t(
+            'Proposed flow: a data setup person chooses target, covariates, sources and modeling packages; OCS or CAPS lists and imports climate sources; Chap configures, tunes and backtests each model and notifies; a reviewer reads ranked results and promotes one model to predictions.',
+        )}
     >
         <Markers />
         <rect className="fd-lane-person" x="0" y="0" width="1100" height="82" />
@@ -113,37 +122,40 @@ export const ProposedFlow = () => (
         <rect className="fd-lane-auto" x="0" y="166" width="1100" height="92" />
         <rect className="fd-lane-person" x="0" y="262" width="1100" height="94" />
 
-        <text className="fd-lane-label" x="14" y="36">Data setup</text>
-        <text className="fd-tm" x="14" y="54">Person</text>
-        <text className="fd-lane-label" x="14" y="120">OCS / CAPS</text>
-        <text className="fd-tm" x="14" y="138">Same instance</text>
-        <text className="fd-lane-label" x="14" y="206">Chap</text>
-        <text className="fd-tm" x="14" y="224">Automatic</text>
-        <text className="fd-lane-label" x="14" y="304">Model review</text>
-        <text className="fd-tm" x="14" y="322">Person</text>
+        <text className="fd-lane-label" x="14" y="36">{i18n.t('Data setup')}</text>
+        <text className="fd-tm" x="14" y="54">{i18n.t('Person')}</text>
+        <text className="fd-lane-label" x="14" y="120">{'OCS / CAPS'}</text>
+        <text className="fd-tm" x="14" y="138">{i18n.t('Same instance')}</text>
+        <text className="fd-lane-label" x="14" y="206">{'Chap'}</text>
+        <text className="fd-tm" x="14" y="224">{i18n.t('Automatic')}</text>
+        <text className="fd-lane-label" x="14" y="304">{i18n.t('Model review')}</text>
+        <text className="fd-tm" x="14" y="322">{i18n.t('Person')}</text>
 
         <rect className="fd-box-person" x="150" y="10" width="230" height="62" rx="6" />
-        <text className="fd-tb" x="164" y="31">Set up a forecast</text>
-        <text className="fd-t" x="164" y="48">target, covariates + sources,</text>
-        <text className="fd-t" x="164" y="65">modeling packages to try</text>
+        <text className="fd-tb" x="164" y="31">{i18n.t('Set up a forecast')}</text>
+        {linesOf(N_('target, covariates + sources,\nmodeling packages to try')).map((line, lineIndex) => (
+            <text key={lineIndex} className="fd-t" x="164" y={48 + lineIndex * 17}>
+                {line}
+            </text>
+        ))}
 
         <rect className="fd-box" x="150" y="100" width="230" height="52" rx="6" />
-        <text className="fd-tb" x="164" y="121">Climate sources</text>
-        <text className="fd-t" x="164" y="139">listed, imported if missing</text>
+        <text className="fd-tb" x="164" y="121">{i18n.t('Climate sources')}</text>
+        <text className="fd-t" x="164" y="139">{i18n.t('listed, imported if missing')}</text>
         <Arrow d="M215 76V96" both />
-        <text className="fd-tm" x="226" y="90">asks / imports</text>
+        <text className="fd-tm" x="226" y="90">{i18n.t('asks / imports')}</text>
 
         <Arrow d="M380 41H392V213H406" auto />
-        <text className="fd-ta" x="398" y="36">Start</text>
+        <text className="fd-ta" x="398" y="36">{i18n.t('Start')}</text>
 
         {[
-            { x: 410, lines: ['Configure each', 'package with the', 'chosen covariates'] },
-            { x: 600, lines: ['Tune each model', 'HPO, or the', 'default configuration'] },
-            { x: 790, lines: ['Backtest and rank', 'every model on', 'held-out periods'] },
+            { x: 410, text: N_('Configure each\npackage with the\nchosen covariates') },
+            { x: 600, text: N_('Tune each model\nHPO, or the\ndefault configuration') },
+            { x: 790, text: N_('Backtest and rank\nevery model on\nheld-out periods') },
         ].map((box, index) => (
             <g key={box.x}>
                 <rect className="fd-box-auto" x={box.x} y={180} width={160} height={66} rx={6} />
-                {box.lines.map((line, lineIndex) => (
+                {linesOf(box.text).map((line, lineIndex) => (
                     <text key={line} className={lineIndex === 0 ? 'fd-tb' : 'fd-t'} x={box.x + 14} y={201 + lineIndex * 17}>
                         {line}
                     </text>
@@ -151,32 +163,40 @@ export const ProposedFlow = () => (
                 {index > 0 && <Arrow d={`M${box.x - 30} 213H${box.x - 2}`} auto />}
             </g>
         ))}
-        <text className="fd-tm" x="1086" y="208" textAnchor="end">Hours</text>
-        <text className="fd-tm" x="1086" y="224" textAnchor="end">Long job</text>
+        <text className="fd-tm" x="1086" y="208" textAnchor="end">{i18n.t('Hours')}</text>
+        <text className="fd-tm" x="1086" y="224" textAnchor="end">{i18n.t('Long job')}</text>
 
         <Arrow d="M870 248V278" auto />
-        <text className="fd-ta" x="880" y="268">notify</text>
+        <text className="fd-ta" x="880" y="268">{i18n.t('notify')}</text>
 
         <rect className="fd-box-person" x="790" y="280" width="160" height="62" rx="6" />
-        <text className="fd-tb" x="804" y="301">Review ranked</text>
-        <text className="fd-t" x="804" y="318">results, pick one</text>
-        <text className="fd-t" x="804" y="335">good enough to use</text>
+        {linesOf(N_('Review ranked\nresults, pick one\ngood enough to use')).map((line, lineIndex) => (
+            <text key={lineIndex} className={lineIndex === 0 ? 'fd-tb' : 'fd-t'} x="804" y={301 + lineIndex * 17}>
+                {line}
+            </text>
+        ))}
         <rect className="fd-box-person" x="966" y="280" width="124" height="62" rx="6" />
-        <text className="fd-tb" x="978" y="306">Promote to</text>
-        <text className="fd-tb" x="978" y="324">predictions</text>
+        {linesOf(N_('Promote to\npredictions')).map((line, lineIndex) => (
+            <text key={lineIndex} className="fd-tb" x="978" y={306 + lineIndex * 18}>
+                {line}
+            </text>
+        ))}
         <Arrow d="M950 311H964" />
 
-        <text className="fd-tm" x="150" y="298">May be a different person</text>
-        <text className="fd-t" x="150" y="316">from the one who set up the data.</text>
-        <text className="fd-t" x="150" y="333">Never sees packages, datasets or</text>
-        <text className="fd-t" x="150" y="350">covariate mappings.</text>
+        {linesOf(N_('May be a different person\nfrom the one who set up the data.\nNever sees packages, datasets or\ncovariate mappings.')).map(
+            (line, lineIndex) => (
+                <text key={lineIndex} className={lineIndex === 0 ? 'fd-tm' : 'fd-t'} x="150" y={lineIndex === 0 ? 298 : 299 + lineIndex * 17}>
+                    {line}
+                </text>
+            ),
+        )}
     </svg>
 );
 
 export const FlowLegend = () => (
     <p className="flow-legend">
-        <span><i className="sw-person" />A person does this</span>
-        <span><i className="sw-auto" />Chap does this automatically</span>
-        <span><i className="sw-ext" />Another service on the instance</span>
+        <span><i className="sw-person" />{i18n.t('A person does this')}</span>
+        <span><i className="sw-auto" />{i18n.t('Chap does this automatically')}</span>
+        <span><i className="sw-ext" />{i18n.t('Another service on the instance')}</span>
     </p>
 );

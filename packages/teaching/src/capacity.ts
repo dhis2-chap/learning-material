@@ -3,6 +3,7 @@
 // The deck runs it on the years before a held-out year, to show the fit on the training data next to the forecasts
 // for the year it never saw. It is a teaching model, not one of Chap's.
 import type { CaseSeries } from '@learning-material/data';
+import { N_ } from '@learning-material/deck/i18n';
 
 /** How far ahead every forecast is made, in periods. */
 export const CAPACITY_HORIZON = 3;
@@ -67,14 +68,14 @@ export interface CapacitySetup {
     steps: number[];
 }
 
-/** What the model needs from a series, or the reason it cannot run on it. */
+/** What the model needs from a series, or the reason it cannot run on it (marked for translation: show it with `i18n.t`). */
 export const capacitySetup = (series: CaseSeries): CapacitySetup | { problem: string } => {
     const periods = series.cases.map(point => point.period);
     const weekly = periods.length > 0 && periods.every(period => /^\d{4}W\d{1,2}$/.test(period));
     const monthly = periods.length > 0 && periods.every(period => /^\d{6}$/.test(period));
-    if (!weekly && !monthly) return { problem: 'This view needs weekly or monthly data.' };
+    if (!weekly && !monthly) return { problem: N_('This view needs weekly or monthly data.') };
     const periodsPerYear = weekly ? 52 : 12;
-    if (periods.length < periodsPerYear * 4) return { problem: 'This view needs at least four years of data: three to train on and one held out.' };
+    if (periods.length < periodsPerYear * 4) return { problem: N_('This view needs at least four years of data: three to train on and one held out.') };
     const testStart = periods.length - periodsPerYear;
     const trainable = testStart - CAPACITY_HORIZON + 1;
     const steps = (weekly ? WEEKLY_STEPS : MONTHLY_STEPS).filter(step => trainable - step >= step + 1 + SPARE_ROWS);

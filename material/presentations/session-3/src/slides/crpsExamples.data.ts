@@ -1,3 +1,5 @@
+import { N_ } from '@learning-material/deck/i18n';
+
 // Invented forecasts for the two example slides on CRPS and MAE ('Three forecasts with the same median' and 'MAE and
 // CRPS pick different models'). Cleared as invented data by Ivar on 2026-11-24 (`custom-data` in presentation.yaml).
 // A forecast is a median per week and one number for how wide its band is; its possible values per week are worked out
@@ -73,9 +75,9 @@ export type ScoredForecast = ReturnType<typeof scored>;
 /** One median, three bands: the forecast is too low at the peak in all three. */
 const SHARED_MEDIAN = [21, 24, 28, 33, 40, 48, 54, 52, 45, 38, 32, 28];
 export const SAME_MEDIAN: ExampleForecast[] = [
-    { name: 'Narrow band', median: SHARED_MEDIAN, width: 0.04 },
-    { name: 'Wider band', median: SHARED_MEDIAN, width: 0.22 },
-    { name: 'Very wide band', median: SHARED_MEDIAN, width: 0.55 },
+    { name: N_('Narrow band'), median: SHARED_MEDIAN, width: 0.04 },
+    { name: N_('Wider band'), median: SHARED_MEDIAN, width: 0.22 },
+    { name: N_('Very wide band'), median: SHARED_MEDIAN, width: 0.55 },
 ];
 
 /**
@@ -85,6 +87,6 @@ export const SAME_MEDIAN: ExampleForecast[] = [
  * half of its MAE.
  */
 export const DIFFERENT_PICKS: ExampleForecast[] = [
-    { name: 'Model A', median: [22, 24, 29, 34, 43, 54, 62, 59, 49, 41, 34, 29], width: 0.03 },
-    { name: 'Model B', median: [22, 24, 28, 33, 40, 49, 54, 53, 46, 39, 33, 29], width: 0.25, below: 0.15 },
+    { name: N_('Model A'), median: [22, 24, 29, 34, 43, 54, 62, 59, 49, 41, 34, 29], width: 0.03 },
+    { name: N_('Model B'), median: [22, 24, 28, 33, 40, 49, 54, 53, 46, 39, 33, 29], width: 0.25, below: 0.15 },
 ];

@@ -1,7 +1,7 @@
 import './maeByHand.css';
 import './crps.css';
 import { useMemo, useState } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { crpsShown, meanCrps } from './crps.compute';
 import { ForecastChart } from './forecastChart';
 import { maeOfWeeks } from './maeByHand.compute';
@@ -12,7 +12,7 @@ import { bandsView, type BandWeek } from './readingBands.data';
 // last step the reported value can be moved (the distance changes, the spread does not, as it depends only on the
 // forecast) and the band made narrower or wider around the same median (both change).
 
-const TITLE = 'CRPS: MAE for many samples';
+const TITLE = N_('CRPS: MAE for many samples');
 /** The week the slide zooms in on: the peak of what was reported. */
 const ZOOM_WEEK = 7;
 const ZOOM = { width: 400, height: 215, left: 44, right: 12, top: 30, bottom: 16 };
@@ -44,8 +44,8 @@ const WeekZoom = ({ week, range, reported, sticks }: { week: BandWeek; range: { 
     const ticks = Array.from({ length: Math.floor((max - min) / 40) + 1 }, (_, index) => min + index * 40);
     return (
         <svg className="crps-zoom" viewBox={`0 0 ${ZOOM.width} ${ZOOM.height}`} role="img"
-            aria-label={`Week ${week.week}: the model's ${week.samples.length} possible values and their distance to the ${reported} cases reported`}>
-            <text x={ZOOM.left} y={16} className="reading-bands-label">Week {week.week}, zoomed in</text>
+            aria-label={i18n.t("Week {{week}}: the model's {{samples}} possible values and their distance to the {{reported}} cases reported", { week: week.week, samples: week.samples.length, reported })}>
+            <text x={ZOOM.left} y={16} className="reading-bands-label">{i18n.t('Week {{week}}, zoomed in', { week: week.week })}</text>
             <rect x={ZOOM.left} y={yOf(week.high)} width={plotWidth} height={Math.max(0, yOf(week.low) - yOf(week.high))} className="reading-bands-wide" />
             {ticks.map(value => (
                 <g key={value}>
@@ -82,27 +82,41 @@ const CrpsSlide = ({ step }: { step: number }) => {
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
     return (
         <>
-            <Heading title={TITLE} lede="MAE measured from the median only. CRPS measures from every point, so the spread counts too." />
+            <Heading title={i18n.t(TITLE)} lede={i18n.t('MAE measured from the median only. CRPS measures from every point, so the spread counts too.')} />
             <div className="mae-layout">
                 <div>
                     <ForecastChart view={view} show={{ samples: true, wide: true, reported: true }} width={700} height={205} splitLabels={false} highlight={week.week} />
                     <div className="mae-result">
                         <div className={hidden(2)} aria-hidden={step < 2 || undefined}>
                             <span className="mae-value">{decimal(shown.crps)}</span>
-                            <span className="mae-label">CRPS for week {week.week}, in cases{moved ? `, if ${current} were reported` : ''}{widened ? `, band × ${bandWidth.toFixed(1)}` : ''}</span>
+                            <span className="mae-label">
+                                {moved && widened
+                                    ? i18n.t('CRPS for week {{week}}, in cases, if {{reported}} were reported, band × {{width}}', { week: week.week, reported: current, width: bandWidth.toFixed(1) })
+                                    : moved
+                                      ? i18n.t('CRPS for week {{week}}, in cases, if {{reported}} were reported', { week: week.week, reported: current })
+                                      : widened
+                                        ? i18n.t('CRPS for week {{week}}, in cases, band × {{width}}', { week: week.week, width: bandWidth.toFixed(1) })
+                                        : i18n.t('CRPS for week {{week}}, in cases', { week: week.week })}
+                            </span>
                         </div>
                         <div className="crps-lines">
                             <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                                <strong>Distance</strong>, the average distance from the {week.samples.length} points to what was reported: <strong className={moved || widened ? 'crps-changed' : undefined}>{decimal(shown.distance)}</strong>
+                                {rich(
+                                    i18n.t('<strong>Distance</strong>, the average distance from the {{points}} points to what was reported: <value>{{distance}}</value>', { points: week.samples.length, distance: decimal(shown.distance) }),
+                                    { value: <strong className={moved || widened ? 'crps-changed' : undefined} /> },
+                                )}
                             </p>
                             <p className={hidden(2)} aria-hidden={step < 2 || undefined}>
-                                Minus <strong>spread</strong>, half the average distance between the points themselves: <strong className={widened ? 'crps-changed' : undefined}>{decimal(shown.spread)}</strong>
+                                {rich(
+                                    i18n.t('Minus <strong>spread</strong>, half the average distance between the points themselves: <value>{{spread}}</value>', { spread: decimal(shown.spread) }),
+                                    { value: <strong className={widened ? 'crps-changed' : undefined} /> },
+                                )}
                             </p>
                             <p className={`crps-why ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
-                                The spread depends only on the forecast. Spread-out points are always some distance from what was reported; taking the spread away corrects for that.
+                                {i18n.t('The spread depends only on the forecast. Spread-out points are always some distance from what was reported; taking the spread away corrects for that.')}
                             </p>
                             <p className={hidden(3)} aria-hidden={step < 3 || undefined}>
-                                All {view.weeks.length} weeks: CRPS <strong>{decimal(all)}</strong>, MAE {decimal(mae)}. With all points on one spot, the two are the same.
+                                {rich(i18n.t('All {{weeks}} weeks: CRPS <strong>{{crps}}</strong>, MAE {{mae}}. With all points on one spot, the two are the same.', { weeks: view.weeks.length, crps: decimal(all), mae: decimal(mae) }))}
                             </p>
                         </div>
                     </div>
@@ -111,16 +125,16 @@ const CrpsSlide = ({ step }: { step: number }) => {
                     <WeekZoom week={week} range={range} reported={current} sticks={step >= 1} />
                     <div className={`crps-move ${hidden(4) ?? ''}`} aria-hidden={step < 4 || undefined}>
                         <label>
-                            <span>Move what was reported: <strong>{current}</strong> cases</span>
+                            <span>{rich(i18n.t('Move what was reported: <strong>{{reported}}</strong> cases', { reported: current }))}</span>
                             <input type="range" min={min} max={max} step={1} value={current} onChange={event => setReported(Number(event.target.value))} />
                         </label>
                         <label>
-                            <span>Band width: <strong>× {bandWidth.toFixed(1)}</strong></span>
+                            <span>{rich(i18n.t('Band width: <strong>× {{width}}</strong>', { width: bandWidth.toFixed(1) }))}</span>
                             <input className="crps-width" type="range" min={0} max={MAX_WIDTH} step={0.1} value={bandWidth} onChange={event => setWidth(Number(event.target.value))} />
                         </label>
                         <p>
-                            What was reported changes only the distance. The band changes both parts; with no band, CRPS is as MAE.{' '}
-                            <button type="button" disabled={!moved && !widened} onClick={() => { setReported(week.reported); setWidth(1); }}>Reset</button>
+                            {i18n.t('What was reported changes only the distance. The band changes both parts; with no band, CRPS is as MAE.')}{' '}
+                            <button type="button" disabled={!moved && !widened} onClick={() => { setReported(week.reported); setWidth(1); }}>{i18n.t('Reset')}</button>
                         </p>
                     </div>
                 </div>

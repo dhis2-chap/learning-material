@@ -1,4 +1,5 @@
 import { parse, stringify } from 'yaml';
+import { N_ } from '@learning-material/deck/i18n';
 
 /**
  * The user stories in github.com/dhis2-chap/user-stories: one YAML file per domain, each a list of stories (format in
@@ -15,9 +16,9 @@ export const STATUSES = ['current', 'planned', 'proposed'] as const;
 export type Status = (typeof STATUSES)[number];
 
 export const STATUS_TEXT: Record<Status, string> = {
-    current: 'Should work today',
-    planned: 'Where we want to get to',
-    proposed: 'Suggested, not yet decided',
+    current: N_('Should work today'),
+    planned: N_('Where we want to get to'),
+    proposed: N_('Suggested, not yet decided'),
 };
 
 export interface StartsAt {
@@ -41,13 +42,14 @@ export interface Story {
 }
 
 const DOMAIN_TITLES: Record<string, string> = {
-    modeling: 'Modeling platform',
-    'modeling-app': 'Modeling App',
-    'climate-data': 'Climate data',
-    'cross-domain': 'Across domains',
+    modeling: N_('Modeling platform'),
+    'modeling-app': N_('Modeling App'),
+    'climate-data': N_('Climate data'),
+    'cross-domain': N_('Across domains'),
 };
 
-/** `modeling-app` → "Modeling App"; a file added later gets its name with the first letter capitalised. */
+/** `modeling-app` → "Modeling App" (in English: translate it where it is shown); a file added later gets its name with the
+ * first letter capitalised. */
 export const domainTitle = (domain: string): string =>
     DOMAIN_TITLES[domain] ?? (domain.charAt(0).toUpperCase() + domain.slice(1)).replace(/-/g, ' ');
 

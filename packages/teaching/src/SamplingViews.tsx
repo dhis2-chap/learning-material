@@ -4,6 +4,7 @@ import './sampling.css';
 import { useMemo, useState, type ReactNode } from 'react';
 import { getPeriodNameFromId } from '@chap-blocks/ui';
 import { type CaseSeries, type MonthlyCases } from '@learning-material/data';
+import { i18n, rich } from '@learning-material/deck';
 import { N_SAMPLES, sampleSteps, type SampleSteps } from './sampling';
 
 const cases = (value: number) => Math.round(value).toLocaleString('en');
@@ -15,8 +16,8 @@ const times = (ratio: number) => `×${ratio.toFixed(2)}`;
 /** "up 15%" or "down 8%": how a health officer says a ratio. */
 const inWords = (ratio: number) => {
     const percent = Math.round(Math.abs(ratio - 1) * 100);
-    if (percent === 0) return 'about the same';
-    return ratio > 1 ? `up ${percent}%` : `down ${percent}%`;
+    if (percent === 0) return i18n.t('about the same');
+    return ratio > 1 ? i18n.t('up {{percent}}%', { percent }) : i18n.t('down {{percent}}%', { percent });
 };
 
 /** A fixed small offset per sample, so the dots do not sit on one line but never move between renders. */
@@ -45,7 +46,7 @@ const DotStrip = ({ values, marks = [], band, label }: {
     const xOf = (value: number) => pad + ((value - min) / span) * (STRIP.width - 2 * pad);
     const y = 18;
     return (
-        <svg className="dot-strip" viewBox={`0 0 ${STRIP.width} ${STRIP.height}`} role="img" aria-label={`${values.length} samples from ${label(min)} to ${label(max)}`}>
+        <svg className="dot-strip" viewBox={`0 0 ${STRIP.width} ${STRIP.height}`} role="img" aria-label={i18n.t('{{samples}} samples from {{min}} to {{max}}', { samples: values.length, min: label(min), max: label(max) })}>
             {band && <rect x={xOf(band.low)} y={y - 10} width={xOf(band.high) - xOf(band.low)} height={20} className="sample-band" />}
             <line x1={pad} x2={STRIP.width - pad} y1={y} y2={y} className="sample-axis" />
             {values.map((value, index) => (
@@ -84,7 +85,7 @@ const SampleChart = ({ seen, steps }: { seen: MonthlyCases[]; steps: SampleSteps
     const labelled = window.filter((_, index) => index !== lastSlot && (lastSlot - index) % 6 === 0);
     return (
         <svg className="sample-chart" viewBox={`0 0 ${CHART.width} ${CHART.height}`} role="img"
-            aria-label={`Cases seen up to ${monthName(steps.last.period)} and ${N_SAMPLES} samples for ${monthName(steps.target)}`}>
+            aria-label={i18n.t('Cases seen up to {{lastSeen}} and {{samples}} samples for {{target}}', { lastSeen: monthName(steps.last.period), samples: N_SAMPLES, target: monthName(steps.target) })}>
             {ticks.map(tick => (
                 <g key={tick}>
                     <line x1={CHART.left} x2={CHART.width - CHART.right} y1={yOf(tick)} y2={yOf(tick)} className="sample-grid" />
@@ -105,7 +106,7 @@ const SampleChart = ({ seen, steps }: { seen: MonthlyCases[]; steps: SampleSteps
                 </text>
             ))}
             <text x={xOf(lastSlot) - 2} y={CHART.height - 2} className="sample-label" textAnchor="end">
-                last seen: {shortMonth(steps.last.period)} {year(steps.last.period).slice(2)}
+                {i18n.t('last seen: {{month}} {{year}}', { month: shortMonth(steps.last.period), year: year(steps.last.period).slice(2) })}
             </text>
             <text x={xOf(targetSlot) + 2} y={CHART.height - 2} className="sample-label" textAnchor="start">
                 {shortMonth(steps.target)} {year(steps.target).slice(2)}
@@ -129,16 +130,16 @@ const Collecting = ({ steps }: { steps: SampleSteps }) => {
         <ol className="sampling-steps">
             <Step number={1}>
                 <p>
-                    <strong>Start from the last month seen.</strong> {monthName(steps.last.period)}: <strong>{cases(steps.last.value)} cases</strong>.
+                    {rich(i18n.t('<strong>Start from the last month seen.</strong> {{month}}: <strong>{{cases}} cases</strong>.', { month: monthName(steps.last.period), cases: cases(steps.last.value) }))}
                 </p>
             </Step>
             <Step number={2}>
                 <p>
-                    <strong>Look up the same jump in earlier years.</strong> From {fromMonth} to {toMonth}, how much did cases change? ×1.20 means up 20%, ×0.80 down 20%.
+                    {rich(i18n.t('<strong>Look up the same jump in earlier years.</strong> From {{from}} to {{to}}, how much did cases change? ×1.20 means up 20%, ×0.80 down 20%.', { from: fromMonth, to: toMonth }))}
                 </p>
                 <ul className="worked-values">
                     {steps.changes.map(change => (
-                        <li key={change.to.period} title={`${monthName(change.from.period)}: ${cases(change.from.value)} cases. ${monthName(change.to.period)}: ${cases(change.to.value)} cases. ${inWords(change.ratio)}.`}>
+                        <li key={change.to.period} title={i18n.t('{{from}}: {{fromCases}} cases. {{to}}: {{toCases}} cases. {{change}}.', { from: monthName(change.from.period), fromCases: cases(change.from.value), to: monthName(change.to.period), toCases: cases(change.to.value), change: inWords(change.ratio) })}>
                             <span>{year(change.to.period)}</span>
                             <strong>{times(change.ratio)}</strong>
                             <small>{cases(change.from.value)} → {cases(change.to.value)}</small>
@@ -148,7 +149,7 @@ const Collecting = ({ steps }: { steps: SampleSteps }) => {
             </Step>
             <Step number={3}>
                 <p>
-                    <strong>Spread these {steps.changes.length} changes into {N_SAMPLES} samples</strong>, evenly from the smallest to the largest, half below the middle one and half above.
+                    {rich(i18n.t('<strong>Spread these {{changes}} changes into {{samples}} samples</strong>, evenly from the smallest to the largest, half below the middle one and half above.', { changes: steps.changes.length, samples: N_SAMPLES }))}
                 </p>
                 <DotStrip values={steps.ratioSamples} marks={steps.changes.map(change => change.ratio)} label={times} />
             </Step>
@@ -161,7 +162,14 @@ const Result = ({ steps }: { steps: SampleSteps }) => (
     <ol className="sampling-steps">
         <Step number={4} result>
             <p>
-                <strong>Scale {cases(steps.last.value)} by each sample:</strong> {N_SAMPLES} possible values for {monthName(steps.target)}. The middle one is <strong>{cases(steps.band.median)} cases</strong>. 8 in 10 lie between <strong>{cases(steps.band.low)}</strong> and <strong>{cases(steps.band.high)}</strong>: the band.
+                {rich(i18n.t('<strong>Scale {{last}} by each sample:</strong> {{samples}} possible values for {{target}}. The middle one is <strong>{{median}} cases</strong>. 8 in 10 lie between <strong>{{low}}</strong> and <strong>{{high}}</strong>: the band.', {
+                    last: cases(steps.last.value),
+                    samples: N_SAMPLES,
+                    target: monthName(steps.target),
+                    median: cases(steps.band.median),
+                    low: cases(steps.band.low),
+                    high: cases(steps.band.high),
+                }))}
             </p>
             <DotStrip values={steps.samples} band={steps.band} label={cases} />
         </Step>
@@ -181,19 +189,19 @@ export const HowSamplesAreMade = ({ data }: { data: CaseSeries }) => {
     const [horizon, setHorizon] = useState(1);
     const seen = useMemo(() => data.cases.slice(0, data.cases.findIndex(point => point.period === origin) + 1), [data, origin]);
     const steps = useMemo(() => (seen.length ? sampleSteps(seen, horizon) : null), [seen, horizon]);
-    if (!origins.length) return <p className="muted">This dataset has too few months to show how samples are made.</p>;
+    if (!origins.length) return <p className="muted">{i18n.t('This dataset has too few months to show how samples are made.')}</p>;
     return (
         <div className="sampling">
             <div className="toolbar">
                 <label className="sampling-pick">
-                    Last month seen
+                    {i18n.t('Last month seen')}
                     <select value={origin} onChange={event => setOrigin(event.target.value)}>
                         {origins.map(period => (
                             <option key={period} value={period}>{monthName(period)}</option>
                         ))}
                     </select>
                 </label>
-                <div className="segmented" role="radiogroup" aria-label="Months ahead">
+                <div className="segmented" role="radiogroup" aria-label={i18n.t('Months ahead')}>
                     {[1, 2, 3].map(months => (
                         <button
                             key={months}
@@ -203,7 +211,7 @@ export const HowSamplesAreMade = ({ data }: { data: CaseSeries }) => {
                             className={months === horizon ? 'segment segment-on' : 'segment'}
                             onClick={() => setHorizon(months)}
                         >
-                            {months === 1 ? '1 month ahead' : `${months} months ahead`}
+                            {i18n.t('{{count}} months ahead', { count: months, defaultValue: '{{count}} month ahead', defaultValue_plural: '{{count}} months ahead' })}
                         </button>
                     ))}
                 </div>
@@ -214,16 +222,16 @@ export const HowSamplesAreMade = ({ data }: { data: CaseSeries }) => {
                     <div className="chart sampling-chart">
                         <SampleChart seen={seen} steps={steps} />
                         <p className="sampling-legend">
-                            <span className="legend-seen">Cases seen</span>
-                            <span className="legend-sample">{N_SAMPLES} samples for {monthName(steps.target)}</span>
-                            <span className="legend-band">10–90% band, median</span>
+                            <span className="legend-seen">{i18n.t('Cases seen')}</span>
+                            <span className="legend-sample">{i18n.t('{{samples}} samples for {{target}}', { samples: N_SAMPLES, target: monthName(steps.target) })}</span>
+                            <span className="legend-band">{i18n.t('10–90% band, median')}</span>
                         </p>
                         <Result steps={steps} />
                     </div>
                 </div>
             ) : (
                 <p className="muted">
-                    This jump was seen fewer than twice before, so Chap borrows the changes of nearby months instead. Pick a later month.
+                    {i18n.t('This jump was seen fewer than twice before, so Chap borrows the changes of nearby months instead. Pick a later month.')}
                 </p>
             )}
         </div>

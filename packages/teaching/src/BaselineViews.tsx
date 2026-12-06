@@ -4,6 +4,7 @@ import { UncertaintyAreaChart, getPeriodNameFromId, type PredictionOrgUnitSeries
 import { BASELINES, baselineById, type Baseline, type BaselineId } from './baselines';
 import { nextMonths, type CaseSeries } from '@learning-material/data';
 import { useChoices } from './store';
+import { i18n } from '@learning-material/deck';
 
 const HISTORY_SHOWN = 36;
 const HORIZON = 6;
@@ -23,13 +24,13 @@ const forecastSeries = (baseline: Baseline, data: CaseSeries, history = HISTORY_
 
 export const Uses = ({ baseline }: { baseline: Baseline }) => (
     <span className="uses">
-        <span className={baseline.season ? 'use use-yes' : 'use use-no'}>{baseline.season ? '✓' : '✗'} time of year</span>
-        <span className={baseline.recent ? 'use use-yes' : 'use use-no'}>{baseline.recent ? '✓' : '✗'} latest month</span>
+        <span className={baseline.season ? 'use use-yes' : 'use use-no'}>{baseline.season ? '✓' : '✗'} {i18n.t('time of year')}</span>
+        <span className={baseline.recent ? 'use use-yes' : 'use use-no'}>{baseline.recent ? '✓' : '✗'} {i18n.t('latest month')}</span>
     </span>
 );
 
 export const BaselineList = ({ selected, onSelect }: { selected: BaselineId; onSelect: (id: BaselineId) => void }) => (
-    <div className="baseline-list" role="radiogroup" aria-label="Baseline model">
+    <div className="baseline-list" role="radiogroup" aria-label={i18n.t('Baseline model')}>
         {BASELINES.map((baseline, index) => (
             <button
                 key={baseline.id}
@@ -41,9 +42,9 @@ export const BaselineList = ({ selected, onSelect }: { selected: BaselineId; onS
             >
                 <span className="baseline-index">{index + 1}</span>
                 <span>
-                    <strong>{baseline.name}</strong>
-                    {index === 0 && <span className="badge">Chap default</span>}
-                    <span className="baseline-rule">{baseline.rule}</span>
+                    <strong>{i18n.t(baseline.name)}</strong>
+                    {index === 0 && <span className="badge">{i18n.t('Chap default')}</span>}
+                    <span className="baseline-rule">{i18n.t(baseline.rule)}</span>
                 </span>
             </button>
         ))}
@@ -57,9 +58,9 @@ export const BaselineRules = () => (
             <li key={baseline.id} className="baseline-card baseline-card-static">
                 <span className="baseline-index">{index + 1}</span>
                 <span>
-                    <strong>{baseline.name}</strong>
-                    {index === 0 && <span className="badge">Chap default</span>}
-                    <span className="baseline-rule">{baseline.rule}</span>
+                    <strong>{i18n.t(baseline.name)}</strong>
+                    {index === 0 && <span className="badge">{i18n.t('Chap default')}</span>}
+                    <span className="baseline-rule">{i18n.t(baseline.rule)}</span>
                     <Uses baseline={baseline} />
                 </span>
             </li>
@@ -77,11 +78,11 @@ export const BaselineExplorer = ({ data }: { data: CaseSeries }) => {
             <BaselineList selected={selected} onSelect={id => update({ baseline: id })} />
             <div className="split-main">
                 <div className="chart">
-                    <UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={360} />
+                    <UncertaintyAreaChart series={series} predictionTargetName={i18n.t('Cases')} chartHeight={360} />
                 </div>
                 <div className="callout">
                     <Uses baseline={baseline} />
-                    <p>{baseline.note}</p>
+                    <p>{i18n.t(baseline.note)}</p>
                 </div>
             </div>
         </div>
@@ -108,10 +109,10 @@ export const BaselineGrid = ({ data }: { data: CaseSeries }) => {
             {all.map(({ baseline, series }) => (
                 <article key={baseline.id} className="tile">
                     <header>
-                        <h3>{baseline.name}</h3>
+                        <h3>{i18n.t(baseline.name)}</h3>
                         <Uses baseline={baseline} />
                     </header>
-                    <UncertaintyAreaChart variant="tile" series={series} predictionTargetName="Cases" maxY={maxY} chartHeight={210} />
+                    <UncertaintyAreaChart variant="tile" series={series} predictionTargetName={i18n.t('Cases')} maxY={maxY} chartHeight={210} />
                 </article>
             ))}
         </div>

@@ -14,6 +14,7 @@ import {
 } from './exporting';
 import { exportTasksDone } from './exportTasks';
 import { fitZoom } from './fit';
+import { i18n, languageQuery } from './i18n';
 import type { Presentation } from './types';
 import './export.css';
 
@@ -143,7 +144,8 @@ const pageKey = (page: ExportPage) => `${page.index}:${page.step}`;
 const Page = ({ page, slice, number, count, label }: { page: ExportPage; slice?: Slice; number: number; count: number; label: string }) => {
     const ref = useFitToPage(!slice);
     const kind = page.slide.kind ?? 'content';
-    const title = slice && slice.part > 0 ? `${page.slide.title} (continued)` : page.slide.title;
+    const slideTitle = i18n.t(page.slide.title);
+    const title = slice && slice.part > 0 ? i18n.t('{{title}} (continued)', { title: slideTitle }) : slideTitle;
     // Keys keep React from reusing the fitted element (with the zoom the fit left on it) as the slice's frame.
     const content = <div key="content" ref={ref} className="slide-fit" style={slice && { zoom: slice.zoom }}>{page.slide.content({ step: page.step })}</div>;
     return (
@@ -155,7 +157,7 @@ const Page = ({ page, slice, number, count, label }: { page: ExportPage; slice?:
                 data-title={title}
                 data-part={slice?.part ?? 0}
                 data-continued-zoom={page.slide.scroll ? 1 : CONTINUED_ZOOM}
-                aria-label={`${number} of ${count}: ${title}`}
+                aria-label={i18n.t('{{number}} of {{total}}: {{title}}', { number, total: count, title })}
             >
                 {slice ? (
                     // Only this page's part shows: the content moved up by its start, cut off at its end.
@@ -201,7 +203,7 @@ const measureContinued = (root: HTMLElement) => {
 };
 
 const summarize = (root: HTMLElement, presentation: Presentation): ExportSummary => ({
-    title: `${presentation.label} · ${presentation.title}`,
+    title: `${i18n.t(presentation.label)} · ${i18n.t(presentation.title)}`,
     pages: Array.from(root.querySelectorAll<HTMLElement>('.export-page')).map(page => {
         const title = page.dataset.title ?? '';
         const continued = page.dataset.part !== '0';
@@ -246,7 +248,7 @@ const downloadPptx = async (root: HTMLElement, presentation: Presentation, every
         const image = await toJpeg(element, options);
         slides.push({ image, title: pages[index].title, notes: pages[index].notes });
     }
-    await buildPptx(slides, { title }).writeFile({ fileName: exportFileName(presentation.slug, 'pptx', everyStep) });
+    await buildPptx(slides, { title }).writeFile({ fileName: exportFileName(presentation.slug, 'pptx', everyStep, i18n.language) });
 };
 
 /**
@@ -264,7 +266,7 @@ export const ExportFrame = ({ presentation, everyStep }: { presentation: Present
         trackRequests();
         document.documentElement.classList.add('exporting');
         // The browser offers the title as the PDF's file name.
-        document.title = exportFileName(presentation.slug, 'pdf', everyStep).replace(/\.pdf$/, '');
+        document.title = exportFileName(presentation.slug, 'pdf', everyStep, i18n.language).replace(/\.pdf$/, '');
     }, [presentation.slug, everyStep]);
 
     useEffect(() => {
@@ -322,7 +324,7 @@ export const ExportFrame = ({ presentation, everyStep }: { presentation: Present
             <PresentationSlug.Provider value={presentation.slug}>
                 <div ref={rootRef} className="export-deck">
                     {pages.map(({ page, slice }, number) => (
-                        <Page key={`${pageKey(page)}:${slice?.part ?? 0}`} page={page} slice={slice} number={number + 1} count={pages.length} label={presentation.label} />
+                        <Page key={`${pageKey(page)}:${slice?.part ?? 0}`} page={page} slice={slice} number={number + 1} count={pages.length} label={i18n.t(presentation.label)} />
                     ))}
                 </div>
             </PresentationSlug.Provider>
@@ -356,7 +358,7 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
     const frameWindow = () => frameRef.current?.contentWindow as (Window & ExportWindow) | null | undefined;
 
     useEffect(() => {
-        document.title = `Export · ${presentation.label} · Chap`;
+        document.title = i18n.t('Export · {{label}} · Chap', { label: i18n.t(presentation.label) });
     }, [presentation.label]);
 
     useEffect(() => {
@@ -404,13 +406,12 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
     return (
         <div className="export-shell">
             <header className="export-bar">
-                <a href="./" className="export-back">← Back to the slides</a>
+                <a href={`./${languageQuery('?')}`} className="export-back">{i18n.t('← Back to the slides')}</a>
                 <div className="export-heading">
-                    <h1>Export {presentation.label} · {presentation.title}</h1>
+                    <h1>{i18n.t('Export {{label}} · {{title}}', { label: i18n.t(presentation.label), title: i18n.t(presentation.title) })}</h1>
                     <p role="status">
-                        {summary ? `${summary.pages.length} pages, 16:9; scroll the preview to see them.` : 'Drawing the pages…'} For a PDF, choose Save as PDF
-                        as the destination in the print window. PowerPoint keeps each slide as a picture, with its text in the speaker notes;
-                        Google Slides opens it with File, Import slides.
+                        {summary ? i18n.t('{{pages}} pages, 16:9; scroll the preview to see them.', { pages: summary.pages.length }) : i18n.t('Drawing the pages…')}{' '}
+                        {i18n.t('For a PDF, choose Save as PDF as the destination in the print window. PowerPoint keeps each slide as a picture, with its text in the speaker notes; Google Slides opens it with File, Import slides.')}
                     </p>
                 </div>
                 <label className="export-option">
@@ -423,27 +424,27 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
                             setEveryStep(event.target.checked);
                         }}
                     />
-                    A page for every step
+                    {i18n.t('A page for every step')}
                 </label>
                 <button type="button" className="button button-primary" onClick={print} disabled={!summary}>
-                    Save as PDF
+                    {i18n.t('Save as PDF')}
                 </button>
                 <button type="button" className="button" onClick={() => void pptx()} disabled={!summary || busy}>
-                    {busy ? 'Making PowerPoint…' : 'Download PowerPoint'}
+                    {busy ? i18n.t('Making PowerPoint…') : i18n.t('Download PowerPoint')}
                 </button>
             </header>
-            {failed && <p className="export-warning" role="alert">The PowerPoint file could not be made in this browser. Try Chrome or Edge, or save as PDF.</p>}
+            {failed && <p className="export-warning" role="alert">{i18n.t('The PowerPoint file could not be made in this browser. Try Chrome or Edge, or save as PDF.')}</p>}
             {overflowing.length > 0 && (
                 <p className="export-warning">
-                    Cut off at the bottom: {overflowing.map(page => `"${page.title}"`).join(', ')}.
+                    {i18n.t('Cut off at the bottom: {{titles}}.', { titles: overflowing.map(page => `"${page.title}"`).join(', ') })}
                 </p>
             )}
             <div className="export-preview" style={{ width: EXPORT_WIDTH * scale, height: EXPORT_HEIGHT * scale }}>
                 <iframe
                     ref={frameRef}
                     key={String(everyStep)}
-                    title="The pages to export"
-                    src={exportQuery({ frame: true, everyStep })}
+                    title={i18n.t('The pages to export')}
+                    src={exportQuery({ frame: true, everyStep, lang: i18n.language })}
                     width={EXPORT_WIDTH}
                     height={EXPORT_HEIGHT}
                     style={{ transform: `scale(${scale})` }}

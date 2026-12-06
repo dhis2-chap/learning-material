@@ -275,9 +275,12 @@ export const resetPresenterCode = (presentation: string) => {
 };
 export const usePresenterCode = (presentation: string) => useSyncExternalStore(subscribe, () => getPresenterCode(presentation));
 
-/** The link a participant opens (the QR code holds it): one link per room, the phone follows the presenter. */
-export const joinUrl = (code: string, location: { origin: string; pathname: string } = window.location) =>
-    `${location.origin}${location.pathname}?live=${code}`;
+/**
+ * The link a participant opens (the QR code holds it): one link per room, the phone follows the presenter. `lang`
+ * (`fr`) shows the phone page in the language of the slides.
+ */
+export const joinUrl = (code: string, location: { origin: string; pathname: string } = window.location, lang?: string) =>
+    `${location.origin}${location.pathname}?live=${code}${lang && lang !== 'en' ? `&lang=${lang}` : ''}`;
 
 /** Tell the phones in the room which question is on the screen now; null shows "waiting". Best effort. */
 export const openLiveQuestion = (presentation: string, question: string | null) => {

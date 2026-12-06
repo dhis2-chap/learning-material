@@ -1,4 +1,5 @@
 import './bbcSlides.css';
+import { i18n, N_ } from '@learning-material/deck';
 import { BLOCK, countsOf, MODELS, SPLITS } from '../bbc';
 
 // The evaluation as a picture: one row per model, one column per split point (time runs to the right), each square
@@ -6,7 +7,8 @@ import { BLOCK, countsOf, MODELS, SPLITS } from '../bbc';
 // dims the squares a step is not about. The row under the models shows the draw: one box per drawn block, with the
 // number of times each month was drawn in it.
 
-const MONTHS = 'JFMAMJJASOND';
+// The first letter of each month name, January to December.
+const MONTHS = N_('JFMAMJJASOND');
 const FIRST_YEAR = 2017;
 
 export interface SideColumn {
@@ -65,6 +67,7 @@ export const ScoreGrid = ({
     const blocks = (starts ?? []).slice(0, shown ?? starts?.length);
     const lanes = lanesOf(blocks);
     const drawn = starts ? countsOf(blocks) : counts;
+    const months = i18n.t(MONTHS);
     const lit = (split: number, model: number) =>
         !counts || focus === 'all' || (focus === 'drawn' ? counts[split] > 0 : counts[split] === 0 && model === pick);
     return (
@@ -82,17 +85,17 @@ export const ScoreGrid = ({
                 <tr>
                     <th />
                     {Array.from({ length: SPLITS }, (_, split) => (
-                        <th key={split} className="bbc-grid-month">{MONTHS[split % 12]}</th>
+                        <th key={split} className="bbc-grid-month">{months[split % 12]}</th>
                     ))}
                 </tr>
             </thead>
             <tbody>
                 {MODELS.map((name, model) => (
                     <tr key={name}>
-                        <th className="bbc-grid-model">Model {name}</th>
+                        <th className="bbc-grid-model">{i18n.t('Model {{name}}', { name })}</th>
                         {scores.map((row, split) => (
                             <td key={split} className={lit(split, model) ? (counts && focus === 'left' ? 'bbc-grid-cell bbc-grid-test' : 'bbc-grid-cell') : 'bbc-grid-cell bbc-grid-dim'}>
-                                <span style={{ background: tint(row[model]) }} title={`${row[model]}% better than the baseline model`} />
+                                <span style={{ background: tint(row[model]) }} title={i18n.t('{{score}}% better than the baseline model', { score: row[model] })} />
                             </td>
                         ))}
                         {columns.map(column => (
@@ -106,7 +109,7 @@ export const ScoreGrid = ({
                     </tr>
                 ))}
                 <tr className={counts ? undefined : 'reveal-hidden'} aria-hidden={!counts || undefined}>
-                    <th className="bbc-grid-model">Times drawn</th>
+                    <th className="bbc-grid-model">{i18n.t('Times drawn')}</th>
                     {Array.from({ length: SPLITS }, (_, split) => {
                         const count = drawn?.[split] ?? 0;
                         return (
@@ -138,9 +141,9 @@ export const ScoreGrid = ({
 
 export const GridKey = ({ draw }: { draw: boolean }) => (
     <p className="bbc-key">
-        <span><i className="bbc-key-good" />better than the baseline</span>
-        <span><i className="bbc-key-bad" />worse</span>
-        {draw && <span><i className="bbc-key-drawn" />a drawn block</span>}
-        {draw && <span><i className="bbc-key-left" />drawn 0 times: the “test” set</span>}
+        <span><i className="bbc-key-good" />{i18n.t('better than the baseline')}</span>
+        <span><i className="bbc-key-bad" />{i18n.t('worse')}</span>
+        {draw && <span><i className="bbc-key-drawn" />{i18n.t('a drawn block')}</span>}
+        {draw && <span><i className="bbc-key-left" />{i18n.t('drawn 0 times: the “test” set')}</span>}
     </p>
 );

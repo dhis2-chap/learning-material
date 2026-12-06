@@ -6,6 +6,7 @@ import { PresentationSlug } from './context';
 import { EditText } from './EditText';
 import { everyStepFromUrl, exportModeFromUrl, exportQuery } from './exporting';
 import { fitZoom } from './fit';
+import { i18n, languageName, languages, setLanguage } from './i18n';
 import { LiveRespond } from './Live';
 import { Pen } from './Pen';
 import { SlideFeedback } from './SlideFeedback';
@@ -107,6 +108,22 @@ const useRoomInBar = () => {
     return { bar, item, fits, compactParts };
 };
 
+/** Shows the slides in another language; only when the presentation has a translation. */
+const LanguageSwitch = ({ codes }: { codes: string[] }) => {
+    if (codes.length < 2) return null;
+    const choose = (code: string) => {
+        const url = new URL(window.location.href);
+        if (code === 'en') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', code);
+        window.location.replace(url);
+    };
+    return (
+        <select className="language-switch" value={i18n.language} onChange={event => choose(event.target.value)} aria-label={i18n.t('Language')}>
+            {codes.map(code => <option key={code} value={code}>{languageName(code)}</option>)}
+        </select>
+    );
+};
+
 /** Below this width the deck is read on a phone, where scrolling is better than tiny text. */
 const FIT_MIN_WIDTH = 761;
 const MIN_ZOOM = 0.5;
@@ -160,8 +177,12 @@ const useFitToStage = (key: unknown, enabled = true) => {
  * A presentation: arrow keys or the buttons move between slides, and every slide has its own URL.
  * `actions` adds controls to the top bar, such as the data source switch.
  */
-export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { presentation: Presentation; index: number; step?: number; actions?: ReactNode }) => {
-    const { slides, parts } = presentation;
+export const Deck = ({ presentation, index, step: rawStep = 0, actions, codes = ['en'] }: { presentation: Presentation; index: number; step?: number; actions?: ReactNode; codes?: string[] }) => {
+    const { slides } = presentation;
+    // Titles, parts and the label are marked with N_ in the slides and translated here, where they show.
+    const parts = presentation.parts.map(part => i18n.t(part));
+    const label = i18n.t(presentation.label);
+    const titleOf = (position: number) => i18n.t(slides[position].title);
     const current = Math.min(index, slides.length - 1);
     const slide = slides[current];
     const kind = slide.kind ?? 'content';
@@ -180,9 +201,9 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
     const back = () => goTo(stepBack(current, step, slides[current - 1]?.steps ?? 0));
 
     useEffect(() => {
-        document.title = `${slide.title} · ${presentation.label} · Chap`;
+        document.title = `${i18n.t(slide.title)} · ${label} · Chap`;
         document.querySelector('.stage')?.scrollTo(0, 0);
-    }, [slide, presentation.label]);
+    }, [slide, label]);
 
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
@@ -193,7 +214,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
             else if (event.key === 'End') go(slides.length - 1);
             else if (event.key === 'f' || event.key === 'F') toggleFullscreen();
             else if (event.key === 'p' || event.key === 'P') setPen(on => !on);
-            else if (event.key === 'e' || event.key === 'E') window.open(exportQuery(), '_blank', 'noopener');
+            else if (event.key === 'e' || event.key === 'E') window.open(exportQuery({ lang: i18n.language }), '_blank', 'noopener');
             else if (pen && (event.key === 'c' || event.key === 'C')) setPenClears(count => count + 1);
             else if (pen && event.key === 'Escape') setPen(false);
             else return;
@@ -207,17 +228,17 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
         <div className={`deck deck-${kind}${pen ? ' deck-pen' : ''}`}>
             {pen && <Pen clearKey={current} clearCount={penClears} />}
             <header ref={topbar.bar} className="topbar">
-                <a href="../" className="brand" title="All presentations">
+                <a href="../" className="brand" title={i18n.t('All presentations')}>
                     <img className="chap-mark" src={chapIcon} alt="" />
-                    <strong>Chap</strong>
-                    <span className="brand-session">{presentation.label} · {presentation.title}</span>
+                    <strong>{'Chap'}</strong>
+                    <span className="brand-session">{label} · {i18n.t(presentation.title)}</span>
                 </a>
-                <nav className="parts" aria-label="Parts">
+                <nav className="parts" aria-label={i18n.t('Parts')}>
                     {parts.map((part, position) => {
                         const first = slides.findIndex(item => item.part === position);
                         return (
                             <a
-                                key={part}
+                                key={position}
                                 href={slideHref(Math.max(first, 0))}
                                 className={topbar.compactParts && slide.part !== position ? 'part-short' : undefined}
                                 title={topbar.compactParts && slide.part !== position ? part : undefined}
@@ -230,31 +251,33 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                     })}
                 </nav>
                 {actions}
-                {import.meta.env.DEV && <EditText />}
+                <LanguageSwitch codes={codes} />
+                {/* Edits the English source text, so only on the English slides. */}
+                {import.meta.env.DEV && i18n.language === 'en' && <EditText />}
                 <button
                     type="button"
                     className="icon-button"
                     onClick={() => setPen(on => !on)}
                     aria-pressed={pen}
-                    title="Draw on the slide (P). C clears, Esc stops. Nothing is saved."
+                    title={i18n.t('Draw on the slide (P). C clears, Esc stops. Nothing is saved.')}
                 >
-                    Pen
+                    {i18n.t('Pen')}
                 </button>
                 {/* Only when the bar has room for it; E opens the export page in any case. */}
                 <a
                     ref={topbar.item}
                     className={`icon-button export-button${topbar.fits ? '' : ' export-button-hidden'}`}
-                    href={exportQuery()}
+                    href={exportQuery({ lang: i18n.language })}
                     target="_blank"
                     rel="noreferrer"
-                    title="Save the slides as PDF or PowerPoint (E)"
+                    title={i18n.t('Save the slides as PDF or PowerPoint (E)')}
                     aria-hidden={!topbar.fits || undefined}
                     tabIndex={topbar.fits ? undefined : -1}
                 >
-                    Export
+                    {i18n.t('Export')}
                 </a>
-                <button type="button" className="icon-button" onClick={toggleFullscreen} title="Full screen (F)">
-                    {fullscreen ? 'Exit full screen' : 'Full screen'}
+                <button type="button" className="icon-button" onClick={toggleFullscreen} title={i18n.t('Full screen (F)')}>
+                    {fullscreen ? i18n.t('Exit full screen') : i18n.t('Full screen')}
                 </button>
             </header>
             <div className="progress" aria-hidden="true">
@@ -265,7 +288,7 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
                     key={current}
                     className={`slide slide-${kind}`}
                     aria-roledescription="slide"
-                    aria-label={`${current + 1} of ${slides.length}: ${slide.title}`}
+                    aria-label={i18n.t('{{number}} of {{total}}: {{title}}', { number: current + 1, total: slides.length, title: titleOf(current) })}
                 >
                     <div ref={fitRef} className="slide-fit">
                         <PresentationSlug.Provider value={presentation.slug}>{slide.content({ step })}</PresentationSlug.Provider>
@@ -274,39 +297,48 @@ export const Deck = ({ presentation, index, step: rawStep = 0, actions }: { pres
             </main>
             <footer className="controls">
                 <button type="button" className="nav-button" onClick={back} disabled={current === 0 && step === 0}>
-                    ← <span className="nav-label">{current > 0 ? slides[current - 1].title : 'Back'}</span>
+                    ← <span className="nav-label">{current > 0 ? titleOf(current - 1) : i18n.t('Back')}</span>
                 </button>
                 <span className="controls-middle">
                     <span className="counter">
                         {current + 1} / {slides.length}
                         {steps > 0 && (
-                            <span className="steps" aria-label={`Step ${step} of ${steps}`}>
+                            <span className="steps" aria-label={i18n.t('Step {{step}} of {{steps}}', { step, steps })}>
                                 {Array.from({ length: steps }, (_, i) => <i key={i} className={i < step ? 'done' : undefined} />)}
                             </span>
                         )}
-                        <span className="hint"> · ← → to move · F full screen · P pen</span>
+                        <span className="hint"> · {i18n.t('← → to move · F full screen · P pen')}</span>
                     </span>
                     {presentation.feedback !== false && <SlideFeedback key={current} presentation={presentation.slug} title={slide.title} />}
                 </span>
                 <button type="button" className="nav-button nav-next" onClick={forward} disabled={current === slides.length - 1 && step === steps}>
-                    <span className="nav-label">{step < steps ? 'Next point' : current < slides.length - 1 ? slides[current + 1].title : 'The end'}</span> →
+                    <span className="nav-label">{step < steps ? i18n.t('Next point') : current < slides.length - 1 ? titleOf(current + 1) : i18n.t('The end')}</span> →
                 </button>
             </footer>
         </div>
     );
 };
 
-const Routed = ({ presentation, actions }: { presentation: Presentation; actions?: ReactNode }) => (
-    <Deck presentation={presentation} index={useSlideIndex()} step={useSlideStep()} actions={actions} />
+const Routed = ({ presentation, actions, codes }: { presentation: Presentation; actions?: ReactNode; codes: string[] }) => (
+    <Deck presentation={presentation} index={useSlideIndex()} step={useSlideStep()} actions={actions} codes={codes} />
 );
 
 /**
  * Mounts a presentation into `#root` with the DHIS2 CSS reset the chap-blocks UI expects.
  * `wrap` puts providers around the deck, e.g. `DataSourceProvider` for presentations that read Chap.
+ * The language of `?lang=` is loaded before anything shows (i18n.ts).
  */
 export const renderPresentation = (
     presentation: Presentation,
-    { wrap = deck => deck, actions }: { wrap?: (deck: ReactNode) => ReactNode; actions?: ReactNode } = {},
+    options: { wrap?: (deck: ReactNode) => ReactNode; actions?: ReactNode } = {},
+) => {
+    void setLanguage().catch(error => console.error('The translation could not be loaded', error))
+        .then(() => showPresentation(presentation, options));
+};
+
+const showPresentation = (
+    presentation: Presentation,
+    { wrap = deck => deck, actions }: { wrap?: (deck: ReactNode) => ReactNode; actions?: ReactNode },
 ) => {
     // In development main.tsx runs again when the slides change (config/edit-text.ts). The root is kept on its element,
     // so the same root renders again even when this module was reloaded too.
@@ -329,5 +361,5 @@ export const renderPresentation = (
     // A participant who scanned a live QR code gets the phone page with the questions, not the slides; with
     // `&view=deck` they get the slides and answer on the question slides.
     const liveCode = selfPacedCodeFromUrl() ? null : liveCodeFromUrl();
-    render(liveCode ? <LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} />));
+    render(liveCode ? <LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} codes={languages(presentation.slug)} />));
 };

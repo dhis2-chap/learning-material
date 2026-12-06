@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.793Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.793Z\n"
+
+msgid "Data: Chap"
+msgstr "Data: Chap"
+
+msgid "Data: synthetic"
+msgstr "Data: synthetic"
+
+msgid "Chap: {{name}}. Where the numbers on the slides come from"
+msgstr "Chap: {{name}}. Where the numbers on the slides come from"
+
+msgid "Synthetic data. Where the numbers on the slides come from"
+msgstr "Synthetic data. Where the numbers on the slides come from"
+
+msgid "Loading…"
+msgstr "Loading…"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "Saved from Chap: {{name}} (works offline)"
+msgstr "Saved from Chap: {{name}} (works offline)"
+
+msgid "Synthetic example (works offline)"
+msgstr "Synthetic example (works offline)"
+
+msgid "A dataset in Chap Core"
+msgstr "A dataset in Chap Core"
+
+msgid "Chap API URL"
+msgstr "Chap API URL"
+
+msgid "Token (kept for this browser tab only)"
+msgstr "Token (kept for this browser tab only)"
+
+msgid "Connecting…"
+msgstr "Connecting…"
+
+msgid "List datasets"
+msgstr "List datasets"
+
+msgid "Could not reach Chap: {{error}}"
+msgstr "Could not reach Chap: {{error}}"
+
+msgid "Could not load the dataset: {{error}}. Showing the saved data."
+msgstr "Could not load the dataset: {{error}}. Showing the saved data."
+
+msgid "Could not load the dataset: {{error}}. Showing synthetic data."
+msgstr "Could not load the dataset: {{error}}. Showing synthetic data."
+
+msgid "Dataset"
+msgstr "Dataset"
+
+msgid "Pick a dataset"
+msgstr "Pick a dataset"
+
+msgid "Org unit"
+msgstr "Org unit"

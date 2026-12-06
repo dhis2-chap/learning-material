@@ -1,4 +1,5 @@
 import './stories.css';
+import { i18n, rich } from '@learning-material/deck';
 import { useState } from 'react';
 import { changeIssueUrl, countByStatus, domainTitle, filterStories, JIRA_URL, REPO_URL, STATUS_TEXT, type Story } from './stories';
 import { useStories } from './useStories';
@@ -8,7 +9,10 @@ const WithCode = ({ text }: { text: string }) => (
     <>{text.split('`').map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part))}</>
 );
 
-const statusLabel = (status: string) => STATUS_TEXT[status as keyof typeof STATUS_TEXT] ?? status;
+const statusLabel = (status: string) => {
+    const label = STATUS_TEXT[status as keyof typeof STATUS_TEXT] as string | undefined;
+    return label ? i18n.t(label) : status;
+};
 
 export const StatusBadge = ({ status }: { status: string }) => (
     <span className={`story-status story-status-${status}`} title={statusLabel(status)}>{status}</span>
@@ -17,18 +21,18 @@ export const StatusBadge = ({ status }: { status: string }) => (
 const StoryCard = ({ story }: { story: Story }) => (
     <article className="story">
         <header>
-            <p className="eyebrow">{story.reader || 'Reader not named'}</p>
+            <p className="eyebrow">{story.reader || i18n.t('Reader not named')}</p>
             <StatusBadge status={story.status} />
         </header>
         <h3><WithCode text={story.goal} /></h3>
         {story.doneWhen.length > 0 && (
             <div className="story-block">
-                <p className="story-label">Done when</p>
+                <p className="story-label">{i18n.t('Done when')}</p>
                 <ul>{story.doneWhen.map(item => <li key={item}><WithCode text={item} /></li>)}</ul>
             </div>
         )}
         <div className="story-block">
-            <p className="story-label">Starts at</p>
+            <p className="story-label">{i18n.t('Starts at')}</p>
             {story.startsAt.length ? (
                 <ul className="story-links">
                     {story.startsAt.map(start => (
@@ -41,12 +45,12 @@ const StoryCard = ({ story }: { story: Story }) => (
                     ))}
                 </ul>
             ) : (
-                <p className="muted">Not known yet.</p>
+                <p className="muted">{i18n.t('Not known yet.')}</p>
             )}
         </div>
         {story.notes && (
             <details className="story-notes">
-                <summary>Notes for the team</summary>
+                <summary>{i18n.t('Notes for the team')}</summary>
                 <p><WithCode text={story.notes} /></p>
             </details>
         )}
@@ -55,7 +59,9 @@ const StoryCard = ({ story }: { story: Story }) => (
             {story.jira.map(key => (
                 <a key={key} href={JIRA_URL + key} target="_blank" rel="noreferrer">{key}</a>
             ))}
-            <a className="story-change" href={changeIssueUrl(story)} target="_blank" rel="noreferrer">Suggest a change</a>
+            <a className="story-change" href={changeIssueUrl(story)} target="_blank" rel="noreferrer">
+                {i18n.t('Suggest a change')}
+            </a>
         </footer>
     </article>
 );
@@ -66,15 +72,18 @@ export const StoryBrowser = () => {
     const [status, setStatus] = useState<string | null>(null);
     const [query, setQuery] = useState('');
 
-    if (stories.state === 'loading') return <p className="muted">Reading the stories from GitHub…</p>;
+    if (stories.state === 'loading') return <p className="muted">{i18n.t('Reading the stories from GitHub…')}</p>;
     if (stories.state === 'error')
         return (
             <div className="callout">
                 <p>
-                    Could not read the stories from GitHub ({stories.message}). Open them in{' '}
-                    <a href={REPO_URL} target="_blank" rel="noreferrer">the repository</a>, or try again.
+                    {rich(i18n.t('Could not read the stories from GitHub ({{message}}). Open them in <link>the repository</link>, or try again.', { message: stories.message }), {
+                        link: <a href={REPO_URL} target="_blank" rel="noreferrer" />,
+                    })}
                 </p>
-                <button type="button" className="button" onClick={stories.reload}>Try again</button>
+                <button type="button" className="button" onClick={stories.reload}>
+                    {i18n.t('Try again')}
+                </button>
             </div>
         );
 
@@ -83,7 +92,7 @@ export const StoryBrowser = () => {
     return (
         <div className="story-browser">
             <div className="toolbar">
-                <div className="segmented" role="group" aria-label="Domain">
+                <div className="segmented" role="group" aria-label={i18n.t('Domain')}>
                     {[null, ...stories.domains].map(item => (
                         <button
                             key={item ?? 'all'}
@@ -92,20 +101,20 @@ export const StoryBrowser = () => {
                             aria-pressed={domain === item}
                             onClick={() => setDomain(item)}
                         >
-                            {item ? domainTitle(item) : 'All'}
+                            {item ? i18n.t(domainTitle(item)) : i18n.t('All')}
                         </button>
                     ))}
                 </div>
                 <input
                     className="story-search"
                     type="search"
-                    placeholder="Search readers and goals"
-                    aria-label="Search stories"
+                    placeholder={i18n.t('Search readers and goals')}
+                    aria-label={i18n.t('Search stories')}
                     value={query}
                     onChange={event => setQuery(event.target.value)}
                 />
             </div>
-            <div className="chips" role="group" aria-label="Status">
+            <div className="chips" role="group" aria-label={i18n.t('Status')}>
                 {countByStatus(inDomain).map(({ status: item, count }) => (
                     <button
                         key={item}
@@ -122,14 +131,21 @@ export const StoryBrowser = () => {
             {shown.length ? (
                 <div className="story-grid">{shown.map(story => <StoryCard key={story.id} story={story} />)}</div>
             ) : (
-                <p className="muted">No story matches. Clear the search or pick another status.</p>
+                <p className="muted">{i18n.t('No story matches. Clear the search or pick another status.')}</p>
             )}
             <p className="note story-source">
-                {shown.length} of {stories.stories.length} stories, read from{' '}
-                <a href={REPO_URL} target="_blank" rel="noreferrer">dhis2-chap/user-stories</a> at{' '}
-                {stories.loadedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.{' '}
-                <button type="button" className="link-button" onClick={stories.reload}>Read again</button>
-                {stories.problems.length > 0 && <> Not read: {stories.problems.join('; ')}.</>}
+                {rich(
+                    i18n.t('{{shown}} of {{total}} stories, read from <link>dhis2-chap/user-stories</link> at {{time}}.', {
+                        shown: shown.length,
+                        total: stories.stories.length,
+                        time: stories.loadedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    }),
+                    { link: <a href={REPO_URL} target="_blank" rel="noreferrer" /> },
+                )}{' '}
+                <button type="button" className="link-button" onClick={stories.reload}>
+                    {i18n.t('Read again')}
+                </button>
+                {stories.problems.length > 0 && <> {i18n.t('Not read: {{problems}}.', { problems: stories.problems.join('; ') })}</>}
             </p>
         </div>
     );

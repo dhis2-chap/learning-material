@@ -1,0 +1,352 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.891Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.891Z\n"
+
+msgid "Forecasts and signals on a DHIS2 dashboard"
+msgstr "Forecasts and signals on a DHIS2 dashboard"
+
+msgid "Guide"
+msgstr "Guide"
+
+msgid "Into DHIS2"
+msgstr "Into DHIS2"
+
+msgid "On a dashboard"
+msgstr "On a dashboard"
+
+msgid "What is supported"
+msgstr "What is supported"
+
+msgid "Create the data elements"
+msgstr "Create the data elements"
+
+msgid "DHIS2, once"
+msgstr "DHIS2, once"
+
+msgid "Five for the forecast and one for the signals."
+msgstr "Five for the forecast and one for the signals."
+
+msgid "Import the prediction run"
+msgstr "Import the prediction run"
+
+msgid "Modeling App"
+msgstr "Modeling App"
+
+msgid "Each time a new prediction run is ready."
+msgstr "Each time a new prediction run is ready."
+
+msgid "Run the analytics tables"
+msgstr "Run the analytics tables"
+
+msgid "Charts and maps show new values only after this."
+msgstr "Charts and maps show new values only after this."
+
+msgid "Chart, map and dashboard"
+msgstr "Chart, map and dashboard"
+
+msgid "A chart of the forecast and a map of the signals."
+msgstr "A chart of the forecast and a map of the signals."
+
+msgid "Quantile low"
+msgstr "Quantile low"
+
+msgid "The 10th percentile: the bottom of the 80% band."
+msgstr "The 10th percentile: the bottom of the 80% band."
+
+msgid "Quantile mid low"
+msgstr "Quantile mid low"
+
+msgid "The 25th percentile: the bottom of the 50% band."
+msgstr "The 25th percentile: the bottom of the 50% band."
+
+msgid "Median"
+msgstr "Median"
+
+msgid "The median forecast."
+msgstr "The median forecast."
+
+msgid "Quantile mid high"
+msgstr "Quantile mid high"
+
+msgid "The 75th percentile: the top of the 50% band."
+msgstr "The 75th percentile: the top of the 50% band."
+
+msgid "Quantile high"
+msgstr "Quantile high"
+
+msgid "The 90th percentile: the top of the 80% band."
+msgstr "The 90th percentile: the top of the 80% band."
+
+msgid "Outbreak indicator"
+msgstr "Outbreak indicator"
+
+msgid "Optional. A code for the signal level reached."
+msgstr "Optional. A code for the signal level reached."
+
+msgid "Open full size"
+msgstr "Open full size"
+
+msgid "Screenshot to come: {{caption}}"
+msgstr "Screenshot to come: {{caption}}"
+
+msgid "Screenshot to come"
+msgstr "Screenshot to come"
+
+msgid ""
+"Chap does not write to DHIS2 on its own. You import a prediction run from "
+"the Modeling App, then show it with DHIS2's own charts, maps and dashboards."
+msgstr ""
+"Chap does not write to DHIS2 on its own. You import a prediction run from "
+"the Modeling App, then show it with DHIS2's own charts, maps and dashboards."
+
+msgid "From a prediction run to a dashboard"
+msgstr "From a prediction run to a dashboard"
+
+msgid ""
+"chap-core never writes to DHIS2. The Modeling App writes the values, from "
+"your browser and with your DHIS2 user. So you need to be allowed to add "
+"data values for the organisation units of the run, and to delete them if "
+"the app is to clear old ones."
+msgstr ""
+"chap-core never writes to DHIS2. The Modeling App writes the values, from "
+"your browser and with your DHIS2 user. So you need to be allowed to add "
+"data values for the organisation units of the run, and to delete them if "
+"the app is to clear old ones."
+
+msgid "Six data elements to create first"
+msgstr "Six data elements to create first"
+
+msgid ""
+"Create them in the Maintenance app. The Modeling App does not create them, "
+"and every import needs all five forecast data elements."
+msgstr ""
+"Create them in the Maintenance app. The Modeling App does not create them, "
+"and every import needs all five forecast data elements."
+
+msgid "Field on the import page"
+msgstr "Field on the import page"
+
+msgid "What the data element gets"
+msgstr "What the data element gets"
+
+msgid ""
+"Save them as the prediction setup's default import mapping (\"Edit setup\" "
+"in the Modeling App), and the import page fills them in for you."
+msgstr ""
+"Save them as the prediction setup's default import mapping (\"Edit setup\" "
+"in the Modeling App), and the import page fills them in for you."
+
+msgid "Data element settings that matter"
+msgstr "Data element settings that matter"
+
+msgid "The outbreak indicator data element in the Maintenance app"
+msgstr "The outbreak indicator data element in the Maintenance app"
+
+msgid ""
+"Value type <strong>Number</strong> and category combination "
+"<strong>None</strong>. Forecast values have decimals."
+msgstr ""
+"Value type <strong>Number</strong> and category combination "
+"<strong>None</strong>. Forecast values have decimals."
+
+msgid ""
+"Tick <strong>Store zero data values</strong>, or DHIS2 drops every 0, the "
+"code for no signal too, and the import still reports success."
+msgstr ""
+"Tick <strong>Store zero data values</strong>, or DHIS2 drops every 0, the "
+"code for no signal too, and the import still reports success."
+
+msgid ""
+"Aggregation type <strong>Max</strong> for the outbreak indicator, so codes "
+"are never added up."
+msgstr ""
+"Aggregation type <strong>Max</strong> for the outbreak indicator, so codes "
+"are never added up."
+
+msgid ""
+"No data set is needed, unless your DHIS2 requires one. In a data set, open "
+"future periods must cover the forecast."
+msgstr ""
+"No data set is needed, unless your DHIS2 requires one. In a data set, open "
+"future periods must cover the forecast."
+
+msgid "Importing a prediction run"
+msgstr "Importing a prediction run"
+
+msgid "Importing a prediction run into six data elements, on a demo database"
+msgstr "Importing a prediction run into six data elements, on a demo database"
+
+msgid ""
+"Under Predict, open the setup. In its Predictions table, open a finished "
+"run's menu and choose <strong>Import</strong>."
+msgstr ""
+"Under Predict, open the setup. In its Predictions table, open a finished "
+"run's menu and choose <strong>Import</strong>."
+
+msgid "Choose the five forecast data elements."
+msgstr "Choose the five forecast data elements."
+
+msgid ""
+"<strong>Use signal outputs</strong> is on: choose the outbreak indicator, "
+"or switch it off for the forecast only."
+msgstr ""
+"<strong>Use signal outputs</strong> is on: choose the outbreak indicator, "
+"or switch it off for the forecast only."
+
+msgid ""
+"<strong>Clear previous values</strong>, ticked if you may delete data "
+"values, first deletes these data elements' values for about a year either "
+"side of the forecast. Use these data elements only for Chap."
+msgstr ""
+"<strong>Clear previous values</strong>, ticked if you may delete data "
+"values, first deletes these data elements' values for about a year either "
+"side of the forecast. Use these data elements only for Chap."
+
+msgid ""
+"<strong>Clear and import</strong> (or <strong>Import</strong>), then "
+"confirm. If anything fails, the app says so."
+msgstr ""
+"<strong>Clear and import</strong> (or <strong>Import</strong>), then "
+"confirm. If anything fails, the app says so."
+
+msgid "What the outbreak indicator gets"
+msgstr "What the outbreak indicator gets"
+
+msgid ""
+"One value for each organisation unit and period of the run that has a "
+"threshold."
+msgstr ""
+"One value for each organisation unit and period of the run that has a "
+"threshold."
+
+msgid "Signal output on the import page, with the codes of a signal policy"
+msgstr "Signal output on the import page, with the codes of a signal policy"
+
+msgid ""
+"With the signal policy the run was made with: the import code of the "
+"highest level reached, or the code for no signal (0 by default)."
+msgstr ""
+"With the signal policy the run was made with: the import code of the "
+"highest level reached, or the code for no signal (0 by default)."
+
+msgid ""
+"If the run had no signal policy: 1 or 0, from the threshold settings on the "
+"page. The endemic threshold field is optional."
+msgstr ""
+"If the run had no signal policy: 1 or 0, from the threshold settings on the "
+"page. The endemic threshold field is optional."
+
+msgid ""
+"Reviewing signals does not change it. The import works the levels out again "
+"from the forecast, so declined signals are imported too, and the codes can "
+"differ from the signals you reviewed."
+msgstr ""
+"Reviewing signals does not change it. The import works the levels out again "
+"from the forecast, so declined signals are imported too, and the codes can "
+"differ from the signals you reviewed."
+
+msgid "A chart of the forecast and a map of the signals"
+msgstr "A chart of the forecast and a map of the signals"
+
+msgid ""
+"A line chart of the forecast and a map of the outbreak indicator, on a demo "
+"database"
+msgstr ""
+"A line chart of the forecast and a map of the outbreak indicator, on a demo "
+"database"
+
+msgid ""
+"Run the analytics tables first. For 0s to show, <strong>Include zero data "
+"values in analytics tables</strong> must be on (System Settings app)."
+msgstr ""
+"Run the analytics tables first. For 0s to show, <strong>Include zero data "
+"values in analytics tables</strong> must be on (System Settings app)."
+
+msgid ""
+"Data Visualizer: a line chart of the cases, the median, Quantile low and "
+"Quantile high. The 80% band shows as two lines."
+msgstr ""
+"Data Visualizer: a line chart of the cases, the median, Quantile low and "
+"Quantile high. The 80% band shows as two lines."
+
+msgid ""
+"Pick the run's organisation units and periods as fixed periods. Added up, "
+"quantiles no longer give the median and the band."
+msgstr ""
+"Pick the run's organisation units and periods as fixed periods. Added up, "
+"quantiles no longer give the median and the band."
+
+msgid ""
+"Maps: a thematic layer of the outbreak indicator, with a legend from the "
+"Maintenance app that gives each code a colour."
+msgstr ""
+"Maps: a thematic layer of the outbreak indicator, with a legend from the "
+"Maintenance app that gives each code a colour."
+
+msgid "Putting them on a dashboard"
+msgstr "Putting them on a dashboard"
+
+msgid "Adding the chart and the map to a new dashboard"
+msgstr "Adding the chart and the map to a new dashboard"
+
+msgid "In the Dashboards app, add the saved chart and map, and save."
+msgstr "In the Dashboards app, add the saved chart and map, and save."
+
+msgid "Share the dashboard and its items with the people who need them."
+msgstr "Share the dashboard and its items with the people who need them."
+
+msgid "They need no access to Chap: the values are ordinary DHIS2 data."
+msgstr "They need no access to Chap: the values are ordinary DHIS2 data."
+
+msgid "What is supported today"
+msgstr "What is supported today"
+
+msgid "Supported"
+msgstr "Supported"
+
+msgid ""
+"Importing one finished prediction run at a time, by hand, in the Modeling "
+"App."
+msgstr ""
+"Importing one finished prediction run at a time, by hand, in the Modeling "
+"App."
+
+msgid ""
+"The forecast as five data elements, and the signals as one outbreak "
+"indicator."
+msgstr ""
+"The forecast as five data elements, and the signals as one outbreak "
+"indicator."
+
+msgid "All organisation units and periods of the run."
+msgstr "All organisation units and periods of the run."
+
+msgid "DHIS2's own charts, maps and dashboards."
+msgstr "DHIS2's own charts, maps and dashboards."
+
+msgid "Not supported"
+msgstr "Not supported"
+
+msgid "Importing automatically after each prediction run."
+msgstr "Importing automatically after each prediction run."
+
+msgid "Importing only approved signals."
+msgstr "Importing only approved signals."
+
+msgid "Signals without the forecast, or a data element per signal level."
+msgstr "Signals without the forecast, or a data element per signal level."
+
+msgid "Choosing organisation units or periods, or several runs at once."
+msgstr "Choosing organisation units or periods, or several runs at once."
+
+msgid "A published Chap plugin for DHIS2 dashboards."
+msgstr "A published Chap plugin for DHIS2 dashboards."
+
+msgid "As of the Modeling App 7.6.1 and chap-core 2.8.0, released 17 November 2026."
+msgstr "As of the Modeling App 7.6.1 and chap-core 2.8.0, released 17 November 2026."

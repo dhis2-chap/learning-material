@@ -1,6 +1,6 @@
 import './winnerNextYear.css';
 import './modelsAgainstBaseline.css';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { metricName } from '@learning-material/teaching';
 import { BenchmarkTable, type BenchmarkTableRun } from '@chap-blocks/ui/tables';
 import { OptimizationDirection, TargetBehavior, type MetricInfo } from '@chap-blocks/api';
@@ -12,10 +12,10 @@ import { skillRatio, targetDistance } from './compareMetrics.compute';
 // are the backtests saved with this presentation (simulated cases); the comparisons follow chap-core's comparison
 // operators, as on 'How Chap compares a metric with a baseline'.
 
-const TITLE = 'Configured models compared with the baseline model';
+const TITLE = N_('Configured models compared with the baseline model');
 /** `configurable_baseline_model:baseline` gives the same samples as Chap's built-in seasonal shift persistence. */
 const BASELINE = 'configurable_baseline_model:baseline';
-const BASELINE_NAME = 'Baseline model (seasonal shift persistence)';
+const BASELINE_NAME = N_('Baseline model (seasonal shift persistence)');
 /** The target of Chap's coverage_10_90, in percent. */
 const COVERAGE_TARGET = 80;
 
@@ -28,20 +28,18 @@ const errorMetric = (id: string, sortOrder: number): MetricInfo => ({
     optimizationDirection: OptimizationDirection.MINIMIZE,
     comparisonOp: 'skill_ratio',
 });
-/** Coverage is shown in percent; compared with the baseline it is in percentage points closer to the target. */
+/** Coverage is shown in percent; compared with the baseline it is in percentage points closer to the target. Called while rendering, so its name is translated. */
 const coverageMetric = (compared: boolean): MetricInfo => ({
     id: 'coverage_10_90',
-    displayName: 'Coverage 10-90',
+    displayName: i18n.t('Coverage 10-90'),
     sortOrder: 2,
     isSelected: true,
-    unit: compared ? 'points' : '%',
+    unit: compared ? i18n.t('points') : '%',
     target: COVERAGE_TARGET,
     targetBehavior: TargetBehavior.AT_LEAST,
     comparisonOp: 'target_distance',
 });
 const metricsFor = (compared: boolean) => [errorMetric('crps', 0), errorMetric('mae', 1), coverageMetric(compared)];
-const SCORES = metricsFor(false);
-const COMPARED = metricsFor(true);
 
 const round = (value: number, digits: number) => Number(value.toFixed(digits));
 
@@ -70,28 +68,30 @@ const ModelsAgainstBaseline = ({ step }: { step: number }) => {
     const compared = step >= 1 && baseline !== undefined;
     const best = [...scored].sort((a, b) => a.crps - b.crps)[0];
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
+    const baselineName = i18n.t(BASELINE_NAME);
+    const runs = RUNS.map(run => (run.name === BASELINE_NAME ? { ...run, name: baselineName } : run));
     return (
         <div className="wn-layout mab-layout">
             <div className="wn-table">
                 <BenchmarkTable
                     key={compared ? 'compared' : 'scores'}
-                    runs={RUNS}
+                    runs={runs}
                     metricIds={METRIC_IDS}
-                    metrics={compared ? COMPARED : SCORES}
-                    reference={compared ? { name: BASELINE_NAME, runId: baseline.id } : undefined}
+                    metrics={metricsFor(compared)}
+                    reference={compared ? { name: baselineName, runId: baseline.id } : undefined}
                     showVersion={false}
                     initialSorting={[{ id: 'metric:crps', desc: false }]}
                 />
-                <p className="muted">Backtests on Chap, on the same dataset. The cases are simulated.</p>
+                <p className="muted">{i18n.t('Backtests on Chap, on the same dataset. The cases are simulated.')}</p>
             </div>
             <div className="wn-text wn-text-large">
-                <p>One row per configured model, one column per metric. The best score in each column is in bold.</p>
+                <p>{i18n.t('One row per configured model, one column per metric. The best score in each column is in bold.')}</p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    The same table, compared with the baseline model. Green is better than the baseline model, red is worse.
+                    {i18n.t('The same table, compared with the baseline model. Green is better than the baseline model, red is worse.')}
                 </p>
                 {baseline && best && (
                     <p className={`wn-summary ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
-                        The top one on CRPS: <strong>{best.model}</strong>, {percent(skillRatio(best.crps, baseline.crps))} better than the baseline model.
+                        {rich(i18n.t('The top one on CRPS: <strong>{{model}}</strong>, {{gain}} better than the baseline model.', { model: best.model, gain: percent(skillRatio(best.crps, baseline.crps)) }))}
                     </p>
                 )}
             </div>
@@ -107,8 +107,10 @@ export const modelsAgainstBaseline: Slide = {
         <>
             {/* The title says "compared with the baseline model" only once the table is: that part comes with step 1, in colour. */}
             <Heading
-                title={step >= 1 && baseline ? <>Configured models <span className="mab-added">compared with the baseline model</span></> : 'Configured models'}
-                lede="The table you get in the Modeling App after evaluating every configured model."
+                title={step >= 1 && baseline
+                    ? rich(i18n.t('Configured models <added>compared with the baseline model</added>'), { added: <span className="mab-added" /> })
+                    : i18n.t('Configured models')}
+                lede={i18n.t('The table you get in the Modeling App after evaluating every configured model.')}
             />
             <ModelsAgainstBaseline step={step} />
         </>

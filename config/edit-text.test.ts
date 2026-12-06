@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { editText, isLocalHost, replacePieces, replaceText, type TextPiece } from './edit-text';
+import { editText, isLocalHost, messagePieces, replacePieces, replaceText, type TextPiece } from './edit-text';
 
 describe('isLocalHost', () => {
     it('accepts loopback names only', () => {
@@ -176,6 +176,47 @@ describe('removing a text', () => {
 
     it('removes an attribute, and refuses a text the code needs', () => {
         expect(replaceText(source, 'What we want', '').source).toContain('<Heading title="Goals" />');
+        expect(() => replaceText(source, 'Goals', '')).toThrow('cannot be removed');
+    });
+});
+
+describe('translated text', () => {
+    const source = `const slide = {
+    title: N_('Goals'),
+    content: () => (
+        <>
+            <Heading title={i18n.t('Goals')} lede={i18n.t('What we want')} />
+            <p>{rich(i18n.t('<strong>Everything</strong> is online, see <link>the site</link>.'), { link: <a href="../" /> })}</p>
+            <p>{rich(i18n.t('Read the <strong>bands</strong> in a plot.'))}</p>
+            <p>{i18n.t('A plain paragraph.')}</p>
+            <p>{i18n.t('{{count}} answers <strong>so far</strong>', { count })}</p>
+        </>
+    ),
+};
+`;
+    const bands: TextPiece[] = [{ tag: '', text: 'Read the ' }, { tag: 'strong', text: 'bands' }, { tag: '', text: ' in a plot.' }];
+
+    it('reads the pieces of a sentence with its markup in it', () => {
+        expect(messagePieces('Read the <strong>bands</strong> in a plot.')).toEqual(bands);
+        expect(messagePieces('One<br/>two <em>three</em>')).toEqual([{ tag: '', text: 'One' }, { tag: 'br', text: '' }, { tag: '', text: 'two ' }, { tag: 'em', text: 'three' }]);
+        expect(messagePieces('No markup')).toBeUndefined();
+        expect(messagePieces('{{count}} answers <strong>so far</strong>')).toBeUndefined();
+        expect(messagePieces('<strong>See</strong> <link>the site</link>')).toBeUndefined();
+    });
+
+    it('changes the text in i18n.t, and a sentence with bold words as one message', () => {
+        expect(replaceText(source, 'What we want', 'What we hope for').source).toContain(`lede={i18n.t('What we hope for')}`);
+        const result = replacePieces(source, bands, [{ tag: '', text: 'Read the ' }, { tag: 'em', text: 'bands' }, { tag: '', text: ', it’s easy.' }]);
+        expect(result.count).toBe(1);
+        expect(result.source).toContain(`{rich(i18n.t('Read the <em>bands</em>, it’s easy.'))}`);
+    });
+
+    it('removes the i18n.t of a paragraph, and refuses a title the code needs', () => {
+        const removed = replaceText(source, 'A plain paragraph.', '').source;
+        expect(removed).not.toContain('A plain paragraph');
+        expect(removed).not.toContain('<p></p>');
+        expect(removed).toContain(`in a plot.'))}</p>\n            <p>{i18n.t('{{count}}`);
+        expect(replacePieces(source, bands, []).source).not.toContain('bands');
         expect(() => replaceText(source, 'Goals', '')).toThrow('cannot be removed');
     });
 });

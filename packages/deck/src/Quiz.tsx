@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePresentationSlug, useExporting } from './context';
+import { i18n, N_ } from './i18n';
 import { recordPick, useMyAnswers } from './responses';
 
 export interface QuizOption {
@@ -16,8 +17,8 @@ export interface QuizQuestion {
     options: QuizOption[];
 }
 
-const ROOM_PROMPT = 'Discuss in pairs, then pick an answer.';
-const SAVED_PROMPT = 'Pick the answer you think is right. If it is wrong, you can try again.';
+const ROOM_PROMPT = N_('Discuss in pairs, then pick an answer.');
+const SAVED_PROMPT = N_('Pick the answer you think is right. If it is wrong, you can try again.');
 
 /**
  * A quick question: each pick explains itself, and a wrong pick does not give the answer away.
@@ -43,7 +44,7 @@ export const Quiz = ({ id, question, options, prompt }: { id?: string; question:
 
     return (
         <div className="quiz">
-            <p className="quiz-question">{question}</p>
+            <p className="quiz-question">{i18n.t(question)}</p>
             <div className="quiz-options">
                 {options.map((option, index) => {
                     const state = picked === index ? (option.correct ? 'right' : 'wrong') : '';
@@ -56,15 +57,15 @@ export const Quiz = ({ id, question, options, prompt }: { id?: string; question:
                             onClick={() => pick(index)}
                         >
                             <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
-                            {option.label}
+                            {i18n.t(option.label)}
                         </button>
                     );
                 })}
             </div>
             <p className={`quiz-feedback ${answer ? (answer.correct ? 'right' : 'wrong') : ''}`} aria-live="polite">
                 {answer
-                    ? `${answer.correct ? 'Yes.' : 'Not quite. Try another.'} ${answer.explanation}`
-                    : (prompt ?? (saving ? SAVED_PROMPT : ROOM_PROMPT))}
+                    ? `${answer.correct ? i18n.t('Yes.') : i18n.t('Not quite. Try another.')} ${answer.explanation && i18n.t(answer.explanation)}`
+                    : i18n.t(prompt ?? (saving ? SAVED_PROMPT : ROOM_PROMPT))}
             </p>
         </div>
     );

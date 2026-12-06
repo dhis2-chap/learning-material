@@ -1,6 +1,6 @@
 import './whereMetricsDiffer.css';
 import { useMemo, useState } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, type Slide } from '@learning-material/deck';
 import { contrastFromScores, GroupFavourites, MetricFavourites, metricName, type ForecastScores } from '@learning-material/teaching';
 import { chap } from '../chap-data';
 
@@ -30,7 +30,7 @@ const Select = ({ label, value, onChange }: { label: string; value: MetricId; on
     <label className="mc-select">
         <span>{label}</span>
         <select value={value} onChange={event => onChange(event.target.value as MetricId)}>
-            {METRICS.map(id => <option key={id} value={id}>{metricName(id)}</option>)}
+            {METRICS.map(id => <option key={id} value={id}>{i18n.t(metricName(id))}</option>)}
         </select>
     </label>
 );
@@ -45,9 +45,9 @@ const MetricPair = ({ view }: { view: 'forecasts' | 'windows' }) => {
     return (
         <div className="mc-explorer">
             <div className="mc-controls">
-                <Select label="Metric A" value={metricA} onChange={setMetricA} />
-                <Select label="Metric B" value={metricB} onChange={setMetricB} />
-                <p className="mc-source">Backtest of {backtest.model}, {backtest.splits} splits, {forecasts.length.toLocaleString('en')} forecasts. Cases are simulated.</p>
+                <Select label={i18n.t('Metric A')} value={metricA} onChange={setMetricA} />
+                <Select label={i18n.t('Metric B')} value={metricB} onChange={setMetricB} />
+                <p className="mc-source">{i18n.t('Backtest of {{model}}, {{splits}} splits, {{forecasts}} forecasts. Cases are simulated.', { model: backtest.model, splits: backtest.splits, forecasts: forecasts.length.toLocaleString('en') })}</p>
             </div>
             {view === 'forecasts' && <MetricFavourites contrast={contrast} count={3} />}
             {view === 'windows' && <GroupFavourites contrast={contrast} by="split" count={2} />}
@@ -56,13 +56,13 @@ const MetricPair = ({ view }: { view: 'forecasts' | 'windows' }) => {
 };
 
 export const metricFavourites: Slide = {
-    title: 'What each metric weighs most',
+    title: N_('What each metric weighs most'),
     part: 0,
     content: () => (
         <>
             <Heading
-                title="What each metric weighs most"
-                lede="The forecasts each metric weighs most compared with the other one, with their bands and the real value."
+                title={i18n.t('What each metric weighs most')}
+                lede={i18n.t('The forecasts each metric weighs most compared with the other one, with their bands and the real value.')}
             />
             <MetricPair view="forecasts" />
         </>
@@ -70,13 +70,13 @@ export const metricFavourites: Slide = {
 };
 
 export const windowFavourites: Slide = {
-    title: 'Forecast windows each metric weighs most',
+    title: N_('Forecast windows each metric weighs most'),
     part: 0,
     content: () => (
         <>
             <Heading
-                title="Forecast windows each metric weighs most"
-                lede="The same for each forecast window: one org unit, one split of the backtest, all its periods ahead together."
+                title={i18n.t('Forecast windows each metric weighs most')}
+                lede={i18n.t('The same for each forecast window: one org unit, one split of the backtest, all its periods ahead together.')}
             />
             <MetricPair view="windows" />
         </>

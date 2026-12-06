@@ -20,9 +20,12 @@ export const exportModeFromUrl = (search = window.location.search): ExportMode |
 
 export const everyStepFromUrl = (search = window.location.search) => new URLSearchParams(search).get('steps') === 'all';
 
-/** The query that opens the export page (`frame`: the slides alone), keeping nothing else of the current URL. */
-export const exportQuery = ({ frame = false, everyStep = false }: { frame?: boolean; everyStep?: boolean } = {}) =>
-    `?export${frame ? '=frame' : ''}${everyStep ? '&steps=all' : ''}`;
+/**
+ * The query that opens the export page (`frame`: the slides alone), keeping nothing else of the current URL but the
+ * language (`lang`, as in `?lang=fr`; none for English).
+ */
+export const exportQuery = ({ frame = false, everyStep = false, lang }: { frame?: boolean; everyStep?: boolean; lang?: string } = {}) =>
+    `?export${frame ? '=frame' : ''}${everyStep ? '&steps=all' : ''}${lang && lang !== 'en' ? `&lang=${lang}` : ''}`;
 
 export interface ExportPage {
     /** Index of the slide in the presentation. */
@@ -51,8 +54,8 @@ export const pageNotes = (title: string, text: string) => {
 };
 
 /** A name for the saved file: the slug, with `-every-step` when it has a page per step. */
-export const exportFileName = (slug: string, extension: 'pdf' | 'pptx', everyStep = false) =>
-    `${slug}${everyStep ? '-every-step' : ''}.${extension}`;
+export const exportFileName = (slug: string, extension: 'pdf' | 'pptx', everyStep = false, lang?: string) =>
+    `${slug}${lang && lang !== 'en' ? `-${lang}` : ''}${everyStep ? '-every-step' : ''}.${extension}`;
 
 /** What the slides page reports once every page is drawn: `pnpm export` and the export page's buttons wait for it. */
 export interface ExportSummary {

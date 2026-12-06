@@ -1,5 +1,5 @@
 import './dataLeakage.css';
-import { Heading, Points, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, Points, rich, type Slide } from '@learning-material/deck';
 
 // Data leakage as a picture, for the participants who asked for it to be explained better after Session 1. A schematic
 // of weeks, not data: first a backtest (training data ends where the forecast weeks start), then the same weeks with
@@ -26,35 +26,35 @@ const Row = ({ title, caption, leaked, hide }: { title: string; caption: string;
             <strong>{title}</strong>
             <span>{caption}</span>
         </div>
-        <span className="leakage-bar leakage-bar-training" style={span(1, TRAINING_WEEKS)}>Training data</span>
-        {leaked > 0 && <span className="leakage-bar leakage-bar-leaked" style={span(TRAINING_WEEKS + 1, leaked)}>leaked</span>}
+        <span className="leakage-bar leakage-bar-training" style={span(1, TRAINING_WEEKS)}>{i18n.t('Training data')}</span>
+        {leaked > 0 && <span className="leakage-bar leakage-bar-leaked" style={span(TRAINING_WEEKS + 1, leaked)}>{i18n.t('leaked')}</span>}
         {WEEKS.map(week => {
             const kind = week <= TRAINING_WEEKS ? 'before' : week <= TRAINING_WEEKS + leaked ? 'forecast leakage-week-leaked' : 'forecast';
             return <span key={week} className={`leakage-week leakage-week-${kind}`} style={span(week, 1)}>{week}</span>;
         })}
-        <span className="leakage-bar leakage-bar-forecast" style={span(TRAINING_WEEKS + 1, FORECAST_WEEKS)}>The weeks the model forecasts</span>
+        <span className="leakage-bar leakage-bar-forecast" style={span(TRAINING_WEEKS + 1, FORECAST_WEEKS)}>{i18n.t('The weeks the model forecasts')}</span>
     </div>
 );
 
 const LeakagePicture = ({ step }: { step: number }) => (
     <div className="leakage">
-        <Row title="A backtest" caption="The model sees only the weeks before." leaked={0} hide={false} />
-        <Row title="With data leakage" caption="The model has seen the answers." leaked={LEAKED_WEEKS} hide={step < 1} />
+        <Row title={i18n.t('A backtest')} caption={i18n.t('The model sees only the weeks before.')} leaked={0} hide={false} />
+        <Row title={i18n.t('With data leakage')} caption={i18n.t('The model has seen the answers.')} leaked={LEAKED_WEEKS} hide={step < 1} />
     </div>
 );
 
 export const dataLeakage: Slide = {
-    title: 'Data leakage',
+    title: N_('Data leakage'),
     part: 0,
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading title="Data leakage" lede="A model may only train on data from before the weeks it forecasts." />
+            <Heading title={i18n.t('Data leakage')} lede={i18n.t('A model may only train on data from before the weeks it forecasts.')} />
             <LeakagePicture step={step} />
             <Points step={step} items={[
-                <><strong>A backtest:</strong> the model trains on the weeks before. Its forecast is compared with what was reported.</>,
-                <><strong>Data leakage:</strong> the forecast weeks are also in the training data. The score looks better than the model is.</>,
-                <><strong>How it happens:</strong> for example, a model is trained on the whole dataset, then tested on its last weeks.</>,
+                rich(i18n.t('<strong>A backtest:</strong> the model trains on the weeks before. Its forecast is compared with what was reported.')),
+                rich(i18n.t('<strong>Data leakage:</strong> the forecast weeks are also in the training data. The score looks better than the model is.')),
+                rich(i18n.t('<strong>How it happens:</strong> for example, a model is trained on the whole dataset, then tested on its last weeks.')),
             ]} />
         </>
     ),

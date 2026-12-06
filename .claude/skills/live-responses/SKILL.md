@@ -37,6 +37,8 @@ phone shows its name, and after each answer its points and place. For the final 
 
 1. **Write the questions as data**, next to the slides (`src/questions.ts`), with stable ids prefixed by the
    presentation, e.g. `s2-feedback-pace`. Answers are saved under the id: never reuse an id for a changed question.
+   Mark the text for translation with `N_('…')` (`question`, option `label` and `explanation`, `help`): the deck
+   translates it where it shows it, also on the phones (AGENTS.md, "Translations").
 2. **List them all in `live`** on the `Presentation`, in order. The phone page only knows these questions:
 
    ```tsx

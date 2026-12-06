@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
-import { Heading, Quiz, type Presentation, type QuizOption } from '@learning-material/deck';
+import { Heading, i18n, N_, Quiz, type Presentation, type QuizOption } from '@learning-material/deck';
 import type { ChapBacktestScores } from '@learning-material/data';
 import { ChapMetricByModel } from './ChapMetricViews';
 import { metricById, type MetricId } from './metrics';
 import { MetricPlayground } from './MetricViews';
 
+/**
+ * The text of a guide is set when its module loads: mark the strings with `N_('…')` (the guide shows them with
+ * `i18n.t`), and give the ReactNode parts as components (`body: <IdeaBody />`) whose render calls `i18n.t`.
+ */
 export interface MetricGuideContent {
     slug: string;
     metric: MetricId;
@@ -26,14 +30,17 @@ export interface MetricGuideContent {
     takeaways: ReactNode[];
 }
 
-export const METRIC_GUIDE_PARTS = ['The idea', 'In a backtest', 'Check'];
+export const METRIC_GUIDE_PARTS = [N_('The idea'), N_('In a backtest'), N_('Check')];
+
+/** A string takeaway is translated; a ReactNode one translates itself. */
+const translated = (item: ReactNode) => (typeof item === 'string' ? i18n.t(item) : item);
 
 /** A seven-slide guide to one metric, the same shape for all six, so they read as a set. */
 export const metricGuide = (content: MetricGuideContent): Presentation => {
     const metric = metricById(content.metric);
     return {
         slug: content.slug,
-        label: 'Metric guide',
+        label: N_('Metric guide'),
         title: content.title,
         parts: METRIC_GUIDE_PARTS,
         slides: [
@@ -42,10 +49,10 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
                 kind: 'title',
                 content: () => (
                     <div className="title-slide">
-                        <p className="eyebrow">Evaluation metrics · {metric.name}</p>
-                        <h1>{content.title}</h1>
-                        <p className="title-lede">{content.lede}</p>
-                        <p className="muted">Shown by default on every evaluation in Chap, next to the other five headline metrics.</p>
+                        <p className="eyebrow">{i18n.t('Evaluation metrics · {{metric}}', { metric: metric.name })}</p>
+                        <h1>{i18n.t(content.title)}</h1>
+                        <p className="title-lede">{i18n.t(content.lede)}</p>
+                        <p className="muted">{i18n.t('Shown by default on every evaluation in Chap, next to the other five headline metrics.')}</p>
                     </div>
                 ),
             },
@@ -54,27 +61,31 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
                 part: 0,
                 content: () => (
                     <>
-                        <Heading kicker={metric.name} title={content.idea.title} lede={content.idea.lede} />
+                        <Heading kicker={metric.name} title={i18n.t(content.idea.title)} lede={i18n.t(content.idea.lede)} />
                         {content.idea.body}
                     </>
                 ),
             },
             {
-                title: 'Try it',
+                title: N_('Try it'),
                 part: 0,
                 content: () => (
                     <>
-                        <Heading kicker="Try it" title={metric.question} lede={content.tryIt.lede} />
+                        <Heading kicker={i18n.t('Try it')} title={i18n.t(metric.question)} lede={i18n.t(content.tryIt.lede)} />
                         {content.tryIt.view ?? <MetricPlayground metric={content.metric} unit="week" />}
                     </>
                 ),
             },
             {
-                title: 'Configured models compared',
+                title: N_('Configured models compared'),
                 part: 1,
                 content: () => (
                     <>
-                        <Heading kicker="In a backtest" title={`${metric.name} for ${content.backtests.length} configured models`} lede={content.backtest.lede} />
+                        <Heading
+                            kicker={i18n.t('In a backtest')}
+                            title={i18n.t('{{metric}} for {{models}} configured models', { metric: metric.name, models: content.backtests.length })}
+                            lede={i18n.t(content.backtest.lede)}
+                        />
                         <ChapMetricByModel backtests={content.backtests} metric={content.metric} />
                         <p className="note">{content.backtest.note}</p>
                     </>
@@ -85,33 +96,32 @@ export const metricGuide = (content: MetricGuideContent): Presentation => {
                 part: 1,
                 content: () => (
                     <>
-                        <Heading kicker="Watch out" title={content.trap.title} lede={content.trap.lede} />
+                        <Heading kicker={i18n.t('Watch out')} title={i18n.t(content.trap.title)} lede={i18n.t(content.trap.lede)} />
                         {content.trap.body}
                     </>
                 ),
             },
             {
-                title: 'Check',
+                title: N_('Check'),
                 part: 2,
                 content: () => (
                     <>
-                        <Heading kicker="Check" title="Quick question" />
+                        <Heading kicker={i18n.t('Check')} title={i18n.t('Quick question')} />
                         <Quiz question={content.quiz.question} options={content.quiz.options} />
                     </>
                 ),
             },
             {
-                title: 'Take home',
+                title: N_('Take home'),
                 part: 2,
                 content: () => (
                     <>
-                        <Heading kicker="Summary" title="Take home" />
+                        <Heading kicker={i18n.t('Summary')} title={i18n.t('Take home')} />
                         <ol className="takeaways">
-                            {content.takeaways.map((item, index) => <li key={index}>{item}</li>)}
+                            {content.takeaways.map((item, index) => <li key={index}>{translated(item)}</li>)}
                         </ol>
                         <p className="muted">
-                            The scores come from backtests in Chap on simulated weekly dengue cases. The guide “Reading the
-                            metrics together” puts all six side by side.
+                            {i18n.t('The scores come from backtests in Chap on simulated weekly dengue cases. The guide “Reading the metrics together” puts all six side by side.')}
                         </p>
                     </>
                 ),

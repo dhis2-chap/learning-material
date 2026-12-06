@@ -1,4 +1,4 @@
-// pnpm export <slug>|<collection>/<slug>|<collection>... [--all] [--pdf] [--pptx] [--every-step] [--out exports] [--url <site>]
+// pnpm export <slug>|<collection>/<slug>|<collection>... [--all] [--pdf] [--pptx] [--every-step] [--lang fr] [--out exports] [--url <site>]
 // Saves presentations as PDF and PowerPoint (16:9, which Google Slides imports), from the same pages as the deck's
 // Export button (`?export=frame`, packages/deck/src/Export.tsx), drawn by a headless Chrome. The PDF keeps the text as
 // text; the PowerPoint has a picture of each slide and the slide's text in its speaker notes.
@@ -15,7 +15,7 @@ import { buildPptx } from '../packages/deck/src/pptx';
 import { isDeck, pickPresentations } from './lib/export.mjs';
 import { listCollections } from './lib/presentations.mjs';
 
-const USAGE = 'Usage: pnpm export <slug>|<collection>/<slug>|<collection>... [--all] [--pdf] [--pptx] [--every-step] [--out exports] [--url <site>]';
+const USAGE = 'Usage: pnpm export <slug>|<collection>/<slug>|<collection>... [--all] [--pdf] [--pptx] [--every-step] [--lang fr] [--out exports] [--url <site>]';
 /** The frame saves its pages after 45 s at most (Export.tsx); this only catches a page that broke. */
 const READY_TIMEOUT = 90_000;
 
@@ -33,6 +33,7 @@ const parse = () => {
                 pdf: { type: 'boolean', default: false },
                 pptx: { type: 'boolean', default: false },
                 'every-step': { type: 'boolean', default: false },
+                lang: { type: 'string' },
                 out: { type: 'string', default: 'exports' },
                 url: { type: 'string' },
                 help: { type: 'boolean', short: 'h', default: false },
@@ -64,6 +65,8 @@ for (const presentation of picked) {
 }
 const formats = values.pdf || values.pptx ? { pdf: values.pdf, pptx: values.pptx } : { pdf: true, pptx: true };
 const everyStep = values['every-step'];
+// The language of the slides, as `?lang=` takes it; English when not given or not translated.
+const lang = values.lang;
 // Relative to the repository, or an absolute folder anywhere.
 const out = resolve(root, values.out);
 /** A saved file's path as printed: from the repository when it is in it. */
@@ -98,7 +101,7 @@ const serve = async (presentation: Presentation): Promise<{ url: string; close: 
 
 /** Opens the export pages and waits until every page is drawn, as the export page does. */
 const open = async (page: Page, url: string) => {
-    const address = new URL(exportQuery({ frame: true, everyStep }), url).href;
+    const address = new URL(exportQuery({ frame: true, everyStep, lang }), url).href;
     const hint = values.url ? '. --url is the address of the whole site, e.g. http://127.0.0.1:5190/learning-material' : '';
     const response = await page.goto(address).catch((error: Error) => {
         throw new Error(`${error.message.split('\n')[0]}${hint}`);
@@ -136,19 +139,21 @@ try {
             const summary = await open(page, server.url);
             const saved: string[] = [];
             if (formats.pdf) {
-                const file = join(out, exportFileName(presentation.slug, 'pdf', everyStep));
+                const file = join(out, exportFileName(presentation.slug, 'pdf', everyStep, lang));
                 // The page size given here too: print media queries measure it (the frame also fixes them).
                 await page.pdf({ path: file, width: `${EXPORT_WIDTH}px`, height: `${EXPORT_HEIGHT}px`, preferCSSPageSize: true, printBackground: true });
                 saved.push(shown(file));
             }
             if (formats.pptx) {
-                const file = join(out, exportFileName(presentation.slug, 'pptx', everyStep));
+                const file = join(out, exportFileName(presentation.slug, 'pptx', everyStep, lang));
                 await savePptx(page, summary, file);
                 saved.push(shown(file));
             }
             const seconds = ((performance.now() - started) / 1000).toFixed(0);
             console.log(`${presentation.path}: ${summary.pages.length} pages, ${saved.join(' and ')} (${seconds} s)`);
-            const continued = summary.pages.filter(entry => entry.continued).map(entry => entry.title.replace(/ \(continued\)$/, ''));
+            // A continued page belongs to the slide before it, whatever the language says "(continued)" in.
+            let slide = '';
+            const continued = summary.pages.flatMap(entry => (entry.continued ? [slide] : ((slide = entry.title), [])));
             for (const title of new Set(continued)) console.log(`  on ${continued.filter(item => item === title).length + 1} pages: "${title}"`);
             for (const item of summary.pages.filter(entry => entry.overflow)) console.warn(`  cut off at the bottom: "${item.title}"`);
             for (const problem of [...new Set(problems)].slice(0, 5)) console.warn(`  in the browser: ${problem}`);

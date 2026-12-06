@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { useExporting, usePresentationSlug } from './context';
+import { i18n } from './i18n';
 import type { QuizQuestion } from './Quiz';
 import { cleanSessionCode, recordText, startOver, useMyAnswers, useSessionCode, type MyAnswers } from './responses';
+import { rich } from './rich';
+
+/** Text marked with N_ where it was written, translated here; nothing when there is none. */
+const translated = (text?: string) => (text ? i18n.t(text) : text);
 
 /** The code a trainer gives the room (or puts in the link as `?session=`), so answers can be read per workshop. */
 export const SessionCode = () => {
@@ -17,12 +22,12 @@ export const SessionCode = () => {
             }}
         >
             <label className="field">
-                <span className="field-label">Session code (if your trainer gave you one)</span>
+                <span className="field-label">{i18n.t('Session code (if your trainer gave you one)')}</span>
                 <span className="session-code-row">
-                    <input type="text" value={draft} onChange={event => setDraft(event.target.value)} placeholder="e.g. MW-2026-11" maxLength={32} />
-                    <button type="submit" className="button" disabled={cleanSessionCode(draft) === code}>Save</button>
+                    <input type="text" value={draft} onChange={event => setDraft(event.target.value)} placeholder={i18n.t('e.g. MW-2026-11')} maxLength={32} />
+                    <button type="submit" className="button" disabled={cleanSessionCode(draft) === code}>{i18n.t('Save')}</button>
                 </span>
-                <span className="field-help">{code ? `Your answers are saved under ${code}.` : 'No code: your answers are still saved, without a session.'}</span>
+                <span className="field-help">{code ? i18n.t('Your answers are saved under {{code}}.', { code }) : i18n.t('No code: your answers are still saved, without a session.')}</span>
             </label>
         </form>
     );
@@ -46,12 +51,12 @@ export const OpenQuestion = ({ id, question, help }: { id: string; question: str
             }}
         >
             <label className="field">
-                <span className="quiz-question">{question}</span>
-                {help && <span className="field-help">{help}</span>}
+                <span className="quiz-question">{i18n.t(question)}</span>
+                {help && <span className="field-help">{i18n.t(help)}</span>}
                 <textarea value={text} onChange={event => setText(event.target.value)} rows={5} maxLength={2000} />
             </label>
             <button type="submit" className="button button-primary" disabled={!text.trim() || !changed}>
-                {saved && !changed ? 'Sent. Thank you.' : saved ? 'Send the new answer' : 'Send'}
+                {saved && !changed ? i18n.t('Sent. Thank you.') : saved ? i18n.t('Send the new answer') : i18n.t('Send')}
             </button>
         </form>
     );
@@ -69,8 +74,10 @@ export const MyAnswersSummary = ({ questions }: { questions: QuizQuestion[] }) =
         <div className="stack">
             <p className="summary-score">
                 {answered.length === 0
-                    ? 'You have not answered any questions yet.'
-                    : `Right on the first try: ${firstRight} of ${answered.length}${answered.length < questions.length ? ` (${questions.length - answered.length} not answered)` : ''}.`}
+                    ? i18n.t('You have not answered any questions yet.')
+                    : answered.length < questions.length
+                      ? i18n.t('Right on the first try: {{right}} of {{answered}} ({{missing}} not answered).', { right: firstRight, answered: answered.length, missing: questions.length - answered.length })
+                      : i18n.t('Right on the first try: {{right}} of {{answered}}.', { right: firstRight, answered: answered.length })}
             </p>
             <ol className="summary-list">
                 {questions.map(question => {
@@ -79,10 +86,10 @@ export const MyAnswersSummary = ({ questions }: { questions: QuizQuestion[] }) =
                     const state = picks.length === 0 ? 'skipped' : picks[0].correct ? 'right' : 'wrong';
                     return (
                         <li key={question.id} className={`summary-item summary-${state}`}>
-                            <p className="summary-question">{question.question}</p>
+                            <p className="summary-question">{i18n.t(question.question)}</p>
                             <p>
-                                <strong>{state === 'right' ? 'Right first time.' : state === 'wrong' ? `First pick: ${question.options[picks[0].choice]?.label}.` : 'Not answered.'}</strong>{' '}
-                                The answer is <strong>{right?.label}</strong>. {right?.explanation}
+                                <strong>{state === 'right' ? i18n.t('Right first time.') : state === 'wrong' ? i18n.t('First pick: {{label}}.', { label: translated(question.options[picks[0].choice]?.label) }) : i18n.t('Not answered.')}</strong>{' '}
+                                {rich(i18n.t('The answer is <strong>{{answer}}</strong>.', { answer: translated(right?.label) }))} {translated(right?.explanation)}
                             </p>
                         </li>
                     );
@@ -92,10 +99,10 @@ export const MyAnswersSummary = ({ questions }: { questions: QuizQuestion[] }) =
                 type="button"
                 className="button"
                 onClick={() => {
-                    if (window.confirm('Clear your answers on this device, so someone else can start fresh? Answers already sent stay saved.')) startOver(presentation);
+                    if (window.confirm(i18n.t('Clear your answers on this device, so someone else can start fresh? Answers already sent stay saved.'))) startOver(presentation);
                 }}
             >
-                Start over on this device
+                {i18n.t('Start over on this device')}
             </button>
         </div>
     );

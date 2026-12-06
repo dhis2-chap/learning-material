@@ -38,6 +38,7 @@ describe('live codes', () => {
     it('make one join link per room, on the same page', () => {
         const location = { origin: 'https://example.org', pathname: '/session-1/' };
         expect(joinUrl('LIVE-ABC234', location)).toBe('https://example.org/session-1/?live=LIVE-ABC234');
+        expect(joinUrl('LIVE-ABC234', location, 'pt_BR')).toBe('https://example.org/session-1/?live=LIVE-ABC234&lang=pt_BR');
     });
 });
 

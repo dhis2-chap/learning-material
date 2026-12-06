@@ -1,10 +1,10 @@
-import { Heading, Points, reuseSlides, SectionSlide, TitleSlide, type Presentation } from '@learning-material/deck';
+import { Heading, i18n, N_, Points, reuseSlides, rich, SectionSlide, TitleSlide, type Presentation } from '@learning-material/deck';
 import { LIBRARY } from '@learning-material/slides';
 
-const TITLE = 'Slide library';
-const LABEL = 'For trainers';
-const SUMMARY = 'Slides any presentation can include, each showing the Chap data saved with that presentation.';
-const PARTS = ['Slides with Chap data'];
+const TITLE = N_('Slide library');
+const LABEL = N_('For trainers');
+const SUMMARY = N_('Slides any presentation can include, each showing the Chap data saved with that presentation.');
+const PARTS = [N_('Slides with Chap data')];
 
 /**
  * Every slide in packages/slides, titled by the name to import it by. Here they show this presentation's copy of the
@@ -19,20 +19,22 @@ export const presentation: Presentation = {
         {
             title: TITLE,
             kind: 'title',
-            content: () => <TitleSlide eyebrow={LABEL} title={TITLE} lede={SUMMARY} parts={PARTS} />,
+            content: () => <TitleSlide eyebrow={i18n.t(LABEL)} title={i18n.t(TITLE)} lede={i18n.t(SUMMARY)} parts={PARTS.map(part => i18n.t(part))} />,
         },
         {
-            title: 'How to use a slide from the library',
+            title: N_('How to use a slide from the library'),
             steps: 3,
             content: ({ step }) => (
                 <>
-                    <Heading title="How to use a slide from the library" />
+                    <Heading title={i18n.t('How to use a slide from the library')} />
                     <Points
                         step={step}
                         items={[
-                            <>Import it by the name in its slide title: <code>{"import { latestForecast } from '@learning-material/slides'"}</code>.</>,
-                            <>Put it in a part of your deck: <code>...reuseSlides([latestForecast], 1)</code>.</>,
-                            <>It shows the Chap data saved with your presentation, so it does not change when the library or the shared data changes.</>,
+                            rich(i18n.t('Import it by the name in its slide title: <import/>.'), {
+                                import: <code>{"import { latestForecast } from '@learning-material/slides'"}</code>,
+                            }),
+                            rich(i18n.t('Put it in a part of your deck: <reuse/>.'), { reuse: <code>{'...reuseSlides([latestForecast], 1)'}</code> }),
+                            i18n.t('It shows the Chap data saved with your presentation, so it does not change when the library or the shared data changes.'),
                         ]}
                     />
                 </>
@@ -42,7 +44,7 @@ export const presentation: Presentation = {
             title: PARTS[0],
             kind: 'section',
             part: 0,
-            content: () => <SectionSlide part={0} of={PARTS.length} title={PARTS[0]} />,
+            content: () => <SectionSlide part={0} of={PARTS.length} title={i18n.t(PARTS[0])} />,
         },
         ...reuseSlides(LIBRARY.map(({ name, slide }) => ({ ...slide, title: `${name}: ${slide.title}` })), 0),
     ],

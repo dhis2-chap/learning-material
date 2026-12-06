@@ -1,0 +1,827 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-06T09:45:45.409Z\n"
+"PO-Revision-Date: 2026-12-06T09:45:45.409Z\n"
+
+msgid ""
+"A colleague takes the EWARS modeling package, decides that it should only "
+"use rainfall as a covariate and calls it “rain2”. What is "
+"ewars_template:rain2?"
+msgstr ""
+"A colleague takes the EWARS modeling package, decides that it should only "
+"use rainfall as a covariate and calls it “rain2”. What is "
+"ewars_template:rain2?"
+
+msgid "A modeling package"
+msgstr "A modeling package"
+
+msgid ""
+"The modeling package is ewars_template, with the choices still open. rain2 "
+"has them made."
+msgstr ""
+"The modeling package is ewars_template, with the choices still open. rain2 "
+"has them made."
+
+msgid "A configured model"
+msgstr "A configured model"
+
+msgid "Every choice is filled in, so Chap can train, test and run it."
+msgstr "Every choice is filled in, so Chap can train, test and run it."
+
+msgid "A dataset"
+msgstr "A dataset"
+
+msgid ""
+"The data is what goes into the model. rain2 is a description of the model "
+"itself."
+msgstr ""
+"The data is what goes into the model. rain2 is a description of the model "
+"itself."
+
+msgid ""
+"Two colleagues start from the EWARS modeling package. One uses rainfall "
+"only, the other rainfall and temperature. How many configured models do "
+"they have?"
+msgstr ""
+"Two colleagues start from the EWARS modeling package. One uses rainfall "
+"only, the other rainfall and temperature. How many configured models do "
+"they have?"
+
+msgid "One: they used the same package"
+msgstr "One: they used the same package"
+
+msgid ""
+"The package is shared, but the choices differ. Each set of choices is its "
+"own configured model."
+msgstr ""
+"The package is shared, but the choices differ. Each set of choices is its "
+"own configured model."
+
+msgid "Two"
+msgstr "Two"
+
+msgid "Each set of choices is a configured model, and each is tested on its own."
+msgstr "Each set of choices is a configured model, and each is tested on its own."
+
+msgid "None until they are trained on data"
+msgstr "None until they are trained on data"
+
+msgid ""
+"A configured model exists as soon as every choice is made. Training on data "
+"comes after."
+msgstr ""
+"A configured model exists as soon as every choice is made. Training on data "
+"comes after."
+
+msgid ""
+"A package trains itself every time it forecasts, as one step. You never "
+"pressed “train”. Is the forecast from a trained model?"
+msgstr ""
+"A package trains itself every time it forecasts, as one step. You never "
+"pressed “train”. Is the forecast from a trained model?"
+
+msgid "No: nobody trained it"
+msgstr "No: nobody trained it"
+
+msgid ""
+"Training happened inside the forecast step. The model still learned from "
+"your historical data first."
+msgstr ""
+"Training happened inside the forecast step. The model still learned from "
+"your historical data first."
+
+msgid "Yes: it learned from your data as part of forecasting"
+msgstr "Yes: it learned from your data as part of forecasting"
+
+msgid ""
+"Every forecast comes from a trained model. Here the training just hides "
+"inside the predict step."
+msgstr ""
+"Every forecast comes from a trained model. Here the training just hides "
+"inside the predict step."
+
+msgid "Only if you changed the default settings"
+msgstr "Only if you changed the default settings"
+
+msgid ""
+"Keeping the defaults still gives a configured model, and training happens "
+"whether or not you changed anything."
+msgstr ""
+"Keeping the defaults still gives a configured model, and training happens "
+"whether or not you changed anything."
+
+msgid ""
+"This January, cases are twice as high as in any earlier January. Which "
+"baselines raise their forecast for February because of it?"
+msgstr ""
+"This January, cases are twice as high as in any earlier January. Which "
+"baselines raise their forecast for February because of it?"
+
+msgid "Persistence and seasonal shift persistence"
+msgstr "Persistence and seasonal shift persistence"
+
+msgid ""
+"Both start from the latest month, so a high January gives a high February. "
+"The two medians hardly move."
+msgstr ""
+"Both start from the latest month, so a high January gives a high February. "
+"The two medians hardly move."
+
+msgid "Seasonal median and global median"
+msgstr "Seasonal median and global median"
+
+msgid ""
+"A median is the middle value of many months. One unusual January barely "
+"changes it."
+msgstr ""
+"A median is the middle value of many months. One unusual January barely "
+"changes it."
+
+msgid "All four"
+msgstr "All four"
+
+msgid ""
+"The two medians take the middle value over six years of data, so one month "
+"barely moves them."
+msgstr ""
+"The two medians take the middle value over six years of data, so one month "
+"barely moves them."
+
+msgid "None: baselines only look at earlier years"
+msgstr "None: baselines only look at earlier years"
+
+msgid "Persistence and seasonal shift persistence use only the latest month."
+msgstr "Persistence and seasonal shift persistence use only the latest month."
+
+msgid ""
+"Which baseline forecasts a flat line at the district’s usual level, the "
+"middle value of every month it has seen?"
+msgstr ""
+"Which baseline forecasts a flat line at the district’s usual level, the "
+"middle value of every month it has seen?"
+
+msgid "Global median"
+msgstr "Global median"
+
+msgid ""
+"It takes the middle value of all months, so its forecast ignores both the "
+"season and the latest month."
+msgstr ""
+"It takes the middle value of all months, so its forecast ignores both the "
+"season and the latest month."
+
+msgid "Persistence"
+msgstr "Persistence"
+
+msgid ""
+"Its forecast is flat too, but at the latest month’s level, not the usual "
+"level."
+msgstr ""
+"Its forecast is flat too, but at the latest month’s level, not the usual "
+"level."
+
+msgid "Seasonal median"
+msgstr "Seasonal median"
+
+msgid ""
+"It takes the middle value of the same month in earlier years, so it follows "
+"the season."
+msgstr ""
+"It takes the middle value of the same month in earlier years, so it follows "
+"the season."
+
+msgid "Seasonal shift persistence"
+msgstr "Seasonal shift persistence"
+
+msgid ""
+"It starts from the latest month and moves it the way cases usually change "
+"at this time of year."
+msgstr ""
+"It starts from the latest month and moves it the way cases usually change "
+"at this time of year."
+
+msgid ""
+"A baseline is a pen-and-paper rule. Why does Chap still make it give a band "
+"of possible values, not one number?"
+msgstr ""
+"A baseline is a pen-and-paper rule. Why does Chap still make it give a band "
+"of possible values, not one number?"
+
+msgid "So it can be scored with the same metrics as every other model"
+msgstr "So it can be scored with the same metrics as every other model"
+
+msgid ""
+"Chap scores forecasts as samples. A baseline that gave one number could not "
+"be compared with the models."
+msgstr ""
+"Chap scores forecasts as samples. A baseline that gave one number could not "
+"be compared with the models."
+
+msgid "Because a wider band always scores better"
+msgstr "Because a wider band always scores better"
+
+msgid ""
+"A band that is too wide is punished by CRPS and shows up in coverage. The "
+"band is there to be honest, not to look good."
+msgstr ""
+"A band that is too wide is punished by CRPS and shows up in coverage. The "
+"band is there to be honest, not to look good."
+
+msgid "Because the rule itself is uncertain"
+msgstr "Because the rule itself is uncertain"
+
+msgid ""
+"The rule is exact. The band says how far past months have strayed from what "
+"the rule would have said."
+msgstr ""
+"The rule is exact. The band says how far past months have strayed from what "
+"the rule would have said."
+
+msgid ""
+"A colleague adds a well-known published model to the evaluation “as a "
+"baseline”, to compare against. Which word fits?"
+msgstr ""
+"A colleague adds a well-known published model to the evaluation “as a "
+"baseline”, to compare against. Which word fits?"
+
+msgid "Baseline"
+msgstr "Baseline"
+
+msgid ""
+"A baseline is a simple rule on past cases, with no configuration. A "
+"published model with climate inputs is more than that."
+msgstr ""
+"A baseline is a simple rule on past cases, with no configuration. A "
+"published model with climate inputs is more than that."
+
+msgid "Comparison model"
+msgstr "Comparison model"
+
+msgid ""
+"An advanced model used for comparison is a comparison model. The baselines "
+"are the simple rules Chap runs on its own."
+msgstr ""
+"An advanced model used for comparison is a comparison model. The baselines "
+"are the simple rules Chap runs on its own."
+
+msgid "Trained model"
+msgstr "Trained model"
+
+msgid ""
+"It will be trained, like every model in the evaluation. That does not say "
+"what role it plays."
+msgstr ""
+"It will be trained, like every model in the evaluation. That does not say "
+"what role it plays."
+
+msgid "In a backtest, which data may the model use to forecast a month?"
+msgstr "In a backtest, which data may the model use to forecast a month?"
+
+msgid "All the data, including that month"
+msgstr "All the data, including that month"
+
+msgid "Then it would be copying the answer. The months being tested are hidden."
+msgstr "Then it would be copying the answer. The months being tested are hidden."
+
+msgid "Only the data before that month"
+msgstr "Only the data before that month"
+
+msgid ""
+"Like a real forecast: it only knows the past, and its forecast is compared "
+"with what was reported."
+msgstr ""
+"Like a real forecast: it only knows the past, and its forecast is compared "
+"with what was reported."
+
+msgid "Only that month in earlier years"
+msgstr "Only that month in earlier years"
+
+msgid ""
+"Some baselines use only that, but a backtest allows everything before the "
+"tested month."
+msgstr ""
+"Some baselines use only that, but a backtest allows everything before the "
+"tested month."
+
+msgid ""
+"Only 4 in 10 of the reported values fell inside a forecast’s light band. "
+"What does that tell you?"
+msgstr ""
+"Only 4 in 10 of the reported values fell inside a forecast’s light band. "
+"What does that tell you?"
+
+msgid "It is very accurate"
+msgstr "It is very accurate"
+
+msgid ""
+"How close the blue line is shows accuracy. The band shows whether the model "
+"is honest about how unsure it is."
+msgstr ""
+"How close the blue line is shows accuracy. The band shows whether the model "
+"is honest about how unsure it is."
+
+msgid "It is too sure of itself"
+msgstr "It is too sure of itself"
+
+msgid ""
+"The band is too narrow: real values often fell outside it. Aim for about 8 "
+"in 10 inside."
+msgstr ""
+"The band is too narrow: real values often fell outside it. Aim for about 8 "
+"in 10 inside."
+
+msgid "Its band is too wide"
+msgstr "Its band is too wide"
+
+msgid "A wider band would catch more real values, not fewer."
+msgstr "A wider band would catch more real values, not fewer."
+
+msgid ""
+"You have 50 districts, 3 test years and 5 models. What does a metric give "
+"you that the plots do not?"
+msgstr ""
+"You have 50 districts, 3 test years and 5 models. What does a metric give "
+"you that the plots do not?"
+
+msgid ""
+"One number per model, computed the same way every time, so the models can "
+"be ranked"
+msgstr ""
+"One number per model, computed the same way every time, so the models can "
+"be ranked"
+
+msgid ""
+"Hundreds of plots are read differently by every reader. A metric sums them "
+"up the same way for everyone."
+msgstr ""
+"Hundreds of plots are read differently by every reader. A metric sums them "
+"up the same way for everyone."
+
+msgid "More detail about each district"
+msgstr "More detail about each district"
+
+msgid ""
+"The plot has more detail for one district. The metric gives up detail to "
+"make many districts comparable."
+msgstr ""
+"The plot has more detail for one district. The metric gives up detail to "
+"make many districts comparable."
+
+msgid "A score that does not need the real cases"
+msgstr "A score that does not need the real cases"
+
+msgid ""
+"Every metric compares the forecast with what really happened. Without the "
+"real cases there is nothing to score."
+msgstr ""
+"Every metric compares the forecast with what really happened. Without the "
+"real cases there is nothing to score."
+
+msgid ""
+"Two forecasts have the same middle line. One has a band so narrow that the "
+"real value falls outside it most months. Which metric punishes it?"
+msgstr ""
+"Two forecasts have the same middle line. One has a band so narrow that the "
+"real value falls outside it most months. Which metric punishes it?"
+
+msgid "MAE"
+msgstr "MAE"
+
+msgid ""
+"MAE measures how far the middle line is from the real value. The band does "
+"not enter."
+msgstr ""
+"MAE measures how far the middle line is from the real value. The band does "
+"not enter."
+
+msgid "RMSE"
+msgstr "RMSE"
+
+msgid "RMSE also looks only at the middle line; it just counts big misses extra."
+msgstr "RMSE also looks only at the middle line; it just counts big misses extra."
+
+msgid "CRPS"
+msgstr "CRPS"
+
+msgid ""
+"CRPS scores the whole forecast: all the predicted values, not only the "
+"middle line. Being sure only pays off when you are right."
+msgstr ""
+"CRPS scores the whole forecast: all the predicted values, not only the "
+"middle line. Being sure only pays off when you are right."
+
+msgid ""
+"On the same backtest, a model’s CRPS is 0.12 and seasonal shift "
+"persistence’s is 0.15. How does Chap report that?"
+msgstr ""
+"On the same backtest, a model’s CRPS is 0.12 and seasonal shift "
+"persistence’s is 0.15. How does Chap report that?"
+
+msgid "20% better than the baseline"
+msgstr "20% better than the baseline"
+
+msgid ""
+"1 − 0.12 ÷ 0.15 = 0.2. Chap calls it the skill ratio, and always names the "
+"baseline it is against."
+msgstr ""
+"1 − 0.12 ÷ 0.15 = 0.2. Chap calls it the skill ratio, and always names the "
+"baseline it is against."
+
+msgid "0.03 cases better"
+msgstr "0.03 cases better"
+
+msgid ""
+"CRPS on the log scale has no unit. The difference only means something as a "
+"share of the baseline’s score."
+msgstr ""
+"CRPS on the log scale has no unit. The difference only means something as a "
+"share of the baseline’s score."
+
+msgid "20% worse than the baseline"
+msgstr "20% worse than the baseline"
+
+msgid "Lower CRPS is better, and 0.12 is lower than 0.15."
+msgstr "Lower CRPS is better, and 0.12 is lower than 0.15."
+
+msgid "80% better than the baseline"
+msgstr "80% better than the baseline"
+
+msgid ""
+"0.12 ÷ 0.15 is 0.8, so the model keeps 80% of the baseline’s error: that is "
+"20% better, not 80%."
+msgstr ""
+"0.12 ÷ 0.15 is 0.8, so the model keeps 80% of the baseline’s error: that is "
+"20% better, not 80%."
+
+msgid ""
+"You add a mechanistic model to Chap and run it. You never pressed anything "
+"to train it. Is the forecast from a trained model?"
+msgstr ""
+"You add a mechanistic model to Chap and run it. You never pressed anything "
+"to train it. Is the forecast from a trained model?"
+
+msgid ""
+"It was fitted to data before you got it, often called calibration. That is "
+"training, done earlier."
+msgstr ""
+"It was fitted to data before you got it, often called calibration. That is "
+"training, done earlier."
+
+msgid "Yes: it was fitted to data before you got it"
+msgstr "Yes: it was fitted to data before you got it"
+
+msgid ""
+"Calibrating a mechanistic model on data is training. Every forecast comes "
+"from a trained model."
+msgstr ""
+"Calibrating a mechanistic model on data is training. Every forecast comes "
+"from a trained model."
+
+msgid "Only if it uses climate data"
+msgstr "Only if it uses climate data"
+
+msgid ""
+"Climate data is what goes in. Whether it was trained depends on fitting it "
+"to data, which happened before you got it."
+msgstr ""
+"Climate data is what goes in. Whether it was trained depends on fitting it "
+"to data, which happened before you got it."
+
+msgid ""
+"This January, cases are twice as high as in any earlier January. Whose "
+"forecast for February goes up the most?"
+msgstr ""
+"This January, cases are twice as high as in any earlier January. Whose "
+"forecast for February goes up the most?"
+
+msgid "It looks at earlier Februaries only. One unusual January hardly changes it."
+msgstr "It looks at earlier Februaries only. One unusual January hardly changes it."
+
+msgid "It starts from the latest month, so a high January gives a high February."
+msgstr "It starts from the latest month, so a high January gives a high February."
+
+msgid "One extra month among six years of data barely moves the middle value."
+msgstr "One extra month among six years of data barely moves the middle value."
+
+msgid "Naive model"
+msgstr "Naive model"
+
+msgid "One extra month among six years of data moves the average only a little."
+msgstr "One extra month among six years of data moves the average only a little."
+
+msgid ""
+"Which baseline forecasts the same number for every month, ignoring the time "
+"of year?"
+msgstr ""
+"Which baseline forecasts the same number for every month, ignoring the time "
+"of year?"
+
+msgid "It rises or falls the way cases usually change at this time of year."
+msgstr "It rises or falls the way cases usually change at this time of year."
+
+msgid ""
+"It takes the middle value of every month seen, so its forecast is a flat "
+"line."
+msgstr ""
+"It takes the middle value of every month seen, so its forecast is a flat "
+"line."
+
+msgid ""
+"In a backtest, a new model is off by 40 cases a month on average. The best "
+"baseline is off by 38. What do you conclude?"
+msgstr ""
+"In a backtest, a new model is off by 40 cases a month on average. The best "
+"baseline is off by 38. What do you conclude?"
+
+msgid "The model is good: 40 cases is small"
+msgstr "The model is good: 40 cases is small"
+
+msgid ""
+"An error only means something next to the baseline. Here a simple rule did "
+"better."
+msgstr ""
+"An error only means something next to the baseline. Here a simple rule did "
+"better."
+
+msgid "It does not beat common sense yet, so do not use it for forecasts"
+msgstr "It does not beat common sense yet, so do not use it for forecasts"
+
+msgid ""
+"A model must beat the baselines to be worth the extra data, effort and "
+"trust."
+msgstr ""
+"A model must beat the baselines to be worth the extra data, effort and "
+"trust."
+
+msgid "Ignore the baseline: it was just lucky"
+msgstr "Ignore the baseline: it was just lucky"
+
+msgid ""
+"The baselines are tested on the same periods as the model. Test more "
+"periods if you doubt it, but do not ignore them."
+msgstr ""
+"The baselines are tested on the same periods as the model. Test more "
+"periods if you doubt it, but do not ignore them."
+
+msgid ""
+"In the district’s outbreak year, 2024, which baseline was off by the fewest "
+"cases?"
+msgstr ""
+"In the district’s outbreak year, 2024, which baseline was off by the fewest "
+"cases?"
+
+msgid "It expects a usual year, so it stayed low while cases rose."
+msgstr "It expects a usual year, so it stayed low while cases rose."
+
+msgid "A flat line misses both the season and the outbreak."
+msgstr "A flat line misses both the season and the outbreak."
+
+msgid "It starts from the latest month, so it rose with the outbreak."
+msgstr "It starts from the latest month, so it rose with the outbreak."
+
+msgid "What was most unclear in Session 1, or in these questions?"
+msgstr "What was most unclear in Session 1, or in these questions?"
+
+msgid "What is a model?"
+msgstr "What is a model?"
+
+msgid "Baseline models"
+msgstr "Baseline models"
+
+msgid "Metrics"
+msgstr "Metrics"
+
+msgid "Practice after the session"
+msgstr "Practice after the session"
+
+msgid "Session 1 · Practice"
+msgstr "Session 1 · Practice"
+
+msgid "Question"
+msgstr "Question"
+
+msgid ""
+"The demos from Session 1, for you to try alone, with a question after each. "
+"About 20 minutes."
+msgstr ""
+"The demos from Session 1, for you to try alone, with a question after each. "
+"About 20 minutes."
+
+msgid "Before you start"
+msgstr "Before you start"
+
+msgid "Your answers help us teach better"
+msgstr "Your answers help us teach better"
+
+msgid "What we save"
+msgstr "What we save"
+
+msgid ""
+"Each answer you pick, including wrong ones, and what you write in the last "
+"question. Nothing about you: no name, no email. Your browser gets a random "
+"number, so we can tell answers apart."
+msgstr ""
+"Each answer you pick, including wrong ones, and what you write in the last "
+"question. Nothing about you: no name, no email. Your browser gets a random "
+"number, so we can tell answers apart."
+
+msgid "Why"
+msgstr "Why"
+
+msgid ""
+"To see which ideas are hard to grasp, so we can explain them better next "
+"time. Wrong answers are the most useful to us. Do not look up the answers "
+"first."
+msgstr ""
+"To see which ideas are hard to grasp, so we can explain them better next "
+"time. Wrong answers are the most useful to us. Do not look up the answers "
+"first."
+
+msgid ""
+"Every number comes from one made-up district, "
+"<strong>{{district}}</strong>, with six years of monthly cases. Do not "
+"write names or private details in your answers."
+msgstr ""
+"Every number comes from one made-up district, "
+"<strong>{{district}}</strong>, with six years of monthly cases. Do not "
+"write names or private details in your answers."
+
+msgid "Part 1: What is a model?"
+msgstr "Part 1: What is a model?"
+
+msgid ""
+"A modeling package becomes a configured model, then a trained model. Which "
+"is which?"
+msgstr ""
+"A modeling package becomes a configured model, then a trained model. Which "
+"is which?"
+
+msgid "Try it: from package to forecast"
+msgstr "Try it: from package to forecast"
+
+msgid "Try it"
+msgstr "Try it"
+
+msgid "From package to forecast"
+msgstr "From package to forecast"
+
+msgid ""
+"Pick each package in turn. On the regression package, change the covariates "
+"and the penalty, and watch the configured model’s name follow."
+msgstr ""
+"Pick each package in turn. On the regression package, change the covariates "
+"and the penalty, and watch the configured model’s name follow."
+
+msgid "Package or configured?"
+msgstr "Package or configured?"
+
+msgid "How many configured models?"
+msgstr "How many configured models?"
+
+msgid "Trained without pressing train"
+msgstr "Trained without pressing train"
+
+msgid "Try it: good and bad forecasts"
+msgstr "Try it: good and bad forecasts"
+
+msgid "Good and bad forecasts in a backtest"
+msgstr "Good and bad forecasts in a backtest"
+
+msgid ""
+"Each panel is a forecast tested on months the model never saw. Read the "
+"line and the band together: close, and honest about how unsure it is."
+msgstr ""
+"Each panel is a forecast tested on months the model never saw. Read the "
+"line and the band together: close, and honest about how unsure it is."
+
+msgid "What can the model see?"
+msgstr "What can the model see?"
+
+msgid "A narrow band"
+msgstr "A narrow band"
+
+msgid "Part 2: Baseline models"
+msgstr "Part 2: Baseline models"
+
+msgid "What would a sensible person guess, with only past case numbers?"
+msgstr "What would a sensible person guess, with only past case numbers?"
+
+msgid "Try it: how the four rules predict"
+msgstr "Try it: how the four rules predict"
+
+msgid "How do the four baselines predict?"
+msgstr "How do the four baselines predict?"
+
+msgid ""
+"Pick a rule and a month. Which rules start from the latest month, and which "
+"look only at earlier years? The numbers are the district’s own."
+msgstr ""
+"Pick a rule and a month. Which rules start from the latest month, and which "
+"look only at earlier years? The numbers are the district’s own."
+
+msgid "Which baselines follow the latest month?"
+msgstr "Which baselines follow the latest month?"
+
+msgid "A flat line at the usual level"
+msgstr "A flat line at the usual level"
+
+msgid "Try it: a baseline still gives a band"
+msgstr "Try it: a baseline still gives a band"
+
+msgid "A baseline still has to give a band"
+msgstr "A baseline still has to give a band"
+
+msgid ""
+"Chap wants a band, not one number. Step through how seasonal shift "
+"persistence turns the last month into 100 samples."
+msgstr ""
+"Chap wants a band, not one number. Step through how seasonal shift "
+"persistence turns the last month into 100 samples."
+
+msgid "Why a band?"
+msgstr "Why a band?"
+
+msgid "Baseline or comparison model?"
+msgstr "Baseline or comparison model?"
+
+msgid "Part 3: Metrics"
+msgstr "Part 3: Metrics"
+
+msgid "One number for how the forecasts compared with what really happened."
+msgstr "One number for how the forecasts compared with what really happened."
+
+msgid "Try it: MAE"
+msgstr "Try it: MAE"
+
+msgid "MAE: how far off was the middle line?"
+msgstr "MAE: how far off was the middle line?"
+
+msgid ""
+"One month, one forecast. Drag the real value, then change the band width. "
+"Does the band change MAE?"
+msgstr ""
+"One month, one forecast. Drag the real value, then change the band width. "
+"Does the band change MAE?"
+
+msgid "Why metrics at all?"
+msgstr "Why metrics at all?"
+
+msgid "Try it: CRPS"
+msgstr "Try it: CRPS"
+
+msgid "CRPS: how good was the whole forecast?"
+msgstr "CRPS: how good was the whole forecast?"
+
+msgid ""
+"Now all the predicted values count, not only the middle line. Make the band "
+"narrow with the real value far away, then wide. Being sure pays off only "
+"when you are right."
+msgstr ""
+"Now all the predicted values count, not only the middle line. Make the band "
+"narrow with the real value far away, then wide. Being sure pays off only "
+"when you are right."
+
+msgid ""
+"Chap computes CRPS on log(1 + cases), so a large district does not drown "
+"out a small one. The score has no unit: read it against the baseline’s "
+"score."
+msgstr ""
+"Chap computes CRPS on log(1 + cases), so a large district does not drown "
+"out a small one. The score has no unit: read it against the baseline’s "
+"score."
+
+msgid "Which metric sees the band?"
+msgstr "Which metric sees the band?"
+
+msgid "Reading the skill ratio"
+msgstr "Reading the skill ratio"
+
+msgid "What was unclear?"
+msgstr "What was unclear?"
+
+msgid "Last question"
+msgstr "Last question"
+
+msgid "Tell us what was hard"
+msgstr "Tell us what was hard"
+
+msgid ""
+"Optional. A word or a sentence is enough. Do not write names or private "
+"details."
+msgstr ""
+"Optional. A word or a sentence is enough. Do not write names or private "
+"details."
+
+msgid "Your answers"
+msgstr "Your answers"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Thank you. Here is how you did, with the explanation for each question."
+msgstr "Thank you. Here is how you did, with the explanation for each question."

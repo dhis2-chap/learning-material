@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chapConnection } from '../packages/data/src/servers.ts';
 import { chapAppConfig } from '../vendor/chap-blocks/deploy/vite-app.config';
 import { editTextPlugin } from './edit-text';
+import { translationsPlugin } from './translations';
 
 /**
  * Vite settings for one presentation. Reuses chap-blocks' app config (React, the /chap-api
@@ -74,6 +75,6 @@ export const presentationConfig = ({ port, extend }: { port: number; extend?: Pa
         };
         const proxy = { ...resolved.server?.proxy, '/chap-api': chapApi, '/quiz-api': { target: process.env.QUIZ_API_TARGET ?? 'http://127.0.0.1:8787', changeOrigin: true } };
         const define = { ...resolved.define, __LIVE_LAN_HOST__: JSON.stringify(env.command === 'serve' ? lanAddress() : null) };
-        return { ...resolved, define, plugins: [...(resolved.plugins ?? []), editTextPlugin()], server: { ...resolved.server, proxy } };
+        return { ...resolved, define, plugins: [...(resolved.plugins ?? []), editTextPlugin(), translationsPlugin()], server: { ...resolved.server, proxy } };
     };
 };

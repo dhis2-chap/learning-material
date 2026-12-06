@@ -1,0 +1,2547 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.924Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.924Z\n"
+
+msgid "Rainfall in January"
+msgstr "Rainfall in January"
+
+msgid "Rain 1"
+msgstr "Rain 1"
+
+msgid "Rainfall, November to January"
+msgstr "Rainfall, November to January"
+
+msgid "Rain 3"
+msgstr "Rain 3"
+
+msgid "Rainfall, August to January"
+msgstr "Rainfall, August to January"
+
+msgid "Rain 6"
+msgstr "Rain 6"
+
+msgid "Rainfall, February to January"
+msgstr "Rainfall, February to January"
+
+msgid "Rain 12"
+msgstr "Rain 12"
+
+msgid "Mean temperature in January"
+msgstr "Mean temperature in January"
+
+msgid "Temp. 1"
+msgstr "Temp. 1"
+
+msgid "Mean temperature, November to January"
+msgstr "Mean temperature, November to January"
+
+msgid "Temp. 3"
+msgstr "Temp. 3"
+
+msgid "Mean temperature, August to January"
+msgstr "Mean temperature, August to January"
+
+msgid "Temp. 6"
+msgstr "Temp. 6"
+
+msgid "Mean temperature, February to January"
+msgstr "Mean temperature, February to January"
+
+msgid "Temp. 12"
+msgstr "Temp. 12"
+
+msgid "January"
+msgstr "January"
+
+msgid "February"
+msgstr "February"
+
+msgid "March"
+msgstr "March"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "May"
+
+msgid "June"
+msgstr "June"
+
+msgid "July"
+msgstr "July"
+
+msgid "August"
+msgstr "August"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "October"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "December"
+
+msgid "Line, normal errors"
+msgstr "Line, normal errors"
+
+msgid "Line, errors drawn from the training seasons"
+msgstr "Line, errors drawn from the training seasons"
+
+msgid "No covariate: the mean and spread of the other seasons"
+msgstr "No covariate: the mean and spread of the other seasons"
+
+msgid "Linear regression on the rate"
+msgstr "Linear regression on the rate"
+
+msgid "Poisson regression"
+msgstr "Poisson regression"
+
+msgid "Line, 1 covariate"
+msgstr "Line, 1 covariate"
+
+msgid "Regression tree"
+msgstr "Regression tree"
+
+msgid "Random forest"
+msgstr "Random forest"
+
+msgid "A straight line"
+msgstr "A straight line"
+
+msgid "A curve of degree 2"
+msgstr "A curve of degree 2"
+
+msgid "A curve of degree 4"
+msgstr "A curve of degree 4"
+
+msgid "A curve of degree 6"
+msgstr "A curve of degree 6"
+
+msgid "The line"
+msgstr "The line"
+
+msgid "The regression tree"
+msgstr "The regression tree"
+
+msgid "The random forest"
+msgstr "The random forest"
+
+msgid "From linear regression to the models in Chap"
+msgstr "From linear regression to the models in Chap"
+
+msgid "Preparation"
+msgstr "Preparation"
+
+msgid ""
+"Training, predicting and validating, for one kind of model after another: "
+"from a straight line to machine learning, and how the choices between them "
+"are tested."
+msgstr ""
+"Training, predicting and validating, for one kind of model after another: "
+"from a straight line to machine learning, and how the choices between them "
+"are tested."
+
+msgid "Plan and example"
+msgstr "Plan and example"
+
+msgid "A curve"
+msgstr "A curve"
+
+msgid "Uncertainty"
+msgstr "Uncertainty"
+
+msgid "Counts"
+msgstr "Counts"
+
+msgid "Several covariates"
+msgstr "Several covariates"
+
+msgid "Machine learning"
+msgstr "Machine learning"
+
+msgid "Nested cross-validation"
+msgstr "Nested cross-validation"
+
+msgid "<strong>Simple linear regression:</strong> one covariate, a straight line."
+msgstr "<strong>Simple linear regression:</strong> one covariate, a straight line."
+
+msgid "<strong>Non-linear regression:</strong> a curve instead of a line."
+msgstr "<strong>Non-linear regression:</strong> a curve instead of a line."
+
+msgid ""
+"<strong>With uncertainty:</strong> a range of possible values instead of "
+"one."
+msgstr ""
+"<strong>With uncertainty:</strong> a range of possible values instead of "
+"one."
+
+msgid "<strong>Poisson regression:</strong> a model made for counts."
+msgstr "<strong>Poisson regression:</strong> a model made for counts."
+
+msgid ""
+"<strong>Several covariates:</strong> choosing between them, and "
+"regularization."
+msgstr ""
+"<strong>Several covariates:</strong> choosing between them, and "
+"regularization."
+
+msgid ""
+"<strong>Machine learning:</strong> the model finds covariates and shapes "
+"itself."
+msgstr ""
+"<strong>Machine learning:</strong> the model finds covariates and shapes "
+"itself."
+
+msgid ""
+"<strong>Nested cross-validation:</strong> testing the choices we made along "
+"the way."
+msgstr ""
+"<strong>Nested cross-validation:</strong> testing the choices we made along "
+"the way."
+
+msgid "The relation is a <strong>straight line</strong>."
+msgstr "The relation is a <strong>straight line</strong>."
+
+msgid "The errors around the line follow a <strong>normal distribution</strong>."
+msgstr "The errors around the line follow a <strong>normal distribution</strong>."
+
+msgid "The <strong>spread</strong> of the errors is the same everywhere."
+msgstr "The <strong>spread</strong> of the errors is the same everywhere."
+
+msgid "The errors are <strong>independent</strong> of each other."
+msgstr "The errors are <strong>independent</strong> of each other."
+
+msgid "Training"
+msgstr "Training"
+
+msgid "Find the line with the smallest squared errors"
+msgstr "Find the line with the smallest squared errors"
+
+msgid "A model is trained on the history of cases and climate. Part 1 shows how"
+msgstr "A model is trained on the history of cases and climate. Part 1 shows how"
+
+msgid "Predicting"
+msgstr "Predicting"
+
+msgid "Read the value off the line"
+msgstr "Read the value off the line"
+
+msgid "A forecast: many possible values for each period ahead"
+msgstr "A forecast: many possible values for each period ahead"
+
+msgid "Validating"
+msgstr "Validating"
+
+msgid "R squared on seasons not used in training"
+msgstr "R squared on seasons not used in training"
+
+msgid ""
+"Backtesting: forecast from earlier points in the history and compare with "
+"what was reported"
+msgstr ""
+"Backtesting: forecast from earlier points in the history and compare with "
+"what was reported"
+
+msgid "Samples around the line, judged by CRPS and the Winkler score"
+msgstr "Samples around the line, judged by CRPS and the Winkler score"
+
+msgid "The possible values of the forecast give the range. CRPS judges it"
+msgstr "The possible values of the forecast give the range. CRPS judges it"
+
+msgid "Count data"
+msgstr "Count data"
+
+msgid "Poisson regression: the right shape, far too little spread"
+msgstr "Poisson regression: the right shape, far too little spread"
+
+msgid ""
+"CHAP-EWARS uses the negative binomial. The MSTL modeling packages forecast "
+"the logarithm of the cases"
+msgstr ""
+"CHAP-EWARS uses the negative binomial. The MSTL modeling packages forecast "
+"the logarithm of the cases"
+
+msgid "Several covariates and machine learning"
+msgstr "Several covariates and machine learning"
+
+msgid "Model selection, ridge, a tree and a random forest"
+msgstr "Model selection, ridge, a tree and a random forest"
+
+msgid "Some modeling packages use machine learning, such as a random forest"
+msgstr "Some modeling packages use machine learning, such as a random forest"
+
+msgid "Testing"
+msgstr "Testing"
+
+msgid "Nested cross-validation: the choice of model is tested too"
+msgstr "Nested cross-validation: the choice of model is tested too"
+
+msgid "The same care when many models are evaluated. Part 4 comes back to it"
+msgstr "The same care when many models are evaluated. Part 4 comes back to it"
+
+msgid "Seminar on models and evaluation · {{label}}"
+msgstr "Seminar on models and evaluation · {{label}}"
+
+msgid "What you will be able to do after the seminar"
+msgstr "What you will be able to do after the seminar"
+
+msgid "The whole seminar"
+msgstr "The whole seminar"
+
+msgid "By the end of the seminar you can…"
+msgstr "By the end of the seminar you can…"
+
+msgid ""
+"Judge the <strong>evaluations of several models</strong> and decide which "
+"of them, if any, to use for prediction."
+msgstr ""
+"Judge the <strong>evaluations of several models</strong> and decide which "
+"of them, if any, to use for prediction."
+
+msgid ""
+"Say <strong>how good</strong> the model can be expected to be at a given "
+"task."
+msgstr ""
+"Say <strong>how good</strong> the model can be expected to be at a given "
+"task."
+
+msgid ""
+"Make sure it works <strong>as well in practice</strong> as it did in the "
+"evaluation."
+msgstr ""
+"Make sure it works <strong>as well in practice</strong> as it did in the "
+"evaluation."
+
+msgid "What does the seminar ask of you, and where does this session start?"
+msgstr "What does the seminar ask of you, and where does this session start?"
+
+msgid "What the seminar will ask of you"
+msgstr "What the seminar will ask of you"
+
+msgid "Some of the ideas are advanced."
+msgstr "Some of the ideas are advanced."
+
+msgid "<strong>Probabilistic metrics</strong>, such as CRPS and log-CRPS."
+msgstr "<strong>Probabilistic metrics</strong>, such as CRPS and log-CRPS."
+
+msgid ""
+"<strong>Multiple comparisons</strong>, or multiple testing: what happens "
+"when many models are tried."
+msgstr ""
+"<strong>Multiple comparisons</strong>, or multiple testing: what happens "
+"when many models are tried."
+
+msgid "Reading <strong>evaluation plots</strong>."
+msgstr "Reading <strong>evaluation plots</strong>."
+
+msgid "Models for data that is spread over <strong>both places and time</strong>."
+msgstr "Models for data that is spread over <strong>both places and time</strong>."
+
+msgid "This session starts with simpler problems"
+msgstr "This session starts with simpler problems"
+
+msgid ""
+"The models in Chap forecast case counts for several periods ahead, as a "
+"range of values. In statistical terms: <strong>probabilistic, multi-horizon "
+"time series models for count data</strong>."
+msgstr ""
+"The models in Chap forecast case counts for several periods ahead, as a "
+"range of values. In statistical terms: <strong>probabilistic, multi-horizon "
+"time series models for count data</strong>."
+
+msgid ""
+"Regression and classification are <strong>simpler problems</strong> that "
+"you know."
+msgstr ""
+"Regression and classification are <strong>simpler problems</strong> that "
+"you know."
+
+msgid ""
+"We use them to show what is <strong>the same</strong> for the models in "
+"Chap, and what is <strong>different</strong>."
+msgstr ""
+"We use them to show what is <strong>the same</strong> for the models in "
+"Chap, and what is <strong>different</strong>."
+
+msgid "The plan: train, predict, validate, for one model after another"
+msgstr "The plan: train, predict, validate, for one model after another"
+
+msgid ""
+"Three steps come back in every part. Together they are the backbone for the "
+"concepts used in Chap."
+msgstr ""
+"Three steps come back in every part. Together they are the backbone for the "
+"concepts used in Chap."
+
+msgid "The example: the peak of each malaria season"
+msgstr "The example: the peak of each malaria season"
+
+msgid ""
+"For each district of Malawi and each season we take the incidence in the "
+"peak month. The mean over the {{districts}} districts gives one number for "
+"the country and the season."
+msgstr ""
+"For each district of Malawi and each season we take the incidence in the "
+"peak month. The mean over the {{districts}} districts gives one number for "
+"the country and the season."
+
+msgid ""
+"The regressions in this session are simple ones, made for teaching. They "
+"are not results about malaria in Malawi."
+msgstr ""
+"The regressions in this session are simple ones, made for teaching. They "
+"are not results about malaria in Malawi."
+
+msgid "The covariates: weather before the peak"
+msgstr "The covariates: weather before the peak"
+
+msgid ""
+"Climate data can be summed up over a month or over a year. Each season gets "
+"rainfall and temperature over 1, 3, 6 and 12 months. The {{season}} season "
+"is left out, because its reported curve has no peak."
+msgstr ""
+"Climate data can be summed up over a month or over a year. Each season gets "
+"rainfall and temperature over 1, 3, 6 and 12 months. The {{season}} season "
+"is left out, because its reported curve has no peak."
+
+msgid ""
+"What does a model do when it is trained, when it predicts, and when it is "
+"validated?"
+msgstr ""
+"What does a model do when it is trained, when it predicts, and when it is "
+"validated?"
+
+msgid "Training: finding the best line"
+msgstr "Training: finding the best line"
+
+msgid ""
+"With one covariate the line is easy to see. With two it is a flat surface "
+"over the two. With more it works the same way, though nobody can draw it."
+msgstr ""
+"With one covariate the line is easy to see. With two it is a flat surface "
+"over the two. With more it works the same way, though nobody can draw it."
+
+msgid "The best line has the smallest squared errors"
+msgstr "The best line has the smallest squared errors"
+
+msgid ""
+"The error of a season is how far its point lies from the line. Training "
+"squares the errors and makes their sum as small as it can, so large errors "
+"count more."
+msgstr ""
+"The error of a season is how far its point lies from the line. Training "
+"squares the errors and makes their sum as small as it can, so large errors "
+"count more."
+
+msgid "Predicting: reading a value off the line"
+msgstr "Predicting: reading a value off the line"
+
+msgid ""
+"A new season comes with its own covariates. The prediction is the place on "
+"the fitted line for those values."
+msgstr ""
+"A new season comes with its own covariates. The prediction is the place on "
+"the fitted line for those values."
+
+msgid "Validating with RMSE: large errors count more"
+msgstr "Validating with RMSE: large errors count more"
+
+msgid ""
+"Are the predictions close to the real values? For the line through the "
+"{{seasons}} seasons, measured on the training data for now. The mean peak "
+"is {{peak}} cases per 1,000."
+msgstr ""
+"Are the predictions close to the real values? For the line through the "
+"{{seasons}} seasons, measured on the training data for now. The mean peak "
+"is {{peak}} cases per 1,000."
+
+msgid "Validating with MAE: every error counts by its size"
+msgstr "Validating with MAE: every error counts by its size"
+
+msgid "The same errors, without squaring them."
+msgstr "The same errors, without squaring them."
+
+msgid "The same errors, counted two ways"
+msgstr "The same errors, counted two ways"
+
+msgid ""
+"Each season is coloured by its share of the whole error. Squaring moves the "
+"weight to the few seasons far from the line."
+msgstr ""
+"Each season is coloured by its share of the whole error. Squaring moves the "
+"weight to the few seasons far from the line."
+
+msgid "MAE and RMSE when the largest error changes"
+msgstr "MAE and RMSE when the largest error changes"
+
+msgid ""
+"The errors of the line for the seasons. Make the largest one smaller or "
+"larger: MAE follows a little, RMSE much more."
+msgstr ""
+"The errors of the line for the seasons. Make the largest one smaller or "
+"larger: MAE follows a little, RMSE much more."
+
+msgid "Validating with R squared: how much better than guessing the mean"
+msgstr "Validating with R squared: how much better than guessing the mean"
+
+msgid "Three ways to work out R squared"
+msgstr "Three ways to work out R squared"
+
+msgid ""
+"<strong>On the training data.</strong> How well the model fits the rows it "
+"was trained on. This is biased: the model has already seen the answers."
+msgstr ""
+"<strong>On the training data.</strong> How well the model fits the rows it "
+"was trained on. This is biased: the model has already seen the answers."
+
+msgid ""
+"<strong>Adjusted R squared.</strong> A correction for the number of "
+"covariates. It takes knowing exactly how the model works, so it exists for "
+"linear regression and few other models."
+msgstr ""
+"<strong>Adjusted R squared.</strong> A correction for the number of "
+"covariates. It takes knowing exactly how the model works, so it exists for "
+"linear regression and few other models."
+
+msgid ""
+"<strong>On data not used in training</strong> (cross-validation). Leave one "
+"season out, train on the rest, predict the season left out, and repeat for "
+"every season. This is the one that matters most for us."
+msgstr ""
+"<strong>On data not used in training</strong> (cross-validation). Leave one "
+"season out, train on the rest, predict the season left out, and repeat for "
+"every season. This is the one that matters most for us."
+
+msgid "Why squared errors: what linear regression assumes"
+msgstr "Why squared errors: what linear regression assumes"
+
+msgid ""
+"If these hold, the line with the smallest squared errors is also the line "
+"that makes the observed data most probable: the maximum likelihood fit. "
+"That is why training uses squared errors, and why the RMSE is the natural "
+"measure for this model."
+msgstr ""
+"If these hold, the line with the smallest squared errors is also the line "
+"that makes the observed data most probable: the maximum likelihood fit. "
+"That is why training uses squared errors, and why the RMSE is the natural "
+"measure for this model."
+
+msgid "What if the relation is not a straight line?"
+msgstr "What if the relation is not a straight line?"
+
+msgid "Training: a curve instead of a line"
+msgstr "Training: a curve instead of a line"
+
+msgid ""
+"The strong assumptions belong to linear regression, not to regression as "
+"such. A covariate can act along a <strong>curve</strong>."
+msgstr ""
+"The strong assumptions belong to linear regression, not to regression as "
+"such. A covariate can act along a <strong>curve</strong>."
+
+msgid ""
+"A linear regression can hold a curve with <strong>new covariates</strong>: "
+"the square of the temperature, its cube, and higher powers."
+msgstr ""
+"A linear regression can hold a curve with <strong>new covariates</strong>: "
+"the square of the temperature, its cube, and higher powers."
+
+msgid ""
+"<strong>Training is the same:</strong> the curve with the smallest squared "
+"errors. The degree says how much it may bend."
+msgstr ""
+"<strong>Training is the same:</strong> the curve with the smallest squared "
+"errors. The degree says how much it may bend."
+
+msgid "Predicting: reading a value off the curve"
+msgstr "Predicting: reading a value off the curve"
+
+msgid ""
+"A curve of degree 4 on the same seasons: the temperature and its powers up "
+"to the fourth as covariates."
+msgstr ""
+"A curve of degree 4 on the same seasons: the temperature and its powers up "
+"to the fourth as covariates."
+
+msgid ""
+"Validating: a more flexible curve is better on the training data, worse on "
+"new seasons"
+msgstr ""
+"Validating: a more flexible curve is better on the training data, worse on "
+"new seasons"
+
+msgid ""
+"The same {{seasons}} seasons. A curve of higher degree adds the square, the "
+"cube and higher powers of the temperature as covariates, so it can bend "
+"more."
+msgstr ""
+"The same {{seasons}} seasons. A curve of higher degree adds the square, the "
+"cube and higher powers of the temperature as covariates, so it can bend "
+"more."
+
+msgid "Cross-validation round by round, for the curve of degree 6"
+msgstr "Cross-validation round by round, for the curve of degree 6"
+
+msgid ""
+"In each round one season is left out, the curve is fitted to the others, "
+"and it predicts the season it has not seen. The errors of all the rounds "
+"together give the R squared on unseen seasons."
+msgstr ""
+"In each round one season is left out, the curve is fitted to the others, "
+"and it predicts the season it has not seen. The errors of all the rounds "
+"together give the R squared on unseen seasons."
+
+msgid "How sure is the model, and how do we judge whether it is right about that?"
+msgstr "How sure is the model, and how do we judge whether it is right about that?"
+
+msgid "Linear regression gives a range around the line"
+msgstr "Linear regression gives a range around the line"
+
+msgid ""
+"Normal errors with the same spread everywhere are built into the model, so "
+"an estimate of the uncertainty comes with it: a range for any share of the "
+"outcomes we ask for."
+msgstr ""
+"Normal errors with the same spread everywhere are built into the model, so "
+"an estimate of the uncertainty comes with it: a range for any share of the "
+"outcomes we ask for."
+
+msgid "Two simple ways to sample from the predictive distribution"
+msgstr "Two simple ways to sample from the predictive distribution"
+
+msgid ""
+"A prediction with uncertainty is a <strong>distribution</strong>: all the "
+"values the outcome may take, and how likely each is. In practice it is "
+"often given as <strong>samples</strong>."
+msgstr ""
+"A prediction with uncertainty is a <strong>distribution</strong>: all the "
+"values the outcome may take, and how likely each is. In practice it is "
+"often given as <strong>samples</strong>."
+
+msgid ""
+"<strong>Way 1, normal errors:</strong> the value on the line plus a draw "
+"from a normal distribution with the spread of the training errors."
+msgstr ""
+"<strong>Way 1, normal errors:</strong> the value on the line plus a draw "
+"from a normal distribution with the spread of the training errors."
+
+msgid ""
+"<strong>Way 2, the errors themselves:</strong> the value on the line plus "
+"one of the training errors, drawn at random."
+msgstr ""
+"<strong>Way 2, the errors themselves:</strong> the value on the line plus "
+"one of the training errors, drawn at random."
+
+msgid ""
+"Both are simple. Neither counts the uncertainty in the line itself, so with "
+"few seasons the ranges are a little too narrow."
+msgstr ""
+"Both are simple. Neither counts the uncertainty in the line itself, so with "
+"few seasons the ranges are a little too narrow."
+
+msgid "Training: the line and the spread of its errors"
+msgstr "Training: the line and the spread of its errors"
+
+msgid "Predicting: many possible values instead of one"
+msgstr "Predicting: many possible values instead of one"
+
+msgid "Validating: what makes a range good"
+msgstr "Validating: what makes a range good"
+
+msgid ""
+"RMSE and R squared judge only the middle of the prediction. For both scores "
+"below, lower is better."
+msgstr ""
+"RMSE and R squared judge only the middle of the prediction. For both scores "
+"below, lower is better."
+
+msgid ""
+"<strong>Calibration:</strong> a range said to hold 80% of the outcomes "
+"holds about 80% of them."
+msgstr ""
+"<strong>Calibration:</strong> a range said to hold 80% of the outcomes "
+"holds about 80% of them."
+
+msgid ""
+"<strong>Sharpness:</strong> among calibrated ranges, the narrower one says "
+"more."
+msgstr ""
+"<strong>Sharpness:</strong> among calibrated ranges, the narrower one says "
+"more."
+
+msgid ""
+"<strong>The Winkler score</strong> judges one range: its width, plus a "
+"penalty for every outcome outside it that grows with the distance."
+msgstr ""
+"<strong>The Winkler score</strong> judges one range: its width, plus a "
+"penalty for every outcome outside it that grows with the distance."
+
+msgid ""
+"<strong>CRPS</strong> judges the whole distribution: for one fixed value it "
+"is the absolute error, so it can be compared with the MAE. Part 3 of the "
+"seminar explains it."
+msgstr ""
+"<strong>CRPS</strong> judges the whole distribution: for one fixed value it "
+"is the absolute error, so it can be compared with the MAE. Part 3 of the "
+"seminar explains it."
+
+msgid "Calibration for one prediction: inside the range or not"
+msgstr "Calibration for one prediction: inside the range or not"
+
+msgid ""
+"The prediction of the line for a new season at {{temperature}} °C, with its "
+"ranges. Move the real value. One prediction is either inside or outside; "
+"calibration is how often, over many."
+msgstr ""
+"The prediction of the line for a new season at {{temperature}} °C, with its "
+"ranges. Move the real value. One prediction is either inside or outside; "
+"calibration is how often, over many."
+
+msgid "The Winkler score for one prediction"
+msgstr "The Winkler score for one prediction"
+
+msgid ""
+"The width of the range, plus a penalty when the real value is outside it. "
+"Make the ranges wider and narrower: neither is free."
+msgstr ""
+"The width of the range, plus a penalty when the real value is outside it. "
+"Make the ranges wider and narrower: neither is free."
+
+msgid "CRPS for one prediction"
+msgstr "CRPS for one prediction"
+
+msgid ""
+"CRPS uses the whole distribution, not one range. It is lowest when the real "
+"value is near the line, and a narrow range only helps when it is."
+msgstr ""
+"CRPS uses the whole distribution, not one range. It is lowest when the real "
+"value is near the line, and a narrow range only helps when it is."
+
+msgid "Validating: the scores on unseen seasons"
+msgstr "Validating: the scores on unseen seasons"
+
+msgid "What changes when the outcome is a number of cases?"
+msgstr "What changes when the outcome is a number of cases?"
+
+msgid "Case counts: the spread grows with the level"
+msgstr "Case counts: the spread grows with the level"
+
+msgid ""
+"Now the cases themselves, not the incidence: the cases of the whole country "
+"in each month of the year, over the years."
+msgstr ""
+"Now the cases themselves, not the incidence: the cases of the whole country "
+"in each month of the year, over the years."
+
+msgid "Count distributions tie the spread to the mean"
+msgstr "Count distributions tie the spread to the mean"
+
+msgid ""
+"Linear regression assumes the same variance everywhere. Count data breaks "
+"that assumption."
+msgstr ""
+"Linear regression assumes the same variance everywhere. Count data breaks "
+"that assumption."
+
+msgid ""
+"<strong>Poisson:</strong> the variance equals the mean. More cases, more "
+"spread, but seldom enough spread for disease data."
+msgstr ""
+"<strong>Poisson:</strong> the variance equals the mean. More cases, more "
+"spread, but seldom enough spread for disease data."
+
+msgid ""
+"<strong>Negative binomial:</strong> a Poisson with extra spread. The "
+"variance is higher than the mean, by an amount the model estimates."
+msgstr ""
+"<strong>Negative binomial:</strong> a Poisson with extra spread. The "
+"variance is higher than the mean, by an amount the model estimates."
+
+msgid ""
+"In Chap, the <strong>CHAP-EWARS</strong> modeling package uses the negative "
+"binomial. The <strong>MSTL</strong> modeling packages do it another way: "
+"they forecast the logarithm of the cases."
+msgstr ""
+"In Chap, the <strong>CHAP-EWARS</strong> modeling package uses the negative "
+"binomial. The <strong>MSTL</strong> modeling packages do it another way: "
+"they forecast the logarithm of the cases."
+
+msgid "Training and predicting with Poisson regression"
+msgstr "Training and predicting with Poisson regression"
+
+msgid ""
+"The outcome is now a count: the cases of the whole country in the peak "
+"month. Training finds the curve that makes the observed counts most "
+"probable under the Poisson distribution."
+msgstr ""
+"The outcome is now a count: the cases of the whole country in the peak "
+"month. Training finds the curve that makes the observed counts most "
+"probable under the Poisson distribution."
+
+msgid "An example with five zones: more cases, more spread"
+msgstr "An example with five zones: more cases, more spread"
+
+msgid ""
+"The districts grouped into five zones, so that the same model meets small "
+"and large numbers of cases."
+msgstr ""
+"The districts grouped into five zones, so that the same model meets small "
+"and large numbers of cases."
+
+msgid "Poisson regression on the zones: larger errors where more cases are expected"
+msgstr "Poisson regression on the zones: larger errors where more cases are expected"
+
+msgid "Validating the ranges zone by zone"
+msgstr "Validating the ranges zone by zone"
+
+msgid ""
+"How many unseen seasons fall inside the range said to hold 80% of them, for "
+"three ways to set the width."
+msgstr ""
+"How many unseen seasons fall inside the range said to hold 80% of them, for "
+"three ways to set the width."
+
+msgid "What this means when we judge a model"
+msgstr "What this means when we judge a model"
+
+msgid ""
+"We expect a model to miss by <strong>more cases when the number is "
+"high</strong>."
+msgstr ""
+"We expect a model to miss by <strong>more cases when the number is "
+"high</strong>."
+
+msgid ""
+"The same miss means different things: 100 cases off is small when 1,200 "
+"were expected, and large when 100 were."
+msgstr ""
+"The same miss means different things: 100 cases off is small when 1,200 "
+"were expected, and large when 100 were."
+
+msgid ""
+"The uncertainty must <strong>grow with the expected number of "
+"cases</strong>, which depends on the covariates. There are many ways to "
+"estimate it, and they need to be judged too."
+msgstr ""
+"The uncertainty must <strong>grow with the expected number of "
+"cases</strong>, which depends on the covariates. There are many ways to "
+"estimate it, and they need to be judged too."
+
+msgid "Validating: on the cases, or on their logarithm?"
+msgstr "Validating: on the cases, or on their logarithm?"
+
+msgid ""
+"Both models cross-validated on the same seasons. A miss on the logarithm is "
+"a miss in percent: 100 cases off counts the same at 200 as 1,000 off at "
+"2,000."
+msgstr ""
+"Both models cross-validated on the same seasons. A miss on the logarithm is "
+"a miss in percent: 100 cases off counts the same at 200 as 1,000 off at "
+"2,000."
+
+msgid "How forecasts of counts are judged"
+msgstr "How forecasts of counts are judged"
+
+msgid "The same ideas as for linear regression, with other tools."
+msgstr "The same ideas as for linear regression, with other tools."
+
+msgid ""
+"<strong>On periods not used in training</strong>, and later than the "
+"training data: backtesting."
+msgstr ""
+"<strong>On periods not used in training</strong>, and later than the "
+"training data: backtesting."
+
+msgid ""
+"<strong>With the whole forecast</strong>, not one number: metrics such as "
+"CRPS reward a forecast that is close and honest about its uncertainty."
+msgstr ""
+"<strong>With the whole forecast</strong>, not one number: metrics such as "
+"CRPS reward a forecast that is close and honest about its uncertainty."
+
+msgid ""
+"<strong>Calibration is checked on its own:</strong> does the 80% band hold "
+"about 80% of what was reported?"
+msgstr ""
+"<strong>Calibration is checked on its own:</strong> does the 80% band hold "
+"about 80% of what was reported?"
+
+msgid ""
+"<strong>On a scale where places can be compared:</strong> on the logarithm "
+"of the cases, or against a baseline model, so that the largest places do "
+"not decide the result alone."
+msgstr ""
+"<strong>On a scale where places can be compared:</strong> on the logarithm "
+"of the cases, or against a baseline model, so that the largest places do "
+"not decide the result alone."
+
+msgid ""
+"Part 3 of the seminar is about evaluating forecasts, and Part 4 about "
+"baseline models."
+msgstr ""
+"Part 3 of the seminar is about evaluating forecasts, and Part 4 about "
+"baseline models."
+
+msgid "Which covariates should the model use, and how many can it carry?"
+msgstr "Which covariates should the model use, and how many can it carry?"
+
+msgid "More covariates: a closer fit and worse predictions"
+msgstr "More covariates: a closer fit and worse predictions"
+
+msgid ""
+"The same {{seasons}} seasons, with January temperature alone and with all "
+"eight weather covariates. A model with many parameters can follow chance "
+"patterns in the training data: overfitting."
+msgstr ""
+"The same {{seasons}} seasons, with January temperature alone and with all "
+"eight weather covariates. A model with many parameters can follow chance "
+"patterns in the training data: overfitting."
+
+msgid "1 covariate"
+msgstr "1 covariate"
+
+msgid "8 covariates"
+msgstr "8 covariates"
+
+msgid "{{training}} and {{unseen}}"
+msgstr "{{training}} and {{unseen}}"
+
+msgid ""
+"R squared with 8 covariates: on the training data, and on seasons not used "
+"in training"
+msgstr ""
+"R squared with 8 covariates: on the training data, and on seasons not used "
+"in training"
+
+msgid "Model selection: which covariate should the line use?"
+msgstr "Model selection: which covariate should the line use?"
+
+msgid ""
+"So far the line used the mean temperature in January. That was one choice "
+"among several."
+msgstr ""
+"So far the line used the mean temperature in January. That was one choice "
+"among several."
+
+msgid ""
+"<strong>Eight candidate models.</strong> A straight line on rainfall or on "
+"temperature, summed up over the 1, 3, 6 or 12 months up to January."
+msgstr ""
+"<strong>Eight candidate models.</strong> A straight line on rainfall or on "
+"temperature, summed up over the 1, 3, 6 or 12 months up to January."
+
+msgid ""
+"<strong>Equally flexible.</strong> Every candidate is a line with one "
+"covariate, so the R squared on the training data compares them fairly. None "
+"gains from being able to bend more."
+msgstr ""
+"<strong>Equally flexible.</strong> Every candidate is a line with one "
+"covariate, so the R squared on the training data compares them fairly. None "
+"gains from being able to bend more."
+
+msgid ""
+"<strong>The rule:</strong> choose the line with the highest R squared on "
+"the training data."
+msgstr ""
+"<strong>The rule:</strong> choose the line with the highest R squared on "
+"the training data."
+
+msgid ""
+"<strong>The check:</strong> the best of eight has also had some luck. "
+"Cross-validation tests the whole procedure: in each round the choice is "
+"made again without the season left out."
+msgstr ""
+"<strong>The check:</strong> the best of eight has also had some luck. "
+"Cross-validation tests the whole procedure: in each round the choice is "
+"made again without the season left out."
+
+msgid "Eight simple models to choose from"
+msgstr "Eight simple models to choose from"
+
+msgid ""
+"Every candidate is a straight line with one covariate, fitted to all the "
+"seasons. The one with the highest R squared on the training data is framed."
+msgstr ""
+"Every candidate is a straight line with one covariate, fitted to all the "
+"seasons. The one with the highest R squared on the training data is framed."
+
+msgid "Cross-validation checks the choice, round by round"
+msgstr "Cross-validation checks the choice, round by round"
+
+msgid "Many models tried: the score of the best one"
+msgstr "Many models tried: the score of the best one"
+
+msgid ""
+"Every way to use some of the eight covariates: {{models}} models, each "
+"cross-validated on the {{seasons}} seasons."
+msgstr ""
+"Every way to use some of the eight covariates: {{models}} models, each "
+"cross-validated on the {{seasons}} seasons."
+
+msgid "Regularization: holding the coefficients back"
+msgstr "Regularization: holding the coefficients back"
+
+msgid ""
+"Ridge regression is trained on the squared errors plus a penalty for large "
+"coefficients. It can carry all eight covariates, and even their squares and "
+"products: {{covariates}} covariates for {{seasons}} seasons."
+msgstr ""
+"Ridge regression is trained on the squared errors plus a penalty for large "
+"coefficients. It can carry all eight covariates, and even their squares and "
+"products: {{covariates}} covariates for {{seasons}} seasons."
+
+msgid "8, ridge"
+msgstr "8, ridge"
+
+msgid "{{covariates}}, ridge"
+msgstr "{{covariates}}, ridge"
+
+msgid "{{eight}} and {{flexible}}"
+msgstr "{{eight}} and {{flexible}}"
+
+msgid ""
+"on seasons not used in training, with ridge regression: 8 and "
+"{{covariates}} covariates"
+msgstr ""
+"on seasons not used in training, with ridge regression: 8 and "
+"{{covariates}} covariates"
+
+msgid ""
+"Ridge holds the coefficients back. With more covariates than seasons, plain "
+"linear regression has no single answer, and ridge still gives one. Neither "
+"beats the single covariate ({{single}})."
+msgstr ""
+"Ridge holds the coefficients back. With more covariates than seasons, plain "
+"linear regression has no single answer, and ridge still gives one. Neither "
+"beats the single covariate ({{single}})."
+
+msgid "Quick check: a model that fits closely"
+msgstr "Quick check: a model that fits closely"
+
+msgid "Quick check"
+msgstr "Quick check"
+
+msgid "Is the closer fit a better model?"
+msgstr "Is the closer fit a better model?"
+
+msgid ""
+"A model with 8 covariates has an R squared of {{eight}} on its training "
+"data. A model with one covariate has {{one}}. Which one predicts next "
+"season better?"
+msgstr ""
+"A model with 8 covariates has an R squared of {{eight}} on its training "
+"data. A model with one covariate has {{one}}. Which one predicts next "
+"season better?"
+
+msgid "The one with 8 covariates: it explains more"
+msgstr "The one with 8 covariates: it explains more"
+
+msgid ""
+"It explains more of the data it was trained on. That says little about new "
+"data."
+msgstr ""
+"It explains more of the data it was trained on. That says little about new "
+"data."
+
+msgid "You cannot tell from these numbers"
+msgstr "You cannot tell from these numbers"
+
+msgid ""
+"Yes. Only predictions on data not used in training can tell. In this "
+"session the large model did far worse there: {{eight}} against {{one}}."
+msgstr ""
+"Yes. Only predictions on data not used in training can tell. In this "
+"session the large model did far worse there: {{eight}} against {{one}}."
+
+msgid "The one with one covariate: simple models are always better"
+msgstr "The one with one covariate: simple models are always better"
+
+msgid ""
+"Not always. A flexible model can be better when there is enough data. "
+"Validation on unseen data decides."
+msgstr ""
+"Not always. A flexible model can be better when there is enough data. "
+"Validation on unseen data decides."
+
+msgid "Can the model find the covariates and the shapes by itself?"
+msgstr "Can the model find the covariates and the shapes by itself?"
+
+msgid "Machine learning: the model finds covariates and shapes itself"
+msgstr "Machine learning: the model finds covariates and shapes itself"
+
+msgid ""
+"So far we chose the covariates and the shape, and the training found the "
+"coefficients."
+msgstr ""
+"So far we chose the covariates and the shape, and the training found the "
+"coefficients."
+
+msgid ""
+"A <strong>regression tree</strong> asks yes-or-no questions about the "
+"covariates. Which covariate it asks about is <strong>covariate "
+"selection</strong>; where it splits gives <strong>non-linearities</strong>; "
+"a question that follows another gives <strong>interactions</strong>."
+msgstr ""
+"A <strong>regression tree</strong> asks yes-or-no questions about the "
+"covariates. Which covariate it asks about is <strong>covariate "
+"selection</strong>; where it splits gives <strong>non-linearities</strong>; "
+"a question that follows another gives <strong>interactions</strong>."
+
+msgid ""
+"A <strong>random forest</strong> is the mean of many trees, each trained on "
+"a random draw of the data."
+msgstr ""
+"A <strong>random forest</strong> is the mean of many trees, each trained on "
+"a random draw of the data."
+
+msgid ""
+"Training, predicting and validating are <strong>the same three "
+"steps</strong>. More flexibility needs more data."
+msgstr ""
+"Training, predicting and validating are <strong>the same three "
+"steps</strong>. More flexibility needs more data."
+
+msgid "A regression tree on the 17 seasons"
+msgstr "A regression tree on the 17 seasons"
+
+msgid ""
+"Trained on all eight covariates, with at most two questions in a row and at "
+"least three seasons in each box."
+msgstr ""
+"Trained on all eight covariates, with at most two questions in a row and at "
+"least three seasons in each box."
+
+msgid "A random forest: many trees averaged"
+msgstr "A random forest: many trees averaged"
+
+msgid ""
+"We chose between models many times. Are the chosen ones as good as their "
+"scores say?"
+msgstr ""
+"We chose between models many times. Are the chosen ones as good as their "
+"scores say?"
+
+msgid "Testing: the best of many models looks better than it is"
+msgstr "Testing: the best of many models looks better than it is"
+
+msgid ""
+"We seldom try one model. With eight covariates there are <strong>{{models}} "
+"ways</strong> to pick some of them."
+msgstr ""
+"We seldom try one model. With eight covariates there are <strong>{{models}} "
+"ways</strong> to pick some of them."
+
+msgid ""
+"Each model's validation score is partly skill and <strong>partly "
+"luck</strong> with these seasons."
+msgstr ""
+"Each model's validation score is partly skill and <strong>partly "
+"luck</strong> with these seasons."
+
+msgid ""
+"The model with the best score is likely to have had <strong>good "
+"luck</strong>, so its score is too optimistic."
+msgstr ""
+"The model with the best score is likely to have had <strong>good "
+"luck</strong>, so its score is too optimistic."
+
+msgid ""
+"The answer is <strong>test data</strong>: data that is used neither to "
+"train the models nor to choose between them."
+msgstr ""
+"The answer is <strong>test data</strong>: data that is used neither to "
+"train the models nor to choose between them."
+
+msgid "Nested cross-validation: the choice is tested too"
+msgstr "Nested cross-validation: the choice is tested too"
+
+msgid ""
+"A test set kept aside costs seasons we cannot spare. Nested "
+"cross-validation lets every season be test data once."
+msgstr ""
+"A test set kept aside costs seasons we cannot spare. Nested "
+"cross-validation lets every season be test data once."
+
+msgid "<strong>Leave one season out</strong> as test data."
+msgstr "<strong>Leave one season out</strong> as test data."
+
+msgid ""
+"<strong>Choose the model without it:</strong> cross-validate all {{models}} "
+"models on the other {{seasons}} seasons and take the best."
+msgstr ""
+"<strong>Choose the model without it:</strong> cross-validate all {{models}} "
+"models on the other {{seasons}} seasons and take the best."
+
+msgid "<strong>Test the chosen model</strong> on the season left out."
+msgstr "<strong>Test the chosen model</strong> on the season left out."
+
+msgid ""
+"<strong>Repeat for every season.</strong> The errors together give a score "
+"that had no part in any choice."
+msgstr ""
+"<strong>Repeat for every season.</strong> The errors together give a score "
+"that had no part in any choice."
+
+msgid "Nested cross-validation round by round"
+msgstr "Nested cross-validation round by round"
+
+msgid "Nested cross-validation for every kind of choice"
+msgstr "Nested cross-validation for every kind of choice"
+
+msgid ""
+"Each choice made in this session, tested the same way: the choice is made "
+"again in every round, without the season left out."
+msgstr ""
+"Each choice made in this session, tested the same way: the choice is made "
+"again in every round, without the season left out."
+
+msgid "Quick check: which number to trust"
+msgstr "Quick check: which number to trust"
+
+msgid "Which number says how good the model is?"
+msgstr "Which number says how good the model is?"
+
+msgid ""
+"A team tries 40 models and reports the cross-validated R squared of the "
+"best one, 0.35. What can you expect when that model is used on next year's "
+"data?"
+msgstr ""
+"A team tries 40 models and reports the cross-validated R squared of the "
+"best one, 0.35. What can you expect when that model is used on next year's "
+"data?"
+
+msgid "About 0.35: cross-validation uses data the model has not seen"
+msgstr "About 0.35: cross-validation uses data the model has not seen"
+
+msgid ""
+"Each model was scored on unseen data, but the best one was picked by that "
+"score. Picking uses the data once more."
+msgstr ""
+"Each model was scored on unseen data, but the best one was picked by that "
+"score. Picking uses the data once more."
+
+msgid "Probably somewhat lower than 0.35"
+msgstr "Probably somewhat lower than 0.35"
+
+msgid ""
+"Yes. The best of 40 is partly the luckiest of 40. Test data that had no "
+"part in the choice, or nested cross-validation, gives the honest number."
+msgstr ""
+"Yes. The best of 40 is partly the luckiest of 40. Test data that had no "
+"part in the choice, or nested cross-validation, gives the honest number."
+
+msgid "Higher than 0.35, since the model gets more data"
+msgstr "Higher than 0.35, since the model gets more data"
+
+msgid ""
+"More data can help a little, but the score was chosen as the highest of 40, "
+"which pulls the other way."
+msgstr ""
+"More data can help a little, but the score was chosen as the highest of 40, "
+"which pulls the other way."
+
+msgid "The same ideas for the models in Chap"
+msgstr "The same ideas for the models in Chap"
+
+msgid "Idea"
+msgstr "Idea"
+
+msgid "In linear regression"
+msgstr "In linear regression"
+
+msgid "For the models in Chap"
+msgstr "For the models in Chap"
+
+msgid "Where the data comes from"
+msgstr "Where the data comes from"
+
+msgid ""
+"All plots show Malawi as a whole: the mean or the sum over {{districts}} "
+"districts (Likoma has no case data), worked out from the open dataset at "
+"github.com/dhis2/climate-health-data (folder mwi)."
+msgstr ""
+"All plots show Malawi as a whole: the mean or the sum over {{districts}} "
+"districts (Likoma has no case data), worked out from the open dataset at "
+"github.com/dhis2/climate-health-data (folder mwi)."
+
+msgid ""
+"<strong>Malaria cases:</strong> Elling et al. (2025), Malawi Malaria "
+"Incidence 2005–2023, doi.org/10.5281/zenodo.17161438, CC BY 4.0. The values "
+"are the authors' processed case counts, with their adjustment for "
+"underreporting in 2013 and 2014."
+msgstr ""
+"<strong>Malaria cases:</strong> Elling et al. (2025), Malawi Malaria "
+"Incidence 2005–2023, doi.org/10.5281/zenodo.17161438, CC BY 4.0. The values "
+"are the authors' processed case counts, with their adjustment for "
+"underreporting in 2013 and 2014."
+
+msgid ""
+"<strong>Rainfall:</strong> CHIRPS v3, UCSB Climate Hazards Center, "
+"doi.org/10.15780/G2JQ0P, CC BY 4.0; Funk et al. (2026), "
+"doi.org/10.1038/s41597-026-07096-4."
+msgstr ""
+"<strong>Rainfall:</strong> CHIRPS v3, UCSB Climate Hazards Center, "
+"doi.org/10.15780/G2JQ0P, CC BY 4.0; Funk et al. (2026), "
+"doi.org/10.1038/s41597-026-07096-4."
+
+msgid ""
+"<strong>Temperature:</strong> ERA5-Land, Copernicus Climate Change Service "
+"/ ECMWF, monthly aggregation by Google Earth Engine; Muñoz Sabater (2019), "
+"doi.org/10.24381/cds.68d2bb30, Licence to Use Copernicus Products. Contains "
+"modified Copernicus Climate Change Service information (2005–2023). The "
+"European Commission and ECMWF are not responsible for uses of the "
+"Copernicus data."
+msgstr ""
+"<strong>Temperature:</strong> ERA5-Land, Copernicus Climate Change Service "
+"/ ECMWF, monthly aggregation by Google Earth Engine; Muñoz Sabater (2019), "
+"doi.org/10.24381/cds.68d2bb30, Licence to Use Copernicus Products. Contains "
+"modified Copernicus Climate Change Service information (2005–2023). The "
+"European Commission and ECMWF are not responsible for uses of the "
+"Copernicus data."
+
+msgid ""
+"<strong>Population and district boundaries:</strong> WorldPop, University "
+"of Southampton, CC BY 4.0; the product changes in 2021. National Statistics "
+"Office of Malawi and OCHA ROSEA, through geoBoundaries, CC BY 3.0 IGO."
+msgstr ""
+"<strong>Population and district boundaries:</strong> WorldPop, University "
+"of Southampton, CC BY 4.0; the product changes in 2021. National Statistics "
+"Office of Malawi and OCHA ROSEA, through geoBoundaries, CC BY 3.0 IGO."
+
+msgid ""
+"The slides show simple regressions made for teaching. They are not results "
+"about malaria in Malawi. The {{season}} season is left out, and the months "
+"from {{from}} to {{to}} in the plot of monthly cases: the curve has no "
+"seasonal peak there, in the period the authors adjusted for underreporting."
+msgstr ""
+"The slides show simple regressions made for teaching. They are not results "
+"about malaria in Malawi. The {{season}} season is left out, and the months "
+"from {{from}} to {{to}} in the plot of monthly cases: the curve has no "
+"seasonal peak there, in the period the authors adjusted for underreporting."
+
+msgid "Take home"
+msgstr "Take home"
+
+msgid ""
+"Every model is trained, predicts, and is validated on data it has not seen. "
+"On the data it was trained on, a model with 8 covariates reached an R "
+"squared of {{training}}. On unseen seasons it reached {{unseen}}."
+msgstr ""
+"Every model is trained, predicts, and is validated on data it has not seen. "
+"On the data it was trained on, a model with 8 covariates reached an R "
+"squared of {{training}}. On unseen seasons it reached {{unseen}}."
+
+msgid ""
+"A prediction with uncertainty is judged as a whole, with scores such as "
+"CRPS and the Winkler score. Case counts need a model whose spread grows "
+"with the level, and more spread than Poisson gives."
+msgstr ""
+"A prediction with uncertainty is judged as a whole, with scores such as "
+"CRPS and the Winkler score. Case counts need a model whose spread grows "
+"with the level, and more spread than Poisson gives."
+
+msgid ""
+"The best of many models looks better than it is: {{best}} for the best of "
+"{{models}} here, and {{nested}} when the choice was tested too. Nested "
+"cross-validation tests the choice together with the model."
+msgstr ""
+"The best of many models looks better than it is: {{best}} for the best of "
+"{{models}} here, and {{nested}} when the choice was tested too. Nested "
+"cross-validation tests the choice together with the model."
+
+msgid ""
+"Next: Part 1, what a model is in Chap and how to read a probabilistic "
+"forecast."
+msgstr ""
+"Next: Part 1, what a model is in Chap and how to read a probabilistic "
+"forecast."
+
+msgid "cases per 1,000"
+msgstr "cases per 1,000"
+
+msgid ""
+"The seasons with the line and the curve of degree {{degree}}, and what each "
+"predicts at {{temperature}} degrees"
+msgstr ""
+"The seasons with the line and the curve of degree {{degree}}, and what each "
+"predicts at {{temperature}} degrees"
+
+msgid "one season"
+msgstr "one season"
+
+msgid "the line"
+msgstr "the line"
+
+msgid "the curve of degree {{degree}}"
+msgstr "the curve of degree {{degree}}"
+
+msgid "a new season at {{temperature}} °C"
+msgstr "a new season at {{temperature}} °C"
+
+msgid "cases per 1,000: the prediction of the curve at {{temperature}} °C"
+msgstr "cases per 1,000: the prediction of the curve at {{temperature}} °C"
+
+msgid "what the line predicts for the same season"
+msgstr "what the line predicts for the same season"
+
+msgid ""
+"Predicting works as before: put the new temperature in, read the value off. "
+"Only the shape has changed."
+msgstr ""
+"Predicting works as before: put the new temperature in, read the value off. "
+"Only the shape has changed."
+
+msgid "Error of the line, cases per 1,000"
+msgstr "Error of the line, cases per 1,000"
+
+msgid "How common"
+msgstr "How common"
+
+msgid ""
+"The errors of the line for the 17 seasons, and the normal distribution with "
+"the same spread"
+msgstr ""
+"The errors of the line for the 17 seasons, and the normal distribution with "
+"the same spread"
+
+msgid "the error of one season: the real peak minus the line"
+msgstr "the error of one season: the real peak minus the line"
+
+msgid "the normal distribution with the same spread"
+msgstr "the normal distribution with the same spread"
+
+msgid ""
+"cases per 1,000: the spread of the errors. Way 1 keeps this one number and "
+"assumes a normal distribution"
+msgstr ""
+"cases per 1,000: the spread of the errors. Way 1 keeps this one number and "
+"assumes a normal distribution"
+
+msgid "errors, kept as they are. Way 2 assumes no shape and draws from these"
+msgstr "errors, kept as they are. Way 2 assumes no shape and draws from these"
+
+msgid ""
+"Both train the same line first. What is added is a description of how far "
+"off the line usually is."
+msgstr ""
+"Both train the same line first. What is added is a description of how far "
+"off the line usually is."
+
+msgid "{{from}} to {{to}}"
+msgstr "{{from}} to {{to}}"
+
+msgid ""
+"The line, and samples of the peak for a new season at {{temperature}} "
+"degrees from both ways to sample"
+msgstr ""
+"The line, and samples of the peak for a new season at {{temperature}} "
+"degrees from both ways to sample"
+
+msgid "{{samples}} samples with normal errors"
+msgstr "{{samples}} samples with normal errors"
+
+msgid "{{samples}} samples with errors drawn from the training seasons"
+msgstr "{{samples}} samples with errors drawn from the training seasons"
+
+msgid ""
+"cases per 1,000: the value on the line for a new season at {{temperature}} "
+"°C. Each sample is this value plus one error"
+msgstr ""
+"cases per 1,000: the value on the line for a new season at {{temperature}} "
+"°C. Each sample is this value plus one error"
+
+msgid "the range for {{share}} of the outcomes, with normal errors"
+msgstr "the range for {{share}} of the outcomes, with normal errors"
+
+msgid "With errors drawn from the training seasons: {{range}}."
+msgstr "With errors drawn from the training seasons: {{range}}."
+
+msgid "Normal errors"
+msgstr "Normal errors"
+
+msgid "Errors from training"
+msgstr "Errors from training"
+
+msgid "No covariate"
+msgstr "No covariate"
+
+msgid "Season"
+msgstr "Season"
+
+msgid ""
+"For each season, the ranges for {{share}} and {{inner}} of the outcomes "
+"from the line fitted without that season, and the real peak"
+msgstr ""
+"For each season, the ranges for {{share}} and {{inner}} of the outcomes "
+"from the line fitted without that season, and the real peak"
+
+msgid ""
+"the {{share}} range and <inner/> the {{inner}} range for a season, from the "
+"line fitted without it (normal errors)"
+msgstr ""
+"the {{share}} range and <inner/> the {{inner}} range for a season, from the "
+"line fitted without it (normal errors)"
+
+msgid "the real peak, in the {{inner}} range"
+msgstr "the real peak, in the {{inner}} range"
+
+msgid "only in the {{share}} range"
+msgstr "only in the {{share}} range"
+
+msgid "outside both"
+msgstr "outside both"
+
+msgid "Forecast"
+msgstr "Forecast"
+
+msgid "Winkler"
+msgstr "Winkler"
+
+msgid "In {{share}}"
+msgstr "In {{share}}"
+
+msgid "{{inside}} of {{seasons}}"
+msgstr "{{inside}} of {{seasons}}"
+
+msgid ""
+"Lower is better for both scores. {{inner}} of {{seasons}} seasons is "
+"{{innerSeasons}}, and {{share}} is {{shareSeasons}}."
+msgstr ""
+"Lower is better for both scores. {{inner}} of {{seasons}} seasons is "
+"{{innerSeasons}}, and {{share}} is {{shareSeasons}}."
+
+msgid ""
+"The two ways to sample score almost the same. Both beat a forecast that "
+"ignores the temperature. The mean absolute error of the line alone is "
+"{{mae}}: CRPS is that measure for a whole distribution."
+msgstr ""
+"The two ways to sample score almost the same. Both beat a forecast that "
+"ignores the temperature. The mean absolute error of the line alone is "
+"{{mae}}: CRPS is that measure for a whole distribution."
+
+msgid "Cases in the peak month, thousands"
+msgstr "Cases in the peak month, thousands"
+
+msgid ""
+"The cases of the country in the peak month of each season against the "
+"January temperature, with Poisson regression and linear regression"
+msgstr ""
+"The cases of the country in the peak month of each season against the "
+"January temperature, with Poisson regression and linear regression"
+
+msgid ""
+"one season: the cases of the country in its peak month, at the mean "
+"population"
+msgstr ""
+"one season: the cases of the country in its peak month, at the mean "
+"population"
+
+msgid "linear regression on the rate"
+msgstr "linear regression on the rate"
+
+msgid ""
+"more cases for each degree: Poisson regression works in steps of percent, "
+"so the cases can never go below zero"
+msgstr ""
+"more cases for each degree: Poisson regression works in steps of percent, "
+"so the cases can never go below zero"
+
+msgid "cases: the spread the Poisson distribution gives around its prediction"
+msgstr "cases: the spread the Poisson distribution gives around its prediction"
+
+msgid ""
+"The seasons lie ±{{spread}} from the curve. Training and predicting work as "
+"before; the stated uncertainty is the weak point."
+msgstr ""
+"The seasons lie ±{{spread}} from the curve. Training and predicting work as "
+"before; the stated uncertainty is the weak point."
+
+msgid "Model"
+msgstr "Model"
+
+msgid "R squared on unseen seasons"
+msgstr "R squared on unseen seasons"
+
+msgid "Typical miss, cases"
+msgstr "Typical miss, cases"
+
+msgid "Typical miss on the logarithm"
+msgstr "Typical miss on the logarithm"
+
+msgid "{{error}}, a factor of {{factor}}"
+msgstr "{{error}}, a factor of {{factor}}"
+
+msgid "seasons fall inside the {{share}} range of the Poisson distribution"
+msgstr "seasons fall inside the {{share}} range of the Poisson distribution"
+
+msgid ""
+"The errors vary about {{times}} times more than Poisson allows. The "
+"negative binomial has a parameter for that extra spread."
+msgstr ""
+"The errors vary about {{times}} times more than Poisson allows. The "
+"negative binomial has a parameter for that extra spread."
+
+msgid "Cases or logarithm?"
+msgstr "Cases or logarithm?"
+
+msgid ""
+"Here the two scales rank the models the same way, because the peaks of one "
+"country differ by a factor of two at most. The logarithm matters when small "
+"and large numbers are judged together: many districts, or low and high "
+"season."
+msgstr ""
+"Here the two scales rank the models the same way, because the peaks of one "
+"country differ by a factor of two at most. The logarithm matters when small "
+"and large numbers are judged together: many districts, or low and high "
+"season."
+
+msgid "{{covariate}} below {{value}} {{unit}}?"
+msgstr "{{covariate}} below {{value}} {{unit}}?"
+
+msgid "yes"
+msgstr "yes"
+
+msgid "no"
+msgstr "no"
+
+msgid "{{seasons}} seasons"
+msgstr "{{seasons}} seasons"
+
+msgid ""
+"Each box at the bottom is a prediction: the mean peak, in cases per 1,000, "
+"of the seasons that end there."
+msgstr ""
+"Each box at the bottom is a prediction: the mean peak, in cases per 1,000, "
+"of the seasons that end there."
+
+msgid ""
+"R squared on the training data. The tree chose its covariates and where to "
+"split by itself"
+msgstr ""
+"R squared on the training data. The tree chose its covariates and where to "
+"split by itself"
+
+msgid ""
+"A tree with a few leaves on {{seasons}} seasons changes a lot when one "
+"season is left out. The line on January temperature scores {{score}}."
+msgstr ""
+"A tree with a few leaves on {{seasons}} seasons changes a lot when one "
+"season is left out. The line on January temperature scores {{score}}."
+
+msgid "The covariate, and how many months up to January it sums up"
+msgstr "The covariate, and how many months up to January it sums up"
+
+msgid "Share of the improvement"
+msgstr "Share of the improvement"
+
+msgid "How much each covariate is used by the trees of the random forest"
+msgstr "How much each covariate is used by the trees of the random forest"
+
+msgid ""
+"the share of the forest's improvement in squared error that comes from "
+"splits on that covariate ({{trees}} trees)"
+msgstr ""
+"the share of the forest's improvement in squared error that comes from "
+"splits on that covariate ({{trees}} trees)"
+
+msgid "Unseen"
+msgstr "Unseen"
+
+msgid ""
+"R squared. The forest leans most on {{covariate}}, and spreads the rest "
+"over all eight."
+msgstr ""
+"R squared. The forest leans most on {{covariate}}, and spreads the rest "
+"over all eight."
+
+msgid ""
+"Averaging many trees is steadier than one tree. With {{seasons}} seasons it "
+"still does not reach the line."
+msgstr ""
+"Averaging many trees is steadier than one tree. With {{seasons}} seasons it "
+"still does not reach the line."
+
+msgid "Which covariate"
+msgstr "Which covariate"
+
+msgid "A line on each of the 8 covariates"
+msgstr "A line on each of the 8 covariates"
+
+msgid "Which covariates together"
+msgstr "Which covariates together"
+
+msgid "All {{models}} ways to use some of the 8"
+msgstr "All {{models}} ways to use some of the 8"
+
+msgid "One with {{covariates}} covariates"
+msgstr "One with {{covariates}} covariates"
+
+msgid "How much the curve may bend"
+msgstr "How much the curve may bend"
+
+msgid "January temperature as a line or a curve of degree 2, 4 or 6"
+msgstr "January temperature as a line or a curve of degree 2, 4 or 6"
+
+msgid "Regression or machine learning"
+msgstr "Regression or machine learning"
+
+msgid "The line, the regression tree, the random forest"
+msgstr "The line, the regression tree, the random forest"
+
+msgid "How to give the uncertainty"
+msgstr "How to give the uncertainty"
+
+msgid "Normal errors, errors from training, no covariate"
+msgstr "Normal errors, errors from training, no covariate"
+
+msgid "The choice"
+msgstr "The choice"
+
+msgid "Candidates"
+msgstr "Candidates"
+
+msgid "Chosen on all the seasons"
+msgstr "Chosen on all the seasons"
+
+msgid "Its score there"
+msgstr "Its score there"
+
+msgid "Nested score"
+msgstr "Nested score"
+
+msgid "Different choices over the {{rounds}} rounds"
+msgstr "Different choices over the {{rounds}} rounds"
+
+msgid ""
+"Scores are R squared on unseen seasons (higher is better), and CRPS for the "
+"uncertainty (lower is better). In every case the choice inside each round "
+"is made by cross-validation on the other {{seasons}} seasons."
+msgstr ""
+"Scores are R squared on unseen seasons (higher is better), and CRPS for the "
+"uncertainty (lower is better). In every case the choice inside each round "
+"is made by cross-validation on the other {{seasons}} seasons."
+
+msgid "Squared error"
+msgstr "Squared error"
+
+msgid "Absolute error, cases per 1,000"
+msgstr "Absolute error, cases per 1,000"
+
+msgid "The squared error of the line for each season, and their mean"
+msgstr "The squared error of the line for each season, and their mean"
+
+msgid "The absolute error of the line for each season, and their mean"
+msgstr "The absolute error of the line for each season, and their mean"
+
+msgid "the error of the line for one season, squared"
+msgstr "the error of the line for one season, squared"
+
+msgid "the error of the line for one season, without its sign"
+msgstr "the error of the line for one season, without its sign"
+
+msgid "the mean: {{mean}}, and its root is {{root}}"
+msgstr "the mean: {{mean}}, and its root is {{root}}"
+
+msgid "the mean: {{mean}}"
+msgstr "the mean: {{mean}}"
+
+msgid "cases per 1,000: the RMSE, the root of the mean squared error"
+msgstr "cases per 1,000: the RMSE, the root of the mean squared error"
+
+msgid "cases per 1,000: the MAE, the mean absolute error"
+msgstr "cases per 1,000: the MAE, the mean absolute error"
+
+msgid "of the squared error comes from one season, {{season}}"
+msgstr "of the squared error comes from one season, {{season}}"
+
+msgid "of the absolute error comes from one season, {{season}}"
+msgstr "of the absolute error comes from one season, {{season}}"
+
+msgid ""
+"An error twice as large counts four times as much, so the RMSE is led by "
+"the worst seasons. It is the measure the line was trained on."
+msgstr ""
+"An error twice as large counts four times as much, so the RMSE is led by "
+"the worst seasons. It is the measure the line was trained on."
+
+msgid ""
+"An error twice as large counts twice as much. The MAE says how far off a "
+"typical season is, and is lower than the RMSE."
+msgstr ""
+"An error twice as large counts twice as much. The MAE says how far off a "
+"typical season is, and is lower than the RMSE."
+
+msgid "Share of the squared error (RMSE)"
+msgstr "Share of the squared error (RMSE)"
+
+msgid "Share of the absolute error (MAE)"
+msgstr "Share of the absolute error (MAE)"
+
+msgid "The seasons around the line, coloured by their {{share}}"
+msgstr "The seasons around the line, coloured by their {{share}}"
+
+msgid "A season's share of the whole error:"
+msgstr "A season's share of the whole error:"
+
+msgid "{{value}} or more"
+msgstr "{{value}} or more"
+
+msgid ""
+"The three seasons with the largest share are named in each plot. Malawi, "
+"the mean over the districts, {{seasons}} seasons. Cases: Elling et al. "
+"(2025). Temperature: ERA5-Land."
+msgstr ""
+"The three seasons with the largest share are named in each plot. Malawi, "
+"the mean over the districts, {{seasons}} seasons. Cases: Elling et al. "
+"(2025). Temperature: ERA5-Land."
+
+msgid "Guessing the mean for every season"
+msgstr "Guessing the mean for every season"
+
+msgid "The fitted line"
+msgstr "The fitted line"
+
+msgid "{{model}}: RMSE {{rmse}}"
+msgstr "{{model}}: RMSE {{rmse}}"
+
+msgid "The seasons with {{model}} and the error of each season"
+msgstr "The seasons with {{model}} and the error of each season"
+
+msgid ""
+"R squared = 1 − (<strong>{{rmse}}</strong> / <strong>{{flat}}</strong>)² = "
+"1 − {{ratio}} = <strong>{{r2}}</strong>"
+msgstr ""
+"R squared = 1 − (<strong>{{rmse}}</strong> / <strong>{{flat}}</strong>)² = "
+"1 − {{ratio}} = <strong>{{r2}}</strong>"
+
+msgid "its error"
+msgstr "its error"
+
+msgid ""
+"The line's typical error is {{typical}} of the mean's. Squared, {{left}} of "
+"the squared error is left, so the line takes away {{r2}}: 1 is perfect, 0 "
+"is no better than the mean, below 0 is worse."
+msgstr ""
+"The line's typical error is {{typical}} of the mean's. Squared, {{left}} of "
+"the squared error is left, so the line takes away {{r2}}: 1 is perfect, 0 "
+"is no better than the mean, below 0 is worse."
+
+msgid "Mean temperature in January, °C"
+msgstr "Mean temperature in January, °C"
+
+msgid "Peak incidence, cases per 1,000"
+msgstr "Peak incidence, cases per 1,000"
+
+msgid ""
+"Malawi, the mean over {{districts}} districts, seasons {{first}} to "
+"{{last}} without {{leftOut}}. Cases: Elling et al. (2025). Rainfall: CHIRPS "
+"v3. Temperature: ERA5-Land."
+msgstr ""
+"Malawi, the mean over {{districts}} districts, seasons {{first}} to "
+"{{last}} without {{leftOut}}. Cases: Elling et al. (2025). Rainfall: CHIRPS "
+"v3. Temperature: ERA5-Land."
+
+msgid "linear regression"
+msgstr "linear regression"
+
+msgid "Year (the mark is January)"
+msgstr "Year (the mark is January)"
+
+msgid "Cases per 1,000"
+msgstr "Cases per 1,000"
+
+msgid ""
+"Monthly malaria incidence in {{district}} district, with the peak of each "
+"season marked"
+msgstr ""
+"Monthly malaria incidence in {{district}} district, with the peak of each "
+"season marked"
+
+msgid "monthly incidence in {{district}} district"
+msgstr "monthly incidence in {{district}} district"
+
+msgid "the peak of the season"
+msgstr "the peak of the season"
+
+msgid ""
+"seasons, each with one number: the mean of the peaks of the {{districts}} "
+"districts"
+msgstr ""
+"seasons, each with one number: the mean of the peaks of the {{districts}} "
+"districts"
+
+msgid "The peak is the highest monthly incidence from February to June"
+msgstr "The peak is the highest monthly incidence from February to June"
+
+msgid ""
+"Most often it falls in {{month}}: {{peaks}} of {{all}} times. Incidence is "
+"the cases of the month for each 1,000 people."
+msgstr ""
+"Most often it falls in {{month}}: {{peaks}} of {{all}} times. Incidence is "
+"the cases of the month for each 1,000 people."
+
+msgid "one season, the mean over the districts"
+msgstr "one season, the mean over the districts"
+
+msgid ""
+"The mean peak incidence of each season against the mean temperature in "
+"January, for the whole country"
+msgstr ""
+"The mean peak incidence of each season against the mean temperature in "
+"January, for the whole country"
+
+msgid "the range said to hold {{share}} of the seasons"
+msgstr "the range said to hold {{share}} of the seasons"
+
+msgid "the error for one season"
+msgstr "the error for one season"
+
+msgid "the prediction"
+msgstr "the prediction"
+
+msgid "cases per 1,000 people in the peak month, over the seasons"
+msgstr "cases per 1,000 people in the peak month, over the seasons"
+
+msgid "Eight covariates for each season"
+msgstr "Eight covariates for each season"
+
+msgid ""
+"Rainfall and mean temperature over the 1, 3, 6 and 12 months that end in "
+"January, just before the peak. The plot shows one of them."
+msgstr ""
+"Rainfall and mean temperature over the 1, 3, 6 and 12 months that end in "
+"January, just before the peak. The plot shows one of them."
+
+msgid ""
+"cases per 1,000: the range said to hold {{share}} of the seasons, the same "
+"width everywhere"
+msgstr ""
+"cases per 1,000: the range said to hold {{share}} of the seasons, the same "
+"width everywhere"
+
+msgid "{{inside}} of {{seasons}} seasons fall inside it: {{share}}."
+msgstr "{{inside}} of {{seasons}} seasons fall inside it: {{share}}."
+
+msgid ""
+"cases per 1,000 for each degree warmer: the slope of the line in this "
+"teaching example"
+msgstr ""
+"cases per 1,000 for each degree warmer: the slope of the line in this "
+"teaching example"
+
+msgid "Training means finding this line"
+msgstr "Training means finding this line"
+
+msgid ""
+"Of all straight lines, it is the one that lies closest to the {{points}} "
+"points."
+msgstr ""
+"Of all straight lines, it is the one that lies closest to the {{points}} "
+"points."
+
+msgid "An error twice as large counts four times as much."
+msgstr "An error twice as large counts four times as much."
+
+msgid "January temperature"
+msgstr "January temperature"
+
+msgid "cases per 1,000: the predicted mean peak"
+msgstr "cases per 1,000: the predicted mean peak"
+
+msgid "The model answers with the height of the line at that temperature."
+msgstr "The model answers with the height of the line at that temperature."
+
+msgid ""
+"The mean peak incidence of each season against January temperature, with a "
+"curve of degree {{degree}}"
+msgstr ""
+"The mean peak incidence of each season against January temperature, with a "
+"curve of degree {{degree}}"
+
+msgid ""
+"a curve of degree {{degree}}: {{degree}} covariates made from the "
+"temperature"
+msgstr ""
+"a curve of degree {{degree}}: {{degree}} covariates made from the "
+"temperature"
+
+msgid "R squared"
+msgstr "R squared"
+
+msgid "Training data"
+msgstr "Training data"
+
+msgid "Adjusted"
+msgstr "Adjusted"
+
+msgid "Unseen seasons"
+msgstr "Unseen seasons"
+
+msgid "Straight line"
+msgstr "Straight line"
+
+msgid "Degree {{degree}}"
+msgstr "Degree {{degree}}"
+
+msgid ""
+"Unseen seasons: each season is predicted by a curve fitted to the other "
+"{{others}}"
+msgstr ""
+"Unseen seasons: each season is predicted by a curve fitted to the other "
+"{{others}}"
+
+msgid ""
+"Zero is as good as guessing the mean of the other seasons. Below zero is "
+"worse than that."
+msgstr ""
+"Zero is as good as guessing the mean of the other seasons. Below zero is "
+"worse than that."
+
+msgid ""
+"Cross-validation round with season {{season}} left out: the curve fitted to "
+"the other seasons and its prediction"
+msgstr ""
+"Cross-validation round with season {{season}} left out: the curve fitted to "
+"the other seasons and its prediction"
+
+msgid "the {{seasons}} seasons trained on"
+msgstr "the {{seasons}} seasons trained on"
+
+msgid "the season left out"
+msgstr "the season left out"
+
+msgid "the curve of degree {{degree}} fitted without it"
+msgstr "the curve of degree {{degree}} fitted without it"
+
+msgid "its prediction"
+msgstr "its prediction"
+
+msgid "the error"
+msgstr "the error"
+
+msgid "is left out in this round. Its real mean peak was {{peak}} cases per 1,000"
+msgstr "is left out in this round. Its real mean peak was {{peak}} cases per 1,000"
+
+msgid "is what the curve predicts: {{error}} off"
+msgstr "is what the curve predicts: {{error}} off"
+
+msgid "The straight line fitted to the same {{seasons}} seasons predicts {{value}}."
+msgstr "The straight line fitted to the same {{seasons}} seasons predicts {{value}}."
+
+msgid ""
+"The prediction is far outside the plot. The straight line fitted to the "
+"same {{seasons}} seasons predicts {{value}}."
+msgstr ""
+"The prediction is far outside the plot. The straight line fitted to the "
+"same {{seasons}} seasons predicts {{value}}."
+
+msgid "R squared on the training data, adjusted and cross-validated, for each model"
+msgstr "R squared on the training data, adjusted and cross-validated, for each model"
+
+msgid "R squared on the training data"
+msgstr "R squared on the training data"
+
+msgid "adjusted R squared"
+msgstr "adjusted R squared"
+
+msgid "R squared on unseen seasons for a linear regression on each covariate alone"
+msgstr "R squared on unseen seasons for a linear regression on each covariate alone"
+
+msgid ""
+"R squared on seasons not used in training, for a line on that covariate "
+"alone"
+msgstr ""
+"R squared on seasons not used in training, for a line on that covariate "
+"alone"
+
+msgid "for the best one: {{covariate}}"
+msgstr "for the best one: {{covariate}}"
+
+msgid "for the worst one: {{covariate}}"
+msgstr "for the worst one: {{covariate}}"
+
+msgid ""
+"The same weather, summed up over different months, gives very different "
+"models. Measured the same way, they can be compared."
+msgstr ""
+"The same weather, summed up over different months, gives very different "
+"models. Measured the same way, they can be compared."
+
+msgid "{{value}} or lower"
+msgstr "{{value}} or lower"
+
+msgid "Number of models"
+msgstr "Number of models"
+
+msgid "How many of the 255 models have each cross-validated R squared"
+msgstr "How many of the 255 models have each cross-validated R squared"
+
+msgid "the {{models}} models"
+msgstr "the {{models}} models"
+
+msgid "the best one"
+msgstr "the best one"
+
+msgid "R squared on unseen seasons for the best of the {{models}} models"
+msgstr "R squared on unseen seasons for the best of the {{models}} models"
+
+msgid ""
+"It uses {{picked}} of the 8 covariates. The model in the middle has "
+"{{median}}."
+msgstr ""
+"It uses {{picked}} of the 8 covariates. The model in the middle has "
+"{{median}}."
+
+msgid "Can we report this score?"
+msgstr "Can we report this score?"
+
+msgid ""
+"Every model was scored on seasons it had not seen. But this score is also "
+"the reason the model was chosen."
+msgstr ""
+"Every model was scored on seasons it had not seen. But this score is also "
+"the reason the model was chosen."
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Aug"
+msgstr "Aug"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Oct"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Dec"
+
+msgid "Mean cases in that month of the year"
+msgstr "Mean cases in that month of the year"
+
+msgid "Spread of those cases over the years"
+msgstr "Spread of those cases over the years"
+
+msgid ""
+"The spread of the monthly cases against their mean, one point for each "
+"month of the year"
+msgstr ""
+"The spread of the monthly cases against their mean, one point for each "
+"month of the year"
+
+msgid "one month of the year"
+msgstr "one month of the year"
+
+msgid "the spread of a Poisson with the same mean every year"
+msgstr "the spread of a Poisson with the same mean every year"
+
+msgid "cases in {{month}}, the month with the fewest"
+msgstr "cases in {{month}}, the month with the fewest"
+
+msgid "in {{month}}, the month with the most"
+msgstr "in {{month}}, the month with the most"
+
+msgid ""
+"The spread is the standard deviation over {{years}} years. Its correlation "
+"with the mean is {{correlation}}. A Poisson with the same expected number "
+"every year would give ±{{spread}}."
+msgstr ""
+"The spread is the standard deviation over {{years}} years. Its correlation "
+"with the mean is {{correlation}}. A Poisson with the same expected number "
+"every year would give ±{{spread}}."
+
+msgid "Leave one season out as test data"
+msgstr "Leave one season out as test data"
+
+msgid "Choose the model on the other seasons, by cross-validation"
+msgstr "Choose the model on the other seasons, by cross-validation"
+
+msgid "Test the chosen model on the season left out"
+msgstr "Test the chosen model on the season left out"
+
+msgid "Repeat for every season"
+msgstr "Repeat for every season"
+
+msgid "one with {{covariates}} covariates"
+msgstr "one with {{covariates}} covariates"
+
+msgid ""
+"Every season has been the test season once. The errors together give the "
+"score."
+msgstr ""
+"Every season has been the test season once. The errors together give the "
+"score."
+
+msgid ""
+"{{season}} is left out as test data. It has no part in anything until a "
+"model is chosen."
+msgstr ""
+"{{season}} is left out as test data. It has no part in anything until a "
+"model is chosen."
+
+msgid ""
+"Outer round {{round}} of {{rounds}}: {{season}} is left out. The choice "
+"starts again without it, and {{previous}} is training data again."
+msgstr ""
+"Outer round {{round}} of {{rounds}}: {{season}} is left out. The choice "
+"starts again without it, and {{previous}} is training data again."
+
+msgid ""
+"Inner round {{round}} of {{rounds}}: each of the {{models}} models is "
+"trained on the {{training}} training seasons and predicts {{validation}}. "
+"{{test}} stays out."
+msgstr ""
+"Inner round {{round}} of {{rounds}}: each of the {{models}} models is "
+"trained on the {{training}} training seasons and predicts {{validation}}. "
+"{{test}} stays out."
+
+msgid ""
+"After all {{rounds}} inner rounds the best of the {{models}} models, "
+"{{chosen}}, scores {{score}}. It is chosen without {{season}}."
+msgstr ""
+"After all {{rounds}} inner rounds the best of the {{models}} models, "
+"{{chosen}}, scores {{score}}. It is chosen without {{season}}."
+
+msgid ""
+"The chosen model, trained on the {{seasons}} seasons, predicts "
+"{{predicted}} for {{season}}. The real peak was {{peak}}."
+msgstr ""
+"The chosen model, trained on the {{seasons}} seasons, predicts "
+"{{predicted}} for {{season}}. The real peak was {{peak}}."
+
+msgid ""
+"After its {{rounds}} inner rounds the best model is {{chosen}}. It predicts "
+"{{predicted}} for {{season}}. The real peak was {{peak}}."
+msgstr ""
+"After its {{rounds}} inner rounds the best model is {{chosen}}. It predicts "
+"{{predicted}} for {{season}}. The real peak was {{peak}}."
+
+msgid "The seasons, each in the role it has in this round"
+msgstr "The seasons, each in the role it has in this round"
+
+msgid "Peak, cases per 1,000"
+msgstr "Peak, cases per 1,000"
+
+msgid ""
+"The real peak of each season, coloured by its role in this round, and the "
+"predictions of the chosen models"
+msgstr ""
+"The real peak of each season, coloured by its role in this round, and the "
+"predictions of the chosen models"
+
+msgid "test: left out of everything"
+msgstr "test: left out of everything"
+
+msgid "validation: left out of this inner round"
+msgstr "validation: left out of this inner round"
+
+msgid "the real peak of the season"
+msgstr "the real peak of the season"
+
+msgid "training"
+msgstr "training"
+
+msgid "prediction for a test season"
+msgstr "prediction for a test season"
+
+msgid "R and T: rainfall and temperature over that many months up to January."
+msgstr "R and T: rainfall and temperature over that many months up to January."
+
+msgid "Season left out"
+msgstr "Season left out"
+
+msgid "Model chosen"
+msgstr "Model chosen"
+
+msgid "Error on that season"
+msgstr "Error on that season"
+
+msgid ""
+"R squared: <strong>{{chosen}}</strong> when the model was chosen on all the "
+"seasons, <strong>{{nested}}</strong> from nested cross-validation. "
+"{{different}} different models were chosen."
+msgstr ""
+"R squared: <strong>{{chosen}}</strong> when the model was chosen on all the "
+"seasons, <strong>{{nested}}</strong> from nested cross-validation. "
+"{{different}} different models were chosen."
+
+msgid ""
+"R squared: <strong>{{chosen}}</strong> when the model was chosen on all the "
+"seasons, <strong>{{nested}}</strong> from nested cross-validation. With "
+"{{models}} models it fell from {{before}} to {{after}}."
+msgstr ""
+"R squared: <strong>{{chosen}}</strong> when the model was chosen on all the "
+"seasons, <strong>{{nested}}</strong> from nested cross-validation. With "
+"{{models}} models it fell from {{before}} to {{after}}."
+
+msgid "Peak incidence against {{covariate}}, with the fitted line"
+msgstr "Peak incidence against {{covariate}}, with the fitted line"
+
+msgid "<strong>R squared {{r2}}</strong> · {{from}} to {{to}} {{unit}}"
+msgstr "<strong>R squared {{r2}}</strong> · {{from}} to {{to}} {{unit}}"
+
+msgid "one season: its mean peak incidence (up) against the covariate (across)"
+msgstr "one season: its mean peak incidence (up) against the covariate (across)"
+
+msgid "the line fitted to all {{seasons}} seasons"
+msgstr "the line fitted to all {{seasons}} seasons"
+
+msgid "Leave one season out"
+msgstr "Leave one season out"
+
+msgid "Fit the eight lines to the other seasons and choose the highest R squared"
+msgstr "Fit the eight lines to the other seasons and choose the highest R squared"
+
+msgid "The chosen line predicts the season left out"
+msgstr "The chosen line predicts the season left out"
+
+msgid ""
+"Every season has been left out once. The errors together give the score of "
+"the whole procedure, the choice included."
+msgstr ""
+"Every season has been left out once. The errors together give the score of "
+"the whole procedure, the choice included."
+
+msgid "{{season}} is left out. It has no part in the choice or in the training."
+msgstr "{{season}} is left out. It has no part in the choice or in the training."
+
+msgid ""
+"Round {{round}}: {{season}} is left out. The eight lines are fitted to the "
+"other {{others}} seasons. The highest R squared on those seasons: "
+"{{covariate}}, {{r2}}."
+msgstr ""
+"Round {{round}}: {{season}} is left out. The eight lines are fitted to the "
+"other {{others}} seasons. The highest R squared on those seasons: "
+"{{covariate}}, {{r2}}."
+
+msgid ""
+"The eight lines are fitted to the other {{others}} seasons. The highest R "
+"squared on those seasons: {{covariate}}, {{r2}}."
+msgstr ""
+"The eight lines are fitted to the other {{others}} seasons. The highest R "
+"squared on those seasons: {{covariate}}, {{r2}}."
+
+msgid ""
+"The chosen line, fitted without {{season}}, predicts {{predicted}} for it. "
+"The real peak was {{peak}}."
+msgstr ""
+"The chosen line, fitted without {{season}}, predicts {{predicted}} for it. "
+"The real peak was {{peak}}."
+
+msgid "The seasons, with the one left out in this round marked"
+msgstr "The seasons, with the one left out in this round marked"
+
+msgid "R squared, training data"
+msgstr "R squared, training data"
+
+msgid ""
+"R squared on the training seasons for each of the eight lines, with season "
+"{{season}} left out"
+msgstr ""
+"R squared on the training seasons for each of the eight lines, with season "
+"{{season}} left out"
+
+msgid ""
+"The seasons against {{covariate}}, the line fitted without season "
+"{{season}} and its prediction for that season"
+msgstr ""
+"The seasons against {{covariate}}, the line fitted without season "
+"{{season}} and its prediction for that season"
+
+msgid ""
+"The real peak of each season and the prediction of the line chosen without "
+"that season"
+msgstr ""
+"The real peak of each season and the prediction of the line chosen without "
+"that season"
+
+msgid "the line chosen in this round"
+msgstr "the line chosen in this round"
+
+msgid "the other seven"
+msgstr "the other seven"
+
+msgid "the seasons trained on"
+msgstr "the seasons trained on"
+
+msgid "the chosen line"
+msgstr "the chosen line"
+
+msgid "the prediction of the line chosen without that season"
+msgstr "the prediction of the line chosen without that season"
+
+msgid "Line chosen"
+msgstr "Line chosen"
+
+msgid ""
+"R squared: <strong>{{training}}</strong> on the training data for the line "
+"chosen on all the seasons, <strong>{{unseen}}</strong> for the procedure on "
+"unseen seasons. {{picks}}."
+msgstr ""
+"R squared: <strong>{{training}}</strong> on the training data for the line "
+"chosen on all the seasons, <strong>{{unseen}}</strong> for the procedure on "
+"unseen seasons. {{picks}}."
+
+msgid "{{covariate}} was chosen in {{rounds}} rounds"
+msgstr "{{covariate}} was chosen in {{rounds}} rounds"
+
+msgid ""
+"Malawi, {{districts}} districts grouped into {{zones}} zones for this "
+"example, seasons {{first}} to {{last}} without {{leftOut}}. The cases of a "
+"zone are those of its districts, each in its own peak month. Cases: Elling "
+"et al. (2025). Temperature: ERA5-Land."
+msgstr ""
+"Malawi, {{districts}} districts grouped into {{zones}} zones for this "
+"example, seasons {{first}} to {{last}} without {{leftOut}}. The cases of a "
+"zone are those of its districts, each in its own peak month. Cases: Elling "
+"et al. (2025). Temperature: ERA5-Land."
+
+msgid "Zone, from the fewest cases to the most"
+msgstr "Zone, from the fewest cases to the most"
+
+msgid "The cases of each of the five zones in the peak month of each season"
+msgstr "The cases of each of the five zones in the peak month of each season"
+
+msgid "one season in one zone"
+msgstr "one season in one zone"
+
+msgid "cases in {{zone}}, the zone with the fewest"
+msgstr "cases in {{zone}}, the zone with the fewest"
+
+msgid "in {{zone}}, the zone with the most"
+msgstr "in {{zone}}, the zone with the most"
+
+msgid ""
+"The spread is the standard deviation over {{seasons}} seasons. The "
+"incidence is much the same in all the zones, {{lowest}} to {{highest}} "
+"cases per 1,000. The zones differ in how many people live there."
+msgstr ""
+"The spread is the standard deviation over {{seasons}} seasons. The "
+"incidence is much the same in all the zones, {{lowest}} to {{highest}} "
+"cases per 1,000. The zones differ in how many people live there."
+
+msgid "Expected cases, thousands"
+msgstr "Expected cases, thousands"
+
+msgid "Reported minus expected, thousands"
+msgstr "Reported minus expected, thousands"
+
+msgid ""
+"The error of Poisson regression for each zone and season against the cases "
+"it expects"
+msgstr ""
+"The error of Poisson regression for each zone and season against the cases "
+"it expects"
+
+msgid "a {{share}} range that grows with the expected cases"
+msgstr "a {{share}} range that grows with the expected cases"
+
+msgid "a {{share}} range of one width"
+msgstr "a {{share}} range of one width"
+
+msgid "±{{from}} to ±{{to}}"
+msgstr "±{{from}} to ±{{to}}"
+
+msgid "cases: the spread of the errors, from {{smallest}} to {{largest}}"
+msgstr "cases: the spread of the errors, from {{smallest}} to {{largest}}"
+
+msgid "cases: the spread the Poisson distribution gives for the same zones"
+msgstr "cases: the spread the Poisson distribution gives for the same zones"
+
+msgid ""
+"The model has a level for each zone and one effect of the temperature: "
+"+{{perDegree}} cases for each degree. The range that grows is ±{{share}} of "
+"the expected cases."
+msgstr ""
+"The model has a level for each zone and one effect of the temperature: "
+"+{{perDegree}} cases for each degree. The range that grows is ±{{share}} of "
+"the expected cases."
+
+msgid "Zone"
+msgstr "Zone"
+
+msgid "Mean cases"
+msgstr "Mean cases"
+
+msgid "One width for all"
+msgstr "One width for all"
+
+msgid "Poisson"
+msgstr "Poisson"
+
+msgid "Grows with the expected cases"
+msgstr "Grows with the expected cases"
+
+msgid "All zones"
+msgstr "All zones"
+
+msgid ""
+"{{share}} of {{seasons}} seasons is {{expected}}, and of {{all}} it is "
+"{{expectedAll}}"
+msgstr ""
+"{{share}} of {{seasons}} seasons is {{expected}}, and of {{all}} it is "
+"{{expectedAll}}"
+
+msgid ""
+"Each season is judged with models fitted without it. One width for all is "
+"linear regression on the cases; the two others are around Poisson "
+"regression."
+msgstr ""
+"Each season is judged with models fitted without it. One width for all is "
+"linear regression on the cases; the two others are around Poisson "
+"regression."
+
+msgid "The total hides the zones"
+msgstr "The total hides the zones"
+
+msgid ""
+"One width for all holds as many seasons in total as the range that grows, "
+"but it is too wide for the small zones and too narrow for {{zone}}."
+msgstr ""
+"One width for all holds as many seasons in total as the range that grows, "
+"but it is too wide for the small zones and too narrow for {{zone}}."
+
+msgid "Lower Shire"
+msgstr "Lower Shire"
+
+msgid "North"
+msgstr "North"
+
+msgid "Lakeshore"
+msgstr "Lakeshore"
+
+msgid "South highlands"
+msgstr "South highlands"
+
+msgid "Central"
+msgstr "Central"

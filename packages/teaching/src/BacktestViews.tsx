@@ -14,6 +14,7 @@ import {
 import { BASELINES, baselineById, type Baseline, type BaselineId } from './baselines';
 import { nextMonths, type CaseSeries } from '@learning-material/data';
 import { useChoices } from './store';
+import { i18n, N_ } from '@learning-material/deck';
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 const testYearOf = (year: string) => TEST_YEARS.find(item => item.year === year) ?? TEST_YEARS[0];
@@ -27,15 +28,15 @@ const score = (data: CaseSeries, baseline: Baseline, testYear: TestYear) => {
 const isHonest = (coverage: number) => coverage >= 0.65 && coverage <= 0.95;
 
 const coverageVerdict = (coverage: number) => {
-    if (coverage < 0.65) return 'Too sure of itself: the real value fell outside the band too often.';
-    if (coverage > 0.95) return 'Catches almost everything. Check that the band is not uselessly wide.';
-    return 'About right: roughly 8 in 10 real values fell inside.';
+    if (coverage < 0.65) return i18n.t('Too sure of itself: the real value fell outside the band too often.');
+    if (coverage > 0.95) return i18n.t('Catches almost everything. Check that the band is not uselessly wide.');
+    return i18n.t('About right: roughly 8 in 10 real values fell inside.');
 };
 
 export const YearToggle = () => {
     const [{ testYear }, update] = useChoices();
     return (
-        <div className="segmented" role="radiogroup" aria-label="Test year">
+        <div className="segmented" role="radiogroup" aria-label={i18n.t('Test year')}>
             {TEST_YEARS.map(item => (
                 <button
                     key={item.year}
@@ -45,7 +46,7 @@ export const YearToggle = () => {
                     className={item.year === testYear ? 'segment segment-on' : 'segment'}
                     onClick={() => update({ testYear: item.year })}
                 >
-                    {item.label}
+                    {i18n.t(item.label)}
                 </button>
             ))}
         </div>
@@ -55,7 +56,7 @@ export const YearToggle = () => {
 export const BaselineChips = () => {
     const [{ baseline }, update] = useChoices();
     return (
-        <div className="chips" role="radiogroup" aria-label="Baseline model">
+        <div className="chips" role="radiogroup" aria-label={i18n.t('Baseline model')}>
             {BASELINES.map(item => (
                 <button
                     key={item.id}
@@ -65,7 +66,7 @@ export const BaselineChips = () => {
                     className={item.id === baseline ? 'chip chip-on' : 'chip'}
                     onClick={() => update({ baseline: item.id })}
                 >
-                    {item.name}
+                    {i18n.t(item.name)}
                 </button>
             ))}
         </div>
@@ -85,8 +86,8 @@ export const BacktestTimeline = ({ year: fixedYear }: { year?: string } = {}) =>
                 const lastSeen = start > 0 ? months[start - 1] : `${Number(year.year) - 1}12`;
                 return (
                     <div key={split} className="timeline-row">
-                        <span className="timeline-label">Round {round + 1}</span>
-                        <span className="timeline-history" title="Data the model may use">Jan 2020 – {getPeriodNameFromId(lastSeen, 'short')}</span>
+                        <span className="timeline-label">{i18n.t('Round {{round}}', { round: round + 1 })}</span>
+                        <span className="timeline-history" title={i18n.t('Data the model may use')}>{i18n.t('Jan 2020 – {{lastSeen}}', { lastSeen: getPeriodNameFromId(lastSeen, 'short') })}</span>
                         {months.map((month, index) => (
                             <span
                                 key={month}
@@ -106,9 +107,9 @@ export const BacktestTimeline = ({ year: fixedYear }: { year?: string } = {}) =>
                 );
             })}
             <p className="legend">
-                <span className="cell cell-seen" /> the model may use it
-                <span className="cell cell-test" /> hidden, forecast, then compared
-                <span className="cell cell-future" /> not used in this round
+                <span className="cell cell-seen" /> {i18n.t('the model may use it')}
+                <span className="cell cell-test" /> {i18n.t('hidden, forecast, then compared')}
+                <span className="cell cell-future" /> {i18n.t('not used in this round')}
             </p>
         </div>
     );
@@ -134,27 +135,27 @@ export const BacktestView = ({ data, year: fixedYear, baseline: fixedBaseline }:
             )}
             <div className="split split-wide">
                 <div className="chart">
-                    <ResultPlot data={toResultPlotData(window, result.points)} modelName={result.baseline.name} />
+                    <ResultPlot data={toResultPlotData(window, result.points)} modelName={i18n.t(result.baseline.name)} />
                 </div>
                 <div className="metric-column">
                     <div className="metric">
                         <span className="metric-value">{Math.round(result.mae)}</span>
-                        <span className="metric-label">cases off, on average</span>
-                        <p>The blue line missed the orange line by about {Math.round(result.mae)} cases a month. Lower is better.</p>
+                        <span className="metric-label">{i18n.t('cases off, on average')}</span>
+                        <p>{i18n.t('The blue line missed the orange line by about {{cases}} cases a month. Lower is better.', { cases: Math.round(result.mae) })}</p>
                     </div>
                     <div className="metric">
                         <span className="metric-value">{percent(result.coverage)}</span>
-                        <span className="metric-label">inside the light band</span>
+                        <span className="metric-label">{i18n.t('inside the light band')}</span>
                         <div className="gauge" aria-hidden="true">
                             <span className="gauge-fill" style={{ width: percent(result.coverage) }} />
                             <span className="gauge-target" />
                         </div>
-                        <p>{coverageVerdict(result.coverage)} Aim for about 80%.</p>
+                        <p>{coverageVerdict(result.coverage)} {i18n.t('Aim for about 80%.')}</p>
                     </div>
                     <div className="metric">
                         <span className="metric-value">±{Math.round(result.width / 2)}</span>
-                        <span className="metric-label">cases, half the band width</span>
-                        <p>A narrow band is only good if the real values still land inside it.</p>
+                        <span className="metric-label">{i18n.t('cases, half the band width')}</span>
+                        <p>{i18n.t('A narrow band is only good if the real values still land inside it.')}</p>
                     </div>
                 </div>
             </div>
@@ -183,20 +184,20 @@ export const Scoreboard = ({ data, fixed = false }: { data: CaseSeries; fixed?: 
             <table className={fixed ? 'scoreboard scoreboard-fixed' : 'scoreboard'}>
                 <thead>
                     <tr>
-                        <th scope="col" rowSpan={2}>Baseline</th>
-                        {scores.map(({ year }) => <th key={year.year} scope="colgroup" colSpan={2}>{year.label}</th>)}
+                        <th scope="col" rowSpan={2}>{i18n.t('Baseline')}</th>
+                        {scores.map(({ year }) => <th key={year.year} scope="colgroup" colSpan={2}>{i18n.t(year.label)}</th>)}
                     </tr>
                     <tr>
                         {scores.map(({ year }) => [
-                            <th key={`${year.year}-mae`} scope="col">Cases off</th>,
-                            <th key={`${year.year}-coverage`} scope="col">Inside band</th>,
+                            <th key={`${year.year}-mae`} scope="col">{i18n.t('Cases off')}</th>,
+                            <th key={`${year.year}-coverage`} scope="col">{i18n.t('Inside band')}</th>,
                         ])}
                     </tr>
                 </thead>
                 <tbody>
                     {BASELINES.map((baseline, row) => (
                         <tr key={baseline.id} aria-current={baseline.id === selected ? 'true' : undefined} onClick={fixed ? undefined : () => update({ baseline: baseline.id })}>
-                            <th scope="row">{baseline.name}</th>
+                            <th scope="row">{i18n.t(baseline.name)}</th>
                             {scores.map(({ year, results }) => {
                                 const result = results[row];
                                 const best = result.mae === Math.min(...results.map(item => item.mae));
@@ -212,18 +213,17 @@ export const Scoreboard = ({ data, fixed = false }: { data: CaseSeries; fixed?: 
                 </tbody>
             </table>
             <p className="muted">
-                ★ smallest error in that year. Inside band is green between 65% and 95%, close to the 80% target. Each year is 12
-                forecast months: 4 rounds × 3 months ahead.
+                {i18n.t('★ smallest error in that year. Inside band is green between 65% and 95%, close to the 80% target. Each year is 12 forecast months: 4 rounds × 3 months ahead.')}
             </p>
         </div>
     );
 };
 
 const QUADRANTS = [
-    { id: 'good', title: 'Close and honest', text: 'Small error, and about 8 in 10 values inside the band. What we want.' },
-    { id: 'overconfident', title: 'Close, but too sure', text: 'Usually near, but the band is too narrow: surprises are not flagged.' },
-    { id: 'vague', title: 'Honest, but vague', text: 'The band catches the truth because it is very wide. Hard to act on.' },
-    { id: 'poor', title: 'Neither', text: 'Far off and too sure of itself.' },
+    { id: 'good', title: N_('Close and honest'), text: N_('Small error, and about 8 in 10 values inside the band. What we want.') },
+    { id: 'overconfident', title: N_('Close, but too sure'), text: N_('Usually near, but the band is too narrow: surprises are not flagged.') },
+    { id: 'vague', title: N_('Honest, but vague'), text: N_('The band catches the truth because it is very wide. Hard to act on.') },
+    { id: 'poor', title: N_('Neither'), text: N_('Far off and too sure of itself.') },
 ] as const;
 
 /** Close: error within 1.5× the best baseline that year. Honest: see `isHonest`. */
@@ -248,16 +248,16 @@ export const Quadrant = ({ data, year: fixedYear }: { data: CaseSeries; year?: s
                     const members = results.filter(result => quadrantOf(result.mae, best, result.coverage) === quadrant.id);
                     return (
                         <div key={quadrant.id} className={`quadrant-cell quadrant-${quadrant.id}`}>
-                            <h3>{quadrant.title}</h3>
-                            <p>{quadrant.text}</p>
+                            <h3>{i18n.t(quadrant.title)}</h3>
+                            <p>{i18n.t(quadrant.text)}</p>
                             {members.length === 0 && quadrant.id === 'good' && (
-                                <p className="quadrant-empty">No baseline this year. This is the gap a better model has to fill.</p>
+                                <p className="quadrant-empty">{i18n.t('No baseline this year. This is the gap a better model has to fill.')}</p>
                             )}
                             <ul>
                                 {members.map(result => (
                                     <li key={result.baseline.id}>
-                                        <strong>{result.baseline.name}</strong>
-                                        <span>{Math.round(result.mae)} off · {percent(result.coverage)} inside</span>
+                                        <strong>{i18n.t(result.baseline.name)}</strong>
+                                        <span>{i18n.t('{{casesOff}} off · {{inside}} inside', { casesOff: Math.round(result.mae), inside: percent(result.coverage) })}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -266,7 +266,7 @@ export const Quadrant = ({ data, year: fixedYear }: { data: CaseSeries; year?: s
                 })}
             </div>
             <p className="muted">
-                Close: error at most 1.5 times the best baseline that year. Honest: between 65% and 95% of real values inside the band.
+                {i18n.t('Close: error at most 1.5 times the best baseline that year. Honest: between 65% and 95% of real values inside the band.')}
             </p>
         </div>
     );

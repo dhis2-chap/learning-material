@@ -4,6 +4,8 @@
  * RMSE, its CRPS for CRPS); the shares of one metric add up to 1.
  */
 
+import { i18n, N_ } from '@learning-material/deck/i18n';
+
 /** A forecast's quantiles over its samples: the 10–90% and 25–75% bands and the middle line (q50). */
 export interface ForecastQuantiles {
     q10: number;
@@ -68,19 +70,20 @@ export const METRIC_NAMES: Record<string, string> = {
     rmse: 'RMSE',
     mape: 'MAPE',
     crps: 'CRPS',
-    crps_log1p: 'CRPS (log)',
-    crps_norm: 'CRPS (normalized)',
+    crps_log1p: N_('CRPS (log)'),
+    crps_norm: N_('CRPS (normalized)'),
     winkler_score_10_90: 'Winkler 10–90',
     winkler_score_25_75: 'Winkler 25–75',
-    winkler_score_10_90_log1p: 'Winkler 10–90 (log)',
-    winkler_score_25_75_log1p: 'Winkler 25–75 (log)',
+    winkler_score_10_90_log1p: N_('Winkler 10–90 (log)'),
+    winkler_score_25_75_log1p: N_('Winkler 25–75 (log)'),
 };
 
-export const metricName = (id: string) => METRIC_NAMES[id] ?? id;
+/** The metric's short name, in the language shown (names with words in them are translated). */
+export const metricName = (id: string) => (METRIC_NAMES[id] ? i18n.t(METRIC_NAMES[id]) : id);
 
 /** The forecast a row is about, in words. */
 export const forecastLabel = (entry: { orgUnit: string; period: string; horizonDistance: number }) =>
-    `${entry.orgUnit} · ${entry.period} · ${entry.horizonDistance} ahead`;
+    i18n.t('{{orgUnit}} · {{period}} · {{horizon}} ahead', { orgUnit: entry.orgUnit, period: entry.period, horizon: entry.horizonDistance });
 
 /** Each org unit's total share of both metrics, the one metric B weighs most relative to A first. */
 export const sharesByOrgUnit = (entries: MetricContrastEntry[]) => {
@@ -313,7 +316,7 @@ export const predictShareRatios = (contrast: MetricContrast, shape: ForecastShap
 
 export interface ContrastFactor {
     id: string;
-    /** What the factor is, in plain words. */
+    /** What the factor is, in plain words (marked for translation: show it with `i18n.t(name)`). */
     name: string;
     value: (forecast: ForecastQuantiles, observed: number, horizon: number) => number;
 }
@@ -321,13 +324,13 @@ export interface ContrastFactor {
 const log1pPos = (value: number) => Math.log1p(Math.max(value, 0));
 
 export const CONTRAST_FACTORS: ContrastFactor[] = [
-    { id: 'observed', name: 'Real cases', value: (_, y) => log1pPos(y) },
-    { id: 'miss', name: 'Size of the miss', value: (f, y) => Math.log1p(Math.abs(f.q50 - y)) },
-    { id: 'over', name: 'Middle line above the real value', value: (f, y) => log1pPos(f.q50) - log1pPos(y) },
-    { id: 'band-log', name: 'Band width, log scale', value: f => log1pPos(f.q90) - log1pPos(f.q10) },
-    { id: 'band-cases', name: 'Band width, cases', value: f => log1pPos(f.q90 - f.q10) },
-    { id: 'inside', name: 'Real value inside the 10–90% band', value: (f, y) => (y >= f.q10 && y <= f.q90 ? 1 : 0) },
-    { id: 'horizon', name: 'Periods ahead', value: (_, __, h) => h },
+    { id: 'observed', name: N_('Real cases'), value: (_, y) => log1pPos(y) },
+    { id: 'miss', name: N_('Size of the miss'), value: (f, y) => Math.log1p(Math.abs(f.q50 - y)) },
+    { id: 'over', name: N_('Middle line above the real value'), value: (f, y) => log1pPos(f.q50) - log1pPos(y) },
+    { id: 'band-log', name: N_('Band width, log scale'), value: f => log1pPos(f.q90) - log1pPos(f.q10) },
+    { id: 'band-cases', name: N_('Band width, cases'), value: f => log1pPos(f.q90 - f.q10) },
+    { id: 'inside', name: N_('Real value inside the 10–90% band'), value: (f, y) => (y >= f.q10 && y <= f.q90 ? 1 : 0) },
+    { id: 'horizon', name: N_('Periods ahead'), value: (_, __, h) => h },
 ];
 
 /** Solves A x = b for a small symmetric positive definite A, by Gaussian elimination with partial pivoting. */

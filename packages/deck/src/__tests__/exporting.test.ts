@@ -39,11 +39,14 @@ describe('export URL', () => {
         expect(exportModeFromUrl(exportQuery({ frame: true }))).toBe('frame');
         expect(everyStepFromUrl(exportQuery({ frame: true }))).toBe(false);
         expect(everyStepFromUrl(exportQuery({ frame: true, everyStep: true }))).toBe(true);
+        expect(exportQuery({ frame: true, lang: 'fr' })).toBe('?export=frame&lang=fr');
+        expect(exportQuery({ lang: 'en' })).toBe('?export');
     });
 
     it('names the file after the slug', () => {
         expect(exportFileName('session-1', 'pdf')).toBe('session-1.pdf');
         expect(exportFileName('session-1', 'pptx', true)).toBe('session-1-every-step.pptx');
+        expect(exportFileName('session-1', 'pdf', false, 'fr')).toBe('session-1-fr.pdf');
     });
 });
 

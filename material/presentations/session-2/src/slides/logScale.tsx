@@ -2,7 +2,7 @@ import './readingBands.css';
 import './maeByHand.css';
 import './logScale.css';
 import { useMemo, type ReactNode } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { compareScales, scaled } from './logScale.compute';
 import { bandsView, type BandsView } from './readingBands.data';
 
@@ -11,7 +11,7 @@ import { bandsView, type BandsView } from './readingBands.data';
 // as far off in percent in both. First in cases, where the large district decides the average, then on the log scale,
 // where both count the same. Which one is right is up to the person comparing models: the point is that it changes the metric.
 
-const TITLE = 'Why we use the log scale';
+const TITLE = N_('Why we use the log scale');
 /** How many times more cases the large district has. */
 const FACTOR = 10;
 const CHART = { width: 700, height: 250, left: 58, right: 112, top: 22, bottom: 34 };
@@ -24,8 +24,8 @@ const line = (xs: number[], ys: number[]) => xs.map((x, index) => `${x},${ys[ind
 const TwoDistricts = ({ view, log, errors }: { view: BandsView; log: boolean; errors: boolean }) => {
     const { before, weeks } = view;
     const districts = [
-        { name: 'Small district', before, weeks },
-        { name: 'Large district', before: before.map(value => value * FACTOR), weeks: scaled(weeks, FACTOR) },
+        { name: i18n.t('Small district'), before, weeks },
+        { name: i18n.t('Large district'), before: before.map(value => value * FACTOR), weeks: scaled(weeks, FACTOR) },
     ];
     const ticks = log ? LOG_TICKS : CASE_TICKS;
     const scale = (value: number) => (log ? Math.log1p(value) : value);
@@ -40,14 +40,18 @@ const TwoDistricts = ({ view, log, errors }: { view: BandsView; log: boolean; er
 
     return (
         <svg className="reading-bands-chart" viewBox={`0 0 ${CHART.width} ${CHART.height}`} role="img"
-            aria-label={`The same invented forecast in a small district and in one with ${FACTOR} times the cases, on the ${log ? 'log' : 'case'} scale`}>
+            aria-label={
+                log
+                    ? i18n.t('The same invented forecast in a small district and in one with {{factor}} times the cases, on the log scale', { factor: FACTOR })
+                    : i18n.t('The same invented forecast in a small district and in one with {{factor}} times the cases, on the case scale', { factor: FACTOR })
+            }>
             {ticks.map(value => (
                 <g key={value}>
                     <line x1={CHART.left} x2={CHART.width - CHART.right} y1={yOf(value)} y2={yOf(value)} className="reading-bands-grid" />
                     <text x={CHART.left - 8} y={yOf(value) + 5} className="reading-bands-tick" textAnchor="end">{value}</text>
                 </g>
             ))}
-            <text x={CHART.left - 50} y={CHART.top - 8} className="reading-bands-tick">{log ? 'cases, log scale' : 'cases'}</text>
+            <text x={CHART.left - 50} y={CHART.top - 8} className="reading-bands-tick">{log ? i18n.t('cases, log scale') : i18n.t('cases')}</text>
             {weeks.map((week, index) => (
                 <text key={week.week} x={xs[index]} y={CHART.top + plotHeight + 22} className="reading-bands-tick" textAnchor="middle">{week.week}</text>
             ))}
@@ -71,9 +75,9 @@ const Result = ({ title, small, large, average, digits, hidden, children }: { ti
     <div className={hidden ? 'log-scale-result reveal-hidden' : 'log-scale-result'} aria-hidden={hidden || undefined}>
         <h3>{title}</h3>
         <dl>
-            <div><dt>Small district</dt><dd>{small.toFixed(digits)}</dd></div>
-            <div><dt>Large district</dt><dd>{large.toFixed(digits)}</dd></div>
-            <div className="log-scale-average"><dt>Average</dt><dd>{average.toFixed(digits)}</dd></div>
+            <div><dt>{i18n.t('Small district')}</dt><dd>{small.toFixed(digits)}</dd></div>
+            <div><dt>{i18n.t('Large district')}</dt><dd>{large.toFixed(digits)}</dd></div>
+            <div className="log-scale-average"><dt>{i18n.t('Average')}</dt><dd>{average.toFixed(digits)}</dd></div>
         </dl>
         <p>{children}</p>
     </div>
@@ -85,32 +89,31 @@ const LogScale = ({ step }: { step: number }) => {
     const log = step >= 2;
     return (
         <>
-            <Heading title={TITLE} lede={`The same forecast in two districts. The large one has ${FACTOR} times the cases.`} />
+            <Heading title={i18n.t(TITLE)} lede={i18n.t('The same forecast in two districts. The large one has {{factor}} times the cases.', { factor: FACTOR })} />
             <div className="mae-layout log-scale-layout">
                 <div>
                     <TwoDistricts view={view} log={log} errors />
                     <p className="muted log-scale-legend">
-                        <span className="log-scale-key log-scale-key-median" />median
-                        <span className="log-scale-key log-scale-key-reported" />reported
-                        <span className="log-scale-key log-scale-key-error" />how far off
-                        <strong>{log ? 'Log scale: each step up is about 3 times more cases.' : 'Normal scale: each step up is 250 more cases.'}</strong>
+                        <span className="log-scale-key log-scale-key-median" />{i18n.t('median')}
+                        <span className="log-scale-key log-scale-key-reported" />{i18n.t('reported')}
+                        <span className="log-scale-key log-scale-key-error" />{i18n.t('how far off')}
+                        <strong>{log ? i18n.t('Log scale: each step up is about 3 times more cases.') : i18n.t('Normal scale: each step up is 250 more cases.')}</strong>
                     </p>
                     <p className={step < 3 ? 'muted log-scale-chap reveal-hidden' : 'muted log-scale-chap'} aria-hidden={step < 3 || undefined}>
-                        In Chap, CRPS and the Winkler score come on the log scale too, as “(log1p)”: log(1 + cases). MAE does not; it is
-                        used here because it is easy to work out.
+                        {i18n.t('In Chap, CRPS and the Winkler score come on the log scale too, as “(log1p)”: log(1 + cases). MAE does not; it is used here because it is easy to work out.')}
                     </p>
                 </div>
                 <div className="log-scale-results">
-                    <Result title="MAE in cases" {...result.cases} digits={1} hidden={step < 1}>
-                        The large district decides the average.
+                    <Result title={i18n.t('MAE in cases')} {...result.cases} digits={1} hidden={step < 1}>
+                        {i18n.t('The large district decides the average.')}
                     </Result>
-                    <Result title="MAE on the log scale" {...result.log} digits={2} hidden={step < 3}>
-                        Both districts count the same.
+                    <Result title={i18n.t('MAE on the log scale')} {...result.log} digits={2} hidden={step < 3}>
+                        {i18n.t('Both districts count the same.')}
                     </Result>
                 </div>
             </div>
             <p className={step < 3 ? 'log-scale-conclusion reveal-hidden' : 'log-scale-conclusion'} aria-hidden={step < 3 || undefined}>
-                <strong>The scale changes what a metric says.</strong> Which one to use depends on whether large districts should count more.
+                {rich(i18n.t('<strong>The scale changes what a metric says.</strong> Which one to use depends on whether large districts should count more.'))}
             </p>
         </>
     );

@@ -1,4 +1,5 @@
 import './intraday.css';
+import { i18n, N_ } from '@learning-material/deck';
 import intraday from './data/intraday.json';
 
 // One week of hourly ERA5-Land values for one grid cell, with Open Geo Service's daily mean, lowest and highest (UTC
@@ -61,7 +62,7 @@ const BandPanel = ({ variable, min, max, ticks, unit }: { variable: 'temperature
     const y = scale(min, max);
     const line = HOURS.map((hour, index) => `${index ? 'L' : 'M'}${xOf(hour.time).toFixed(1)},${y(hour[variable]).toFixed(1)}`).join('');
     return (
-        <svg viewBox={`0 0 ${WIDTH} ${TOP + PANEL + BOTTOM}`} className="intraday-panel" role="img" aria-label={`Hourly ${variable} with the daily mean, lowest and highest`} preserveAspectRatio="xMidYMid meet">
+        <svg viewBox={`0 0 ${WIDTH} ${TOP + PANEL + BOTTOM}`} className="intraday-panel" role="img" aria-label={variable === 'temperature' ? i18n.t('Hourly temperature with the daily mean, lowest and highest') : i18n.t('Hourly humidity with the daily mean, lowest and highest')} preserveAspectRatio="xMidYMid meet">
             <Axis ticks={ticks} y={y} unit={unit} />
             {DAYS.map(day => {
                 const x = dayX(day.day, 0);
@@ -73,7 +74,7 @@ const BandPanel = ({ variable, min, max, ticks, unit }: { variable: 'temperature
                         <rect className="intraday-band" x={x + 1} width={DAY_WIDTH - 2} y={y(high)} height={y(low) - y(high)} rx={4} />
                         <line className="intraday-mean" x1={x + 1} x2={x + DAY_WIDTH - 1} y1={y(mean)} y2={y(mean)} />
                         <rect className="intraday-hit" x={x} width={DAY_WIDTH} y={TOP} height={PANEL}>
-                            <title>{`${dayLabel(day.day)}: mean ${mean}${unit}, lowest ${low}${unit}, highest ${high}${unit}`}</title>
+                            <title>{i18n.t('{{day}}: mean {{mean}}{{unit}}, lowest {{low}}{{unit}}, highest {{high}}{{unit}}', { day: dayLabel(day.day), mean, low, high, unit })}</title>
                         </rect>
                     </g>
                 );
@@ -85,21 +86,21 @@ const BandPanel = ({ variable, min, max, ticks, unit }: { variable: 'temperature
 };
 
 const PANELS = [
-    { title: 'Temperature', chart: <BandPanel variable="temperature" min={20} max={40} ticks={[20, 30, 40]} unit="°C" /> },
-    { title: 'Relative humidity', chart: <BandPanel variable="humidity" min={0} max={100} ticks={[0, 50, 100]} unit="%" /> },
+    { title: N_('Temperature'), chart: <BandPanel variable="temperature" min={20} max={40} ticks={[20, 30, 40]} unit="°C" /> },
+    { title: N_('Relative humidity'), chart: <BandPanel variable="humidity" min={0} max={100} ticks={[0, 50, 100]} unit="%" /> },
 ];
 
 /** The two panels: those up to `step` show, so step 1 shows both. */
 export const IntradayChart = ({ step }: { step: number }) => (
     <div className="intraday">
         <p className="intraday-legend">
-            <span><i className="intraday-key intraday-key-hourly" />each hour</span>
-            <span><i className="intraday-key intraday-key-mean" />daily mean</span>
-            <span><i className="intraday-key intraday-key-band" />daily lowest to highest</span>
+            <span><i className="intraday-key intraday-key-hourly" />{i18n.t('each hour')}</span>
+            <span><i className="intraday-key intraday-key-mean" />{i18n.t('daily mean')}</span>
+            <span><i className="intraday-key intraday-key-band" />{i18n.t('daily lowest to highest')}</span>
         </p>
         {PANELS.map((panel, index) => (
             <figure key={panel.title} className={index > step ? 'intraday-figure reveal-hidden' : 'intraday-figure'} aria-hidden={index > step || undefined}>
-                <figcaption>{panel.title}</figcaption>
+                <figcaption>{i18n.t(panel.title)}</figcaption>
                 {panel.chart}
             </figure>
         ))}

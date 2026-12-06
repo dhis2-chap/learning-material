@@ -1,0 +1,202 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.931Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.931Z\n"
+
+msgid "The answers service replied {{status}}."
+msgstr "The answers service replied {{status}}."
+
+msgid ""
+"Could not reach the answers service. It runs on the hosted site (NREC), not "
+"on this host."
+msgstr ""
+"Could not reach the answers service. It runs on the hosted site (NREC), not "
+"on this host."
+
+msgid "Presentation"
+msgstr "Presentation"
+
+msgid "All presentations"
+msgstr "All presentations"
+
+msgid "Only slides with comments"
+msgstr "Only slides with comments"
+
+msgid "Refresh"
+msgstr "Refresh"
+
+msgid "Forget key"
+msgstr "Forget key"
+
+msgid "Loading…"
+msgstr "Loading…"
+
+msgid "No feedback yet."
+msgstr "No feedback yet."
+
+msgid "last {{date}}"
+msgstr "last {{date}}"
+
+msgid "Session 1 · Practice"
+msgstr "Session 1 · Practice"
+
+msgid "Session 2 · Practice"
+msgstr "Session 2 · Practice"
+
+msgid "Session 1 · Live"
+msgstr "Session 1 · Live"
+
+msgid "Session 2 · Live"
+msgstr "Session 2 · Live"
+
+msgid "Session 3 · Live"
+msgstr "Session 3 · Live"
+
+msgid "Guided setup · Live"
+msgstr "Guided setup · Live"
+
+msgid "Results key"
+msgstr "Results key"
+
+msgid "Show results"
+msgstr "Show results"
+
+msgid ""
+"Ask the person who runs the server. It is kept in this tab only, until you "
+"close it."
+msgstr ""
+"Ask the person who runs the server. It is kept in this tab only, until you "
+"close it."
+
+msgid "{{answered}} answered"
+msgstr "{{answered}} answered"
+
+msgid ""
+"<strong>{{share}}</strong> right first time · <muted>{{answered}} "
+"answered</muted>"
+msgstr ""
+"<strong>{{share}}</strong> right first time · <muted>{{answered}} "
+"answered</muted>"
+
+msgid "answer"
+msgstr "answer"
+
+msgid "{{first}} first · {{later}} later"
+msgstr "{{first}} first · {{later}} later"
+
+msgid "{{first}} first"
+msgstr "{{first}} first"
+
+msgid "{{retries}} later picks after a wrong first answer."
+msgstr "{{retries}} later picks after a wrong first answer."
+
+msgid "Session"
+msgstr "Session"
+
+msgid "All sessions"
+msgstr "All sessions"
+
+msgid "No session code ({{participants}}, last {{date}})"
+msgstr "No session code ({{participants}}, last {{date}})"
+
+msgid "{{session}} ({{participants}}, last {{date}})"
+msgstr "{{session}} ({{participants}}, last {{date}})"
+
+msgid "{{count}} people answered. Hardest questions first."
+msgid_plural "{{count}} people answered. Hardest questions first."
+msgstr[0] "{{count}} person answered. Hardest questions first."
+msgstr[1] "{{count}} people answered. Hardest questions first."
+
+msgid "{{count}} people answered in no session. Hardest questions first."
+msgid_plural "{{count}} people answered in no session. Hardest questions first."
+msgstr[0] "{{count}} person answered in no session. Hardest questions first."
+msgstr[1] "{{count}} people answered in no session. Hardest questions first."
+
+msgid "{{count}} people answered in {{session}}. Hardest questions first."
+msgid_plural "{{count}} people answered in {{session}}. Hardest questions first."
+msgstr[0] "{{count}} person answered in {{session}}. Hardest questions first."
+msgstr[1] "{{count}} people answered in {{session}}. Hardest questions first."
+
+msgid "No answers yet."
+msgstr "No answers yet."
+
+msgid "no session, {{date}}"
+msgstr "no session, {{date}}"
+
+msgid "Quiz results"
+msgstr "Quiz results"
+
+msgid "Where people go wrong"
+msgstr "Where people go wrong"
+
+msgid "Results"
+msgstr "Results"
+
+msgid "Slide feedback"
+msgstr "Slide feedback"
+
+msgid "Running a practice"
+msgstr "Running a practice"
+
+msgid ""
+"For each question: how many got it right on their first try, and which "
+"wrong answers they picked first. The hardest questions come first."
+msgstr ""
+"For each question: how many got it right on their first try, and which "
+"wrong answers they picked first. The hardest questions come first."
+
+msgid "What people said about the slides"
+msgstr "What people said about the slides"
+
+msgid ""
+"Thumbs up and down on whether a slide was clear, and the comments and "
+"questions people wrote under it. The slide with the latest feedback comes "
+"first."
+msgstr ""
+"Thumbs up and down on whether a slide was clear, and the comments and "
+"questions people wrote under it. The slide with the latest feedback comes "
+"first."
+
+msgid "For trainers"
+msgstr "For trainers"
+
+msgid "Running a practice after a session"
+msgstr "Running a practice after a session"
+
+msgid ""
+"Pick a session code for the workshop, such as <code>MW-2026-11</code>: "
+"letters, digits and hyphens."
+msgstr ""
+"Pick a session code for the workshop, such as <code>MW-2026-11</code>: "
+"letters, digits and hyphens."
+
+msgid "Share the link with the code in it, so nobody has to type it: <link/>."
+msgstr "Share the link with the code in it, so nobody has to type it: <link/>."
+
+msgid ""
+"Ask people to answer on their own, without looking things up. Their first "
+"pick is what tells us most."
+msgstr ""
+"Ask people to answer on their own, without looking things up. Their first "
+"pick is what tells us most."
+
+msgid ""
+"Afterwards, open the results here and filter on the code. Start the next "
+"session with the question most people got wrong."
+msgstr ""
+"Afterwards, open the results here and filter on the code. Start the next "
+"session with the question most people got wrong."
+
+msgid ""
+"Answers are anonymous: a random number per browser, the session code, and "
+"the picks. They are saved by the answers service on the hosted site, so "
+"practice links on other hosts do not save anything."
+msgstr ""
+"Answers are anonymous: a random number per browser, the session code, and "
+"the picks. They are saved by the answers service on the hosted site, so "
+"practice links on other hosts do not save anything."

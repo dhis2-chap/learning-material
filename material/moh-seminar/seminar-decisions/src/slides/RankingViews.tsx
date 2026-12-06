@@ -1,6 +1,7 @@
 import './views.css';
 import './ranking.css';
 import { useMemo, useState } from 'react';
+import { i18n } from '@learning-material/deck';
 import { chap } from '../chap-data';
 import { closeBelowCut, INCIDENCE_PER, rankOrgUnits, type ForecastRow, type Measure } from '../decisions';
 import { longWeek } from './periods';
@@ -33,7 +34,13 @@ export const RankingDemo = ({ initialMeasure = 'incidence', initialBands = false
     const ranked = useMemo(() => rankOrgUnits(rowsFor(week), measure), [week, measure]);
     const byCases = useMemo(() => rankOrgUnits(rowsFor(week), 'cases'), [week]);
     const byIncidence = useMemo(() => rankOrgUnits(rowsFor(week), 'incidence'), [week]);
-    if (ranked.length < 2) return <p className="muted">A ranking needs at least two org units{measure === 'incidence' ? ' with a population' : ''}.</p>;
+    if (ranked.length < 2) {
+        return (
+            <p className="muted">
+                {measure === 'incidence' ? i18n.t('A ranking needs at least two org units with a population.') : i18n.t('A ranking needs at least two org units.')}
+            </p>
+        );
+    }
 
     const close = bands ? closeBelowCut(ranked, top) : [];
     const cut = ranked[Math.min(top, ranked.length) - 1];
@@ -48,13 +55,22 @@ export const RankingDemo = ({ initialMeasure = 'incidence', initialBands = false
         <div className="stack decision-view rank-view">
             <div className="toolbar">
                 <label className="decision-pick">
-                    Week
+                    {i18n.t('Week')}
                     <select value={week} onChange={event => setWeek(Number(event.target.value))}>
-                        {periods.map((period, index) => <option key={period} value={index}>{longWeek(period)}, {index + 1} {index === 0 ? 'week' : 'weeks'} ahead</option>)}
+                        {periods.map((period, index) => (
+                            <option key={period} value={index}>
+                                {i18n.t('{{week}}, {{count}} weeks ahead', {
+                                    week: longWeek(period),
+                                    count: index + 1,
+                                    defaultValue: '{{week}}, {{count}} week ahead',
+                                    defaultValue_plural: '{{week}}, {{count}} weeks ahead',
+                                })}
+                            </option>
+                        ))}
                     </select>
                 </label>
-                <div className="segmented" role="radiogroup" aria-label="Rank by">
-                    {([['cases', 'Cases'], ['incidence', `Cases per ${people} people`]] as const).map(([id, label]) => (
+                <div className="segmented" role="radiogroup" aria-label={i18n.t('Rank by')}>
+                    {([['cases', i18n.t('Cases')], ['incidence', i18n.t('Cases per {{people}} people', { people })]] as const).map(([id, label]) => (
                         <button key={id} type="button" role="radio" aria-checked={measure === id}
                             className={measure === id ? 'segment segment-on' : 'segment'} onClick={() => setMeasure(id)}>
                             {label}
@@ -62,8 +78,8 @@ export const RankingDemo = ({ initialMeasure = 'incidence', initialBands = false
                     ))}
                 </div>
                 <span className="decision-pick">
-                    Enough for
-                    <span className="segmented" role="radiogroup" aria-label="How many org units the resource covers">
+                    {i18n.t('Enough for')}
+                    <span className="segmented" role="radiogroup" aria-label={i18n.t('How many org units the resource covers')}>
                         {TOPS.map(count => (
                             <button key={count} type="button" role="radio" aria-checked={top === count}
                                 className={top === count ? 'segment segment-on' : 'segment'} onClick={() => setTop(count)}>
@@ -74,13 +90,15 @@ export const RankingDemo = ({ initialMeasure = 'incidence', initialBands = false
                 </span>
                 <label className="rank-check">
                     <input type="checkbox" checked={bands} onChange={event => setBands(event.target.checked)} />
-                    Show the 80% band
+                    {i18n.t('Show the 80% band')}
                 </label>
             </div>
             <div className="split split-wide">
                 <div className="split-main">
                     <svg className="rank-svg" viewBox={`0 0 ${PLOT.width} ${height}`} role="img"
-                        aria-label={`The org units ranked by ${measure === 'cases' ? 'median forecast cases' : `median forecast cases per ${people} people`} in ${longWeek(periods[week])}`}>
+                        aria-label={measure === 'cases'
+                            ? i18n.t('The org units ranked by median forecast cases in {{week}}', { week: longWeek(periods[week]) })
+                            : i18n.t('The org units ranked by median forecast cases per {{people}} people in {{week}}', { people, week: longWeek(periods[week]) })}>
                         {bands && cut && <line className="rank-cut-median" x1={x(cut.shown.median)} x2={x(cut.shown.median)} y1={PLOT.top} y2={height - 6} />}
                         {ranked.map((row, index) => {
                             const y = PLOT.top + index * ROW;
@@ -103,28 +121,32 @@ export const RankingDemo = ({ initialMeasure = 'incidence', initialBands = false
                         )}
                     </svg>
                     <p className="legend-line">
-                        <span><span className="key key-bar" /> median forecast{measure === 'incidence' ? `, cases per ${people} people` : ', cases'}</span>
-                        {bands && <span><span className="key key-band" /> 80% band</span>}
-                        {bands && <span><span className="key key-close" /> band reaches above number {top}’s median</span>}
+                        <span>
+                            <span className="key key-bar" />
+                            {' '}
+                            {measure === 'incidence' ? i18n.t('median forecast, cases per {{people}} people', { people }) : i18n.t('median forecast, cases')}
+                        </span>
+                        {bands && <span><span className="key key-band" /> {i18n.t('80% band')}</span>}
+                        {bands && <span><span className="key key-close" /> {i18n.t('band reaches above number {{top}}’s median', { top })}</span>}
                     </p>
                 </div>
                 <div className="metric-column">
                     {bands ? (
                         <div className="metric">
-                            <span className="metric-value">{close.length} of {ranked.length - Math.min(top, ranked.length)}</span>
-                            <span className="metric-label">org units below the line have a band that reaches above number {top}’s median</span>
+                            <span className="metric-value">{i18n.t('{{close}} of {{below}}', { close: close.length, below: ranked.length - Math.min(top, ranked.length) })}</span>
+                            <span className="metric-label">{i18n.t('org units below the line have a band that reaches above number {{top}}’s median', { top })}</span>
                         </div>
                     ) : (
                         <div className="metric">
                             <span className="metric-value">{rankOf(byCases, largest?.id)} → {rankOf(byIncidence, largest?.id)}</span>
-                            <span className="metric-label">the org unit with most people: its place by cases, then by cases per {people} people</span>
+                            <span className="metric-label">{i18n.t('the org unit with most people: its place by cases, then by cases per {{people}} people', { people })}</span>
                         </div>
                     )}
                     <div className="metric">
-                        <span className="metric-label">Above the red line</span>
-                        <p>The {Math.min(top, ranked.length)} org units a resource that is enough for {top} would go to.</p>
+                        <span className="metric-label">{i18n.t('Above the red line')}</span>
+                        <p>{i18n.t('The {{units}} org units a resource that is enough for {{top}} would go to.', { units: Math.min(top, ranked.length), top })}</p>
                     </div>
-                    <p className="muted">The org units are the provinces of Laos. The case numbers are simulated.</p>
+                    <p className="muted">{i18n.t('The org units are the provinces of Laos. The case numbers are simulated.')}</p>
                 </div>
             </div>
         </div>

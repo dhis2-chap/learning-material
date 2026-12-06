@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { DataSetInfo } from '@chap-blocks/api';
+import i18n from '@dhis2/d2-i18n';
 import { chapReader, DEFAULT_CHAP_SETTINGS, listChapDatasets, loadChapDataset, type ChapSettings } from './chap';
 import { seriesFromDataset, type PresentationDataset } from './format';
 import { SYNTHETIC_DATASET } from './synthetic';
@@ -132,53 +133,63 @@ export const DataSourceButton = () => {
 
     // Short in the top bar; the dataset's name is in the tooltip and the panel.
     const chap = state.dataset.source === 'chap';
-    const label = chap ? 'Data: Chap' : 'Data: synthetic';
-    const about = chap ? `Chap: ${state.dataset.name}` : 'Synthetic data';
+    const label = chap ? i18n.t('Data: Chap') : i18n.t('Data: synthetic');
+    const about = chap
+        ? i18n.t('Chap: {{name}}. Where the numbers on the slides come from', { name: state.dataset.name })
+        : i18n.t('Synthetic data. Where the numbers on the slides come from');
     return (
         <details className="data-source">
-            <summary className="icon-button" title={`${about}. Where the numbers on the slides come from`}>
-                {state.status === 'loading' ? 'Loading…' : label}
+            <summary className="icon-button" title={about}>
+                {state.status === 'loading' ? i18n.t('Loading…') : label}
             </summary>
             <div className="data-source-panel">
                 <fieldset className="data-source-kind">
-                    <legend>Data</legend>
+                    <legend>{i18n.t('Data')}</legend>
                     <label>
                         <input type="radio" checked={choice.kind === 'synthetic'} onChange={() => setChoice({ kind: 'synthetic' })} />
-                        {fallback.source === 'chap' ? `Saved from Chap: ${fallback.name}` : 'Synthetic example'} (works offline)
+                        {fallback.source === 'chap'
+                            ? i18n.t('Saved from Chap: {{name}} (works offline)', { name: fallback.name })
+                            : i18n.t('Synthetic example (works offline)')}
                     </label>
                     <label>
                         <input type="radio" checked={choice.kind === 'chap'} readOnly onClick={() => void connect()} />
-                        A dataset in Chap Core
+                        {i18n.t('A dataset in Chap Core')}
                     </label>
                 </fieldset>
                 <label className="field">
-                    <span className="field-label">Chap API URL</span>
+                    <span className="field-label">{i18n.t('Chap API URL')}</span>
                     <input type="text" value={settings.baseUrl} onChange={event => setSettings({ ...settings, baseUrl: event.target.value })} />
                 </label>
                 <label className="field">
-                    <span className="field-label">Token (kept for this browser tab only)</span>
+                    <span className="field-label">{i18n.t('Token (kept for this browser tab only)')}</span>
                     <input type="password" autoComplete="off" value={settings.token ?? ''} onChange={event => setSettings({ ...settings, token: event.target.value })} />
                 </label>
                 <button type="button" className="button" onClick={() => void connect()} disabled={busy}>
-                    {busy ? 'Connecting…' : 'List datasets'}
+                    {busy ? i18n.t('Connecting…') : i18n.t('List datasets')}
                 </button>
-                {error && <p className="data-source-error" role="alert">Could not reach Chap: {error}</p>}
-                {state.status === 'error' && <p className="data-source-error" role="alert">Could not load the dataset: {state.error}. Showing {fallback.source === 'chap' ? 'the saved data' : 'synthetic data'}.</p>}
+                {error && <p className="data-source-error" role="alert">{i18n.t('Could not reach Chap: {{error}}', { error })}</p>}
+                {state.status === 'error' && (
+                    <p className="data-source-error" role="alert">
+                        {fallback.source === 'chap'
+                            ? i18n.t('Could not load the dataset: {{error}}. Showing the saved data.', { error: state.error })
+                            : i18n.t('Could not load the dataset: {{error}}. Showing synthetic data.', { error: state.error })}
+                    </p>
+                )}
                 {datasets && (
                     <label className="field">
-                        <span className="field-label">Dataset</span>
+                        <span className="field-label">{i18n.t('Dataset')}</span>
                         <select
                             value={choice.kind === 'chap' ? choice.datasetId : ''}
                             onChange={event => setChoice({ kind: 'chap', settings, datasetId: Number(event.target.value) })}
                         >
-                            <option value="" disabled>Pick a dataset</option>
+                            <option value="" disabled>{i18n.t('Pick a dataset')}</option>
                             {datasets.map(dataset => <option key={dataset.id ?? dataset.name} value={dataset.id ?? ''}>{dataset.name}</option>)}
                         </select>
                     </label>
                 )}
                 {state.dataset.orgUnits.length > 1 && (
                     <label className="field">
-                        <span className="field-label">Org unit</span>
+                        <span className="field-label">{i18n.t('Org unit')}</span>
                         <select value={orgUnit ?? state.dataset.orgUnits[0].id} onChange={event => setOrgUnit(event.target.value)}>
                             {state.dataset.orgUnits.map(unit => <option key={unit.id} value={unit.id}>{unit.name}</option>)}
                         </select>

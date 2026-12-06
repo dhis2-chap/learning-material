@@ -81,9 +81,23 @@ const removeJsxText = (parent: ts.JsxElement | ts.JsxFragment, start: number, en
     return { start, end, text: '' };
 };
 
-/** Removes a string: an item of a list, or an attribute such as `lede="..."`. */
-const removeLiteral = (node: ts.Node, source: string): Edit => {
+/** A call that only marks or shows text: `i18n.t('...')`, `N_('...')`, `rich(i18n.t('...'))`. */
+const TEXT_CALL = /^(i18n\.t|N_|rich)$/;
+
+/** The text as the code holds it: the literal, or the `i18n.t('...')` (in a `rich(...)`) around it. */
+const textHolder = (node: ts.Node) => {
+    let outer = node;
+    while (ts.isCallExpression(outer.parent) && outer.parent.arguments[0] === outer && TEXT_CALL.test(outer.parent.expression.getText())) outer = outer.parent;
+    return outer;
+};
+
+/** Removes a string: an item of a list, an attribute such as `lede="..."`, or `{i18n.t('...')}` in JSX. */
+const removeLiteral = (literal: ts.Node, source: string): Edit => {
+    const node = textHolder(literal);
     const holder = ts.isJsxExpression(node.parent) ? node.parent : node;
+    if (ts.isJsxExpression(holder) && (ts.isJsxElement(holder.parent) || ts.isJsxFragment(holder.parent))) {
+        return removeJsxText(holder.parent, holder.getStart(), holder.end, source);
+    }
     if (ts.isJsxAttribute(holder.parent)) {
         const attribute = holder.parent;
         const start = attribute.getStart();
@@ -141,6 +155,24 @@ export interface TextPiece {
 }
 
 const inlineTag = (name: string): TextPiece['tag'] | undefined => ({ strong: 'strong', b: 'strong', em: 'em', i: 'em' } as const)[name];
+
+/**
+ * The pieces of a translated sentence with its markup in it, `'<strong>Bold</strong> then plain'` (see `rich` in the
+ * deck), or undefined when it has other markup, values (`{{name}}`) or no bold or italic words.
+ */
+export const messagePieces = (message: string): TextPiece[] | undefined => {
+    if (message.includes('{{')) return undefined;
+    const pieces: TextPiece[] = [];
+    let at = 0;
+    for (const match of message.matchAll(/<(strong|b|em|i)>([^<]*)<\/\1>|<br\s*\/?>/g)) {
+        if (match.index > at) pieces.push({ tag: '', text: message.slice(at, match.index) });
+        pieces.push(match[1] ? { tag: inlineTag(match[1])!, text: match[2] } : { tag: 'br', text: '' });
+        at = match.index + match[0].length;
+    }
+    if (at < message.length) pieces.push({ tag: '', text: message.slice(at) });
+    if (pieces.some(piece => !piece.tag && /<\/?[a-zA-Z]/.test(piece.text)) || pieces.every(piece => !piece.tag)) return undefined;
+    return pieces;
+};
 const squash = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 /** The text of a `{' '}` or `{"text"}` child, else undefined. */
@@ -207,12 +239,17 @@ export const replacePieces = (source: string, oldPieces: TextPiece[], newPieces:
         if (index === newPieces.length - 1) text = text.trimEnd();
         return piece.tag ? `<${piece.tag}>${text}</${piece.tag}>` : text;
     }).join('');
+    const same = (pieces: TextPiece[]) =>
+        pieces.length === oldPieces.length && pieces.every((item, index) => item.tag === oldPieces[index].tag && squash(item.text) === squash(oldPieces[index].text));
     const visit = (node: ts.Node) => {
+        // A translated sentence, `i18n.t('<strong>Bold</strong> then plain')`: its pieces are in the one string.
+        if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && same(messagePieces(node.text) ?? [])) {
+            edits.push(remove ? removeLiteral(node, source) : { start: node.getStart(), end: node.getEnd(), text: quoteLiteral(written(), node.getText()[0]) });
+        }
         if (ts.isJsxElement(node) || ts.isJsxFragment(node)) {
             for (const run of pieceRuns(node, source)) {
-                const same = run.length === oldPieces.length && run.every((item, index) => item.tag === oldPieces[index].tag && squash(item.text) === squash(oldPieces[index].text));
-                if (same && remove) edits.push(removeJsxText(node, run[0].start, run[run.length - 1].end, source));
-                else if (same) edits.push({ start: run[0].start, end: run[run.length - 1].end, text: run[0].lead + written() + run[run.length - 1].trail });
+                if (same(run) && remove) edits.push(removeJsxText(node, run[0].start, run[run.length - 1].end, source));
+                else if (same(run)) edits.push({ start: run[0].start, end: run[run.length - 1].end, text: run[0].lead + written() + run[run.length - 1].trail });
             }
         }
         ts.forEachChild(node, visit);

@@ -1,6 +1,6 @@
 import './results.css';
 import { useEffect, useState } from 'react';
-import { QUIZ_API, type QuizQuestion } from '@learning-material/deck';
+import { i18n, N_, QUIZ_API, rich, type QuizQuestion } from '@learning-material/deck';
 import { ALL_QUESTIONS as SESSION_1_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_1_FEEDBACK } from '@learning-material/session-1/questions';
 import { ALL_QUESTIONS as SESSION_2_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_2_FEEDBACK } from '@learning-material/session-2/questions';
 import { ALL_QUESTIONS as SESSION_3_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_3_FEEDBACK } from '@learning-material/session-3/questions';
@@ -13,11 +13,11 @@ import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/
  * Add a new one here with its questions. Live polls have no right answer; they show as a question without one.
  */
 const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open: { id: string; question: string }[] }[] = [
-    { slug: 'session-1-practice', title: 'Session 1 · Practice', questions: SESSION_1_QUESTIONS, open: [SESSION_1_OPEN] },
-    { slug: 'session-2-practice', title: 'Session 2 · Practice', questions: SESSION_2_QUESTIONS, open: [SESSION_2_OPEN] },
+    { slug: 'session-1-practice', title: N_('Session 1 · Practice'), questions: SESSION_1_QUESTIONS, open: [SESSION_1_OPEN] },
+    { slug: 'session-2-practice', title: N_('Session 2 · Practice'), questions: SESSION_2_QUESTIONS, open: [SESSION_2_OPEN] },
     {
         slug: 'session-1',
-        title: 'Session 1 · Live',
+        title: N_('Session 1 · Live'),
         questions: [
             ...SESSION_1_LIVE_QUIZ,
             ...SESSION_1_FEEDBACK.filter(item => item.options).map(item => ({
@@ -29,7 +29,7 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
     },
     {
         slug: 'session-2',
-        title: 'Session 2 · Live',
+        title: N_('Session 2 · Live'),
         questions: [
             ...SESSION_2_LIVE_QUIZ,
             ...SESSION_2_FEEDBACK.filter(item => item.options).map(item => ({
@@ -41,7 +41,7 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
     },
     {
         slug: 'session-3',
-        title: 'Session 3 · Live',
+        title: N_('Session 3 · Live'),
         questions: [
             ...SESSION_3_LIVE_QUIZ,
             ...SESSION_3_FEEDBACK.filter(item => item.options).map(item => ({
@@ -53,7 +53,7 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
     },
     {
         slug: 'guided-setup',
-        title: 'Guided setup · Live',
+        title: N_('Guided setup · Live'),
         questions: GUIDED_SETUP_FEEDBACK.filter(item => item.options).map(item => ({
             ...item,
             options: item.options!.map(option => ({ explanation: '', ...option })),
@@ -116,7 +116,7 @@ const useResults = (key: string, presentation: string, session: string) => {
         fetch(`${QUIZ_API}/results?${query}`, { headers: { authorization: `Bearer ${key}` }, signal: controller.signal })
             .then(async response => {
                 const body = await response.json().catch(() => null);
-                if (!response.ok) throw new Error(body?.error ?? `The answers service replied ${response.status}.`);
+                if (!response.ok) throw new Error(body?.error ?? i18n.t('The answers service replied {{status}}.', { status: response.status }));
                 setState({ status: 'done', results: body as Results });
             })
             .catch(error => {
@@ -124,7 +124,7 @@ const useResults = (key: string, presentation: string, session: string) => {
                 setState({
                     status: 'error',
                     message: error instanceof SyntaxError || error instanceof TypeError
-                        ? 'Could not reach the answers service. It runs on the hosted site (NREC), not on this host.'
+                        ? i18n.t('Could not reach the answers service. It runs on the hosted site (NREC), not on this host.')
                         : (error as Error).message,
                 });
             });
@@ -144,12 +144,12 @@ export const KeyForm = ({ onKey }: { onKey: (key: string) => void }) => {
             }}
         >
             <label className="field">
-                <span className="field-label">Results key</span>
+                <span className="field-label">{i18n.t('Results key')}</span>
                 <span className="session-code-row">
                     <input type="password" value={draft} onChange={event => setDraft(event.target.value)} autoComplete="off" />
-                    <button type="submit" className="button button-primary" disabled={!draft.trim()}>Show results</button>
+                    <button type="submit" className="button button-primary" disabled={!draft.trim()}>{i18n.t('Show results')}</button>
                 </span>
-                <span className="field-help">Ask the person who runs the server. It is kept in this tab only, until you close it.</span>
+                <span className="field-help">{i18n.t('Ask the person who runs the server. It is kept in this tab only, until you close it.')}</span>
             </label>
         </form>
     );
@@ -163,10 +163,13 @@ const QuestionCard = ({ question, result }: { question: QuizQuestion; result?: Q
     return (
         <article className="result-card">
             <header>
-                <p className="result-question">{question.question}</p>
+                <p className="result-question">{i18n.t(question.question)}</p>
                 <p className="result-score">
-                    {!isPoll && <><strong>{percent(result?.firstRight ?? 0, firstTotal)}</strong> right first time · </>}
-                    <span className="muted">{answered} answered</span>
+                    {isPoll
+                        ? <span className="muted">{i18n.t('{{answered}} answered', { answered })}</span>
+                        : rich(i18n.t('<strong>{{share}}</strong> right first time · <muted>{{answered}} answered</muted>', { share: percent(result?.firstRight ?? 0, firstTotal), answered }), {
+                            muted: <span className="muted" />,
+                        })}
                 </p>
             </header>
             <ul className="result-options">
@@ -177,20 +180,22 @@ const QuestionCard = ({ question, result }: { question: QuizQuestion; result?: Q
                         <li key={option.label} className={option.correct ? 'result-option result-option-right' : 'result-option'}>
                             <span className="result-option-label">
                                 <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
-                                {option.label}
-                                {option.correct && <span className="badge">answer</span>}
+                                {i18n.t(option.label)}
+                                {option.correct && <span className="badge">{i18n.t('answer')}</span>}
                             </span>
                             <span className="result-bar" aria-hidden="true">
                                 <span style={{ width: percent(count, firstTotal) === '–' ? '0%' : percent(count, firstTotal) }} />
                             </span>
                             <span className="result-count">
-                                {count} first{later > 0 && !option.correct ? ` · ${later} later` : ''}
+                                {later > 0 && !option.correct
+                                    ? i18n.t('{{first}} first · {{later}} later', { first: count, later })
+                                    : i18n.t('{{first}} first', { first: count })}
                             </span>
                         </li>
                     );
                 })}
             </ul>
-            {retries > 0 && <p className="muted">{retries} later picks after a wrong first answer.</p>}
+            {retries > 0 && <p className="muted">{i18n.t('{{retries}} later picks after a wrong first answer.', { retries })}</p>}
         </article>
     );
 };
@@ -224,36 +229,54 @@ export const ResultsView = () => {
             <div className="toolbar">
                 <div className="results-filters">
                     <label className="field">
-                        <span className="field-label">Presentation</span>
+                        <span className="field-label">{i18n.t('Presentation')}</span>
                         <select value={presentation} onChange={event => { setPresentation(event.target.value); setSession(''); }}>
-                            {PRACTICES.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
+                            {PRACTICES.map(item => <option key={item.slug} value={item.slug}>{i18n.t(item.title)}</option>)}
                         </select>
                     </label>
                     <label className="field">
-                        <span className="field-label">Session</span>
+                        <span className="field-label">{i18n.t('Session')}</span>
                         <select value={session} onChange={event => setSession(event.target.value)}>
-                            <option value="">All sessions</option>
+                            <option value="">{i18n.t('All sessions')}</option>
                             {results?.sessions.map(item => (
                                 <option key={item.session} value={item.session}>
-                                    {item.session === 'NONE' ? 'No session code' : item.session} ({item.participants}, last {day(item.lastAnswer)})
+                                    {item.session === 'NONE'
+                                        ? i18n.t('No session code ({{participants}}, last {{date}})', { participants: item.participants, date: day(item.lastAnswer) })
+                                        : i18n.t('{{session}} ({{participants}}, last {{date}})', { session: item.session, participants: item.participants, date: day(item.lastAnswer) })}
                                 </option>
                             ))}
                         </select>
                     </label>
                 </div>
                 <span className="results-actions">
-                    <button type="button" className="button" onClick={refresh}>Refresh</button>
-                    <button type="button" className="button" onClick={() => changeKey('')}>Forget key</button>
+                    <button type="button" className="button" onClick={refresh}>{i18n.t('Refresh')}</button>
+                    <button type="button" className="button" onClick={() => changeKey('')}>{i18n.t('Forget key')}</button>
                 </span>
             </div>
 
-            {state.status === 'loading' && <p className="muted">Loading…</p>}
+            {state.status === 'loading' && <p className="muted">{i18n.t('Loading…')}</p>}
             {state.status === 'error' && <p className="data-source-error">{state.message}</p>}
             {results && (
                 <>
                     <p className="summary-score">
-                        {results.participants} {results.participants === 1 ? 'person' : 'people'} answered
-                        {session ? ` in ${session === 'NONE' ? 'no session' : session}` : ''}. Hardest questions first.
+                        {!session
+                            ? i18n.t('{{count}} people answered. Hardest questions first.', {
+                                count: results.participants,
+                                defaultValue: '{{count}} person answered. Hardest questions first.',
+                                defaultValue_plural: '{{count}} people answered. Hardest questions first.',
+                            })
+                            : session === 'NONE'
+                                ? i18n.t('{{count}} people answered in no session. Hardest questions first.', {
+                                    count: results.participants,
+                                    defaultValue: '{{count}} person answered in no session. Hardest questions first.',
+                                    defaultValue_plural: '{{count}} people answered in no session. Hardest questions first.',
+                                })
+                                : i18n.t('{{count}} people answered in {{session}}. Hardest questions first.', {
+                                    count: results.participants,
+                                    session,
+                                    defaultValue: '{{count}} person answered in {{session}}. Hardest questions first.',
+                                    defaultValue_plural: '{{count}} people answered in {{session}}. Hardest questions first.',
+                                })}
                     </p>
                     <div className="result-grid">
                         {ordered.map(question => <QuestionCard key={question.id} question={question} result={byId.get(question.id)} />)}
@@ -262,15 +285,15 @@ export const ResultsView = () => {
                         const texts = byId.get(open.id)?.texts ?? [];
                         return (
                             <article key={open.id} className="result-card">
-                                <p className="result-question">{open.question}</p>
+                                <p className="result-question">{i18n.t(open.question)}</p>
                                 {texts.length === 0 ? (
-                                    <p className="muted">No answers yet.</p>
+                                    <p className="muted">{i18n.t('No answers yet.')}</p>
                                 ) : (
                                     <ul className="result-texts">
                                         {texts.map(item => (
                                             <li key={`${item.receivedAt}-${item.text}`}>
                                                 {item.text}
-                                                <span className="muted"> · {item.session === 'NONE' ? 'no session' : item.session}, {day(item.receivedAt)}</span>
+                                                <span className="muted"> · {item.session === 'NONE' ? i18n.t('no session, {{date}}', { date: day(item.receivedAt) }) : `${item.session}, ${day(item.receivedAt)}`}</span>
                                             </li>
                                         ))}
                                     </ul>

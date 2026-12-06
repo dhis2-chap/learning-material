@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { i18n, N_, rich } from '@learning-material/deck';
 import {
     CASES_MEAN_SPREAD_CORRELATION, CLIMATE_SELECTION, count, COUNTRY_FITTED, COUNTRY_LINE, COUNTRY_MAE, COUNTRY_R2, COUNTRY_RMSE, CURVES, CV_ROUNDS, DISTRICTS, EXAMPLE,
     SELECTION_R2, SELECTION_ROUNDS, SINGLE_BEST, SINGLE_CHOSEN_ON_ALL, SINGLE_FITS, SINGLE_NESTED_R2, SINGLE_NESTED_ROUNDS,
@@ -14,8 +15,12 @@ import { curveOf, Plot, type Mark } from './Plot';
 
 const COVARIATE_LABELS = SINGLE.map(item => item.label);
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
-export const TEMPERATURE_AXIS = 'Mean temperature in January, °C';
-export const PEAK_AXIS = 'Peak incidence, cases per 1,000';
+/** Axis labels, English, marked with N_: show them with `i18n.t(value)`. */
+export const TEMPERATURE_AXIS = N_('Mean temperature in January, °C');
+export const PEAK_AXIS = N_('Peak incidence, cases per 1,000');
+
+/** Where the data of the plots comes from. */
+const sourceNote = () => i18n.t('Malawi, the mean over {{districts}} districts, seasons {{first}} to {{last}} without {{leftOut}}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land.', { districts: DISTRICTS.length, first: SEASONS.first, last: SEASONS.last, leftOut: SEASON_LEFT_OUT });
 
 export const View = ({ plot, legend, children }: { plot: ReactNode; legend: ReactNode; children: ReactNode }) => (
     <div className="split split-wide stat-view">
@@ -25,7 +30,7 @@ export const View = ({ plot, legend, children }: { plot: ReactNode; legend: Reac
         </div>
         <div className="metric-column">
             {children}
-            <p className="muted">Malawi, the mean over {DISTRICTS.length} districts, seasons {SEASONS.first} to {SEASONS.last} without {SEASON_LEFT_OUT}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land.</p>
+            <p className="muted">{sourceNote()}</p>
         </div>
     </div>
 );
@@ -38,7 +43,7 @@ const Metric = ({ value, label, children }: { value?: ReactNode; label: ReactNod
     </div>
 );
 
-const lineKey = <span><span className="key key-line" /> linear regression</span>;
+const lineKey = () => <span><span className="key key-line" /> {i18n.t('linear regression')}</span>;
 
 /** Monthly incidence in one district over five seasons, with the peak of each season marked. */
 export const SeasonPeaks = () => {
@@ -54,18 +59,18 @@ export const SeasonPeaks = () => {
         <View
             plot={(
                 <Plot x={[0, months.length - 1]} y={[0, Math.ceil((Math.max(...months.map(row => row.incidence)) + 1) / 20) * 20]} xTicks={januaries.map(row => row.index)}
-                    height={340} xTick={index => String(months[index]?.year ?? '')} xLabel="Year (the mark is January)" yLabel="Cases per 1,000"
-                    label={`Monthly malaria incidence in ${EXAMPLE.district} district, with the peak of each season marked`}
+                    height={340} xTick={index => String(months[index]?.year ?? '')} xLabel={i18n.t('Year (the mark is January)')} yLabel={i18n.t('Cases per 1,000')}
+                    label={i18n.t('Monthly malaria incidence in {{district}} district, with the peak of each season marked', { district: EXAMPLE.district })}
                     marks={[
                         { kind: 'curve', className: 'stat-cases-line', data: months.map(row => ({ x: row.index, y: row.incidence })) },
                         { kind: 'points', className: 'stat-chosen', radius: 9, data: peaks.map(row => ({ x: row.index, y: row.incidence })) },
                     ]} />
             )}
-            legend={<><span><span className="key key-week" /> monthly incidence in {EXAMPLE.district} district</span><span><span className="key key-bar" /> the peak of the season</span></>}
+            legend={<><span><span className="key key-week" /> {i18n.t('monthly incidence in {{district}} district', { district: EXAMPLE.district })}</span><span><span className="key key-bar" /> {i18n.t('the peak of the season')}</span></>}
         >
-            <Metric value={SEASON_COUNT} label={`seasons, each with one number: the mean of the peaks of the ${DISTRICTS.length} districts`} />
-            <Metric label="The peak is the highest monthly incidence from February to June">
-                <p>Most often it falls in {monthName(most.month)}: {most.count} of {ROWS.length} times. Incidence is the cases of the month for each 1,000 people.</p>
+            <Metric value={SEASON_COUNT} label={i18n.t('seasons, each with one number: the mean of the peaks of the {{districts}} districts', { districts: DISTRICTS.length })} />
+            <Metric label={i18n.t('The peak is the highest monthly incidence from February to June')}>
+                <p>{i18n.t('Most often it falls in {{month}}: {{peaks}} of {{all}} times. Incidence is the cases of the month for each 1,000 people.', { month: i18n.t(monthName(most.month)), peaks: most.count, all: ROWS.length })}</p>
             </Metric>
         </View>
     );
@@ -76,7 +81,7 @@ export const COUNTRY_Y: [number, number] = [Math.floor(Math.min(...SEASON_MEANS.
 /** The classes of the shaded ranges, widest first, in the blues Chap uses for the 80% and 50% ranges of a forecast. */
 const RANGE_STYLES = ['stat-range', 'stat-range-inner'];
 const countryAt = (temperature: number) => linePrediction(COUNTRY_LINE, temperature);
-const seasonKey = <span><span className="key key-week" /> one season, the mean over the districts</span>;
+const seasonKey = () => <span><span className="key key-week" /> {i18n.t('one season, the mean over the districts')}</span>;
 
 /**
  * The whole country, one point for each season: the mean peak incidence against the mean January temperature.
@@ -98,58 +103,58 @@ export const CountryLine = ({ show }: { show: 'points' | 'line' | 'errors' | 'pr
     ];
     return (
         <View
-            plot={<Plot x={COUNTRY_X} y={COUNTRY_Y} marks={marks} xLabel={TEMPERATURE_AXIS} yLabel={PEAK_AXIS} label="The mean peak incidence of each season against the mean temperature in January, for the whole country" />}
+            plot={<Plot x={COUNTRY_X} y={COUNTRY_Y} marks={marks} xLabel={i18n.t(TEMPERATURE_AXIS)} yLabel={i18n.t(PEAK_AXIS)} label={i18n.t('The mean peak incidence of each season against the mean temperature in January, for the whole country')} />}
             legend={(
                 <>
-                    {seasonKey}{show !== 'points' && lineKey}
-                    {show === 'range' && RANGES.map((range, index) => <span key={range.share}><span className={`key key-${RANGE_STYLES[index].slice(5)}`} /> the range said to hold {percent(range.share)} of the seasons</span>)}
-                    {show === 'errors' && <span><span className="key key-error" /> the error for one season</span>}
-                    {show === 'predict' && <span><span className="key key-bar" /> the prediction</span>}
+                    {seasonKey()}{show !== 'points' && lineKey()}
+                    {show === 'range' && RANGES.map((range, index) => <span key={range.share}><span className={`key key-${RANGE_STYLES[index].slice(5)}`} /> {i18n.t('the range said to hold {{share}} of the seasons', { share: percent(range.share) })}</span>)}
+                    {show === 'errors' && <span><span className="key key-error" /> {i18n.t('the error for one season')}</span>}
+                    {show === 'predict' && <span><span className="key key-bar" /> {i18n.t('the prediction')}</span>}
                 </>
             )}
         >
             {show === 'points' && (
                 <>
-                    <Metric value={`${Math.round(Math.min(...SEASON_MEANS.map(row => row.peak)))} to ${Math.round(Math.max(...SEASON_MEANS.map(row => row.peak)))}`} label="cases per 1,000 people in the peak month, over the seasons" />
-                    <Metric label="Eight covariates for each season">
-                        <p>Rainfall and mean temperature over the 1, 3, 6 and 12 months that end in January, just before the peak. The plot shows one of them.</p>
+                    <Metric value={i18n.t('{{from}} to {{to}}', { from: Math.round(Math.min(...SEASON_MEANS.map(row => row.peak))), to: Math.round(Math.max(...SEASON_MEANS.map(row => row.peak))) })} label={i18n.t('cases per 1,000 people in the peak month, over the seasons')} />
+                    <Metric label={i18n.t('Eight covariates for each season')}>
+                        <p>{i18n.t('Rainfall and mean temperature over the 1, 3, 6 and 12 months that end in January, just before the peak. The plot shows one of them.')}</p>
                     </Metric>
                 </>
             )}
             {show === 'range' && (
                 <>
                     {RANGES.map(range => (
-                        <Metric key={range.share} value={`±${one(range.width)}`} label={`cases per 1,000: the range said to hold ${percent(range.share)} of the seasons, the same width everywhere`}>
-                            <p>{range.inside} of {SEASON_COUNT} seasons fall inside it: {percent(range.inside / SEASON_COUNT)}.</p>
+                        <Metric key={range.share} value={`±${one(range.width)}`} label={i18n.t('cases per 1,000: the range said to hold {{share}} of the seasons, the same width everywhere', { share: percent(range.share) })}>
+                            <p>{i18n.t('{{inside}} of {{seasons}} seasons fall inside it: {{share}}.', { inside: range.inside, seasons: SEASON_COUNT, share: percent(range.inside / SEASON_COUNT) })}</p>
                         </Metric>
                     ))}
                 </>
             )}
             {show === 'line' && (
                 <>
-                    <Metric value={`+${one(COUNTRY_LINE.slope)}`} label="cases per 1,000 for each degree warmer: the slope of the line in this teaching example" />
-                    <Metric label="Training means finding this line">
-                        <p>Of all straight lines, it is the one that lies closest to the {SEASON_MEANS.length} points.</p>
+                    <Metric value={`+${one(COUNTRY_LINE.slope)}`} label={i18n.t('cases per 1,000 for each degree warmer: the slope of the line in this teaching example')} />
+                    <Metric label={i18n.t('Training means finding this line')}>
+                        <p>{i18n.t('Of all straight lines, it is the one that lies closest to the {{points}} points.', { points: SEASON_MEANS.length })}</p>
                     </Metric>
                 </>
             )}
             {show === 'errors' && (
                 <>
-                    <Metric value={one(COUNTRY_RMSE)} label="cases per 1,000: the RMSE, the root of the mean squared error" />
-                    <Metric value={percent(LARGEST_ERROR.share)} label={`of the squared error comes from one season, ${LARGEST_ERROR.season}`}>
-                        <p>An error twice as large counts four times as much.</p>
+                    <Metric value={one(COUNTRY_RMSE)} label={i18n.t('cases per 1,000: the RMSE, the root of the mean squared error')} />
+                    <Metric value={percent(LARGEST_ERROR.share)} label={i18n.t('of the squared error comes from one season, {{season}}', { season: LARGEST_ERROR.season })}>
+                        <p>{i18n.t('An error twice as large counts four times as much.')}</p>
                     </Metric>
                 </>
             )}
             {show === 'predict' && (
                 <>
                     <label className="stat-pick">
-                        January temperature
+                        {i18n.t('January temperature')}
                         <input type="range" min={COUNTRY_X[0]} max={COUNTRY_X[1]} step={0.1} value={temperature} onChange={event => setTemperature(Number(event.target.value))} />
-                        <output>{one(temperature)} °C</output>
+                        <output>{one(temperature)}{' °C'}</output>
                     </label>
-                    <Metric value={one(countryAt(temperature))} label="cases per 1,000: the predicted mean peak">
-                        <p>The model answers with the height of the line at that temperature.</p>
+                    <Metric value={one(countryAt(temperature))} label={i18n.t('cases per 1,000: the predicted mean peak')}>
+                        <p>{i18n.t('The model answers with the height of the line at that temperature.')}</p>
                     </Metric>
                 </>
             )}
@@ -157,7 +162,6 @@ export const CountryLine = ({ show }: { show: 'points' | 'line' | 'errors' | 'pr
     );
 };
 
-const DEGREE_NAMES: Record<number, string> = { 1: 'Straight line', 2: 'Degree 2', 4: 'Degree 4', 6: 'Degree 6' };
 /** An R squared for the table: two decimals, or a whole number when it is far below zero. */
 const score = (value: number) => (value < -10 ? `−${Math.round(-value).toLocaleString('en')}` : signed(value));
 
@@ -171,29 +175,29 @@ export const CurveFits = ({ step }: { step: number }) => {
     return (
         <View
             plot={(
-                <Plot x={COUNTRY_X} y={COUNTRY_Y} xLabel={TEMPERATURE_AXIS} yLabel={PEAK_AXIS} label={`The mean peak incidence of each season against January temperature, with a curve of degree ${current.degree}`}
+                <Plot x={COUNTRY_X} y={COUNTRY_Y} xLabel={i18n.t(TEMPERATURE_AXIS)} yLabel={i18n.t(PEAK_AXIS)} label={i18n.t('The mean peak incidence of each season against January temperature, with a curve of degree {{degree}}', { degree: current.degree })}
                     marks={[
                         { kind: 'curve', data: curveOf(current.at, COUNTRY_X, 200), className: current.degree === 1 ? 'stat-line' : 'stat-curve' },
                         { kind: 'points', data: SEASON_MEANS.map(row => ({ x: row.temperature, y: row.peak })), className: 'stat-week-strong', radius: 7 },
                     ]} />
             )}
-            legend={<>{seasonKey}<span><span className={`key ${current.degree === 1 ? 'key-line' : 'key-curve'}`} /> {current.degree === 1 ? 'linear regression' : `a curve of degree ${current.degree}: ${current.degree} covariates made from the temperature`}</span></>}
+            legend={<>{seasonKey()}<span><span className={`key ${current.degree === 1 ? 'key-line' : 'key-curve'}`} /> {current.degree === 1 ? i18n.t('linear regression') : i18n.t('a curve of degree {{degree}}: {{degree}} covariates made from the temperature', { degree: current.degree })}</span></>}
         >
             <table className="stat-table stat-scores">
                 <thead>
-                    <tr><th>R squared</th><th>Training data</th><th>Adjusted</th><th>Unseen seasons</th></tr>
+                    <tr><th>{i18n.t('R squared')}</th><th>{i18n.t('Training data')}</th><th>{i18n.t('Adjusted')}</th><th>{i18n.t('Unseen seasons')}</th></tr>
                 </thead>
                 <tbody>
                     {shown.map(curve => (
                         <tr key={curve.degree} className={curve === current ? 'stat-current' : undefined}>
-                            <td>{DEGREE_NAMES[curve.degree] ?? `Degree ${curve.degree}`}</td>
+                            <td>{curve.degree === 1 ? i18n.t('Straight line') : i18n.t('Degree {{degree}}', { degree: curve.degree })}</td>
                             <td>{score(curve.scores.r2)}</td><td>{score(curve.scores.adjusted)}</td><td>{score(curve.scores.cv)}</td>
                         </tr>
                     ))}
                 </tbody>
             </table>
-            <Metric label={`Unseen seasons: each season is predicted by a curve fitted to the other ${SEASON_MEANS.length - 1}`}>
-                <p>Zero is as good as guessing the mean of the other seasons. Below zero is worse than that.</p>
+            <Metric label={i18n.t('Unseen seasons: each season is predicted by a curve fitted to the other {{others}}', { others: SEASON_MEANS.length - 1 })}>
+                <p>{i18n.t('Zero is as good as guessing the mean of the other seasons. Below zero is worse than that.')}</p>
             </Metric>
         </View>
     );
@@ -214,7 +218,7 @@ export const CvRounds = ({ step }: { step: number }) => {
     return (
         <View
             plot={(
-                <Plot x={COUNTRY_X} y={range} xLabel={TEMPERATURE_AXIS} yLabel={PEAK_AXIS} label={`Cross-validation round with season ${round.season} left out: the curve fitted to the other seasons and its prediction`}
+                <Plot x={COUNTRY_X} y={range} xLabel={i18n.t(TEMPERATURE_AXIS)} yLabel={i18n.t(PEAK_AXIS)} label={i18n.t('Cross-validation round with season {{season}} left out: the curve fitted to the other seasons and its prediction', { season: round.season })}
                     marks={[
                         { kind: 'curve', data: curveOf(round.at, COUNTRY_X, 200), className: 'stat-curve' },
                         { kind: 'segments', className: 'stat-error-strong', data: [{ x: round.temperature, from: clipped, to: round.peak }] },
@@ -226,17 +230,19 @@ export const CvRounds = ({ step }: { step: number }) => {
             )}
             legend={(
                 <>
-                    <span><span className="key key-week" /> the {CV_ROUNDS.length - 1} seasons trained on</span>
-                    <span><span className="key key-left-out" /> the season left out</span>
-                    <span><span className="key key-curve" /> the curve of degree {ROUND_DEGREE} fitted without it</span>
-                    <span><span className="key key-bar" /> its prediction</span>
-                    <span><span className="key key-error" /> the error</span>
+                    <span><span className="key key-week" /> {i18n.t('the {{seasons}} seasons trained on', { seasons: CV_ROUNDS.length - 1 })}</span>
+                    <span><span className="key key-left-out" /> {i18n.t('the season left out')}</span>
+                    <span><span className="key key-curve" /> {i18n.t('the curve of degree {{degree}} fitted without it', { degree: ROUND_DEGREE })}</span>
+                    <span><span className="key key-bar" /> {i18n.t('its prediction')}</span>
+                    <span><span className="key key-error" /> {i18n.t('the error')}</span>
                 </>
             )}
         >
-            <Metric value={round.season} label={`is left out in this round. Its real mean peak was ${one(round.peak)} cases per 1,000`} />
-            <Metric value={(Math.abs(round.predicted) >= 1000 ? count(round.predicted) : one(round.predicted)).replace('-', '−')} label={`is what the curve predicts: ${Math.abs(round.predicted - round.peak) >= 1000 ? count(Math.abs(round.predicted - round.peak)) : one(Math.abs(round.predicted - round.peak))} off`}>
-                <p>{inPlot ? '' : 'The prediction is far outside the plot. '}The straight line fitted to the same {CV_ROUNDS.length - 1} seasons predicts {one(round.line)}.</p>
+            <Metric value={round.season} label={i18n.t('is left out in this round. Its real mean peak was {{peak}} cases per 1,000', { peak: one(round.peak) })} />
+            <Metric value={(Math.abs(round.predicted) >= 1000 ? count(round.predicted) : one(round.predicted)).replace('-', '−')} label={i18n.t('is what the curve predicts: {{error}} off', { error: Math.abs(round.predicted - round.peak) >= 1000 ? count(Math.abs(round.predicted - round.peak)) : one(Math.abs(round.predicted - round.peak)) })}>
+                <p>{inPlot
+                    ? i18n.t('The straight line fitted to the same {{seasons}} seasons predicts {{value}}.', { seasons: CV_ROUNDS.length - 1, value: one(round.line) })
+                    : i18n.t('The prediction is far outside the plot. The straight line fitted to the same {{seasons}} seasons predicts {{value}}.', { seasons: CV_ROUNDS.length - 1, value: one(round.line) })}</p>
             </Metric>
         </View>
     );
@@ -261,8 +267,8 @@ export const ScoreBars = ({ models, measures = 3, children }: { models: ScoredMo
     return (
         <View
             plot={(
-                <Plot x={[-0.6, models.length - 0.4]} y={[bottom, top]} xTicks={models.map((_, index) => index)} xTick={index => models[index]?.name ?? ''} xLabel="" yLabel="R squared"
-                    label="R squared on the training data, adjusted and cross-validated, for each model"
+                <Plot x={[-0.6, models.length - 0.4]} y={[bottom, top]} xTicks={models.map((_, index) => index)} xTick={index => (models[index] ? i18n.t(models[index].name) : '')} xLabel="" yLabel={i18n.t('R squared')}
+                    label={i18n.t('R squared on the training data, adjusted and cross-validated, for each model')}
                     marks={[
                         ...kinds.map((kind, kindIndex) => ({
                             kind: 'bars',
@@ -281,9 +287,9 @@ export const ScoreBars = ({ models, measures = 3, children }: { models: ScoredMo
             )}
             legend={(
                 <>
-                    <span><span className="key key-bar-muted" /> R squared on the training data</span>
-                    {measures >= 2 && <span><span className="key key-bar" /> adjusted R squared</span>}
-                    {measures >= 3 && <span><span className="key key-bar-second" /> R squared on seasons not used in training</span>}
+                    <span><span className="key key-bar-muted" /> {i18n.t('R squared on the training data')}</span>
+                    {measures >= 2 && <span><span className="key key-bar" /> {i18n.t('adjusted R squared')}</span>}
+                    {measures >= 3 && <span><span className="key key-bar-second" /> {i18n.t('R squared on seasons not used in training')}</span>}
                 </>
             )}
         >
@@ -304,18 +310,18 @@ export const CovariateScores = () => {
     return (
         <View
             plot={(
-                <Plot x={[-0.6, SINGLE.length - 0.4]} y={[bottom, top]} xTicks={SINGLE.map((_, index) => index)} xTick={index => SINGLE[index]?.short ?? ''} xLabel="The covariate, and how many months up to January it sums up"
-                    yLabel="R squared on unseen seasons" label="R squared on unseen seasons for a linear regression on each covariate alone"
+                <Plot x={[-0.6, SINGLE.length - 0.4]} y={[bottom, top]} xTicks={SINGLE.map((_, index) => index)} xTick={index => (SINGLE[index] ? i18n.t(SINGLE[index].short) : '')} xLabel={i18n.t('The covariate, and how many months up to January it sums up')}
+                    yLabel={i18n.t('R squared on unseen seasons')} label={i18n.t('R squared on unseen seasons for a linear regression on each covariate alone')}
                     marks={[
                         { kind: 'bars', className: 'stat-bar-second', data: SINGLE.map((item, index) => ({ x: index, y: item.scores.cv, width: 0.7 })) },
                         { kind: 'labels', className: 'stat-bar-label', data: SINGLE.map((item, index) => ({ x: index, y: item.scores.cv >= 0 ? item.scores.cv + gap : item.scores.cv - gap * 2.4, text: signed(item.scores.cv) })) },
                     ]} />
             )}
-            legend={<span><span className="key key-bar-second" /> R squared on seasons not used in training, for a line on that covariate alone</span>}
+            legend={<span><span className="key key-bar-second" /> {i18n.t('R squared on seasons not used in training, for a line on that covariate alone')}</span>}
         >
-            <Metric value={signed(best.scores.cv)} label={`for the best one: ${best.label}`} />
-            <Metric value={signed(worst.scores.cv)} label={`for the worst one: ${worst.label}`}>
-                <p>The same weather, summed up over different months, gives very different models. Measured the same way, they can be compared.</p>
+            <Metric value={signed(best.scores.cv)} label={i18n.t('for the best one: {{covariate}}', { covariate: i18n.t(best.label) })} />
+            <Metric value={signed(worst.scores.cv)} label={i18n.t('for the worst one: {{covariate}}', { covariate: i18n.t(worst.label) })}>
+                <p>{i18n.t('The same weather, summed up over different months, gives very different models. Measured the same way, they can be compared.')}</p>
             </Metric>
         </View>
     );
@@ -335,25 +341,28 @@ export const ManyModels = () => {
     return (
         <View
             plot={(
-                <Plot x={[low, 0.7]} y={[0, Math.ceil((Math.max(...bars.map(bar => bar.y)) + 1) / 10) * 10]} xTicks={[-1, -0.5, 0, 0.5]} xTick={tick => (tick === low ? `${signed(low)} or lower` : signed(tick))}
-                    xLabel="R squared on seasons not used in training" yLabel="Number of models" label="How many of the 255 models have each cross-validated R squared"
+                <Plot x={[low, 0.7]} y={[0, Math.ceil((Math.max(...bars.map(bar => bar.y)) + 1) / 10) * 10]} xTicks={[-1, -0.5, 0, 0.5]} xTick={tick => (tick === low ? i18n.t('{{value}} or lower', { value: signed(low) }) : signed(tick))}
+                    xLabel={i18n.t('R squared on seasons not used in training')} yLabel={i18n.t('Number of models')} label={i18n.t('How many of the 255 models have each cross-validated R squared')}
                     marks={[
                         { kind: 'bars', className: 'stat-bar-muted', data: bars },
                         { kind: 'marker', x: best.cv, className: 'stat-marker' },
                     ]} />
             )}
-            legend={<><span><span className="key key-bar-muted" /> the {CLIMATE_SELECTION.count} models</span><span><span className="key key-marker" /> the best one</span></>}
+            legend={<><span><span className="key key-bar-muted" /> {i18n.t('the {{models}} models', { models: CLIMATE_SELECTION.count })}</span><span><span className="key key-marker" /> {i18n.t('the best one')}</span></>}
         >
-            <Metric value={signed(best.cv)} label={`R squared on unseen seasons for the best of the ${CLIMATE_SELECTION.count} models`}>
-                <p>It uses {best.picked.length} of the 8 covariates. The model in the middle has {signed(CLIMATE_SELECTION.medianCv)}.</p>
+            <Metric value={signed(best.cv)} label={i18n.t('R squared on unseen seasons for the best of the {{models}} models', { models: CLIMATE_SELECTION.count })}>
+                <p>{i18n.t('It uses {{picked}} of the 8 covariates. The model in the middle has {{median}}.', { picked: best.picked.length, median: signed(CLIMATE_SELECTION.medianCv) })}</p>
             </Metric>
-            <Metric label="Can we report this score?">
-                <p>Every model was scored on seasons it had not seen. But this score is also the reason the model was chosen.</p>
+            <Metric label={i18n.t('Can we report this score?')}>
+                <p>{i18n.t('Every model was scored on seasons it had not seen. But this score is also the reason the model was chosen.')}</p>
             </Metric>
         </View>
     );
 };
 
+
+/** The months shortened for the plot, English, marked with N_: one for each month, January first. */
+const MONTH_SHORT = [N_('Jan'), N_('Feb'), N_('Mar'), N_('Apr'), N_('May'), N_('Jun'), N_('Jul'), N_('Aug'), N_('Sep'), N_('Oct'), N_('Nov'), N_('Dec')];
 
 /** For each month of the year: the mean of the country's cases over the years against how much they vary, next to a Poisson. */
 export const MonthlySpread = () => {
@@ -366,19 +375,19 @@ export const MonthlySpread = () => {
     return (
         <View
             plot={(
-                <Plot x={range} y={[0, spreadTop]} xTicks={Array.from({ length: range[1] / 100000 + 1 }, (_, index) => index * 100000)} xTick={short} yTick={short} xLabel="Mean cases in that month of the year" yLabel="Spread of those cases over the years"
-                    label="The spread of the monthly cases against their mean, one point for each month of the year"
+                <Plot x={range} y={[0, spreadTop]} xTicks={Array.from({ length: range[1] / 100000 + 1 }, (_, index) => index * 100000)} xTick={short} yTick={short} xLabel={i18n.t('Mean cases in that month of the year')} yLabel={i18n.t('Spread of those cases over the years')}
+                    label={i18n.t('The spread of the monthly cases against their mean, one point for each month of the year')}
                     marks={[
                         { kind: 'points', data: MONTH_CASES.map(row => ({ x: row.mean, y: row.spread })), className: 'stat-week-strong', radius: 8 },
-                        { kind: 'labels', className: 'stat-point-label', data: MONTH_CASES.map(row => ({ x: row.mean, y: row.spread + spreadTop * 0.035, text: row.name.slice(0, 3) })) },
+                        { kind: 'labels', className: 'stat-point-label', data: MONTH_CASES.map(row => ({ x: row.mean, y: row.spread + spreadTop * 0.035, text: i18n.t(MONTH_SHORT[row.month - 1] ?? row.name.slice(0, 3)) })) },
                         { kind: 'curve', data: curveOf(value => Math.sqrt(value), range), className: 'stat-curve' },
                     ]} />
             )}
-            legend={<><span><span className="key key-week" /> one month of the year</span><span><span className="key key-curve" /> the spread of a Poisson with the same mean every year</span></>}
+            legend={<><span><span className="key key-week" /> {i18n.t('one month of the year')}</span><span><span className="key key-curve" /> {i18n.t('the spread of a Poisson with the same mean every year')}</span></>}
         >
-            <Metric value={`${thousands(smallest.mean)} ± ${thousands(smallest.spread)}`} label={`cases in ${smallest.name}, the month with the fewest`} />
-            <Metric value={`${thousands(largest.mean)} ± ${thousands(largest.spread)}`} label={`in ${largest.name}, the month with the most`}>
-                <p>The spread is the standard deviation over {largest.years} years. Its correlation with the mean is {two(CASES_MEAN_SPREAD_CORRELATION)}. A Poisson with the same expected number every year would give ±{count(Math.sqrt(largest.mean))}.</p>
+            <Metric value={`${thousands(smallest.mean)} ± ${thousands(smallest.spread)}`} label={i18n.t('cases in {{month}}, the month with the fewest', { month: i18n.t(smallest.name) })} />
+            <Metric value={`${thousands(largest.mean)} ± ${thousands(largest.spread)}`} label={i18n.t('in {{month}}, the month with the most', { month: i18n.t(largest.name) })}>
+                <p>{i18n.t('The spread is the standard deviation over {{years}} years. Its correlation with the mean is {{correlation}}. A Poisson with the same expected number every year would give ±{{spread}}.', { years: largest.years, correlation: two(CASES_MEAN_SPREAD_CORRELATION), spread: count(Math.sqrt(largest.mean)) })}</p>
             </Metric>
         </View>
     );
@@ -388,7 +397,7 @@ export const MonthlySpread = () => {
 export const LINE_MEASURES = { rmse: one(COUNTRY_RMSE), mae: one(COUNTRY_MAE), r2: two(COUNTRY_R2) };
 
 type NestedRound = { season: number; peak: number; picked: number[]; inner: number; predicted: number };
-const STAGES = ['Leave one season out as test data', 'Choose the model on the other seasons, by cross-validation', 'Test the chosen model on the season left out', 'Repeat for every season'];
+const STAGES = [N_('Leave one season out as test data'), N_('Choose the model on the other seasons, by cross-validation'), N_('Test the chosen model on the season left out'), N_('Repeat for every season')];
 /** How many inner rounds of the first outer round, and how many outer rounds, are shown before skipping to the end. */
 const SHOWN = 4;
 type NestedState = { outer: number; kind: 'out' | 'inner' | 'chosen' | 'tested' | 'all'; inner: number };
@@ -420,43 +429,43 @@ const NestedProcess = ({ rounds, models, step, children }: { rounds: NestedRound
     const values = rounds.flatMap(round => [round.peak, round.predicted]);
     const range: [number, number] = [Math.floor(Math.min(...values) / 10) * 10, Math.ceil((Math.max(...values) + 2) / 10) * 10];
     const points = (wanted: string, className: string, radius: number): Mark => ({ kind: 'points', className, radius, data: rounds.filter(round => role(round) === wanted).map(round => ({ x: round.season, y: round.peak })) });
-    const chosen = test.picked.length === 1 ? lowerFirst(COVARIATE_LABELS[test.picked[0]]) : `one with ${test.picked.length} covariates`;
-    const caption = all ? `Every season has been the test season once. The errors together give the score.`
-        : kind === 'out' && outer === 0 ? `${test.season} is left out as test data. It has no part in anything until a model is chosen.`
-        : kind === 'out' ? `Outer round ${outer + 1} of ${rounds.length}: ${test.season} is left out. The choice starts again without it, and ${rounds[outer - 1].season} is training data again.`
-        : validation ? `Inner round ${inner + 1} of ${others.length}: each of the ${models} models is trained on the ${others.length - 1} training seasons and predicts ${validation.season}. ${test.season} stays out.`
-        : kind === 'chosen' ? `After all ${others.length} inner rounds the best of the ${models} models, ${chosen}, scores ${signed(test.inner)}. It is chosen without ${test.season}.`
-        : outer === 0 ? `The chosen model, trained on the ${others.length} seasons, predicts ${one(test.predicted)} for ${test.season}. The real peak was ${one(test.peak)}.`
-        : `After its ${others.length} inner rounds the best model is ${chosen}. It predicts ${one(test.predicted)} for ${test.season}. The real peak was ${one(test.peak)}.`;
+    const chosen = test.picked.length === 1 ? lowerFirst(i18n.t(COVARIATE_LABELS[test.picked[0]])) : i18n.t('one with {{covariates}} covariates', { covariates: test.picked.length });
+    const caption = all ? i18n.t('Every season has been the test season once. The errors together give the score.')
+        : kind === 'out' && outer === 0 ? i18n.t('{{season}} is left out as test data. It has no part in anything until a model is chosen.', { season: test.season })
+        : kind === 'out' ? i18n.t('Outer round {{round}} of {{rounds}}: {{season}} is left out. The choice starts again without it, and {{previous}} is training data again.', { round: outer + 1, rounds: rounds.length, season: test.season, previous: rounds[outer - 1].season })
+        : validation ? i18n.t('Inner round {{round}} of {{rounds}}: each of the {{models}} models is trained on the {{training}} training seasons and predicts {{validation}}. {{test}} stays out.', { round: inner + 1, rounds: others.length, models, training: others.length - 1, validation: validation.season, test: test.season })
+        : kind === 'chosen' ? i18n.t('After all {{rounds}} inner rounds the best of the {{models}} models, {{chosen}}, scores {{score}}. It is chosen without {{season}}.', { rounds: others.length, models, chosen, score: signed(test.inner), season: test.season })
+        : outer === 0 ? i18n.t('The chosen model, trained on the {{seasons}} seasons, predicts {{predicted}} for {{season}}. The real peak was {{peak}}.', { seasons: others.length, predicted: one(test.predicted), season: test.season, peak: one(test.peak) })
+        : i18n.t('After its {{rounds}} inner rounds the best model is {{chosen}}. It predicts {{predicted}} for {{season}}. The real peak was {{peak}}.', { rounds: others.length, chosen, predicted: one(test.predicted), season: test.season, peak: one(test.peak) });
     return (
         <div className="stat-nested">
             <ol className="stat-stages">
-                {STAGES.map((text, index) => <li key={text} className={index === stage ? 'stat-stage-current' : undefined}><span>{index + 1}</span>{text}</li>)}
+                {STAGES.map((text, index) => <li key={text} className={index === stage ? 'stat-stage-current' : undefined}><span>{index + 1}</span>{i18n.t(text)}</li>)}
             </ol>
-            <div className="stat-strip" role="img" aria-label="The seasons, each in the role it has in this round">
+            <div className="stat-strip" role="img" aria-label={i18n.t('The seasons, each in the role it has in this round')}>
                 {rounds.map(round => <span key={round.season} className={`stat-role-${role(round)}`}>{round.season}</span>)}
             </div>
             <div className="split split-wide stat-view">
                 <div className="split-main">
-                    <Plot x={[rounds[0].season - 0.7, rounds[rounds.length - 1].season + 0.7]} y={range} height={300} xTicks={rounds.filter(round => round.season % 2 === 0).map(round => round.season)} xLabel="Season" yLabel="Peak, cases per 1,000"
-                        label="The real peak of each season, coloured by its role in this round, and the predictions of the chosen models"
+                    <Plot x={[rounds[0].season - 0.7, rounds[rounds.length - 1].season + 0.7]} y={range} height={300} xTicks={rounds.filter(round => round.season % 2 === 0).map(round => round.season)} xLabel={i18n.t('Season')} yLabel={i18n.t('Peak, cases per 1,000')}
+                        label={i18n.t('The real peak of each season, coloured by its role in this round, and the predictions of the chosen models')}
                         marks={[
                             { kind: 'segments', className: 'stat-error-strong', data: predicted.map(round => ({ x: round.season, from: round.predicted, to: round.peak })) },
                             points('training', 'stat-week-strong', 7), points('done', 'stat-week-strong', 7), points('validation', 'stat-validation', 10), points('test', 'stat-test', 10),
                             { kind: 'points', className: 'stat-chosen', radius: 7, data: predicted.map(round => ({ x: round.season, y: round.predicted })) },
                         ]} />
                     <p className="legend-line">
-                        {!all && <span><span className="key key-test" /> test: left out of everything</span>}
-                        {!all && <span><span className="key key-validation" /> validation: left out of this inner round</span>}
-                        <span><span className="key key-week" /> {all ? 'the real peak of the season' : 'training'}</span>
-                        <span><span className="key key-predicted" /> prediction for a test season</span>
-                        {all && <span><span className="key key-error" /> the error</span>}
+                        {!all && <span><span className="key key-test" /> {i18n.t('test: left out of everything')}</span>}
+                        {!all && <span><span className="key key-validation" /> {i18n.t('validation: left out of this inner round')}</span>}
+                        <span><span className="key key-week" /> {all ? i18n.t('the real peak of the season') : i18n.t('training')}</span>
+                        <span><span className="key key-predicted" /> {i18n.t('prediction for a test season')}</span>
+                        {all && <span><span className="key key-error" /> {i18n.t('the error')}</span>}
                     </p>
                     <p className="stat-now">{caption}</p>
-                    <p className="muted">Malawi, the mean over {DISTRICTS.length} districts, seasons {SEASONS.first} to {SEASONS.last} without {SEASON_LEFT_OUT}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land. R and T: rainfall and temperature over that many months up to January.</p>
+                    <p className="muted">{sourceNote()} {i18n.t('R and T: rainfall and temperature over that many months up to January.')}</p>
                 </div>
                 <table className="stat-table stat-rounds">
-                    <thead><tr><th>Season left out</th><th>Model chosen</th><th>Error on that season</th></tr></thead>
+                    <thead><tr><th>{i18n.t('Season left out')}</th><th>{i18n.t('Model chosen')}</th><th>{i18n.t('Error on that season')}</th></tr></thead>
                     <tbody>
                         {rounds.map((round, index) => {
                             const choiceKnown = all || index < outer || (index === outer && (kind === 'chosen' || kind === 'tested'));
@@ -481,18 +490,16 @@ const NestedProcess = ({ rounds, models, step, children }: { rounds: NestedRound
 /** Nested cross-validation with all the models that use some of the eight covariates. */
 export const NestedRounds = ({ step }: { step: number }) => (
     <NestedProcess rounds={NESTED_ROUNDS} models={CLIMATE_SELECTION.count} step={step}>
-        R squared: <strong>{signed(CLIMATE_SELECTION.best.cv)}</strong> when the model was chosen on all the seasons, <strong>{signed(NESTED_R2)}</strong> from nested cross-validation. {NESTED_CHOICES.different} different models were chosen.
+        {rich(i18n.t('R squared: <strong>{{chosen}}</strong> when the model was chosen on all the seasons, <strong>{{nested}}</strong> from nested cross-validation. {{different}} different models were chosen.', { chosen: signed(CLIMATE_SELECTION.best.cv), nested: signed(NESTED_R2), different: NESTED_CHOICES.different }))}
     </NestedProcess>
 );
 
 /** Nested cross-validation when the choice is only among the eight models with one covariate each. */
 export const NestedSingle = ({ step }: { step: number }) => (
     <NestedProcess rounds={SINGLE_NESTED_ROUNDS} models={SINGLE.length} step={step}>
-        R squared: <strong>{signed(SINGLE_CHOSEN_ON_ALL.cv)}</strong> when the model was chosen on all the seasons, <strong>{signed(SINGLE_NESTED_R2)}</strong> from nested cross-validation. With {CLIMATE_SELECTION.count} models it fell from {signed(CLIMATE_SELECTION.best.cv)} to {signed(NESTED_R2)}.
+        {rich(i18n.t('R squared: <strong>{{chosen}}</strong> when the model was chosen on all the seasons, <strong>{{nested}}</strong> from nested cross-validation. With {{models}} models it fell from {{before}} to {{after}}.', { chosen: signed(SINGLE_CHOSEN_ON_ALL.cv), nested: signed(SINGLE_NESTED_R2), models: CLIMATE_SELECTION.count, before: signed(CLIMATE_SELECTION.best.cv), after: signed(NESTED_R2) }))}
     </NestedProcess>
 );
-
-const SOURCE_NOTE = `Malawi, the mean over ${DISTRICTS.length} districts, seasons ${SEASONS.first} to ${SEASONS.last} without ${SEASON_LEFT_OUT}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land.`;
 
 /** The eight candidate models side by side: the seasons against each covariate, with the line fitted to all of them. */
 export const CandidateLines = () => {
@@ -508,27 +515,27 @@ export const CandidateLines = () => {
                     const y = (value: number) => pad + (1 - (value - low) / (high - low)) * (height - 2 * pad);
                     return (
                         <figure key={model.key} className={model === SINGLE_BEST ? 'stat-candidate-best' : undefined}>
-                            <figcaption>{model.label}</figcaption>
-                            <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Peak incidence against ${lowerFirst(model.label)}, with the fitted line`}>
+                            <figcaption>{i18n.t(model.label)}</figcaption>
+                            <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={i18n.t('Peak incidence against {{covariate}}, with the fitted line', { covariate: lowerFirst(i18n.t(model.label)) })}>
                                 <rect className="stat-candidate-frame" x={0.5} y={0.5} width={width - 1} height={height - 1} />
                                 <line className="stat-line" x1={x(from)} x2={x(to)} y1={y(linePrediction(model.line, from))} y2={y(linePrediction(model.line, to))} />
                                 {model.values.map((value, index) => <circle key={SEASON_MEANS[index].season} className="stat-week-strong" cx={x(value)} cy={y(peaks[index])} r={4.5} />)}
                             </svg>
-                            <span><strong>R squared {two(model.scores.r2)}</strong> · {one(from)} to {one(to)} {model.unit}</span>
+                            <span>{rich(i18n.t('<strong>R squared {{r2}}</strong> · {{from}} to {{to}} {{unit}}', { r2: two(model.scores.r2), from: one(from), to: one(to), unit: model.unit }))}</span>
                         </figure>
                     );
                 })}
             </div>
             <p className="legend-line">
-                <span><span className="key key-week" /> one season: its mean peak incidence (up) against the covariate (across)</span>
-                <span><span className="key key-line" /> the line fitted to all {SEASON_COUNT} seasons</span>
+                <span><span className="key key-week" /> {i18n.t('one season: its mean peak incidence (up) against the covariate (across)')}</span>
+                <span><span className="key key-line" /> {i18n.t('the line fitted to all {{seasons}} seasons', { seasons: SEASON_COUNT })}</span>
             </p>
-            <p className="muted">{SOURCE_NOTE}</p>
+            <p className="muted">{sourceNote()}</p>
         </div>
     );
 };
 
-const SELECTION_STAGES = ['Leave one season out', 'Fit the eight lines to the other seasons and choose the highest R squared', 'The chosen line predicts the season left out', 'Repeat for every season'];
+const SELECTION_STAGES = [N_('Leave one season out'), N_('Fit the eight lines to the other seasons and choose the highest R squared'), N_('The chosen line predicts the season left out'), N_('Repeat for every season')];
 type SelectionState = { round: number; kind: 'out' | 'choose' | 'test' | 'all' };
 const SELECTION_STATES: SelectionState[] = [
     { round: 0, kind: 'out' },
@@ -556,24 +563,26 @@ export const SelectionRounds = ({ step }: { step: number }) => {
     const [from, to] = [Math.min(...model.values), Math.max(...model.values)];
     const domain: [number, number] = [from - (to - from) * 0.06, to + (to - from) * 0.06];
     const picks = SINGLE_FITS.map((item, index) => ({ item, count: rounds.filter(item_ => item_.chosen === index).length })).filter(pick => pick.count > 0).sort((a, b) => b.count - a.count);
-    const caption = all ? 'Every season has been left out once. The errors together give the score of the whole procedure, the choice included.'
-        : kind === 'out' ? `${round.season} is left out. It has no part in the choice or in the training.`
-        : kind === 'choose' ? `${at > 0 ? `Round ${at + 1}: ${round.season} is left out. ` : ''}The eight lines are fitted to the other ${rounds.length - 1} seasons. The highest R squared on those seasons: ${lowerFirst(model.label)}, ${two(round.candidates[round.chosen].r2)}.`
-        : `The chosen line, fitted without ${round.season}, predicts ${one(round.predicted)} for it. The real peak was ${one(round.peak)}.`;
+    const fitted = { round: at + 1, season: round.season, others: rounds.length - 1, covariate: lowerFirst(i18n.t(model.label)), r2: two(round.candidates[round.chosen].r2) };
+    const caption = all ? i18n.t('Every season has been left out once. The errors together give the score of the whole procedure, the choice included.')
+        : kind === 'out' ? i18n.t('{{season}} is left out. It has no part in the choice or in the training.', { season: round.season })
+        : kind === 'choose' && at > 0 ? i18n.t('Round {{round}}: {{season}} is left out. The eight lines are fitted to the other {{others}} seasons. The highest R squared on those seasons: {{covariate}}, {{r2}}.', fitted)
+        : kind === 'choose' ? i18n.t('The eight lines are fitted to the other {{others}} seasons. The highest R squared on those seasons: {{covariate}}, {{r2}}.', fitted)
+        : i18n.t('The chosen line, fitted without {{season}}, predicts {{predicted}} for it. The real peak was {{peak}}.', { season: round.season, predicted: one(round.predicted), peak: one(round.peak) });
     return (
         <div className="stat-nested">
             <ol className="stat-stages">
-                {SELECTION_STAGES.map((text, index) => <li key={text} className={index === stage ? 'stat-stage-current' : undefined}><span>{index + 1}</span>{text}</li>)}
+                {SELECTION_STAGES.map((text, index) => <li key={text} className={index === stage ? 'stat-stage-current' : undefined}><span>{index + 1}</span>{i18n.t(text)}</li>)}
             </ol>
-            <div className="stat-strip" role="img" aria-label="The seasons, with the one left out in this round marked">
+            <div className="stat-strip" role="img" aria-label={i18n.t('The seasons, with the one left out in this round marked')}>
                 {rounds.map(item => <span key={item.season} className={!all && item === round ? 'stat-role-test' : undefined}>{item.season}</span>)}
             </div>
             <div className="split split-wide stat-view">
                 <div className="split-main">
                     {kind === 'choose' && (
-                        <Plot x={[-0.6, SINGLE_FITS.length - 0.4]} y={[0, top]} height={300} xTicks={SINGLE_FITS.map((_, index) => index)} xTick={index => SINGLE_FITS[index]?.short ?? ''}
-                            xLabel="The covariate, and how many months up to January it sums up" yLabel="R squared, training data"
-                            label={`R squared on the training seasons for each of the eight lines, with season ${round.season} left out`}
+                        <Plot x={[-0.6, SINGLE_FITS.length - 0.4]} y={[0, top]} height={300} xTicks={SINGLE_FITS.map((_, index) => index)} xTick={index => (SINGLE_FITS[index] ? i18n.t(SINGLE_FITS[index].short) : '')}
+                            xLabel={i18n.t('The covariate, and how many months up to January it sums up')} yLabel={i18n.t('R squared, training data')}
+                            label={i18n.t('R squared on the training seasons for each of the eight lines, with season {{season}} left out', { season: round.season })}
                             marks={[
                                 { kind: 'bars', className: 'stat-bar-muted', data: round.candidates.map((candidate, index) => ({ x: index, y: candidate.r2, width: 0.7 })).filter((_, index) => index !== round.chosen) },
                                 { kind: 'bars', className: 'stat-bar', data: [{ x: round.chosen, y: round.candidates[round.chosen].r2, width: 0.7 }] },
@@ -581,8 +590,8 @@ export const SelectionRounds = ({ step }: { step: number }) => {
                             ]} />
                     )}
                     {kind === 'test' && (
-                        <Plot x={domain} y={[20, 70]} height={300} xLabel={`${model.label}, ${model.unit}`} yLabel="Peak, cases per 1,000"
-                            label={`The seasons against ${lowerFirst(model.label)}, the line fitted without season ${round.season} and its prediction for that season`}
+                        <Plot x={domain} y={[20, 70]} height={300} xLabel={`${i18n.t(model.label)}, ${model.unit}`} yLabel={i18n.t('Peak, cases per 1,000')}
+                            label={i18n.t('The seasons against {{covariate}}, the line fitted without season {{season}} and its prediction for that season', { covariate: lowerFirst(i18n.t(model.label)), season: round.season })}
                             marks={[
                                 { kind: 'curve', className: 'stat-line', data: curveOf(value => linePrediction(round.candidates[round.chosen].line, value), domain, 2) },
                                 { kind: 'segments', className: 'stat-error-strong', data: [{ x: round.x, from: round.predicted, to: round.peak }] },
@@ -592,8 +601,8 @@ export const SelectionRounds = ({ step }: { step: number }) => {
                             ]} />
                     )}
                     {(kind === 'out' || all) && (
-                        <Plot x={seasonAxis.x} y={[20, 70]} height={300} xTicks={seasonAxis.ticks} xLabel="Season" yLabel="Peak, cases per 1,000"
-                            label="The real peak of each season and the prediction of the line chosen without that season"
+                        <Plot x={seasonAxis.x} y={[20, 70]} height={300} xTicks={seasonAxis.ticks} xLabel={i18n.t('Season')} yLabel={i18n.t('Peak, cases per 1,000')}
+                            label={i18n.t('The real peak of each season and the prediction of the line chosen without that season')}
                             marks={[
                                 { kind: 'segments', className: 'stat-error-strong', data: done.map(item => ({ x: item.season, from: item.predicted, to: item.peak })) },
                                 { kind: 'points', className: 'stat-week-strong', radius: 7, data: rounds.filter(item => all || item !== round).map(item => ({ x: item.season, y: item.peak })) },
@@ -602,19 +611,19 @@ export const SelectionRounds = ({ step }: { step: number }) => {
                             ]} />
                     )}
                     <p className="legend-line">
-                        {kind === 'choose' && <span><span className="key key-bar" /> the line chosen in this round</span>}
-                        {kind === 'choose' && <span><span className="key key-bar-muted" /> the other seven</span>}
-                        {(kind === 'out' || kind === 'test') && <span><span className="key key-test" /> the season left out</span>}
-                        {kind !== 'choose' && <span><span className="key key-week" /> {all ? 'the real peak of the season' : 'the seasons trained on'}</span>}
-                        {kind === 'test' && <span><span className="key key-line" /> the chosen line</span>}
-                        {(kind === 'test' || all) && <span><span className="key key-predicted" /> {all ? 'the prediction of the line chosen without that season' : 'its prediction'}</span>}
-                        {(kind === 'test' || all) && <span><span className="key key-error" /> the error</span>}
+                        {kind === 'choose' && <span><span className="key key-bar" /> {i18n.t('the line chosen in this round')}</span>}
+                        {kind === 'choose' && <span><span className="key key-bar-muted" /> {i18n.t('the other seven')}</span>}
+                        {(kind === 'out' || kind === 'test') && <span><span className="key key-test" /> {i18n.t('the season left out')}</span>}
+                        {kind !== 'choose' && <span><span className="key key-week" /> {all ? i18n.t('the real peak of the season') : i18n.t('the seasons trained on')}</span>}
+                        {kind === 'test' && <span><span className="key key-line" /> {i18n.t('the chosen line')}</span>}
+                        {(kind === 'test' || all) && <span><span className="key key-predicted" /> {all ? i18n.t('the prediction of the line chosen without that season') : i18n.t('its prediction')}</span>}
+                        {(kind === 'test' || all) && <span><span className="key key-error" /> {i18n.t('the error')}</span>}
                     </p>
                     <p className="stat-now">{caption}</p>
-                    <p className="muted">{SOURCE_NOTE}</p>
+                    <p className="muted">{sourceNote()}</p>
                 </div>
                 <table className="stat-table stat-rounds">
-                    <thead><tr><th>Season left out</th><th>Line chosen</th><th>Error on that season</th></tr></thead>
+                    <thead><tr><th>{i18n.t('Season left out')}</th><th>{i18n.t('Line chosen')}</th><th>{i18n.t('Error on that season')}</th></tr></thead>
                     <tbody>
                         {rounds.map((item, index) => {
                             const chosenKnown = all || index < at || (index === at && kind !== 'out');
@@ -623,7 +632,7 @@ export const SelectionRounds = ({ step }: { step: number }) => {
                             return (
                                 <tr key={item.season} className={!all && item === round ? 'stat-current' : undefined}>
                                     <td>{item.season}</td>
-                                    <td>{chosenKnown ? SINGLE_FITS[item.chosen].short : ''}</td>
+                                    <td>{chosenKnown ? i18n.t(SINGLE_FITS[item.chosen].short) : ''}</td>
                                     <td>{tested ? `${error < 0 ? '−' : '+'}${one(Math.abs(error))}` : ''}</td>
                                 </tr>
                             );
@@ -631,7 +640,11 @@ export const SelectionRounds = ({ step }: { step: number }) => {
                     </tbody>
                     {all && (
                         <tfoot><tr><td colSpan={3}>
-                            R squared: <strong>{two(SINGLE_BEST.scores.r2)}</strong> on the training data for the line chosen on all the seasons, <strong>{signed(SELECTION_R2)}</strong> for the procedure on unseen seasons. {picks.map(pick => `${pick.item.short} was chosen in ${pick.count} rounds`).join(', ')}.
+                            {rich(i18n.t('R squared: <strong>{{training}}</strong> on the training data for the line chosen on all the seasons, <strong>{{unseen}}</strong> for the procedure on unseen seasons. {{picks}}.', {
+                                training: two(SINGLE_BEST.scores.r2),
+                                unseen: signed(SELECTION_R2),
+                                picks: picks.map(pick => i18n.t('{{covariate}} was chosen in {{rounds}} rounds', { covariate: i18n.t(pick.item.short), rounds: pick.count })).join(', '),
+                            }))}
                         </td></tr></tfoot>
                     )}
                 </table>

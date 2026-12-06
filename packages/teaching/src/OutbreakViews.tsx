@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { UncertaintyAreaChart, getPeriodNameFromId, type PredictionOrgUnitSeries } from '@chap-blocks/ui';
 import { OutbreakMetricsTable } from '@chap-blocks/ui/tables';
 import type { CaseSeries } from '@learning-material/data';
+import { i18n, rich } from '@learning-material/deck';
 import { BASELINES, baselineById, type BaselineId } from './baselines';
 import {
     LEVEL, OUTBREAK_HORIZON, OUTBREAK_METRIC_CATALOG, STD_MULTIPLIER, confusion, forecastOrigins, outbreakForecast, outbreakMetricsRow, type OutbreakCell,
@@ -44,24 +45,28 @@ export const OutbreakMetricsDemo = ({ data, initialLastSeen = '202403' }: { data
         () => (lastSeen ? outbreakForecast(data.cases, baselineById(baseline).forecast, lastSeen) : []),
         [data, baseline, lastSeen],
     );
-    if (!lastSeen || cells.length < 2) return <p className="muted">This dataset has too few earlier years to set an outbreak threshold.</p>;
+    if (!lastSeen || cells.length < 2) return <p className="muted">{i18n.t('This dataset has too few earlier years to set an outbreak threshold.')}</p>;
     const counts = confusion(cells);
+    // The level is English in the data; the table shows it, and finds its threshold, by the translated name.
+    const level = i18n.t(LEVEL);
+    const row = outbreakMetricsRow(counts);
+    const metrics = OUTBREAK_METRIC_CATALOG.map(metric => ({ ...metric, displayName: i18n.t(metric.displayName), description: i18n.t(metric.description) }));
     const series = toSeries(data, lastSeen, cells);
     const maxY = Math.ceil(Math.max(...series.actualCases!.map(point => point.value ?? 0), ...cells.flatMap(cell => [cell.threshold, cell.forecast.quantile_high])) * 1.05);
     return (
         <div className="stack outbreak-metrics">
             <div className="toolbar">
                 <label className="outbreak-pick">
-                    Last month seen
+                    {i18n.t('Last month seen')}
                     <select value={lastSeen} onChange={event => setChosen(event.target.value)}>
                         {origins.map(period => <option key={period} value={period}>{getPeriodNameFromId(period)}</option>)}
                     </select>
                 </label>
-                <div className="chips" role="radiogroup" aria-label="Baseline">
+                <div className="chips" role="radiogroup" aria-label={i18n.t('Baseline')}>
                 {BASELINES.map(item => (
                     <button key={item.id} type="button" role="radio" aria-checked={item.id === baseline}
                         className={item.id === baseline ? 'chip chip-on' : 'chip'} onClick={() => setBaseline(item.id)}>
-                        {item.name}
+                        {i18n.t(item.name)}
                     </button>
                 ))}
                 </div>
@@ -69,9 +74,9 @@ export const OutbreakMetricsDemo = ({ data, initialLastSeen = '202403' }: { data
             <div className="chart outbreak-chart">
                 <UncertaintyAreaChart
                     series={series}
-                    predictionTargetName="Cases"
+                    predictionTargetName={i18n.t('Cases')}
                     endemicThresholds={cells.map(cell => ({ period: cell.period, value: cell.threshold }))}
-                    alertPeriods={cells.filter(cell => cell.alert).map(cell => ({ period: cell.period, label: LEVEL, color: ALERT_BAND }))}
+                    alertPeriods={cells.filter(cell => cell.alert).map(cell => ({ period: cell.period, label: level, color: ALERT_BAND }))}
                     outbreakProbability={50}
                     maxY={maxY}
                     variant="tile"
@@ -79,18 +84,24 @@ export const OutbreakMetricsDemo = ({ data, initialLastSeen = '202403' }: { data
                 />
             </div>
             <p className="legend-line outbreak-legend">
-                <span><span className="key key-observed" /> real cases</span>
-                <span><span className="key key-median" /> forecast (50% signal line)</span>
-                <span><span className="key outbreak-key-threshold" /> threshold: average of earlier years + {STD_MULTIPLIER} SD</span>
-                <span><span className="key outbreak-key-alert" /> alert: half the forecast above</span>
+                <span><span className="key key-observed" /> {i18n.t('real cases')}</span>
+                <span><span className="key key-median" /> {i18n.t('forecast (50% signal line)')}</span>
+                <span><span className="key outbreak-key-threshold" /> {i18n.t('threshold: average of earlier years + {{sd}} SD', { sd: STD_MULTIPLIER })}</span>
+                <span><span className="key outbreak-key-alert" /> {i18n.t('alert: half the forecast above')}</span>
                 <span className="outbreak-counts">
-                    <strong>{counts.tp} of {counts.tp + counts.fn}</strong> outbreak months warned of, <strong>{counts.fp}</strong> false {counts.fp === 1 ? 'alarm' : 'alarms'}
+                    {rich(i18n.t('<strong>{{warned}} of {{outbreaks}}</strong> outbreak months warned of, <strong>{{count}}</strong> false alarms', {
+                        warned: counts.tp,
+                        outbreaks: counts.tp + counts.fn,
+                        count: counts.fp,
+                        defaultValue: '<strong>{{warned}} of {{outbreaks}}</strong> outbreak months warned of, <strong>{{count}}</strong> false alarm',
+                        defaultValue_plural: '<strong>{{warned}} of {{outbreaks}}</strong> outbreak months warned of, <strong>{{count}}</strong> false alarms',
+                    }))}
                 </span>
             </p>
             <OutbreakMetricsTable
-                row={outbreakMetricsRow(counts)}
-                metrics={OUTBREAK_METRIC_CATALOG}
-                thresholds={{ [LEVEL]: `Mean + ${STD_MULTIPLIER} SD, 50% above, ${OUTBREAK_HORIZON} months ahead` }}
+                row={{ ...row, levels: row.levels.map(item => ({ ...item, level: i18n.t(item.level) })) }}
+                metrics={metrics}
+                thresholds={{ [level]: i18n.t('Mean + {{sd}} SD, 50% above, {{months}} months ahead', { sd: STD_MULTIPLIER, months: OUTBREAK_HORIZON }) }}
             />
         </div>
     );

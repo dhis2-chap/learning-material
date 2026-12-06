@@ -3,7 +3,7 @@ import { useMemo, type ReactNode } from 'react';
 import type { BacktestRead } from '@chap-blocks/api';
 import { buildPredictionSeries, ComparisonPlot, plotResultsToViewData, UncertaintyAreaChart } from '@chap-blocks/ui';
 import { useChapData, type ChapSharedData } from '@learning-material/data';
-import { Heading, Note, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, Note, type Slide } from '@learning-material/deck';
 
 /**
  * Slides that show the Chap data of the presentation they are in (`useChapData()`, the names in `CHAP_REQUESTS`).
@@ -16,7 +16,11 @@ const WithChapData = <K extends keyof ChapSharedData>({ needs, children }: { nee
     const data = useChapData();
     const missing = needs.filter(name => data[name] === undefined);
     if (missing.length) {
-        return <Note>This presentation has not saved {missing.join(', ')} from Chap. Add CHAP_REQUESTS to its src/chap-data.ts and run pnpm snapshot.</Note>;
+        return (
+            <Note>
+                {i18n.t('This presentation has not saved {{requests}} from Chap. Add CHAP_REQUESTS to its src/chap-data.ts and run pnpm snapshot.', { requests: missing.join(', ') })}
+            </Note>
+        );
     }
     return <>{children(data as Pick<ChapSharedData, K>)}</>;
 };
@@ -28,21 +32,21 @@ const ForecastChart = ({ forecast }: Pick<ChapSharedData, 'forecast'>) => {
         () => buildPredictionSeries(forecast.entries, new Map(), 'disease_cases', forecast.actualCases)[0],
         [forecast],
     );
-    return series ? <div className="chap-slide-chart"><UncertaintyAreaChart series={series} predictionTargetName="Cases" chartHeight={400} /></div> : null;
+    return series ? <div className="chap-slide-chart"><UncertaintyAreaChart series={series} predictionTargetName={i18n.t('Cases')} chartHeight={400} /></div> : null;
 };
 
 export const latestForecast: Slide = {
-    title: 'The latest forecast',
+    title: N_('The latest forecast'),
     content: () => (
         <WithChapData needs={['forecast']}>
             {({ forecast }) => (
                 <>
                     <Heading
-                        title="The latest forecast"
-                        lede={`Made on ${day(forecast.prediction.created)} by the prediction setup's model, for the next ${forecast.prediction.periods} weeks in one province.`}
+                        title={i18n.t('The latest forecast')}
+                        lede={i18n.t("Made on {{date}} by the prediction setup's model, for the next {{weeks}} weeks in one province.", { date: day(forecast.prediction.created), weeks: forecast.prediction.periods })}
                     />
                     <ForecastChart forecast={forecast} />
-                    <Note>Orange is what was reported. Blue is the median forecast, with the 50% and 80% prediction intervals around it. The case numbers are simulated.</Note>
+                    <Note>{i18n.t('Orange is what was reported. Blue is the median forecast, with the 50% and 80% prediction intervals around it. The case numbers are simulated.')}</Note>
                 </>
             )}
         </WithChapData>
@@ -55,21 +59,21 @@ const BacktestChart = ({ evaluation }: Pick<ChapSharedData, 'evaluation'>) => {
         const [split] = plotResultsToViewData([{ evaluationEntries: evaluation.entries, actualCases: evaluation.actualCases, splitPeriods: [evaluation.splitPeriod], evaluation: backtest }]);
         return split?.evaluation[0];
     }, [evaluation]);
-    return orgUnit ? <div className="chap-slide-chart"><ComparisonPlot orgUnitsData={orgUnit} nameLabel="Backtest" /></div> : null;
+    return orgUnit ? <div className="chap-slide-chart"><ComparisonPlot orgUnitsData={orgUnit} nameLabel={i18n.t('Backtest')} /></div> : null;
 };
 
 export const backtestAgainstActual: Slide = {
-    title: 'A backtest forecast against what happened',
+    title: N_('A backtest forecast against what happened'),
     content: () => (
         <WithChapData needs={['evaluation']}>
             {({ evaluation }) => (
                 <>
                     <Heading
-                        title="A backtest forecast against what happened"
-                        lede={`The prediction setup's model forecast from ${evaluation.splitPeriod}, using only the case data before it. What was reported is drawn on top.`}
+                        title={i18n.t('A backtest forecast against what happened')}
+                        lede={i18n.t("The prediction setup's model forecast from {{period}}, using only the case data before it. What was reported is drawn on top.", { period: evaluation.splitPeriod })}
                     />
                     <BacktestChart evaluation={evaluation} />
-                    <Note>The case numbers are simulated.</Note>
+                    <Note>{i18n.t('The case numbers are simulated.')}</Note>
                 </>
             )}
         </WithChapData>
@@ -79,15 +83,15 @@ export const backtestAgainstActual: Slide = {
 const decimals = (value: number | null) => (value === null ? '–' : value.toFixed(2));
 
 export const modelsByCrps: Slide = {
-    title: 'Models compared on CRPS',
+    title: N_('Models compared on CRPS'),
     content: () => (
         <WithChapData needs={['models', 'setup']}>
             {({ models, setup }) => (
                 <>
-                    <Heading title="Models compared on CRPS" lede="Backtests on the same dataset. A lower CRPS is better." />
+                    <Heading title={i18n.t('Models compared on CRPS')} lede={i18n.t('Backtests on the same dataset. A lower CRPS is better.')} />
                     <table className="chap-table">
                         <thead>
-                            <tr><th scope="col">Model</th><th scope="col">CRPS</th><th scope="col">Splits</th></tr>
+                            <tr><th scope="col">{i18n.t('Model')}</th><th scope="col">{'CRPS'}</th><th scope="col">{i18n.t('Splits')}</th></tr>
                         </thead>
                         <tbody>
                             {models.map(row => (
@@ -99,7 +103,7 @@ export const modelsByCrps: Slide = {
                             ))}
                         </tbody>
                     </table>
-                    <Note>The highlighted row is the model the prediction setup uses.</Note>
+                    <Note>{i18n.t('The highlighted row is the model the prediction setup uses.')}</Note>
                 </>
             )}
         </WithChapData>
@@ -118,15 +122,20 @@ const alertWeeks = (alerts: ChapSharedData['alerts']) => {
 };
 
 export const alertsRaised: Slide = {
-    title: 'Alerts raised for one province',
+    title: N_('Alerts raised for one province'),
     content: () => (
         <WithChapData needs={['alerts', 'setup']}>
             {({ alerts, setup }) => (
                 <>
-                    <Heading title="Alerts raised for one province" lede={`By the prediction setup's alert policy, "${setup.alertPolicy ?? 'unnamed'}".`} />
+                    <Heading
+                        title={i18n.t('Alerts raised for one province')}
+                        lede={setup.alertPolicy === null || setup.alertPolicy === undefined
+                            ? i18n.t('By the prediction setup\'s alert policy, "unnamed".')
+                            : i18n.t('By the prediction setup\'s alert policy, "{{policy}}".', { policy: setup.alertPolicy })}
+                    />
                     <table className="chap-table">
                         <thead>
-                            <tr><th scope="col">Week</th><th scope="col">Level</th><th scope="col">Forecasts that raised it</th></tr>
+                            <tr><th scope="col">{i18n.t('Week')}</th><th scope="col">{i18n.t('Level')}</th><th scope="col">{i18n.t('Forecasts that raised it')}</th></tr>
                         </thead>
                         <tbody>
                             {alertWeeks(alerts).map(row => (
@@ -138,7 +147,7 @@ export const alertsRaised: Slide = {
                             ))}
                         </tbody>
                     </table>
-                    <Note>Each forecast looks several weeks ahead, so more than one forecast can raise an alert for the same week. The case numbers are simulated.</Note>
+                    <Note>{i18n.t('Each forecast looks several weeks ahead, so more than one forecast can raise an alert for the same week. The case numbers are simulated.')}</Note>
                 </>
             )}
         </WithChapData>

@@ -1,6 +1,6 @@
 import './dataLeakage.css';
 import './leaveOneOut.css';
-import { Heading, Note, Points, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, Note, Points, rich, type Slide } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT } from '@learning-material/data';
 import { CapacitySlider } from '@learning-material/teaching';
 
@@ -26,48 +26,48 @@ const LeaveOneOutPicture = () => (
     <div className="leakage">
         <div className="leakage-row leakage-row-leak">
             <div className="leakage-row-title">
-                <strong>Leave-one-out</strong>
-                <span>One round. The model has seen what came after.</span>
+                <strong>{i18n.t('Leave-one-out')}</strong>
+                <span>{i18n.t('One round. The model has seen what came after.')}</span>
             </div>
-            <span className="leakage-bar leakage-bar-training" style={span(1, LEFT_OUT - 1)}>Training data</span>
-            <span className="leakage-bar leakage-bar-leaked" style={span(LEFT_OUT + 1, MONTHS.length - LEFT_OUT)}>Training data from after</span>
+            <span className="leakage-bar leakage-bar-training" style={span(1, LEFT_OUT - 1)}>{i18n.t('Training data')}</span>
+            <span className="leakage-bar leakage-bar-leaked" style={span(LEFT_OUT + 1, MONTHS.length - LEFT_OUT)}>{i18n.t('Training data from after')}</span>
             {MONTHS.map(month => (
                 <span key={month} className={`leakage-week leakage-week-${month === LEFT_OUT ? 'forecast' : 'before'}`} style={span(month, 1)}>{month}</span>
             ))}
-            <span className="leakage-bar leakage-bar-forecast leave-one-out-left" style={span(LEFT_OUT - 1, 3)}>left out, then forecast</span>
+            <span className="leakage-bar leakage-bar-forecast leave-one-out-left" style={span(LEFT_OUT - 1, 3)}>{i18n.t('left out, then forecast')}</span>
         </div>
     </div>
 );
 
 export const leaveOneOut: Slide = {
-    title: 'Leave-one-out cross-validation',
+    title: N_('Leave-one-out cross-validation'),
     part: 0,
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading title="Leave-one-out cross-validation" lede="One way data leakage happens: a common way of testing a model that does not fit forecasting." />
+            <Heading title={i18n.t('Leave-one-out cross-validation')} lede={i18n.t('One way data leakage happens: a common way of testing a model that does not fit forecasting.')} />
             <LeaveOneOutPicture />
             <Points step={step} items={[
-                <><strong>How it works:</strong> leave one month out, train on all the others, forecast the one left out. Repeat for every month.</>,
-                <><strong>Why it leaks:</strong> the model has trained on the months after the one it forecasts. A real forecast never has those.</>,
-                <><strong>What it does:</strong> the score looks better than the model is.</>,
+                rich(i18n.t('<strong>How it works:</strong> leave one month out, train on all the others, forecast the one left out. Repeat for every month.')),
+                rich(i18n.t('<strong>Why it leaks:</strong> the model has trained on the months after the one it forecasts. A real forecast never has those.')),
+                rich(i18n.t('<strong>What it does:</strong> the score looks better than the model is.')),
             ]} />
         </>
     ),
 };
 
 export const leaveOneOutDemo: Slide = {
-    title: 'Later months tell the model about the year',
+    title: N_('Later months tell the model about the year'),
     part: 0,
     content: () => (
         <>
             <Heading
-                kicker="Demo"
-                title="Later months tell the model about the year"
-                lede="The model from the Overfitting slide in Session 2, which now also learns one number per year: how high cases are that year. It is tested on half of an outbreak year. Switch to let it train on the months after, as leave-one-out does."
+                kicker={i18n.t('Demo')}
+                title={i18n.t('Later months tell the model about the year')}
+                lede={i18n.t('The model from the Overfitting slide in Session 2, which now also learns one number per year: how high cases are that year. It is tested on half of an outbreak year. Switch to let it train on the months after, as leave-one-out does.')}
             />
             <CapacitySlider data={OUTBREAK_YEAR_LAST} initial={DEMO_START} futureSwitch yearEffect />
-            <Note>A small model made for teaching, not one of Chap’s, on the synthetic {SYNTHETIC_DISTRICT.name}.</Note>
+            <Note>{i18n.t('A small model made for teaching, not one of Chap’s, on the synthetic {{district}}.', { district: SYNTHETIC_DISTRICT.name })}</Note>
         </>
     ),
 };

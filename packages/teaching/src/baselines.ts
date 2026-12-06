@@ -1,5 +1,6 @@
 import type { QuantileKey } from '@chap-blocks/ui';
 import { monthOf, type MonthlyCases } from '@learning-material/data';
+import { N_ } from '@learning-material/deck/i18n';
 
 /**
  * TypeScript versions of the four baseline models in chap-core (`chap_core/models/builtin/*`), for one location and
@@ -162,36 +163,36 @@ export const BASELINES: Baseline[] = [
         id: 'seasonal_shift_persistence',
         season: true,
         recent: true,
-        name: 'Seasonal shift persistence',
-        rule: 'Start from the last month we saw, then rise or fall the way cases usually changed at this time of year.',
-        note: 'The default baseline in Chap. Follows the current level, so it reacts quickly to an unusual year.',
+        name: N_('Seasonal shift persistence'),
+        rule: N_('Start from the last month we saw, then rise or fall the way cases usually changed at this time of year.'),
+        note: N_('The default baseline in Chap. Follows the current level, so it reacts quickly to an unusual year.'),
         forecast: seasonalShiftPersistence,
     },
     {
         id: 'seasonal_median',
         season: true,
         recent: false,
-        name: 'Seasonal median',
-        rule: 'For each month, take the middle value of that same month in earlier years.',
-        note: 'Captures the season well, but ignores whether this year is higher or lower than usual.',
+        name: N_('Seasonal median'),
+        rule: N_('For each month, take the middle value of that same month in earlier years.'),
+        note: N_('Captures the season well, but ignores whether this year is higher or lower than usual.'),
         forecast: seasonalMedian,
     },
     {
         id: 'global_median',
         season: false,
         recent: false,
-        name: 'Global median',
-        rule: 'Take the middle value of every month we have seen, and forecast that every month.',
-        note: 'A flat line. No season at all, so peaks and quiet months are both missed.',
+        name: N_('Global median'),
+        rule: N_('Take the middle value of every month we have seen, and forecast that every month.'),
+        note: N_('A flat line. No season at all, so peaks and quiet months are both missed.'),
         forecast: globalMedian,
     },
     {
         id: 'persistence',
         season: false,
         recent: true,
-        name: 'Persistence',
-        rule: 'Forecast the last month we saw, unchanged. Allow for how much cases have changed over the same number of months before.',
-        note: 'Follows the current level but ignores the season, so it is always a step behind when cases rise or fall.',
+        name: N_('Persistence'),
+        rule: N_('Forecast the last month we saw, unchanged. Allow for how much cases have changed over the same number of months before.'),
+        note: N_('Follows the current level but ignores the season, so it is always a step behind when cases rise or fall.'),
         forecast: persistence,
     },
 ];

@@ -1,6 +1,6 @@
 import './rankingChecks.css';
 import { useState } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { COUNTRIES, MODELS, results, type Country } from './validationResults.data';
 
 // Part 4: two checks on a model ranking, from backtests of six models on monthly dengue cases per province in Laos,
@@ -13,13 +13,14 @@ const CountryTabs = ({ country, onChange }: { country: Country; onChange: (count
     <div className="rc-tabs" role="tablist">
         {COUNTRIES.map(item => (
             <button key={item.id} role="tab" aria-selected={country === item.id} className={country === item.id ? 'active' : ''} onClick={() => onChange(item.id)}>
-                {item.name}
+                {i18n.t(item.name)}
             </button>
         ))}
     </div>
 );
 
-const countryName = (country: Country) => COUNTRIES.find(item => item.id === country)!.name;
+/** The country's name, translated. */
+const countryName = (country: Country) => i18n.t(COUNTRIES.find(item => item.id === country)!.name);
 
 /** Which model is best (rank 1) in each row of ranks; ties go to the first model in MODELS order. */
 const bestOf = (ranks: Record<string, number>) => MODELS.reduce((best, model) => (ranks[model.id] < ranks[best.id] ? model : best), MODELS[0]);
@@ -39,13 +40,13 @@ const RankGrid = ({ country }: { country: Country }) => {
     const height = GRID.top + MODELS.length * GRID.row;
     const labelEvery = years.length > 14 ? 5 : 1;
     return (
-        <svg className="rc-grid" viewBox={`0 0 ${GRID.width} ${height}`} role="img" aria-label={`Rank of each model per year in ${countryName(country)}`}>
+        <svg className="rc-grid" viewBox={`0 0 ${GRID.width} ${height}`} role="img" aria-label={i18n.t('Rank of each model per year in {{country}}', { country: countryName(country) })}>
             {years.map((year, index) => (index % labelEvery === 0 || index === years.length - 1) && (
                 <text key={year.year} x={GRID.label + cell * (index + 0.5)} y={14} textAnchor="middle" className="rc-axis">{year.year}</text>
             ))}
             {MODELS.map((model, row) => (
                 <g key={model.id}>
-                    <text x={GRID.label - 8} y={GRID.top + GRID.row * (row + 0.5) + 4} textAnchor="end" className={`rc-model${model.baseline ? ' rc-baseline' : ''}`}>{model.name}</text>
+                    <text x={GRID.label - 8} y={GRID.top + GRID.row * (row + 0.5) + 4} textAnchor="end" className={`rc-model${model.baseline ? ' rc-baseline' : ''}`}>{i18n.t(model.name)}</text>
                     {years.map((year, index) => {
                         const rank = year.ranks[model.id];
                         return (
@@ -54,7 +55,7 @@ const RankGrid = ({ country }: { country: Country }) => {
                                 {cell >= 18 && (
                                     <text x={GRID.label + cell * (index + 0.5)} y={GRID.top + GRID.row * (row + 0.5) + 4} textAnchor="middle" className={`rc-cell-text${rank === 1 ? ' rc-first' : ''}`}>{rank}</text>
                                 )}
-                                <title>{`${model.name}, ${year.year}: rank ${rank} of ${MODELS.length}`}</title>
+                                <title>{i18n.t('{{model}}, {{year}}: rank {{rank}} of {{models}}', { model: i18n.t(model.name), year: year.year, rank, models: MODELS.length })}</title>
                             </g>
                         );
                     })}
@@ -74,9 +75,9 @@ const ProvinceBars = ({ country }: { country: Country }) => {
                 const count = counts.get(model.id) ?? 0;
                 return (
                     <div key={model.id} className="rc-bar-row">
-                        <span className={`rc-model${model.baseline ? ' rc-baseline' : ''}`}>{model.name}</span>
+                        <span className={`rc-model${model.baseline ? ' rc-baseline' : ''}`}>{i18n.t(model.name)}</span>
                         <span className="rc-bar-track"><span className="rc-bar" style={{ width: `${(count / regions.length) * 100}%` }} /></span>
-                        <span className="rc-bar-value">{count} of {regions.length}</span>
+                        <span className="rc-bar-value">{i18n.t('{{best}} of {{provinces}}', { best: count, provinces: regions.length })}</span>
                     </div>
                 );
             })}
@@ -95,32 +96,38 @@ const YearsAndRegions = ({ step }: { step: number }) => {
             <CountryTabs country={country} onChange={setCountry} />
             <div className="rc-panels">
                 <div>
-                    <h3>Rank in each year</h3>
+                    <h3>{i18n.t('Rank in each year')}</h3>
                     <RankGrid country={country} />
                 </div>
                 <div className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    <h3>Best in how many provinces</h3>
+                    <h3>{i18n.t('Best in how many provinces')}</h3>
                     <ProvinceBars country={country} />
                 </div>
             </div>
             <p className={`rc-summary ${hidden(1) ?? ''}`} aria-hidden={step < 1 || undefined}>
-                In {countryName(country)}, {top.name} is best in <strong>{yearCounts.get(top.id)} of {results.years[country].length} years</strong> and
-                in <strong>{regionCounts.get(top.id)} of {results.regions[country].length} provinces</strong>.
+                {rich(i18n.t(
+                    'In {{country}}, {{model}} is best in <strong>{{bestYears}} of {{years}} years</strong> and in <strong>{{bestProvinces}} of {{provinces}} provinces</strong>.',
+                    {
+                        country: countryName(country), model: i18n.t(top.name),
+                        bestYears: yearCounts.get(top.id) ?? 0, years: results.years[country].length,
+                        bestProvinces: regionCounts.get(top.id) ?? 0, provinces: results.regions[country].length,
+                    },
+                ))}
             </p>
             <p className={`rc-note ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
-                Decide which years and provinces to check before you look at the results. Dropping the ones where your favourite does badly is cherry-picking.
+                {i18n.t('Decide which years and provinces to check before you look at the results. Dropping the ones where your favourite does badly is cherry-picking.')}
             </p>
         </div>
     );
 };
 
 export const yearsAndRegions: Slide = {
-    title: 'Check by year and by region',
+    title: N_('Check by year and by region'),
     part: 3,
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading title="Check by year and by region" lede="A model that is best in most years and most provinces is more likely to be really better, not just lucky over the whole period." />
+            <Heading title={i18n.t('Check by year and by region')} lede={i18n.t('A model that is best in most years and most provinces is more likely to be really better, not just lucky over the whole period.')} />
             <YearsAndRegions step={step} />
         </>
     ),
@@ -130,7 +137,7 @@ export const yearsAndRegions: Slide = {
 
 const LINE = { width: 680, height: 300, left: 52, right: 96, top: 16, bottom: 44 };
 const COUNTRY_COLORS: Record<Country, string> = { laos: '#2a78d6', vietnam: '#1baf7a', thailand: '#6250d6' };
-const WINDOW_LABEL = (k: string) => (k === 'all' ? 'All' : k);
+const WINDOW_LABEL = (k: string) => (k === 'all' ? i18n.t('All') : k);
 
 const HitRateChart = ({ shown }: { shown: Country[] }) => {
     const rows = results.rankingPrediction;
@@ -142,7 +149,7 @@ const HitRateChart = ({ shown }: { shown: Country[] }) => {
     const yOf = (share: number) => top + plotHeight * (1 - share);
     const random = rows[0].random_hit;
     return (
-        <svg className="rc-lines" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="How often the model ranked best on past months is the best over the next 12 months">
+        <svg className="rc-lines" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={i18n.t('How often the model ranked best on past months is the best over the next 12 months')}>
             {[0, 0.25, 0.5, 0.75, 1].map(share => (
                 <g key={share}>
                     <line x1={left} x2={width - right} y1={yOf(share)} y2={yOf(share)} className="rc-gridline" />
@@ -152,9 +159,9 @@ const HitRateChart = ({ shown }: { shown: Country[] }) => {
             {windows.map((k, index) => (
                 <text key={k} x={xOf(index)} y={height - bottom + 18} textAnchor="middle" className="rc-axis">{WINDOW_LABEL(k)}</text>
             ))}
-            <text x={left + plotWidth / 2} y={height - 6} textAnchor="middle" className="rc-axis">Months of results the pick is based on</text>
+            <text x={left + plotWidth / 2} y={height - 6} textAnchor="middle" className="rc-axis">{i18n.t('Months of results the pick is based on')}</text>
             <line x1={left} x2={width - right} y1={yOf(random)} y2={yOf(random)} className="rc-random" />
-            <text x={width - right + 6} y={yOf(random) + 4} className="rc-axis">At random</text>
+            <text x={width - right + 6} y={yOf(random) + 4} className="rc-axis">{i18n.t('At random')}</text>
             {COUNTRIES.filter(item => shown.includes(item.id)).map(item => {
                 const own = windows.map(k => rows.find(row => row.comparison === item.id && row.k === k)!);
                 const band = [...own.map((row, index) => `${xOf(index)},${yOf(row.hit_hi)}`), ...[...own].reverse().map((row, index) => `${xOf(own.length - 1 - index)},${yOf(row.hit_lo)}`)].join(' ');
@@ -165,10 +172,10 @@ const HitRateChart = ({ shown }: { shown: Country[] }) => {
                         <polyline points={own.map((row, index) => `${xOf(index)},${yOf(row.hit)}`).join(' ')} fill="none" stroke={COUNTRY_COLORS[item.id]} strokeWidth={2.5} />
                         {own.map((row, index) => (
                             <circle key={row.k} cx={xOf(index)} cy={yOf(row.hit)} r={4} fill={COUNTRY_COLORS[item.id]} stroke="#fff" strokeWidth={1.5}>
-                                <title>{`${item.name}, ${WINDOW_LABEL(row.k)} months: best next year ${percent(row.hit)} of the time (90% interval ${percent(row.hit_lo)}–${percent(row.hit_hi)})`}</title>
+                                <title>{i18n.t('{{country}}, {{window}} months: best next year {{hit}} of the time (90% interval {{low}}–{{high}})', { country: i18n.t(item.name), window: WINDOW_LABEL(row.k), hit: percent(row.hit), low: percent(row.hit_lo), high: percent(row.hit_hi) })}</title>
                             </circle>
                         ))}
-                        <text x={width - right + 6} y={yOf(last.hit) + 4} className="rc-line-label">{item.name}</text>
+                        <text x={width - right + 6} y={yOf(last.hit) + 4} className="rc-line-label">{i18n.t(item.name)}</text>
                     </g>
                 );
             })}
@@ -188,12 +195,12 @@ const RankingCertainty = ({ step }: { step: number }) => {
         <div className="rc-certainty">
             <HitRateChart shown={step >= 1 ? COUNTRIES.map(item => item.id) : ['laos']} />
             <div className="rc-certainty-text">
-                <p>Each month, pick the model that did best over the months before, and check whether it is also best over the next 12 months. Four models: three modeling packages and the persistence baseline.</p>
+                <p>{i18n.t('Each month, pick the model that did best over the months before, and check whether it is also best over the next 12 months. Four models: three modeling packages and the persistence baseline.')}</p>
                 <p className={hidden(2)} aria-hidden={step < 2 || undefined}>
-                    Judged on one month, the pick is next year’s best <strong>{range('1')}</strong> of the time; on a year, <strong>{range('12')}</strong>. A short evaluation gives an unsure ranking.
+                    {rich(i18n.t('Judged on one month, the pick is next year’s best <strong>{{oneMonth}}</strong> of the time; on a year, <strong>{{oneYear}}</strong>. A short evaluation gives an unsure ranking.', { oneMonth: range('1'), oneYear: range('12') }))}
                 </p>
                 <p className={`rc-note ${hidden(2) ?? ''}`} aria-hidden={step < 2 || undefined}>
-                    Shaded: 90% intervals from resampling whole years. Such intervals on rankings are something the team is looking at; they are not in Chap today.
+                    {i18n.t('Shaded: 90% intervals from resampling whole years. Such intervals on rankings are something the team is looking at; they are not in Chap today.')}
                 </p>
             </div>
         </div>
@@ -201,12 +208,12 @@ const RankingCertainty = ({ step }: { step: number }) => {
 };
 
 export const rankingCertainty: Slide = {
-    title: 'How sure are we of a ranking?',
+    title: N_('How sure are we of a ranking?'),
     part: 3,
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading title="How sure are we of a ranking?" lede="A ranking from a few months of results often changes when more months come in." />
+            <Heading title={i18n.t('How sure are we of a ranking?')} lede={i18n.t('A ranking from a few months of results often changes when more months come in.')} />
             <RankingCertainty step={step} />
         </>
     ),

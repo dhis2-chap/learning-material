@@ -2,6 +2,7 @@ import './teaching.css';
 import './metrics.css';
 import { useState } from 'react';
 import type { ChapBacktestScores, ChapMetricId } from '@learning-material/data';
+import { i18n, rich } from '@learning-material/deck';
 import { bandWidthVariants, bestChapScores, formatChapScore, rankByChapScore, splitModelName } from './chapScores';
 import { METRICS, metricById, skillRatio } from './metrics';
 
@@ -16,17 +17,21 @@ export const ModelName = ({ name }: { name: string }) => {
     );
 };
 
-const metricName = (id: ChapMetricId) => (id === 'crps' ? 'CRPS (cases)' : metricById(id).name);
+const metricName = (id: ChapMetricId) => (id === 'crps' ? i18n.t('CRPS (cases)') : metricById(id).name);
 
 /** Where the scores come from, under each table. */
 export const ChapScoresSource = ({ backtests }: { backtests: ChapBacktestScores[] }) => {
     const first = backtests[0];
     if (!first) return null;
     const unit = first.periodType ?? 'period';
+    const values = { periods: first.periods, splits: first.splits, orgUnits: first.orgUnits, dataset: first.dataset, unit };
     return (
         <p className="muted">
-            Chap’s own scores. Each backtest forecast {first.periods} {unit}s ahead from {first.splits} points in time, for{' '}
-            {first.orgUnits} org units in “{first.dataset}”. The cases are simulated.
+            {unit === 'week'
+                ? i18n.t('Chap’s own scores. Each backtest forecast {{periods}} weeks ahead from {{splits}} points in time, for {{orgUnits}} org units in “{{dataset}}”. The cases are simulated.', values)
+                : unit === 'month'
+                    ? i18n.t('Chap’s own scores. Each backtest forecast {{periods}} months ahead from {{splits}} points in time, for {{orgUnits}} org units in “{{dataset}}”. The cases are simulated.', values)
+                    : i18n.t('Chap’s own scores. Each backtest forecast {{periods}} {{unit}}s ahead from {{splits}} points in time, for {{orgUnits}} org units in “{{dataset}}”. The cases are simulated.', values)}
         </p>
     );
 };
@@ -48,7 +53,7 @@ export const ChapMetricByModel = ({ backtests, metric: id }: { backtests: ChapBa
             <table className="scoreboard">
                 <thead>
                     <tr>
-                        <th scope="col">Configured model</th>
+                        <th scope="col">{i18n.t('Configured model')}</th>
                         <th scope="col">{metricName(id)}</th>
                     </tr>
                 </thead>
@@ -75,7 +80,7 @@ export const ChapMetricsScoreboard = ({ backtests }: { backtests: ChapBacktestSc
                 <table className="scoreboard scoreboard-metrics">
                     <thead>
                         <tr>
-                            <th scope="col">Configured model</th>
+                            <th scope="col">{i18n.t('Configured model')}</th>
                             {METRICS.map(metric => <th key={metric.id} scope="col">{metric.name}</th>)}
                         </tr>
                     </thead>
@@ -93,7 +98,7 @@ export const ChapMetricsScoreboard = ({ backtests }: { backtests: ChapBacktestSc
                     </tbody>
                 </table>
             </div>
-            <p className="muted">★ best in the column: the lowest score, or for coverage reaching Chap’s 80% target (or coming closest).</p>
+            <p className="muted">{i18n.t('★ best in the column: the lowest score, or for coverage reaching Chap’s 80% target (or coming closest).')}</p>
             <ChapScoresSource backtests={backtests} />
         </div>
     );
@@ -109,8 +114,8 @@ export const ChapSkillTable = ({ backtests, reference: initial }: { backtests: C
     return (
         <div className="stack">
             <div className="callout">
-                <p><strong>Compared with:</strong></p>
-                <div className="chips" role="radiogroup" aria-label="Reference model">
+                <p><strong>{i18n.t('Compared with:')}</strong></p>
+                <div className="chips" role="radiogroup" aria-label={i18n.t('Reference model')}>
                     {backtests.map(item => (
                         <button
                             key={item.id}
@@ -129,7 +134,7 @@ export const ChapSkillTable = ({ backtests, reference: initial }: { backtests: C
                 <table className="scoreboard">
                     <thead>
                         <tr>
-                            <th scope="col">Configured model</th>
+                            <th scope="col">{i18n.t('Configured model')}</th>
                             {errorMetrics.map(metric => <th key={metric.id} scope="col">{metric.name}</th>)}
                         </tr>
                     </thead>
@@ -138,7 +143,7 @@ export const ChapSkillTable = ({ backtests, reference: initial }: { backtests: C
                             <tr key={item.id} aria-current={item === referenceRow ? 'true' : undefined}>
                                 <th scope="row"><ModelName name={item.model} /></th>
                                 {errorMetrics.map(metric => {
-                                    if (item === referenceRow) return <td key={metric.id} className="muted">reference</td>;
+                                    if (item === referenceRow) return <td key={metric.id} className="muted">{i18n.t('reference')}</td>;
                                     const skill = skillRatio(item.metrics[metric.id] ?? Number.NaN, referenceRow.metrics[metric.id] ?? Number.NaN);
                                     return <td key={metric.id} className={skill > 0 ? 'skill-better' : skill < 0 ? 'skill-worse' : undefined}>{signedPercent(skill)}</td>;
                                 })}
@@ -148,14 +153,13 @@ export const ChapSkillTable = ({ backtests, reference: initial }: { backtests: C
                 </table>
             </div>
             <p className="muted">
-                +20% means a 20% smaller error than the reference; −50% means 50% larger. Coverage is not in the table: Chap
-                compares it with its 80% target instead.
+                {i18n.t('+20% means a 20% smaller error than the reference; −50% means 50% larger. Coverage is not in the table: Chap compares it with its 80% target instead.')}
             </p>
         </div>
     );
 };
 
-const spreadLabel = (spread: number) => (spread === 0 ? 'None' : spread === 1 ? 'Normal' : `${spread}× as wide`);
+const spreadLabel = (spread: number) => (spread === 0 ? i18n.t('None') : spread === 1 ? i18n.t('Normal') : i18n.t('{{spread}}× as wide', { spread }));
 
 /**
  * The configurations of `configurable_baseline_model` that share one middle line and differ only in band width, with
@@ -171,8 +175,8 @@ export const ChapBandWidths = ({ backtests, metrics }: { backtests: ChapBacktest
                 <table className="scoreboard">
                     <thead>
                         <tr>
-                            <th scope="col">Configuration</th>
-                            <th scope="col">Band</th>
+                            <th scope="col">{i18n.t('Configuration')}</th>
+                            <th scope="col">{i18n.t('Band')}</th>
                             {metrics.map(id => <th key={id} scope="col">{metricName(id)}</th>)}
                         </tr>
                     </thead>
@@ -192,8 +196,7 @@ export const ChapBandWidths = ({ backtests, metrics }: { backtests: ChapBacktest
                 </table>
             </div>
             <p className="muted">
-                The same middle line in every row: only <code>spread_factor</code>, the width of the band, changes. ★ best in the
-                column.
+                {rich(i18n.t('The same middle line in every row: only <code>spread_factor</code>, the width of the band, changes. ★ best in the column.'))}
             </p>
             <ChapScoresSource backtests={backtests} />
         </div>

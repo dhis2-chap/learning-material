@@ -3,6 +3,7 @@ import './metrics.css';
 import './metric-contrast.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ResultPlot, type HighChartsData } from '@chap-blocks/ui';
+import { i18n, rich } from '@learning-material/deck';
 import {
     axisTicks,
     explainContrast,
@@ -31,9 +32,9 @@ const sideOf = (difference: number | null, threshold: number) =>
 
 const Legend = ({ metricA, metricB }: { metricA: string; metricB: string }) => (
     <div className="mc-legend">
-        <span><i className="mc-swatch mc-a" aria-hidden="true" />{metricName(metricA)} weighs it more</span>
-        <span><i className="mc-swatch mc-b" aria-hidden="true" />{metricName(metricB)} weighs it more</span>
-        <span><i className="mc-swatch mc-same" aria-hidden="true" />About the same</span>
+        <span><i className="mc-swatch mc-a" aria-hidden="true" />{i18n.t('{{metric}} weighs it more', { metric: metricName(metricA) })}</span>
+        <span><i className="mc-swatch mc-b" aria-hidden="true" />{i18n.t('{{metric}} weighs it more', { metric: metricName(metricB) })}</span>
+        <span><i className="mc-swatch mc-same" aria-hidden="true" />{i18n.t('About the same')}</span>
     </div>
 );
 
@@ -41,12 +42,12 @@ const ForecastCard = ({ entry, metricA, metricB }: { entry: MetricContrastEntry;
     <div className="mc-card">
         <strong>{forecastLabel(entry)}</strong>
         <dl>
-            <dt>Observed</dt>
+            <dt>{i18n.t('Observed')}</dt>
             <dd>{number(entry.observed)}</dd>
             <dt>{metricName(metricA)}</dt>
-            <dd>{number(entry.valueA)} · {percent(entry.shareA, 2)} of total</dd>
+            <dd>{i18n.t('{{value}} · {{share}} of total', { value: number(entry.valueA), share: percent(entry.shareA, 2) })}</dd>
             <dt>{metricName(metricB)}</dt>
-            <dd>{number(entry.valueB)} · {percent(entry.shareB, 2)} of total</dd>
+            <dd>{i18n.t('{{value}} · {{share}} of total', { value: number(entry.valueB), share: percent(entry.shareB, 2) })}</dd>
         </dl>
     </div>
 );
@@ -111,7 +112,7 @@ const ShareScatterPlot = ({ points, metricA, metricB, shownKey, onHover, highlig
     // Highlighted dots are drawn last, so they sit on top of the gray ones.
     const ordered = highlight ? [...points].sort((a, b) => Number(highlight.has(a.key)) - Number(highlight.has(b.key))) : points;
     return (
-        <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Share of ${metricName(metricA)} against share of ${metricName(metricB)}`}>
+        <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={i18n.t('Share of {{metricA}} against share of {{metricB}}', { metricA: metricName(metricA), metricB: metricName(metricB) })}>
             {ticks.map(tick => (
                 <g key={tick} className="mc-grid">
                     <line x1={scale(tick)} x2={scale(tick)} y1={pad} y2={size - pad} />
@@ -121,8 +122,8 @@ const ShareScatterPlot = ({ points, metricA, metricB, shownKey, onHover, highlig
                 </g>
             ))}
             <line className="mc-diagonal" x1={pad} y1={size - pad} x2={size - pad} y2={pad} />
-            <text className="mc-axis" x={size / 2} y={size - 6} textAnchor="middle">Share of {metricName(metricA)}</text>
-            <text className="mc-axis" transform={`translate(12 ${size / 2}) rotate(-90)`} textAnchor="middle">Share of {metricName(metricB)}</text>
+            <text className="mc-axis" x={size / 2} y={size - 6} textAnchor="middle">{i18n.t('Share of {{metric}}', { metric: metricName(metricA) })}</text>
+            <text className="mc-axis" transform={`translate(12 ${size / 2}) rotate(-90)`} textAnchor="middle">{i18n.t('Share of {{metric}}', { metric: metricName(metricB) })}</text>
             {ordered.map(point => {
                 const [cx, cy] = position(point);
                 const big = point.key === shownKey || highlight?.has(point.key);
@@ -173,9 +174,13 @@ export const ShareScatter = ({ contrast, labelled = 5 }: { contrast: MetricContr
                 {shown && <ForecastCard entry={shown} metricA={contrast.metricA} metricB={contrast.metricB} />}
                 <ContrastFactors contrast={contrast} />
                 <p className="muted">
-                    {contrast.nForecasts} forecasts. Hover a dot to see it. Recomputed from these rows: {metricName(contrast.metricA)}{' '}
-                    {number(headlineValue(contrast.metricA, contrast.entries.map(e => e.valueA)))}, {metricName(contrast.metricB)}{' '}
-                    {number(headlineValue(contrast.metricB, contrast.entries.map(e => e.valueB)))}.
+                    {i18n.t('{{forecasts}} forecasts. Hover a dot to see it. Recomputed from these rows: {{metricA}} {{valueA}}, {{metricB}} {{valueB}}.', {
+                        forecasts: contrast.nForecasts,
+                        metricA: metricName(contrast.metricA),
+                        valueA: number(headlineValue(contrast.metricA, contrast.entries.map(e => e.valueA))),
+                        metricB: metricName(contrast.metricB),
+                        valueB: number(headlineValue(contrast.metricB, contrast.entries.map(e => e.valueB))),
+                    })}
                 </p>
             </div>
         </div>
@@ -198,11 +203,11 @@ export const TopDifferences = ({ contrast, count = 8 }: { contrast: MetricContra
         <div className="mc-table">
             <Legend metricA={contrast.metricA} metricB={contrast.metricB} />
             <div className="mc-row mc-head">
-                <span>Forecast</span>
-                <span>Observed</span>
+                <span>{i18n.t('Forecast')}</span>
+                <span>{i18n.t('Observed')}</span>
                 <span>{metricName(contrast.metricA)} / {metricName(contrast.metricB)}</span>
-                <span>Share of total</span>
-                <span>Difference</span>
+                <span>{i18n.t('Share of total')}</span>
+                <span>{i18n.t('Difference')}</span>
             </div>
             {rows.map(row => (
                 <div className="mc-row" key={forecastLabel(row)}>
@@ -252,7 +257,7 @@ const ModelVerdict = ({ metric, meanGap, names }: { metric: string; meanGap: num
     return (
         <div className="mc-verdict">
             <span className="muted">{metricName(metric)}</span>
-            <strong>{winner ? `prefers ${winner}` : 'sees a tie'}</strong>
+            <strong>{winner ? i18n.t('prefers {{model}}', { model: winner }) : i18n.t('sees a tie')}</strong>
         </div>
     );
 };
@@ -274,13 +279,13 @@ export const ModelContrastView = ({ contrast, names, count = 8 }: { contrast: Mo
                 <div className="mc-legend">
                     <span><i className="mc-swatch mc-a" aria-hidden="true" />{metricName(contrast.metricA)}</span>
                     <span><i className="mc-swatch mc-b" aria-hidden="true" />{metricName(contrast.metricB)}</span>
-                    <span className="muted">← speaks for {names[1]} · speaks for {names[0]} →</span>
+                    <span className="muted">{i18n.t('← speaks for {{other}} · speaks for {{first}} →', { other: names[1], first: names[0] })}</span>
                 </div>
                 <div className="mc-row mc-model-row mc-head">
-                    <span>Forecast</span>
-                    <span>Observed</span>
-                    <span>{metricName(contrast.metricA)} (first / other)</span>
-                    <span>Share of the gap</span>
+                    <span>{i18n.t('Forecast')}</span>
+                    <span>{i18n.t('Observed')}</span>
+                    <span>{i18n.t('{{metric}} (first / other)', { metric: metricName(contrast.metricA) })}</span>
+                    <span>{i18n.t('Share of the gap')}</span>
                 </div>
                 {rows.map(row => (
                     <div className="mc-row mc-model-row" key={forecastLabel(row)}>
@@ -321,7 +326,7 @@ export const ForecastPairPlot = ({ rows, observed, log, upTo = 0 }: {
     const axisY = PAIR_PLOT.top + rows.length * PAIR_PLOT.rowHeight;
     return (
         <svg className="scale-plot" viewBox={`0 0 ${PAIR_PLOT.width} ${axisY + PAIR_PLOT.axis}`} role="img"
-            aria-label={`Both models' forecasts and the real value, ${log ? 'on the log scale' : 'in cases'}`}>
+            aria-label={log ? i18n.t("Both models' forecasts and the real value, on the log scale") : i18n.t("Both models' forecasts and the real value, in cases")}>
             {rows.map((row, index) => {
                 const y = PAIR_PLOT.top + index * PAIR_PLOT.rowHeight + PAIR_PLOT.rowHeight / 2;
                 const { forecast } = row;
@@ -373,17 +378,22 @@ export const ModelForecastCards = ({ contrast, names, count = 4 }: { contrast: M
                     ].filter(score => isLogMetric(score.metric) === log);
                 return (
                     <div key={forecastLabel(entry)} className="card mc-forecast-card">
-                        <h3>{forecastLabel(entry)} <span className="muted">· observed {number(entry.observed)}</span></h3>
+                        <h3>{rich(i18n.t('{{forecast}} <muted>· observed {{observed}}</muted>', { forecast: forecastLabel(entry), observed: number(entry.observed) }), { muted: <span className="muted" /> })}</h3>
                         <div className={`cards cards-${scales.length}`}>
                             {scales.map(log => (
                                 <div key={String(log)}>
-                                    <p className="muted">{log ? 'Log scale: log(1 + cases)' : 'Normal scale: cases'}</p>
+                                    <p className="muted">{log ? i18n.t('Log scale: log(1 + cases)') : i18n.t('Normal scale: cases')}</p>
                                     <ForecastPairPlot rows={rows} observed={entry.observed} log={log} />
                                     <p className="scale-scores">
                                         {scores(log).map(score => (
                                             <span key={score.metric}>
-                                                {metricName(score.metric)}: {rows[0].name} <strong>{number(score.values[0])}</strong>,{' '}
-                                                {rows[1].name} <strong>{number(score.values[1])}</strong>
+                                                {rich(i18n.t('{{metric}}: {{first}} <strong>{{firstScore}}</strong>, {{other}} <strong>{{otherScore}}</strong>', {
+                                                    metric: metricName(score.metric),
+                                                    first: rows[0].name,
+                                                    firstScore: number(score.values[0]),
+                                                    other: rows[1].name,
+                                                    otherScore: number(score.values[1]),
+                                                }))}
                                             </span>
                                         ))}
                                     </p>
@@ -393,19 +403,26 @@ export const ModelForecastCards = ({ contrast, names, count = 4 }: { contrast: M
                     </div>
                 );
             })}
-            <p className="legend-line">
-                <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line{' '}
-                <span className="key key-observed" /> real value <span className="key key-miss" /> how far off.
-            </p>
+            <BandLegend miss />
         </div>
     );
+};
+
+/** The colour keys of the legends, for `rich`. */
+const KEYS = {
+    light: <span className="key key-light" />,
+    dark: <span className="key key-dark" />,
+    median: <span className="key key-median" />,
+    observed: <span className="key key-observed" />,
+    miss: <span className="key key-miss" />,
 };
 
 /** `miss` adds the red line of ForecastPairPlot; SeriesBandPlot does not draw it. */
 const BandLegend = ({ miss = false }: { miss?: boolean }) => (
     <p className="legend-line">
-        <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line{' '}
-        <span className="key key-observed" /> real value{miss && <> <span className="key key-miss" /> how far off</>}.
+        {miss
+            ? rich(i18n.t('<light/> 10–90% <dark/> 25–75% <median/> middle line <observed/> real value <miss/> how far off.'), KEYS)
+            : rich(i18n.t('<light/> 10–90% <dark/> 25–75% <median/> middle line <observed/> real value.'), KEYS)}
     </p>
 );
 
@@ -437,8 +454,8 @@ export const MetricFavourites = ({ contrast, count = 4 }: { contrast: MetricCont
     return (
         <div className="stack">
             <div className="mc-tabs">
-                <button className={!log ? 'active' : ''} onClick={() => setLog(false)}>Cases</button>
-                <button className={log ? 'active' : ''} onClick={() => setLog(true)}>Log scale</button>
+                <button className={!log ? 'active' : ''} onClick={() => setLog(false)}>{i18n.t('Cases')}</button>
+                <button className={log ? 'active' : ''} onClick={() => setLog(true)}>{i18n.t('Log scale')}</button>
             </div>
             <div className="mc-favourites">
                 <div className="mc-favourites-scatter">
@@ -447,14 +464,14 @@ export const MetricFavourites = ({ contrast, count = 4 }: { contrast: MetricCont
                 <div className="mc-favourites-panels">
                     {sides.map((side, index) => (
                         <div key={index === 0 ? 'a' : 'b'} className="card">
-                            <h3><i className={`mc-swatch mc-${index === 0 ? 'a' : 'b'}`} aria-hidden="true" />Weighed most by {metricName(side.metric)}</h3>
-                            {side.rows.length ? <ForecastPairPlot rows={side.rows.map(toRow)} log={log} upTo={upTo} /> : <p className="muted">None.</p>}
+                            <h3><i className={`mc-swatch mc-${index === 0 ? 'a' : 'b'}`} aria-hidden="true" />{i18n.t('Weighed most by {{metric}}', { metric: metricName(side.metric) })}</h3>
+                            {side.rows.length ? <ForecastPairPlot rows={side.rows.map(toRow)} log={log} upTo={upTo} /> : <p className="muted">{i18n.t('None.')}</p>}
                         </div>
                     ))}
                 </div>
             </div>
             <p className="muted">
-                Each row is one forecast (org unit, period, periods ahead) with its share of each metric’s total. The numbers match the dots.
+                {i18n.t('Each row is one forecast (org unit, period, periods ahead) with its share of each metric’s total. The numbers match the dots.')}
             </p>
             <BandLegend miss />
         </div>
@@ -491,7 +508,7 @@ export const SeriesBandPlot = ({ columns, log, upTo = 0, line = false }: {
         .filter(Boolean)
         .join(' ');
     return (
-        <svg className="mc-series" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Forecasts and real values">
+        <svg className="mc-series" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={i18n.t('Forecasts and real values')}>
             {shownTicks.map(tick => (
                 <g key={tick} className="mc-grid">
                     <line x1={left} x2={width - right} y1={yOf(tick)} y2={yOf(tick)} />
@@ -515,8 +532,14 @@ export const SeriesBandPlot = ({ columns, log, upTo = 0, line = false }: {
                         {index % labelEvery === 0 && <text x={x} y={height - 6} textAnchor="middle" className="mc-series-label">{column.label}</text>}
                         <title>
                             {forecast
-                                ? `${column.label}: observed ${number(column.observed)}, middle ${number(forecast.q50)}, 10–90% ${number(forecast.q10)}–${number(forecast.q90)}`
-                                : `${column.label}: observed ${number(column.observed)}`}
+                                ? i18n.t('{{period}}: observed {{observed}}, middle {{middle}}, 10–90% {{low}}–{{high}}', {
+                                    period: column.label,
+                                    observed: number(column.observed),
+                                    middle: number(forecast.q50),
+                                    low: number(forecast.q10),
+                                    high: number(forecast.q90),
+                                })
+                                : i18n.t('{{period}}: observed {{observed}}', { period: column.label, observed: number(column.observed) })}
                         </title>
                     </g>
                 );
@@ -555,10 +578,16 @@ const WindowPlot = ({ columns }: { columns: { label: string; forecast?: Forecast
     );
 };
 
-const GROUP_WORDS: Record<ContrastGroupBy, { one: string; across: string }> = {
-    orgUnit: { one: 'org unit', across: 'Its forecasts over time' },
-    period: { one: 'period', across: 'Its forecasts across org units, fewest cases first' },
-    split: { one: 'forecast window (one org unit, one split)', across: 'Its forecasts with the org unit’s real values over the whole backtest, each on its own scale' },
+/** What the dots and the small charts of GroupFavourites are, for each way of grouping. */
+const groupNote = (by: ContrastGroupBy, horizon: number) => {
+    switch (by) {
+        case 'orgUnit':
+            return i18n.t('One dot per org unit: its forecasts’ total share of each metric, over all horizons. Its forecasts over time, {{horizon}} ahead. The numbers match the dots.', { horizon });
+        case 'period':
+            return i18n.t('One dot per period: its forecasts’ total share of each metric, over all horizons. Its forecasts across org units, fewest cases first, {{horizon}} ahead. The numbers match the dots.', { horizon });
+        case 'split':
+            return i18n.t('One dot per forecast window (one org unit, one split): its forecasts’ total share of each metric. Its forecasts with the org unit’s real values over the whole backtest, each on its own scale. The numbers match the dots.');
+    }
 };
 
 /**
@@ -602,19 +631,18 @@ export const GroupFavourites = ({ contrast, by, count = 3 }: { contrast: MetricC
         ...sides.flatMap(side => side.groups.flatMap(group => columnsOf(group.entries).map(column => Math.max(column.forecast?.q90 ?? 0, column.observed ?? 0)))),
         1,
     );
-    const words = GROUP_WORDS[by];
     return (
         <div className="stack">
             <div className="mc-controls-row">
                 {by !== 'split' && (
                     <div className="mc-tabs">
-                        <button className={!log ? 'active' : ''} onClick={() => setLog(false)}>Cases</button>
-                        <button className={log ? 'active' : ''} onClick={() => setLog(true)}>Log scale</button>
+                        <button className={!log ? 'active' : ''} onClick={() => setLog(false)}>{i18n.t('Cases')}</button>
+                        <button className={log ? 'active' : ''} onClick={() => setLog(true)}>{i18n.t('Log scale')}</button>
                     </div>
                 )}
                 <div className="mc-tabs">
                     {by !== 'split' && horizons.map(h => (
-                        <button key={h} className={horizon === h ? 'active' : ''} onClick={() => setHorizon(h)}>{h} ahead</button>
+                        <button key={h} className={horizon === h ? 'active' : ''} onClick={() => setHorizon(h)}>{i18n.t('{{horizon}} ahead', { horizon: h })}</button>
                     ))}
                 </div>
             </div>
@@ -630,11 +658,15 @@ export const GroupFavourites = ({ contrast, by, count = 3 }: { contrast: MetricC
                 <>
                     {sides.map((side, index) => (
                         <div key={index === 0 ? 'a' : 'b'} className="card mc-group-panel">
-                            <h3><i className={`mc-swatch mc-${index === 0 ? 'a' : 'b'}`} aria-hidden="true" />Weighed most by {metricName(side.metric)}</h3>
+                            <h3><i className={`mc-swatch mc-${index === 0 ? 'a' : 'b'}`} aria-hidden="true" />{i18n.t('Weighed most by {{metric}}', { metric: metricName(side.metric) })}</h3>
                             {side.groups.length ? side.groups.map((group, rank) => (
                                 <div key={group.key} className="mc-group">
                                     <div className="mc-group-name">
-                                        <strong>{rank + 1}  {by === 'split' ? group.key.replace(' ', ', from ') : group.key}</strong>
+                                        <strong>
+                                            {by === 'split'
+                                                ? i18n.t('{{number}}  {{orgUnit}}, from {{split}}', { number: rank + 1, orgUnit: group.key.slice(0, group.key.indexOf(' ')), split: group.key.slice(group.key.indexOf(' ') + 1) })
+                                                : `${rank + 1}  ${group.key}`}
+                                        </strong>
                                         <span className="muted">
                                             {metricName(contrast.metricA)} {percent(group.shareA)} · {metricName(contrast.metricB)} {percent(group.shareB)}
                                         </span>
@@ -643,17 +675,14 @@ export const GroupFavourites = ({ contrast, by, count = 3 }: { contrast: MetricC
                                         ? <WindowPlot columns={columnsOf(group.entries)} />
                                         : <SeriesBandPlot columns={columnsOf(group.entries)} log={log} upTo={upTo} />}
                                 </div>
-                            )) : <p className="muted">None.</p>}
+                            )) : <p className="muted">{i18n.t('None.')}</p>}
                         </div>
                     ))}
                 </>
             </div>
-            <p className="muted">
-                One dot per {words.one}: its forecasts’ total share of each metric{by === 'split' ? '' : ', over all horizons'}.{' '}
-                {words.across}{by === 'split' ? '' : `, ${horizon} ahead`}. The numbers match the dots.
-            </p>
+            <p className="muted">{groupNote(by, horizon)}</p>
             {by === 'split'
-                ? <p className="legend-line">Orange: real values. Blue line: middle of the forecast. Bands: 50% and 80% intervals, as in the Modeling App.</p>
+                ? <p className="legend-line">{i18n.t('Orange: real values. Blue line: middle of the forecast. Bands: 50% and 80% intervals, as in the Modeling App.')}</p>
                 : <BandLegend />}
         </div>
     );
@@ -666,21 +695,21 @@ export const GroupFavourites = ({ contrast, by, count = 3 }: { contrast: MetricC
  */
 export const ContrastFactors = ({ contrast }: { contrast: MetricContrast }) => {
     const result = useMemo(() => explainContrast(contrast), [contrast]);
-    if (!result) return <p className="muted">Too few forecasts with both shares above 0 to say what drives the difference.</p>;
+    if (!result) return <p className="muted">{i18n.t('Too few forecasts with both shares above 0 to say what drives the difference.')}</p>;
     const max = Math.max(...result.effects.map(item => Math.abs(item.effect)), 1e-9);
     return (
         <div className="mc-factors">
-            <h3>What drives the difference</h3>
+            <h3>{i18n.t('What drives the difference')}</h3>
             <div className="mc-factor-head muted">
                 <span />
-                <span>← {metricName(contrast.metricA)} weighs it more</span>
-                <span>{metricName(contrast.metricB)} weighs it more →</span>
+                <span>{i18n.t('← {{metric}} weighs it more', { metric: metricName(contrast.metricA) })}</span>
+                <span>{i18n.t('{{metric}} weighs it more →', { metric: metricName(contrast.metricB) })}</span>
             </div>
             {result.effects.map(({ factor, effect }) => {
                 const width = (Math.abs(effect) / max) * 50;
                 return (
-                    <div className="mc-factor" key={factor.id} title={`${effect >= 0 ? '+' : ''}${effect.toFixed(2)} per standard deviation`}>
-                        <span>{factor.name}</span>
+                    <div className="mc-factor" key={factor.id} title={i18n.t('{{effect}} per standard deviation', { effect: `${effect >= 0 ? '+' : ''}${effect.toFixed(2)}` })}>
+                        <span>{i18n.t(factor.name)}</span>
                         <div className="mc-diverging mc-factor-bar">
                             <div className="mc-axis-line" />
                             <div className={`mc-bar mc-${effect >= 0 ? 'b' : 'a'}`} style={{ left: `${effect >= 0 ? 50 : 50 - width}%`, width: `${width}%` }} />
@@ -690,9 +719,10 @@ export const ContrastFactors = ({ contrast }: { contrast: MetricContrast }) => {
                 );
             })}
             <p className="muted">
-                The more of a factor, the more the side its bar points to weighs a forecast. Together they explain{' '}
-                <strong>{Math.round(result.r2 * 100)}%</strong> of the difference ({result.n} forecasts, linear model). Bars: change in
-                log(share of {metricName(contrast.metricB)} / share of {metricName(contrast.metricA)}) for one standard deviation more.
+                {rich(i18n.t(
+                    'The more of a factor, the more the side its bar points to weighs a forecast. Together they explain <strong>{{share}}%</strong> of the difference ({{forecasts}} forecasts, linear model). Bars: change in log(share of {{metricB}} / share of {{metricA}}) for one standard deviation more.',
+                    { share: Math.round(result.r2 * 100), forecasts: result.n, metricB: metricName(contrast.metricB), metricA: metricName(contrast.metricA) },
+                ))}
             </p>
         </div>
     );

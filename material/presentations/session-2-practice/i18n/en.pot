@@ -1,0 +1,1187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-06T09:45:45.435Z\n"
+"PO-Revision-Date: 2026-12-06T09:45:45.435Z\n"
+
+msgid "W{{week}}"
+msgstr "W{{week}}"
+
+msgid "forecast →"
+msgstr "forecast →"
+
+msgid "reported"
+msgstr "reported"
+
+msgid "median"
+msgstr "median"
+
+msgid "50% band"
+msgstr "50% band"
+
+msgid "80% band"
+msgstr "80% band"
+
+msgid ""
+"If the model is honest about how unsure it is, in about how many of every "
+"10 weeks do you expect what was reported to be inside the dark band?"
+msgstr ""
+"If the model is honest about how unsure it is, in about how many of every "
+"10 weeks do you expect what was reported to be inside the dark band?"
+
+msgid "About 8"
+msgstr "About 8"
+
+msgid ""
+"That is the light band, the 80% band. The dark band is narrower and holds "
+"half of the values."
+msgstr ""
+"That is the light band, the 80% band. The dark band is narrower and holds "
+"half of the values."
+
+msgid "About 5"
+msgstr "About 5"
+
+msgid ""
+"The dark band is the 50% band: it holds half of the values the model thinks "
+"could happen, so about half of what is reported should be inside it."
+msgstr ""
+"The dark band is the 50% band: it holds half of the values the model thinks "
+"could happen, so about half of what is reported should be inside it."
+
+msgid "All 10"
+msgstr "All 10"
+
+msgid ""
+"No band is made to hold everything. The dark band holds half of the values "
+"the model thinks could happen."
+msgstr ""
+"No band is made to hold everything. The dark band holds half of the values "
+"the model thinks could happen."
+
+msgid "When does a wider band give a better (lower) CRPS?"
+msgstr "When does a wider band give a better (lower) CRPS?"
+
+msgid "When what was reported is close to the median"
+msgstr "When what was reported is close to the median"
+
+msgid ""
+"Then the narrow band was sure and right, and gets the lower CRPS. A wider "
+"band only puts values further from what was reported."
+msgstr ""
+"Then the narrow band was sure and right, and gets the lower CRPS. A wider "
+"band only puts values further from what was reported."
+
+msgid "Always: a wide band is the safe choice"
+msgstr "Always: a wide band is the safe choice"
+
+msgid ""
+"Move what was reported onto the median: now the narrowest band has the "
+"lowest CRPS. A wide band costs when the median is right."
+msgstr ""
+"Move what was reported onto the median: now the narrowest band has the "
+"lowest CRPS. A wide band costs when the median is right."
+
+msgid "When what was reported is far from the median"
+msgstr "When what was reported is far from the median"
+
+msgid ""
+"A narrow band far from what was reported was sure and wrong. A wider band "
+"said this could happen, and gets the lower CRPS."
+msgstr ""
+"A narrow band far from what was reported was sure and wrong. A wider band "
+"said this could happen, and gets the lower CRPS."
+
+msgid "Never: a narrow band is always better"
+msgstr "Never: a narrow band is always better"
+
+msgid ""
+"Move what was reported far from the median: now the wider band has the "
+"lower CRPS. Being sure pays only when you are right."
+msgstr ""
+"Move what was reported far from the median: now the wider band has the "
+"lower CRPS. Being sure pays only when you are right."
+
+msgid ""
+"The three forecasts have the same median. In which one is the 80% band too "
+"narrow?"
+msgstr ""
+"The three forecasts have the same median. In which one is the 80% band too "
+"narrow?"
+
+msgid "Forecast 1"
+msgstr "Forecast 1"
+
+msgid ""
+"What was reported is outside its light band in 2 of the 12 weeks. That is "
+"about what an 80% band should give."
+msgstr ""
+"What was reported is outside its light band in 2 of the 12 weeks. That is "
+"about what an 80% band should give."
+
+msgid "Forecast 2"
+msgstr "Forecast 2"
+
+msgid ""
+"Its band is the widest of the three: what was reported is inside it in all "
+"12 weeks."
+msgstr ""
+"Its band is the widest of the three: what was reported is inside it in all "
+"12 weeks."
+
+msgid "Forecast 3"
+msgstr "Forecast 3"
+
+msgid ""
+"What was reported is outside its light band in 8 of the 12 weeks. With an "
+"80% band we expect about 2 or 3."
+msgstr ""
+"What was reported is outside its light band in 8 of the 12 weeks. With an "
+"80% band we expect about 2 or 3."
+
+msgid ""
+"The medians are the same, so the three have the same MAE. Judging from "
+"these plots, which one would you expect to get the best CRPS?"
+msgstr ""
+"The medians are the same, so the three have the same MAE. Judging from "
+"these plots, which one would you expect to get the best CRPS?"
+
+msgid ""
+"In these 12 weeks its band holds what was reported in 10 of them, and it is "
+"much narrower than the band of forecast 2. The next slides have the scores "
+"for the whole backtest."
+msgstr ""
+"In these 12 weeks its band holds what was reported in 10 of them, and it is "
+"much narrower than the band of forecast 2. The next slides have the scores "
+"for the whole backtest."
+
+msgid ""
+"What was reported is inside its band every week, but only because the band "
+"is very wide: up to 200 cases in a week where 38 were reported. Most of its "
+"values are far from what was reported, and CRPS counts that."
+msgstr ""
+"What was reported is inside its band every week, but only because the band "
+"is very wide: up to 200 cases in a week where 38 were reported. Most of its "
+"values are far from what was reported, and CRPS counts that."
+
+msgid ""
+"A narrow band scores well only when it is right. Here what was reported is "
+"outside it in 8 of the 12 weeks."
+msgstr ""
+"A narrow band scores well only when it is right. Here what was reported is "
+"outside it in 8 of the 12 weeks."
+
+msgid "All three the same"
+msgstr "All three the same"
+
+msgid ""
+"That holds for MAE, which measures from the median only. CRPS measures from "
+"every value the model thinks could happen, so the spread counts."
+msgstr ""
+"That holds for MAE, which measures from the median only. CRPS measures from "
+"every value the model thinks could happen, so the spread counts."
+
+msgid ""
+"The rows are the configured models behind the three forecasts, in another "
+"order. Which row made forecast 2, the one with the widest band?"
+msgstr ""
+"The rows are the configured models behind the three forecasts, in another "
+"order. Which row made forecast 2, the one with the widest band?"
+
+msgid "Row A"
+msgstr "Row A"
+
+msgid ""
+"Coverage 35.1%: what was reported was outside the 80% band most of the "
+"time. That is the narrow band, forecast 3."
+msgstr ""
+"Coverage 35.1%: what was reported was outside the 80% band most of the "
+"time. That is the narrow band, forecast 3."
+
+msgid "Row B"
+msgstr "Row B"
+
+msgid ""
+"The widest band holds what was reported most often: coverage 86.1%. It also "
+"has the worst CRPS of the three."
+msgstr ""
+"The widest band holds what was reported most often: coverage 86.1%. It also "
+"has the worst CRPS of the three."
+
+msgid "Row C"
+msgstr "Row C"
+
+msgid ""
+"Coverage 62.5% is between the two others, and its CRPS is the best. That is "
+"forecast 1."
+msgstr ""
+"Coverage 62.5% is between the two others, and its CRPS is the best. That is "
+"forecast 1."
+
+msgid ""
+"Row B is the only one that reaches the coverage target of 80%, and it has "
+"the worst CRPS of the three. What does that tell you?"
+msgstr ""
+"Row B is the only one that reaches the coverage target of 80%, and it has "
+"the worst CRPS of the three. What does that tell you?"
+
+msgid "Reaching the coverage target is not enough on its own"
+msgstr "Reaching the coverage target is not enough on its own"
+
+msgid ""
+"Row B reaches 80% with a band that is wider than it needs to be, and CRPS "
+"counts that. Coverage is a check to do next to CRPS, not a score to choose "
+"a model by on its own. Row C is short of the target too, at 62.5%: none of "
+"the three has a band that is just right."
+msgstr ""
+"Row B reaches 80% with a band that is wider than it needs to be, and CRPS "
+"counts that. Coverage is a check to do next to CRPS, not a score to choose "
+"a model by on its own. Row C is short of the target too, at 62.5%: none of "
+"the three has a band that is just right."
+
+msgid "CRPS must be wrong about row B"
+msgstr "CRPS must be wrong about row B"
+
+msgid ""
+"Both are right. Coverage counts how often what was reported is inside the "
+"band, not how wide the band had to be. CRPS counts the width too."
+msgstr ""
+"Both are right. Coverage counts how often what was reported is inside the "
+"band, not how wide the band had to be. CRPS counts the width too."
+
+msgid "Coverage and CRPS measure the same thing"
+msgstr "Coverage and CRPS measure the same thing"
+
+msgid ""
+"They do not. Coverage counts how often what was reported is inside the 80% "
+"band. CRPS measures how far all the values of the forecast are from what "
+"was reported."
+msgstr ""
+"They do not. Coverage counts how often what was reported is inside the 80% "
+"band. CRPS measures how far all the values of the forecast are from what "
+"was reported."
+
+msgid ""
+"This configured model gives one number per week and no band. Over the whole "
+"backtest its MAE is 14.3. What is its CRPS?"
+msgstr ""
+"This configured model gives one number per week and no band. Over the whole "
+"backtest its MAE is 14.3. What is its CRPS?"
+
+msgid "14.3, the same as its MAE"
+msgstr "14.3, the same as its MAE"
+
+msgid ""
+"With no spread, CRPS is the distance from that one number to what was "
+"reported: the same as MAE. Chap gives 14.3 for both."
+msgstr ""
+"With no spread, CRPS is the distance from that one number to what was "
+"reported: the same as MAE. Chap gives 14.3 for both."
+
+msgid "Lower than 14.3: CRPS is always lower than MAE"
+msgstr "Lower than 14.3: CRPS is always lower than MAE"
+
+msgid ""
+"Not always. The three configured models with a band all have a CRPS below "
+"their MAE of 14.3. With no band there is no spread to take away, and the "
+"two are the same."
+msgstr ""
+"Not always. The three configured models with a band all have a CRPS below "
+"their MAE of 14.3. With no band there is no spread to take away, and the "
+"two are the same."
+
+msgid "It cannot be worked out without a band"
+msgstr "It cannot be worked out without a band"
+
+msgid ""
+"CRPS works for any set of values, also when they are all the same. Then it "
+"is the distance to what was reported, as MAE."
+msgstr ""
+"CRPS works for any set of values, also when they are all the same. Then it "
+"is the distance to what was reported, as MAE."
+
+msgid "What is the main problem with this forecast?"
+msgstr "What is the main problem with this forecast?"
+
+msgid "The band is too narrow"
+msgstr "The band is too narrow"
+
+msgid ""
+"What was reported is outside the band in 7 weeks, but always below it, "
+"never above. When it is on the same side week after week, the whole "
+"forecast is shifted, and a wider band is not the cure."
+msgstr ""
+"What was reported is outside the band in 7 weeks, but always below it, "
+"never above. When it is on the same side week after week, the whole "
+"forecast is shifted, and a wider band is not the cure."
+
+msgid "It is too high"
+msgstr "It is too high"
+
+msgid ""
+"The median is above what was reported in 10 of the 12 weeks, and in 7 of "
+"them what was reported is below the whole light band."
+msgstr ""
+"The median is above what was reported in 10 of the 12 weeks, and in 7 of "
+"them what was reported is below the whole light band."
+
+msgid "It is too low"
+msgstr "It is too low"
+
+msgid ""
+"Only in the two weeks of the peak is the median below what was reported. In "
+"the other 10 weeks it is above."
+msgstr ""
+"Only in the two weeks of the peak is the median below what was reported. In "
+"the other 10 weeks it is above."
+
+msgid "Nothing: the band holds the peak"
+msgstr "Nothing: the band holds the peak"
+
+msgid ""
+"The band holds the peak, but in 7 of the 12 weeks what was reported is "
+"below the whole light band."
+msgstr ""
+"The band holds the peak, but in 7 of the 12 weeks what was reported is "
+"below the whole light band."
+
+msgid "Which province has the clearest problem, and what is it?"
+msgstr "Which province has the clearest problem, and what is it?"
+
+msgid "A: the band is too narrow"
+msgstr "A: the band is too narrow"
+
+msgid ""
+"In province A what was reported is inside the light band in all 12 weeks. "
+"If anything, the band is on the wide side."
+msgstr ""
+"In province A what was reported is inside the light band in all 12 weeks. "
+"If anything, the band is on the wide side."
+
+msgid "B: the forecast is too low all the way"
+msgstr "B: the forecast is too low all the way"
+
+msgid ""
+"In province B the median is close to what was reported until the peak in "
+"week 33. It is too low for the peak, not all the way."
+msgstr ""
+"In province B the median is close to what was reported until the peak in "
+"week 33. It is too low for the peak, not all the way."
+
+msgid "C: the forecast is too high in most weeks"
+msgstr "C: the forecast is too high in most weeks"
+
+msgid ""
+"In province C what was reported is below the whole light band in 9 of the "
+"12 weeks. The median is around 150 cases in weeks where 30 to 40 were "
+"reported."
+msgstr ""
+"In province C what was reported is below the whole light band in 9 of the "
+"12 weeks. The median is around 150 cases in weeks where 30 to 40 were "
+"reported."
+
+msgid ""
+"Over the whole backtest the model is 34% better than the baseline model on "
+"CRPS. The plot for province C shows a clear miss. Is one of them wrong?"
+msgstr ""
+"Over the whole backtest the model is 34% better than the baseline model on "
+"CRPS. The plot for province C shows a clear miss. Is one of them wrong?"
+
+msgid "Yes: the plot, as one plot is too little to go on"
+msgstr "Yes: the plot, as one plot is too little to go on"
+
+msgid ""
+"The plot is right about province C in these 12 weeks. What it cannot tell "
+"you is how the model does elsewhere."
+msgstr ""
+"The plot is right about province C in these 12 weeks. What it cannot tell "
+"you is how the model does elsewhere."
+
+msgid "No: a model can be better on average and still be far off in one place"
+msgstr "No: a model can be better on average and still be far off in one place"
+
+msgid ""
+"The scores are an average over 18 provinces and 12 splits. They say the "
+"model is better overall; the plot says where and when it is off. Metrics to "
+"compare, plots to understand."
+msgstr ""
+"The scores are an average over 18 provinces and 12 splits. They say the "
+"model is better overall; the plot says where and when it is off. Metrics to "
+"compare, plots to understand."
+
+msgid "Yes: the scores, as a model with a miss like this cannot be better"
+msgstr "Yes: the scores, as a model with a miss like this cannot be better"
+
+msgid ""
+"It can. The scores are an average over 18 provinces and 12 splits, and the "
+"baseline model has its misses too."
+msgstr ""
+"It can. The scores are an average over 18 provinces and 12 splits, and the "
+"baseline model has its misses too."
+
+msgid ""
+"Province B: 558 cases were reported in week 33, and the median that week is "
+"316. What does the plot tell you about that week?"
+msgstr ""
+"Province B: 558 cases were reported in week 33, and the median that week is "
+"316. What does the plot tell you about that week?"
+
+msgid "The median was far too low, but the model showed it was unsure"
+msgstr "The median was far too low, but the model showed it was unsure"
+
+msgid ""
+"The median is more than 200 cases too low, and that counts in MAE. But the "
+"80% band that week goes from about 145 to about 560 cases, with the peak "
+"right at its top: the model did not expect the peak, and it did not claim "
+"to know."
+msgstr ""
+"The median is more than 200 cases too low, and that counts in MAE. But the "
+"80% band that week goes from about 145 to about 560 cases, with the peak "
+"right at its top: the model did not expect the peak, and it did not claim "
+"to know."
+
+msgid "The model was sure of a quiet week, and was wrong"
+msgstr "The model was sure of a quiet week, and was wrong"
+
+msgid ""
+"It was wrong about the middle, but it was not sure: the 80% band that week "
+"goes from about 145 to about 560 cases."
+msgstr ""
+"It was wrong about the middle, but it was not sure: the 80% band that week "
+"goes from about 145 to about 560 cases."
+
+msgid "The forecast was right, as 558 is inside the band"
+msgstr "The forecast was right, as 558 is inside the band"
+
+msgid ""
+"Only just: the peak is right at the top of the band. The median, the "
+"model’s middle forecast, is more than 200 cases too low."
+msgstr ""
+"Only just: the peak is right at the top of the band. The median, the "
+"model’s middle forecast, is more than 200 cases too low."
+
+msgid "You want to use this model in province C. What would you look at first?"
+msgstr "You want to use this model in province C. What would you look at first?"
+
+msgid "The scores once more: 34% better is enough"
+msgstr "The scores once more: 34% better is enough"
+
+msgid ""
+"That is the average over all 18 provinces. It does not say how the model "
+"does in province C."
+msgstr ""
+"That is the average over all 18 provinces. It does not say how the model "
+"does in province C."
+
+msgid "More splits for province C, and the baseline model in the same weeks"
+msgstr "More splits for province C, and the baseline model in the same weeks"
+
+msgid ""
+"One plot is 12 weeks of one split, and one split can be an unlucky one. In "
+"these 12 weeks the baseline model’s median was off by 37 cases a week on "
+"average in province C, and the model’s by 59: here the baseline model did "
+"better."
+msgstr ""
+"One plot is 12 weeks of one split, and one split can be an unlucky one. In "
+"these 12 weeks the baseline model’s median was off by 37 cases a week on "
+"average in province C, and the model’s by 59: here the baseline model did "
+"better."
+
+msgid "The other provinces: C is only one of 18"
+msgstr "The other provinces: C is only one of 18"
+
+msgid ""
+"The other provinces do not tell you how the model does in province C, and "
+"that is where you want to use it."
+msgstr ""
+"The other provinces do not tell you how the model does in province C, and "
+"that is where you want to use it."
+
+msgid ""
+"In the CRPS column, how many of the seven other configured models are "
+"better than the baseline model?"
+msgstr ""
+"In the CRPS column, how many of the seven other configured models are "
+"better than the baseline model?"
+
+msgid ""
+"Count the green cells in the CRPS column: there are three. One of them is a "
+"shifted variant of the baseline model itself."
+msgstr ""
+"Count the green cells in the CRPS column: there are three. One of them is a "
+"shifted variant of the baseline model itself."
+
+msgid ""
+"Three are green in the CRPS column: mstl_arima:laos_weekly, "
+"mstl_multistep_model:lao_weekly_ocs and "
+"configurable_baseline_model:biased_under. The other four are red: worse "
+"than the baseline model."
+msgstr ""
+"Three are green in the CRPS column: mstl_arima:laos_weekly, "
+"mstl_multistep_model:lao_weekly_ocs and "
+"configurable_baseline_model:biased_under. The other four are red: worse "
+"than the baseline model."
+
+msgid "Four are red, which is worse than the baseline model. Three are green."
+msgstr "Four are red, which is worse than the baseline model. Three are green."
+
+msgid "All 7"
+msgstr "All 7"
+
+msgid "Four of them are red in the CRPS column: worse than the baseline model."
+msgstr "Four of them are red in the CRPS column: worse than the baseline model."
+
+msgid ""
+"configurable_baseline_model:biased_under is green on CRPS and red on "
+"coverage. What does that mean?"
+msgstr ""
+"configurable_baseline_model:biased_under is green on CRPS and red on "
+"coverage. What does that mean?"
+
+msgid "A higher CRPS than the baseline model, and coverage closer to the target"
+msgstr "A higher CRPS than the baseline model, and coverage closer to the target"
+
+msgid ""
+"Green is better than the baseline model. For CRPS lower is better, so green "
+"means a lower CRPS. Red on coverage means further from the 80% target."
+msgstr ""
+"Green is better than the baseline model. For CRPS lower is better, so green "
+"means a lower CRPS. Red on coverage means further from the 80% target."
+
+msgid "A lower CRPS than the baseline model, and no coverage to compare"
+msgstr "A lower CRPS than the baseline model, and no coverage to compare"
+
+msgid ""
+"Red is worse than the baseline model, not missing: its coverage is 3.6 "
+"points further from the 80% target."
+msgstr ""
+"Red is worse than the baseline model, not missing: its coverage is 3.6 "
+"points further from the 80% target."
+
+msgid "A lower CRPS than the baseline model, and coverage further from the target"
+msgstr "A lower CRPS than the baseline model, and coverage further from the target"
+
+msgid ""
+"CRPS: 9.7 against the baseline model’s 10.8, which the table shows as "
+"+10.8%. Coverage: 58.9% against 62.5%, which is 3.6 points further from "
+"80%. A model can be better on one metric and worse on another."
+msgstr ""
+"CRPS: 9.7 against the baseline model’s 10.8, which the table shows as "
+"+10.8%. Coverage: 58.9% against 62.5%, which is 3.6 points further from "
+"80%. A model can be better on one metric and worse on another."
+
+msgid ""
+"The coverage target is 80%. The baseline model has 70% and a configured "
+"model has 90%. What does Chap show for the configured model?"
+msgstr ""
+"The coverage target is 80%. The baseline model has 70% and a configured "
+"model has 90%. What does Chap show for the configured model?"
+
+msgid "20 points closer to the target"
+msgstr "20 points closer to the target"
+
+msgid ""
+"Chap does not count how far above the target a model is: 80% or more is on "
+"target. The baseline model is 10 points short, the configured model 0."
+msgstr ""
+"Chap does not count how far above the target a model is: 80% or more is on "
+"target. The baseline model is 10 points short, the configured model 0."
+
+msgid "10 points closer to the target"
+msgstr "10 points closer to the target"
+
+msgid ""
+"The baseline model is 10 points short of 80%. 90% is above the target, so "
+"it counts as on target: 0 points short. 10 − 0 = 10 points closer."
+msgstr ""
+"The baseline model is 10 points short of 80%. 90% is above the target, so "
+"it counts as on target: 0 points short. 10 − 0 = 10 points closer."
+
+msgid "0: both are 10 points from the target"
+msgstr "0: both are 10 points from the target"
+
+msgid ""
+"Only coverage below the target counts as short. 90% is on target, and the "
+"baseline model is 10 points short."
+msgstr ""
+"Only coverage below the target counts as short. 90% is on target, and the "
+"baseline model is 10 points short."
+
+msgid "With how many past months is the model closest on the held-out year?"
+msgstr "With how many past months is the model closest on the held-out year?"
+
+msgid ""
+"With 1 past month the model is off by about 28 cases on the held-out year. "
+"With 9 it is closer: about 20."
+msgstr ""
+"With 1 past month the model is off by about 28 cases on the held-out year. "
+"With 9 it is closer: about 20."
+
+msgid ""
+"With 9 past months it is off by about 20 cases on the held-out year. With "
+"18 it is off by about 9 on the training years and about 99 on the held-out "
+"year: it has learned the training years by heart. That is overfitting."
+msgstr ""
+"With 9 past months it is off by about 20 cases on the held-out year. With "
+"18 it is off by about 9 on the training years and about 99 on the held-out "
+"year: it has learned the training years by heart. That is overfitting."
+
+msgid ""
+"With 18 past months the model fits the training years best, off by about 9 "
+"cases. On the held-out year it is off by about 99. That is overfitting."
+msgstr ""
+"With 18 past months the model fits the training years best, off by about 9 "
+"cases. On the held-out year it is off by about 99. That is overfitting."
+
+msgid ""
+"The ring marks the settings with the smallest miss on the validation year, "
+"2024. How far off are those settings on the test year, 2025?"
+msgstr ""
+"The ring marks the settings with the smallest miss on the validation year, "
+"2024. How far off are those settings on the test year, 2025?"
+
+msgid "About as far off as on 2024"
+msgstr "About as far off as on 2024"
+
+msgid ""
+"Read the line with the ring under the maps: off by about 11 cases on 2024 "
+"and about 35 on 2025."
+msgstr ""
+"Read the line with the ring under the maps: off by about 11 cases on 2024 "
+"and about 35 on 2025."
+
+msgid "About half as far off as on 2024"
+msgstr "About half as far off as on 2024"
+
+msgid "It goes the other way: off by about 11 cases on 2024 and about 35 on 2025."
+msgstr "It goes the other way: off by about 11 cases on 2024 and about 35 on 2025."
+
+msgid "About three times as far off as on 2024"
+msgstr "About three times as far off as on 2024"
+
+msgid ""
+"Off by about 11 cases on 2024 and about 35 on 2025. Of 128 pairs of "
+"settings it was the best on the validation year and number 124 on the test "
+"year: it was lucky on 2024."
+msgstr ""
+"Off by about 11 cases on 2024 and about 35 on 2025. Of 128 pairs of "
+"settings it was the best on the validation year and number 124 on the test "
+"year: it was lucky on 2024."
+
+msgid ""
+"You used the validation year to choose the settings. Which number says most "
+"about how they will do on new data?"
+msgstr ""
+"You used the validation year to choose the settings. Which number says most "
+"about how they will do on new data?"
+
+msgid "The miss on the training years"
+msgstr "The miss on the training years"
+
+msgid ""
+"The model was fitted to those years. A model can fit them very well and "
+"still forecast badly."
+msgstr ""
+"The model was fitted to those years. A model can fit them very well and "
+"still forecast badly."
+
+msgid "The miss on the validation year"
+msgstr "The miss on the validation year"
+
+msgid ""
+"That year was used to choose. The best of 128 pairs of settings has often "
+"also been lucky there, so its miss looks smaller than it is."
+msgstr ""
+"That year was used to choose. The best of 128 pairs of settings has often "
+"also been lucky there, so its miss looks smaller than it is."
+
+msgid "The miss on the test year"
+msgstr "The miss on the test year"
+
+msgid ""
+"The test year was not used to fit the model and not to choose the settings, "
+"so nothing was tuned to it. It is still only one year: the fairest of the "
+"three numbers, not a sure one."
+msgstr ""
+"The test year was not used to fit the model and not to choose the settings, "
+"so nothing was tuned to it. It is still only one year: the fairest of the "
+"three numbers, not a sure one."
+
+msgid ""
+"The winners of 1997 and of 1998 were both better than the model with no "
+"shift that year. How did they do the year after?"
+msgstr ""
+"The winners of 1997 and of 1998 were both better than the model with no "
+"shift that year. How did they do the year after?"
+
+msgid "One was much worse than no shift, the other was the best again"
+msgstr "One was much worse than no shift, the other was the best again"
+
+msgid ""
+"1997: 3.2% better on its own year, 12.9% worse the year after. 1998: 5.2% "
+"better, then 4.7% better. On their own year the two looked alike: nothing "
+"there said which one would hold."
+msgstr ""
+"1997: 3.2% better on its own year, 12.9% worse the year after. 1998: 5.2% "
+"better, then 4.7% better. On their own year the two looked alike: nothing "
+"there said which one would hold."
+
+msgid "Both were still better than no shift"
+msgstr "Both were still better than no shift"
+
+msgid ""
+"The 1998 winner was: 4.7% better in 1999. The 1997 winner was 12.9% worse "
+"than no shift in 1998."
+msgstr ""
+"The 1998 winner was: 4.7% better in 1999. The 1997 winner was 12.9% worse "
+"than no shift in 1998."
+
+msgid "Both were worse than no shift"
+msgstr "Both were worse than no shift"
+
+msgid ""
+"The 1997 winner was: 12.9% worse in 1998. The 1998 winner was the best "
+"again in 1999, 4.7% better than no shift."
+msgstr ""
+"The 1997 winner was: 12.9% worse in 1998. The 1998 winner was the best "
+"again in 1999, 4.7% better than no shift."
+
+msgid ""
+"In Laos, what happens to the shaded gap between the two lines as more "
+"models are in the evaluation?"
+msgstr ""
+"In Laos, what happens to the shaded gap between the two lines as more "
+"models are in the evaluation?"
+
+msgid "It grows"
+msgstr "It grows"
+
+msgid ""
+"With 2 models the pick looks about 2 points better on the validation year "
+"than it is the next year. With 7 models it is about 5 points: here the "
+"validation year overstates the pick more, the more models there are to "
+"choose from."
+msgstr ""
+"With 2 models the pick looks about 2 points better on the validation year "
+"than it is the next year. With 7 models it is about 5 points: here the "
+"validation year overstates the pick more, the more models there are to "
+"choose from."
+
+msgid "It stays about the same"
+msgstr "It stays about the same"
+
+msgid ""
+"Compare the two ends: about 2 points between the lines with 2 models, about "
+"5 with 7."
+msgstr ""
+"Compare the two ends: about 2 points between the lines with 2 models, about "
+"5 with 7."
+
+msgid "It shrinks"
+msgstr "It shrinks"
+
+msgid ""
+"It goes the other way: about 2 points between the lines with 2 models, "
+"about 5 with 7."
+msgstr ""
+"It goes the other way: about 2 points between the lines with 2 models, "
+"about 5 with 7."
+
+msgid ""
+"The line for the next year also goes up with more models. What does that "
+"tell you?"
+msgstr ""
+"The line for the next year also goes up with more models. What does that "
+"tell you?"
+
+msgid "The pick gets better, but by less than the validation year says"
+msgstr "The pick gets better, but by less than the validation year says"
+
+msgid ""
+"In Laos the pick is about 3% better than the baseline model the next year "
+"with 2 models, and about 11% with 7. On the validation year it looks like "
+"16% with 7."
+msgstr ""
+"In Laos the pick is about 3% better than the baseline model the next year "
+"with 2 models, and about 11% with 7. On the validation year it looks like "
+"16% with 7."
+
+msgid "More models make the pick worse the year after"
+msgstr "More models make the pick worse the year after"
+
+msgid ""
+"The pick gets better: the line for the next year goes up. What gets worse "
+"is how much the validation year overstates it."
+msgstr ""
+"The pick gets better: the line for the next year goes up. What gets worse "
+"is how much the validation year overstates it."
+
+msgid "The validation year gives a fair picture of the pick"
+msgstr "The validation year gives a fair picture of the pick"
+
+msgid ""
+"The line for the validation year is above the line for the next year all "
+"the way: the pick always looks better than it is."
+msgstr ""
+"The line for the validation year is above the line for the next year all "
+"the way: the pick always looks better than it is."
+
+msgid ""
+"You have tried 30 configured models. One is 3% better than the baseline "
+"model on CRPS; the others are about the same or worse. How much do you "
+"trust the 3%?"
+msgstr ""
+"You have tried 30 configured models. One is 3% better than the baseline "
+"model on CRPS; the others are about the same or worse. How much do you "
+"trust the 3%?"
+
+msgid "Not much yet: the best of 30 has likely also been lucky"
+msgstr "Not much yet: the best of 30 has likely also been lucky"
+
+msgid ""
+"With 30 tries, one model a little ahead is what luck alone can give, so its "
+"score is likely to be too optimistic. See if it is still ahead on data that "
+"was not used to choose it."
+msgstr ""
+"With 30 tries, one model a little ahead is what luck alone can give, so its "
+"score is likely to be too optimistic. See if it is still ahead on data that "
+"was not used to choose it."
+
+msgid "Fully: a backtest is a fair picture of a model"
+msgstr "Fully: a backtest is a fair picture of a model"
+
+msgid ""
+"It is a fair picture of one model. The best of 30 has often also been "
+"lucky, so its score is likely to be too optimistic."
+msgstr ""
+"It is a fair picture of one model. The best of 30 has often also been "
+"lucky, so its score is likely to be too optimistic."
+
+msgid "Not at all, until more models have been tried"
+msgstr "Not at all, until more models have been tried"
+
+msgid ""
+"Trying more models does not help: with enough tries, one will look clearly "
+"better by chance. That is the risky case."
+msgstr ""
+"Trying more models does not help: with enough tries, one will look clearly "
+"better by chance. That is the risky case."
+
+msgid "What was most unclear in Session 2, or in these questions?"
+msgstr "What was most unclear in Session 2, or in these questions?"
+
+msgid "Practice after Session 2"
+msgstr "Practice after Session 2"
+
+msgid "Session 2 · Practice"
+msgstr "Session 2 · Practice"
+
+msgid "Warm-up"
+msgstr "Warm-up"
+
+msgid "Reading evaluation plots"
+msgstr "Reading evaluation plots"
+
+msgid "Comparing with the baseline model"
+msgstr "Comparing with the baseline model"
+
+msgid "Overfitting"
+msgstr "Overfitting"
+
+msgid "Trying many models"
+msgstr "Trying many models"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "The cases are simulated."
+msgstr "The cases are simulated."
+
+msgid "Made on Chap for one province, {{weeks}} weeks ahead from week {{week}}."
+msgstr "Made on Chap for one province, {{weeks}} weeks ahead from week {{week}}."
+
+msgid ""
+"{{name}}: the 80% and 50% bands, the median and the cases reported, "
+"{{weeks}} weeks"
+msgstr ""
+"{{name}}: the 80% and 50% bands, the median and the cases reported, "
+"{{weeks}} weeks"
+
+msgid ""
+"The band of forecast 2 goes above the top of the plot in some weeks, up to "
+"{{cases}} cases."
+msgstr ""
+"The band of forecast 2 goes above the top of the plot in some weeks, up to "
+"{{cases}} cases."
+
+msgid "Each forecast came from its own configured model."
+msgstr "Each forecast came from its own configured model."
+
+msgid ""
+"Their scores over the whole backtest: {{provinces}} provinces, {{splits}} "
+"splits."
+msgstr ""
+"Their scores over the whole backtest: {{provinces}} provinces, {{splits}} "
+"splits."
+
+msgid "Coverage 10-90"
+msgstr "Coverage 10-90"
+
+msgid ""
+"CRPS and MAE: lower is better. Coverage 10-90: how often what was reported "
+"is inside the 80% band; the target is {{target}}."
+msgstr ""
+"CRPS and MAE: lower is better. Coverage 10-90: how often what was reported "
+"is inside the 80% band; the target is {{target}}."
+
+msgid "{{share}} better"
+msgstr "{{share}} better"
+
+msgid "{{share}} worse"
+msgstr "{{share}} worse"
+
+msgid "The model"
+msgstr "The model"
+
+msgid "Baseline model"
+msgstr "Baseline model"
+
+msgid "Compared"
+msgstr "Compared"
+
+msgid "{{points}} points closer to {{target}}"
+msgstr "{{points}} points closer to {{target}}"
+
+msgid "{{points}} points further from {{target}}"
+msgstr "{{points}} points further from {{target}}"
+
+msgid ""
+"The configured model <code>{{model}}</code>, {{weeks}} weeks ahead from "
+"week {{week}}."
+msgstr ""
+"The configured model <code>{{model}}</code>, {{weeks}} weeks ahead from "
+"week {{week}}."
+
+msgid ""
+"The scores cover all {{provinces}} provinces and all {{splits}} splits (the "
+"weeks the backtest forecasts from); the plots are three of the provinces at "
+"one split, picked to show three different plots."
+msgstr ""
+"The scores cover all {{provinces}} provinces and all {{splits}} splits (the "
+"weeks the backtest forecasts from); the plots are three of the provinces at "
+"one split, picked to show three different plots."
+
+msgid "Each plot has its own scale."
+msgstr "Each plot has its own scale."
+
+msgid "Province {{letter}}"
+msgstr "Province {{letter}}"
+
+msgid ""
+"Slides from Session 2 to look at again on your own, with a question or two "
+"about each. About 40 minutes."
+msgstr ""
+"Slides from Session 2 to look at again on your own, with a question or two "
+"about each. About 40 minutes."
+
+msgid "Before you start"
+msgstr "Before you start"
+
+msgid "Your answers help us teach better"
+msgstr "Your answers help us teach better"
+
+msgid "What we save"
+msgstr "What we save"
+
+msgid ""
+"Each answer you pick, including wrong ones, and what you write in the last "
+"question. Nothing about you: no name, no email. Your browser gets a random "
+"number, so we can tell answers apart."
+msgstr ""
+"Each answer you pick, including wrong ones, and what you write in the last "
+"question. Nothing about you: no name, no email. Your browser gets a random "
+"number, so we can tell answers apart."
+
+msgid "How it works"
+msgstr "How it works"
+
+msgid ""
+"First a slide from the session, then a question about it. Many slides are "
+"built up in steps: press the right arrow until the slide is complete, and "
+"try its sliders and buttons. Go back to the slide as often as you like."
+msgstr ""
+"First a slide from the session, then a question about it. Many slides are "
+"built up in steps: press the right arrow until the slide is complete, and "
+"try its sliders and buttons. Go back to the slide as often as you like."
+
+msgid ""
+"Wrong answers are the most useful to us: they show what we should explain "
+"better. Do not write names or private details in your answers."
+msgstr ""
+"Wrong answers are the most useful to us: they show what we should explain "
+"better. Do not write names or private details in your answers."
+
+msgid "What do the bands say, and how does CRPS use them?"
+msgstr "What do the bands say, and how does CRPS use them?"
+
+msgid "The dark band"
+msgstr "The dark band"
+
+msgid "A wider band and CRPS"
+msgstr "A wider band and CRPS"
+
+msgid ""
+"Go back one slide and step to the end, so the two sliders show. Try a "
+"narrow and a wide band, first with what was reported close to the median, "
+"then far from it."
+msgstr ""
+"Go back one slide and step to the end, so the two sliders show. Try a "
+"narrow and a wide band, first with what was reported close to the median, "
+"then far from it."
+
+msgid "What does a plot show that a score does not?"
+msgstr "What does a plot show that a score does not?"
+
+msgid "Three forecasts with the same median"
+msgstr "Three forecasts with the same median"
+
+msgid "The same median, three bands"
+msgstr "The same median, three bands"
+
+msgid "The three forecasts as scores"
+msgstr "The three forecasts as scores"
+
+msgid "Coverage on target"
+msgstr "Coverage on target"
+
+msgid "A forecast with no band"
+msgstr "A forecast with no band"
+
+msgid "One number per week: the median, with no band around it."
+msgstr "One number per week: the median, with no band around it."
+
+msgid "The median and the cases reported, {{weeks}} weeks; the forecast has no band"
+msgstr "The median and the cases reported, {{weeks}} weeks; the forecast has no band"
+
+msgid "What is wrong with this forecast?"
+msgstr "What is wrong with this forecast?"
+
+msgid "One forecast from a backtest, with what was reported."
+msgstr "One forecast from a backtest, with what was reported."
+
+msgid "The 80% and 50% bands, the median and the cases reported, {{weeks}} weeks"
+msgstr "The 80% and 50% bands, the median and the cases reported, {{weeks}} weeks"
+
+msgid "One model in three provinces"
+msgstr "One model in three provinces"
+
+msgid "Good scores and a clear miss"
+msgstr "Good scores and a clear miss"
+
+msgid "The peak in province B"
+msgstr "The peak in province B"
+
+msgid "Before you use the model in province C"
+msgstr "Before you use the model in province C"
+
+msgid "How do you read the table of models?"
+msgstr "How do you read the table of models?"
+
+msgid "Better than the baseline model"
+msgstr "Better than the baseline model"
+
+msgid ""
+"Go back one slide and step forward once, so the table is compared with the "
+"baseline model."
+msgstr ""
+"Go back one slide and step forward once, so the table is compared with the "
+"baseline model."
+
+msgid "Green on one metric, red on another"
+msgstr "Green on one metric, red on another"
+
+msgid "Find the row in the same table, compared with the baseline model."
+msgstr "Find the row in the same table, compared with the baseline model."
+
+msgid "Coverage above the target"
+msgstr "Coverage above the target"
+
+msgid "Why can a model fit the past and still forecast badly?"
+msgstr "Why can a model fit the past and still forecast badly?"
+
+msgid "How many past months?"
+msgstr "How many past months?"
+
+msgid ""
+"Go back one slide. Move the slider through all its steps, from 1 past month "
+"to 18, and watch how far off the model is on the held-out year."
+msgstr ""
+"Go back one slide. Move the slider through all its steps, from 1 past month "
+"to 18, and watch how far off the model is on the held-out year."
+
+msgid "The pick, on the test year"
+msgstr "The pick, on the test year"
+
+msgid ""
+"Go back one slide and find the ring in both maps. The line with the ring "
+"under the maps has the numbers."
+msgstr ""
+"Go back one slide and find the ring in both maps. The line with the ring "
+"under the maps has the numbers."
+
+msgid "Which number to trust"
+msgstr "Which number to trust"
+
+msgid "How much can you trust the best of many models?"
+msgstr "How much can you trust the best of many models?"
+
+msgid "Two winners, the year after"
+msgstr "Two winners, the year after"
+
+msgid ""
+"Go back one slide and step to the end. Set the slider to 1997 and read the "
+"text next to the table, then set it to 1998."
+msgstr ""
+"Go back one slide and step to the end. Set the slider to 1997 and read the "
+"text next to the table, then set it to 1998."
+
+msgid "The gap between the lines"
+msgstr "The gap between the lines"
+
+msgid "Go back one slide and step forward once, so both lines show. Stay on Laos."
+msgstr "Go back one slide and step forward once, so both lines show. Stay on Laos."
+
+msgid "The line for the next year"
+msgstr "The line for the next year"
+
+msgid "One of 30 is a little better"
+msgstr "One of 30 is a little better"
+
+msgid "What was unclear?"
+msgstr "What was unclear?"
+
+msgid "Last question"
+msgstr "Last question"
+
+msgid "Tell us what was hard"
+msgstr "Tell us what was hard"
+
+msgid ""
+"Optional. A word or a sentence is enough. Do not write names or private "
+"details."
+msgstr ""
+"Optional. A word or a sentence is enough. Do not write names or private "
+"details."
+
+msgid "Your answers"
+msgstr "Your answers"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Thank you. Here is how you did, with the explanation for each question."
+msgstr "Thank you. Here is how you did, with the explanation for each question."

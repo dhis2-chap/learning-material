@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.897Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.897Z\n"
+
+msgid "What is new in Chap since September 2026"
+msgstr "What is new in Chap since September 2026"
+
+msgid "Release notes"
+msgstr "Release notes"
+
+msgid "17 November 2026"
+msgstr "17 November 2026"
+
+msgid "Modeling App"
+msgstr "Modeling App"
+
+msgid "Around Chap"
+msgstr "Around Chap"
+
+msgid "{{label}}, {{date}}"
+msgstr "{{label}}, {{date}}"
+
+msgid ""
+"Modeling App 7.1 to 7.6 and chap-core 2.4 to 2.8, and the work around them, "
+"since the last release post on 15 September."
+msgstr ""
+"Modeling App 7.1 to 7.6 and chap-core 2.4 to 2.8, and the work around them, "
+"since the last release post on 15 September."
+
+msgid "Overview"
+msgstr "Overview"
+
+msgid "Since September"
+msgstr "Since September"
+
+msgid ""
+"<strong>Datasets</strong> are imported once, checked, and reused for many "
+"backtests."
+msgstr ""
+"<strong>Datasets</strong> are imported once, checked, and reused for many "
+"backtests."
+
+msgid ""
+"<strong>Benchmarks</strong> compare several models on one dataset, each "
+"against a baseline model."
+msgstr ""
+"<strong>Benchmarks</strong> compare several models on one dataset, each "
+"against a baseline model."
+
+msgid ""
+"<strong>Signals</strong>: what the Modeling App called alerts are now "
+"signals, set by signal policies and reviewed before they are used."
+msgstr ""
+"<strong>Signals</strong>: what the Modeling App called alerts are now "
+"signals, set by signal policies and reviewed before they are used."
+
+msgid ""
+"<strong>Baseline models</strong> are built into chap-core and scored next "
+"to your models."
+msgstr ""
+"<strong>Baseline models</strong> are built into chap-core and scored next "
+"to your models."
+
+msgid ""
+"<strong>Around Chap</strong>: a model marketplace, tools to run Chap, "
+"building blocks for apps, and webinars."
+msgstr ""
+"<strong>Around Chap</strong>: a model marketplace, tools to run Chap, "
+"building blocks for apps, and webinars."
+
+msgid "Datasets you import once"
+msgstr "Datasets you import once"
+
+msgid "Modeling App 7.2 and 7.4"
+msgstr "Modeling App 7.2 and 7.4"
+
+msgid ""
+"A new Datasets page. Import the data once, name each covariate, and use the "
+"dataset for as many backtests as you like."
+msgstr ""
+"A new Datasets page. Import the data once, name each covariate, and use the "
+"dataset for as many backtests as you like."
+
+msgid "Creating a dataset and checking its data in the Modeling App"
+msgstr "Creating a dataset and checking its data in the Modeling App"
+
+msgid "Check data first: it shows which organisation units would be left out."
+msgstr "Check data first: it shows which organisation units would be left out."
+
+msgid ""
+"The dataset page shows how complete the target and each covariate are, per "
+"period."
+msgstr ""
+"The dataset page shows how complete the target and each covariate are, per "
+"period."
+
+msgid ""
+"The disease to forecast (the target) is set when the dataset is made. For "
+"another disease, make a new dataset."
+msgstr ""
+"The disease to forecast (the target) is set when the dataset is made. For "
+"another disease, make a new dataset."
+
+msgid "Start a backtest (Evaluate in the app) straight from a saved dataset."
+msgstr "Start a backtest (Evaluate in the app) straight from a saved dataset."
+
+msgid "Benchmarks: several models on one dataset"
+msgstr "Benchmarks: several models on one dataset"
+
+msgid "Modeling App 7.2"
+msgstr "Modeling App 7.2"
+
+msgid ""
+"Under Evaluate, a Benchmarks page runs several models on the same dataset "
+"and the same backtest settings."
+msgstr ""
+"Under Evaluate, a Benchmarks page runs several models on the same dataset "
+"and the same backtest settings."
+
+msgid "Running a benchmark of several models in the Modeling App"
+msgstr "Running a benchmark of several models in the Modeling App"
+
+msgid "Sort the models by any metric, and download the scores as CSV."
+msgstr "Sort the models by any metric, and download the scores as CSV."
+
+msgid "Add models to a benchmark later."
+msgstr "Add models to a benchmark later."
+
+msgid ""
+"All backtest settings can be set, with Chap's defaults and an explanation "
+"of each."
+msgstr ""
+"All backtest settings can be set, with Chap's defaults and an explanation "
+"of each."
+
+msgid "Lists of backtests and benchmarks can be filtered by dataset."
+msgstr "Lists of backtests and benchmarks can be filtered by dataset."
+
+msgid "Comparing a model with a baseline model"
+msgstr "Comparing a model with a baseline model"
+
+msgid "Modeling App 7.4"
+msgstr "Modeling App 7.4"
+
+msgid ""
+"A model is only worth using if it beats a simple baseline model. The app "
+"now shows that comparison directly."
+msgstr ""
+"A model is only worth using if it beats a simple baseline model. The app "
+"now shows that comparison directly."
+
+msgid "A backtest compared with a baseline model in the Modeling App"
+msgstr "A backtest compared with a baseline model in the Modeling App"
+
+msgid ""
+"Metrics are shown as improvement over a baseline model, in backtests and "
+"benchmarks."
+msgstr ""
+"Metrics are shown as improvement over a baseline model, in backtests and "
+"benchmarks."
+
+msgid "See a model's forecast next to the baseline model's, side by side."
+msgstr "See a model's forecast next to the baseline model's, side by side."
+
+msgid ""
+"In settings, Modeling defaults picks the baseline model, which metrics to "
+"show and in what order."
+msgstr ""
+"In settings, Modeling defaults picks the baseline model, which metrics to "
+"show and in what order."
+
+msgid "Signal policies"
+msgstr "Signal policies"
+
+msgid "Modeling App 7.3 and 7.4"
+msgstr "Modeling App 7.3 and 7.4"
+
+msgid ""
+"A signal policy sets the levels at which a forecast raises a signal. What "
+"was called alerts in the app is now called signals."
+msgstr ""
+"A signal policy sets the levels at which a forecast raises a signal. What "
+"was called alerts in the app is now called signals."
+
+msgid "Creating a signal policy and seeing its signals on a forecast"
+msgstr "Creating a signal policy and seeing its signals on a forecast"
+
+msgid ""
+"Make a policy with several levels, each with its own colour, and attach it "
+"to a prediction setup."
+msgstr ""
+"Make a policy with several levels, each with its own colour, and attach it "
+"to a prediction setup."
+
+msgid ""
+"Forecast charts show the signals raised, the policy's thresholds, and can "
+"be filtered by level."
+msgstr ""
+"Forecast charts show the signals raised, the policy's thresholds, and can "
+"be filtered by level."
+
+msgid "Import the highest signal level into DHIS2, next to the predictions."
+msgstr "Import the highest signal level into DHIS2, next to the predictions."
+
+msgid ""
+"A backtest shows how well a policy would have caught outbreaks, compared "
+"with a baseline model."
+msgstr ""
+"A backtest shows how well a policy would have caught outbreaks, compared "
+"with a baseline model."
+
+msgid "Following a prediction setup over time"
+msgstr "Following a prediction setup over time"
+
+msgid "Modeling App 7.2 to 7.5"
+msgstr "Modeling App 7.2 to 7.5"
+
+msgid ""
+"A prediction setup now shows how its model does over time, and why a run "
+"failed."
+msgstr ""
+"A prediction setup now shows how its model does over time, and why a run "
+"failed."
+
+msgid "Monitoring a prediction setup in the Modeling App"
+msgstr "Monitoring a prediction setup in the Modeling App"
+
+msgid ""
+"Monitoring compares the model's results with a baseline model's, run after "
+"run."
+msgstr ""
+"Monitoring compares the model's results with a baseline model's, run after "
+"run."
+
+msgid ""
+"The latest input data shows how complete it is, per period and organisation "
+"unit."
+msgstr ""
+"The latest input data shows how complete it is, per period and organisation "
+"unit."
+
+msgid "Running and failed runs are listed with their logs."
+msgstr "Running and failed runs are listed with their logs."
+
+msgid "A rejected run lists the climate data missing in each organisation unit."
+msgstr "A rejected run lists the climate data missing in each organisation unit."
+
+msgid "Smaller changes in the Modeling App"
+msgstr "Smaller changes in the Modeling App"
+
+msgid "Modeling App 7.1 to 7.6"
+msgstr "Modeling App 7.1 to 7.6"
+
+msgid ""
+"Model versions, links to their code and model authors are shown when you "
+"pick a model."
+msgstr ""
+"Model versions, links to their code and model authors are shown when you "
+"pick a model."
+
+msgid ""
+"A backtest is stopped before it runs if a model cannot forecast that far "
+"ahead."
+msgstr ""
+"A backtest is stopped before it runs if a model cannot forecast that far "
+"ahead."
+
+msgid ""
+"Download debug info for a job, to share when asking for help. Check it for "
+"data you cannot share first."
+msgstr ""
+"Download debug info for a job, to share when asking for help. Check it for "
+"data you cannot share first."
+
+msgid ""
+"Access tokens to Chap are now stored encrypted, on DHIS2 2.40.7, 2.41.4, "
+"2.42 and newer. <strong>Enter saved tokens again</strong> after upgrading."
+msgstr ""
+"Access tokens to Chap are now stored encrypted, on DHIS2 2.40.7, 2.41.4, "
+"2.42 and newer. <strong>Enter saved tokens again</strong> after upgrading."
+
+msgid "Charts mark where a year starts, and nested pages have breadcrumbs."
+msgstr "Charts mark where a year starts, and nested pages have breadcrumbs."
+
+msgid "Baseline models built into chap-core"
+msgstr "Baseline models built into chap-core"
+
+msgid "chap-core 2.5 to 2.8"
+msgstr "chap-core 2.5 to 2.8"
+
+msgid ""
+"Simple baseline models that use past cases only. They need no settings, and "
+"are scored next to your models in backtests."
+msgstr ""
+"Simple baseline models that use past cases only. They need no settings, and "
+"are scored next to your models in backtests."
+
+msgid "Seasonal median, global median, persistence and seasonal shift persistence."
+msgstr "Seasonal median, global median, persistence and seasonal shift persistence."
+
+msgid "They handle missing values in the data."
+msgstr "They handle missing values in the data."
+
+msgid ""
+"From 2.8, global median and seasonal median take their spread only from "
+"values that were observed. The median forecast is the same. Compare "
+"backtests run after the update only with each other."
+msgstr ""
+"From 2.8, global median and seasonal median take their spread only from "
+"values that were observed. The median forecast is the same. Compare "
+"backtests run after the update only with each other."
+
+msgid ""
+"A new metric, org unit ranking, checks whether a model gets the order of "
+"the organisation units right, by cases per person. It needs population in "
+"the dataset."
+msgstr ""
+"A new metric, org unit ranking, checks whether a model gets the order of "
+"the organisation units right, by cases per person. It needs population in "
+"the dataset."
+
+msgid "Speed, reliability and installing"
+msgstr "Speed, reliability and installing"
+
+msgid "chap-core 2.4 to 2.8"
+msgstr "chap-core 2.4 to 2.8"
+
+msgid ""
+"Backtests, metrics and datasets with many facilities are faster to compute "
+"and load."
+msgstr ""
+"Backtests, metrics and datasets with many facilities are faster to compute "
+"and load."
+
+msgid "Job logs include the model's own output, which helps when a model fails."
+msgstr "Job logs include the model's own output, which helps when a model fails."
+
+msgid ""
+"A model that needs data the dataset does not have fails before it runs, "
+"with a clear message."
+msgstr ""
+"A model that needs data the dataset does not have fails before it runs, "
+"with a clear message."
+
+msgid ""
+"For people who run Chap: <code>chap install</code> moved into "
+"<code>chap-admin</code>, and the Helm chart moved to its own repository, "
+"chap-kubernetes."
+msgstr ""
+"For people who run Chap: <code>chap install</code> moved into "
+"<code>chap-admin</code>, and the Helm chart moved to its own repository, "
+"chap-kubernetes."
+
+msgid "Which versions go together"
+msgstr "Which versions go together"
+
+msgid ""
+"A Modeling App version works with older chap-core and hides what it cannot "
+"use. chap-core 2.6 and newer need Modeling App 7.4 or newer, so upgrade the "
+"app first."
+msgstr ""
+"A Modeling App version works with older chap-core and hides what it cannot "
+"use. chap-core 2.6 and newer need Modeling App 7.4 or newer, so upgrade the "
+"app first."
+
+msgid "Brings"
+msgstr "Brings"
+
+msgid "Needs chap-core"
+msgstr "Needs chap-core"
+
+msgid "Datasets, benchmarks, backtest settings"
+msgstr "Datasets, benchmarks, backtest settings"
+
+msgid "Signal policies, signals on charts, encrypted tokens"
+msgstr "Signal policies, signals on charts, encrypted tokens"
+
+msgid "Comparing with a baseline model, target set per dataset"
+msgstr "Comparing with a baseline model, target set per dataset"
+
+msgid "Monitoring a prediction setup"
+msgstr "Monitoring a prediction setup"
+
+msgid "Signal review, response actions"
+msgstr "Signal review, response actions"
+
+msgid "2.8 for response actions"
+msgstr "2.8 for response actions"
+
+msgid "The Chap Model Marketplace"
+msgstr "The Chap Model Marketplace"
+
+msgid "A catalog of models that run in Chap, with who made them and how they score."
+msgstr "A catalog of models that run in Chap, with who made them and how they score."
+
+msgid "Browsing the Chap Model Marketplace"
+msgstr "Browsing the Chap Model Marketplace"
+
+msgid ""
+"Each model has a page with its authors, its version and how to add it to "
+"Chap."
+msgstr ""
+"Each model has a page with its authors, its version and how to add it to "
+"Chap."
+
+msgid ""
+"Verified means the version was checked to run in Chap. It says nothing "
+"about how good its forecasts are."
+msgstr ""
+"Verified means the version was checked to run in Chap. It says nothing "
+"about how good its forecasts are."
+
+msgid ""
+"Benchmarks score the models on the same data, next to a baseline model. A "
+"rough picture, not a guide to which model to choose."
+msgstr ""
+"Benchmarks score the models on the same data, next to a baseline model. A "
+"rough picture, not a guide to which model to choose."
+
+msgid "New since September: GHRmodel."
+msgstr "New since September: GHRmodel."
+
+msgid "Tools for running Chap"
+msgstr "Tools for running Chap"
+
+msgid ""
+"Start Chap, models, the Open Climate Service and DHIS2 together, on a "
+"laptop or a server. Mostly an internal tool for testing, not for production."
+msgstr ""
+"Start Chap, models, the Open Climate Service and DHIS2 together, on a "
+"laptop or a server. Mostly an internal tool for testing, not for production."
+
+msgid "The Helm chart for running Chap on Kubernetes, now in its own repository."
+msgstr "The Helm chart for running Chap on Kubernetes, now in its own repository."
+
+msgid ""
+"Checks that a DHIS2 instance and its Chap server work together, and warns "
+"when that changes. Now also checks Open Climate Service instances."
+msgstr ""
+"Checks that a DHIS2 instance and its Chap server work together, and warns "
+"when that changes. Now also checks Open Climate Service instances."
+
+msgid "Building blocks for apps"
+msgstr "Building blocks for apps"
+
+msgid ""
+"Charts, maps, tables and screens from the Modeling App, ready to use in "
+"other apps that show Chap results."
+msgstr ""
+"Charts, maps, tables and screens from the Modeling App, ready to use in "
+"other apps that show Chap results."
+
+msgid "The gallery of Chap's building blocks"
+msgstr "The gallery of Chap's building blocks"
+
+msgid "Try every block in the gallery at <link/>."
+msgstr "Try every block in the gallery at <link/>."
+
+msgid "Early work, shared to get feedback on what other apps need."
+msgstr "Early work, shared to get feedback on what other apps need."
+
+msgid "Learning material and community"
+msgstr "Learning material and community"
+
+msgid ""
+"A weekly webinar series on Thursdays, from 12 November to 3 December, open "
+"to all DHIS2 implementers."
+msgstr ""
+"A weekly webinar series on Thursdays, from 12 November to 3 December, open "
+"to all DHIS2 implementers."
+
+msgid "Slides, guides and practice sets at <link/>."
+msgstr "Slides, guides and practice sets at <link/>."
+
+msgid "User stories are in an open repository, <link/>. Add yours."
+msgstr "User stories are in an open repository, <link/>. Add yours."
+
+msgid "Try Chap from the Demo button on <link/>."
+msgstr "Try Chap from the Demo button on <link/>."
+
+msgid "Get the releases"
+msgstr "Get the releases"
+
+msgid "The Modeling App from the DHIS2 App Hub, chap-core on your Chap server."
+msgstr "The Modeling App from the DHIS2 App Hub, chap-core on your Chap server."
+
+msgid "Release notes on GitHub"
+msgstr "Release notes on GitHub"
+
+msgid ""
+"Questions and feedback are welcome on the <link>DHIS2 Community of "
+"Practice</link>."
+msgstr ""
+"Questions and feedback are welcome on the <link>DHIS2 Community of "
+"Practice</link>."

@@ -1,4 +1,5 @@
 import './readingBands.css';
+import { i18n } from '@learning-material/deck';
 import { SAMPLES_PER_WEEK, type BandsView } from './readingBands.data';
 
 
@@ -47,7 +48,7 @@ export const ForecastChart = ({ view, show, width = 1140, height = 280, splitLab
 
     return (
         <svg className="reading-bands-chart" viewBox={`0 0 ${CHART.width} ${CHART.height}`} role="img"
-            aria-label={`An invented ${weeks.length}-week forecast: ${SAMPLES_PER_WEEK} possible values per week, the 80% band around 8 of every 10 of them, the 50% band around half of them, and the cases reported`}>
+            aria-label={i18n.t('An invented {{weeks}}-week forecast: {{samples}} possible values per week, the 80% band around 8 of every 10 of them, the 50% band around half of them, and the cases reported', { weeks: weeks.length, samples: SAMPLES_PER_WEEK })}>
             {ticks.map(value => (
                 <g key={value}>
                     <line x1={CHART.left} x2={CHART.width - CHART.right} y1={yOf(value)} y2={yOf(value)} className="reading-bands-grid" />
@@ -57,8 +58,8 @@ export const ForecastChart = ({ view, show, width = 1140, height = 280, splitLab
             {weeks.map((week, index) => (
                 <text key={week.week} x={xs[index]} y={CHART.top + plotHeight + 22} className="reading-bands-tick" textAnchor="middle">{week.week}</text>
             ))}
-            <text x={splitX - 8} y={CHART.top + plotHeight + 22} className="reading-bands-tick" textAnchor="end">forecast week</text>
-            <text x={CHART.left - 44} y={CHART.top - 14} className="reading-bands-tick">cases</text>
+            <text x={splitX - 8} y={CHART.top + plotHeight + 22} className="reading-bands-tick" textAnchor="end">{i18n.t('forecast week')}</text>
+            <text x={CHART.left - 44} y={CHART.top - 14} className="reading-bands-tick">{i18n.t('cases')}</text>
 
             <path d={area(xs, weeks.map(week => yOf(week.low)), weeks.map(week => yOf(week.high)))} className={`reading-bands-wide${hide(show.wide)}`} />
             <path d={area(xs, weeks.map(week => yOf(week.midLow)), weeks.map(week => yOf(week.midHigh)))} className={`reading-bands-mid${hide(show.mid)}`} />
@@ -70,8 +71,8 @@ export const ForecastChart = ({ view, show, width = 1140, height = 280, splitLab
             <line x1={splitX} x2={splitX} y1={CHART.top - 6} y2={CHART.top + plotHeight} className="reading-bands-split" />
             {splitLabels && (
                 <>
-                    <text x={splitX - 8} y={CHART.top - 12} className="reading-bands-label" textAnchor="end">← what the model saw</text>
-                    <text x={splitX + 8} y={CHART.top - 12} className="reading-bands-label">forecast →</text>
+                    <text x={splitX - 8} y={CHART.top - 12} className="reading-bands-label" textAnchor="end">{i18n.t('← what the model saw')}</text>
+                    <text x={splitX + 8} y={CHART.top - 12} className="reading-bands-label">{i18n.t('forecast →')}</text>
                 </>
             )}
 

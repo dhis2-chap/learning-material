@@ -1,6 +1,7 @@
 import saved from './data/malawi-seasons.json';
 import { COVARIATES, ROWS, SEASON_MEANS } from './data';
 import { linearFit, linePrediction, mean, regressionFit, rSquared, type Line } from './regression';
+import { N_ } from '@learning-material/deck/i18n';
 
 // The parts of the session that go beyond a line and its R squared, on the same 17 country-wide seasons: predictions
 // with uncertainty and the scores that judge them, Poisson regression on the case counts, a regression tree and a
@@ -69,9 +70,9 @@ const lineOn = (train: number[]) => {
 const normalRange = (middle: number, sd: number) => (outcome: number): Predictive => ({ middle, low: middle - Z80 * sd, high: middle + Z80 * sd, innerLow: middle - Z50 * sd, innerHigh: middle + Z50 * sd, crps: crpsNormal(middle, sd, outcome) });
 /** Three predictive distributions: the two ways to sample around the line, and one that uses no covariate at all. */
 export const METHODS: Method[] = [
-    { key: 'normal', name: 'Line, normal errors', predict: (train, index) => { const fit = lineOn(train); return normalRange(linePrediction(fit.line, temperature[index]), fit.sd); } },
+    { key: 'normal', name: N_('Line, normal errors'), predict: (train, index) => { const fit = lineOn(train); return normalRange(linePrediction(fit.line, temperature[index]), fit.sd); } },
     {
-        key: 'residuals', name: 'Line, errors drawn from the training seasons',
+        key: 'residuals', name: N_('Line, errors drawn from the training seasons'),
         predict: (train, index) => {
             const fit = lineOn(train);
             const middle = linePrediction(fit.line, temperature[index]);
@@ -80,7 +81,7 @@ export const METHODS: Method[] = [
             return outcome => ({ middle, low: edge(RANGE_SHARE, -1), high: edge(RANGE_SHARE, 1), innerLow: edge(INNER_SHARE, -1), innerHigh: edge(INNER_SHARE, 1), crps: crpsSamples(values, outcome) });
         },
     },
-    { key: 'history', name: 'No covariate: the mean and spread of the other seasons', predict: (train) => { const values = train.map(at => peaks[at]); const middle = mean(values); return normalRange(middle, Math.sqrt(sum(values.map(value => (value - middle) ** 2)) / (values.length - 1))); } },
+    { key: 'history', name: N_('No covariate: the mean and spread of the other seasons'), predict: (train) => { const values = train.map(at => peaks[at]); const middle = mean(values); return normalRange(middle, Math.sqrt(sum(values.map(value => (value - middle) ** 2)) / (values.length - 1))); } },
 ];
 const judged = (method: Method, train: number[], index: number) => {
     const made = method.predict(train, index)(peaks[index]);
@@ -149,8 +150,8 @@ export const POISSON_ALL = poissonFit(everySeason);
 export const RATE_ALL = rateFit(everySeason);
 const poissonUnseen = countScores(poissonFit);
 export const COUNT_MODELS = [
-    { name: 'Linear regression on the rate', ...countScores(rateFit) },
-    { name: 'Poisson regression', ...poissonUnseen },
+    { name: N_('Linear regression on the rate'), ...countScores(rateFit) },
+    { name: N_('Poisson regression'), ...poissonUnseen },
 ];
 /** What the Poisson distribution says about the spread, against what the seasons show. */
 export const POISSON_SPREAD = {
@@ -238,9 +239,9 @@ const importance = forestAll.reduce((total, tree) => gains(tree, total), COVARIA
 /** How much each covariate brought the squared error down over all the trees of the forest, as shares of the whole. */
 export const FOREST_IMPORTANCE = COVARIATES.map((covariate, at) => ({ ...covariate, share: importance[at] / sum(importance) }));
 export const MACHINE_MODELS = [
-    { name: 'Line, 1 covariate', r2: trainingScore(lineMaker), cv: unseenScore(lineMaker, everySeason) },
-    { name: 'Regression tree', r2: trainingScore(treeMaker), cv: unseenScore(treeMaker, everySeason) },
-    { name: 'Random forest', r2: trainingScore(forestMaker), cv: unseenScore(forestMaker, everySeason) },
+    { name: N_('Line, 1 covariate'), r2: trainingScore(lineMaker), cv: unseenScore(lineMaker, everySeason) },
+    { name: N_('Regression tree'), r2: trainingScore(treeMaker), cv: unseenScore(treeMaker, everySeason) },
+    { name: N_('Random forest'), r2: trainingScore(forestMaker), cv: unseenScore(forestMaker, everySeason) },
 ];
 
 // Nested cross-validation for each kind of choice -------------------------------------------------------------------------
@@ -279,10 +280,12 @@ const nestedUncertainty = () => {
     return { chosen: METHODS[best].name, onAll: onAll[best], nested: mean(outer), most: METHODS[most].name, mostRounds: picks[most], different: picks.filter(value => value > 0).length };
 };
 export const CURVE_DEGREES = [1, 2, 4, 6];
+/** The names of the curves, English, marked with N_: one for each degree in CURVE_DEGREES. */
+const CURVE_NAMES: Record<number, string> = { 1: N_('A straight line'), 2: N_('A curve of degree 2'), 4: N_('A curve of degree 4'), 6: N_('A curve of degree 6') };
 export const NESTED_KINDS = {
     covariate: nestedChoice(COVARIATES.map((covariate, at) => ({ name: covariate.label, maker: singleMaker(at) }))),
-    curve: nestedChoice(CURVE_DEGREES.map(degree => ({ name: degree === 1 ? 'A straight line' : `A curve of degree ${degree}`, maker: curveMaker(degree) }))),
-    machine: nestedChoice([{ name: 'The line', maker: lineMaker }, { name: 'The regression tree', maker: treeMaker }, { name: 'The random forest', maker: forestMaker }]),
+    curve: nestedChoice(CURVE_DEGREES.map(degree => ({ name: CURVE_NAMES[degree] ?? `A curve of degree ${degree}`, maker: curveMaker(degree) }))),
+    machine: nestedChoice([{ name: N_('The line'), maker: lineMaker }, { name: N_('The regression tree'), maker: treeMaker }, { name: N_('The random forest'), maker: forestMaker }]),
     uncertainty: nestedUncertainty(),
 };
 export type { Line };

@@ -1,6 +1,6 @@
 import './modelTerms.css';
 import { Fragment } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { GlossaryPointer } from './glossary';
 
 // The four stages from Session 1 ('One word, several things' and the ModelStages demo) as one static picture, for the
@@ -18,26 +18,26 @@ interface Stage {
 
 const STAGES: Stage[] = [
     {
-        term: 'Modeling package',
-        what: 'The model’s code, with choices still open. It cannot forecast yet.',
-        example: 'A regression package',
+        term: N_('Modeling package'),
+        what: N_('The model’s code, with choices still open. It cannot forecast yet.'),
+        example: N_('A regression package'),
     },
     {
-        term: 'Configured model',
-        action: 'configure',
-        what: 'Covariates and hyperparameters chosen.',
-        example: 'Rainfall and temperature as covariates',
+        term: N_('Configured model'),
+        action: N_('configure'),
+        what: N_('Covariates and hyperparameters chosen.'),
+        example: N_('Rainfall and temperature as covariates'),
     },
     {
-        term: 'Trained model',
-        action: 'train',
-        what: 'Has learned from historical data. This is what makes the forecast.',
-        example: 'Has learned how cases follow rainfall and temperature',
+        term: N_('Trained model'),
+        action: N_('train'),
+        what: N_('Has learned from historical data. This is what makes the forecast.'),
+        example: N_('Has learned how cases follow rainfall and temperature'),
     },
     {
-        term: 'Forecast',
-        action: 'predict',
-        what: 'Cases ahead, as many possible values, not one number.',
+        term: N_('Forecast'),
+        action: N_('predict'),
+        what: N_('Cases ahead, as many possible values, not one number.'),
     },
 ];
 
@@ -62,13 +62,13 @@ const ModelTermsDiagram = ({ step }: { step: number }) => (
                 {stage.action && (
                     <div {...reveal('terms-arrow', index > step)}>
                         <span className="flow-arrow">→</span>
-                        <span className="terms-action">{stage.action}</span>
+                        <span className="terms-action">{i18n.t(stage.action)}</span>
                     </div>
                 )}
                 <div {...reveal(`flow-step terms-step terms-step-${index}`, index > step)}>
-                    <p className="terms-term">{stage.term}</p>
-                    <p className="terms-what">{stage.what}</p>
-                    {stage.example ? <p className="terms-example">{stage.example}</p> : <Band />}
+                    <p className="terms-term">{i18n.t(stage.term)}</p>
+                    <p className="terms-what">{i18n.t(stage.what)}</p>
+                    {stage.example ? <p className="terms-example">{i18n.t(stage.example)}</p> : <Band />}
                 </div>
             </Fragment>
         ))}
@@ -79,7 +79,7 @@ const ModelTermsDiagram = ({ step }: { step: number }) => (
 const NOTES = 4;
 
 export const modelTerms: Slide = {
-    title: 'The model terms in one picture',
+    title: N_('The model terms in one picture'),
     part: 0,
     steps: STAGES.length - 1 + NOTES,
     content: ({ step }) => {
@@ -87,16 +87,16 @@ export const modelTerms: Slide = {
         const note = (className: string, index: number) => reveal(className, step < STAGES.length + index);
         return (
             <>
-                <Heading kicker="Recap" title="The model terms in one picture" />
+                <Heading kicker={i18n.t('Recap')} title={i18n.t('The model terms in one picture')} />
                 <ModelTermsDiagram step={step} />
                 <p {...note('muted terms-note', 0)}>
-                    Chap’s screens still say <em>model template</em> for a modeling package.
+                    {rich(i18n.t('Chap’s screens still say <em>model template</em> for a modeling package.'))}
                 </p>
                 <p {...note('terms-note', 1)}>
-                    <strong>Backtest:</strong> go back in the historical data, let a model forecast ahead from there, and compare with what was reported.
+                    {rich(i18n.t('<strong>Backtest:</strong> go back in the historical data, let a model forecast ahead from there, and compare with what was reported.'))}
                 </p>
                 <p {...note('terms-note terms-note-next', 2)}>
-                    <strong>Evaluation:</strong> finding out how well one or more models work. A wider word than backtest: usually by backtesting, read through metrics and plots.
+                    {rich(i18n.t('<strong>Evaluation:</strong> finding out how well one or more models work. A wider word than backtest: usually by backtesting, read through metrics and plots.'))}
                 </p>
                 <div {...note('terms-glossary', 3)}>
                     <GlossaryPointer />

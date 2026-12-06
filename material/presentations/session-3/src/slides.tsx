@@ -1,4 +1,4 @@
-import { Goals, Heading, LiveLeaderboard, LivePoll, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
+import { Goals, Heading, i18n, LiveLeaderboard, LivePoll, N_, SectionSlide, takeSlides, TitleSlide, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as bbcCv } from '@learning-material/selection-bias-bbc-cv/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
@@ -21,11 +21,11 @@ import { whyTooOptimistic } from './slides/whyTooOptimistic';
 // ./slides: the opening, the recap of CRPS, too certain and too uncertain, then selection bias, how it is estimated, and
 // the best-practice path for an evaluation.
 
-const TITLE = 'Going deeper into evaluations';
-const LABEL = 'Session 3';
-const SUMMARY = 'Selection bias: why the best of many models looks better than it is, and what to do about it';
+const TITLE = N_('Going deeper into evaluations');
+const LABEL = N_('Session 3');
+const SUMMARY = N_('Selection bias: why the best of many models looks better than it is, and what to do about it');
 
-export const PARTS = ['Recap of last week', 'Selection bias when evaluating models'];
+export const PARTS = [N_('Recap of last week'), N_('Selection bias when evaluating models')];
 
 type Slide = Presentation['slides'][number];
 
@@ -33,7 +33,7 @@ const section = (part: number, question: string): Slide => ({
     title: PARTS[part],
     kind: 'section',
     part,
-    content: () => <SectionSlide part={part} of={PARTS.length} title={PARTS[part]} question={question} />,
+    content: () => <SectionSlide part={part} of={PARTS.length} title={i18n.t(PARTS[part])} question={i18n.t(question)} />,
 });
 
 /** One question per slide, answered on phones through the QR code; the totals update as people answer. */
@@ -44,7 +44,10 @@ const quizSlides = (part: number, kicker: string, questions: QuizQuestion[]): Sl
         live: [question],
         content: () => (
             <>
-                <Heading kicker="Check" title={questions.length > 1 ? `${kicker}: question ${index + 1} of ${questions.length}` : kicker} />
+                <Heading
+                    kicker={i18n.t('Check')}
+                    title={questions.length > 1 ? i18n.t('{{kicker}}: question {{number}} of {{total}}', { kicker: i18n.t(kicker), number: index + 1, total: questions.length }) : i18n.t(kicker)}
+                />
                 <LivePoll question={question} />
             </>
         ),
@@ -59,21 +62,21 @@ export const presentation: Presentation = {
         {
             title: TITLE,
             kind: 'title',
-            content: () => <TitleSlide eyebrow={LABEL} title={TITLE} lede={SUMMARY} parts={PARTS} />,
+            content: () => <TitleSlide eyebrow={i18n.t(LABEL)} title={i18n.t(TITLE)} lede={i18n.t(SUMMARY)} parts={PARTS.map(part => i18n.t(part))} />,
         },
         {
-            title: 'What you will be able to do',
+            title: N_('What you will be able to do'),
             steps: 3,
             content: ({ step }) => (
                 <>
-                    <Heading kicker="Today" title="By the end of this session you will…" />
+                    <Heading kicker={i18n.t('Today')} title={i18n.t('By the end of this session you will…')} />
                     <Goals
                         step={step}
                         items={[
-                            <>Know what CRPS looks at, and what it means that a model is too certain or too uncertain.</>,
-                            <>Be able to explain selection bias: why the best of many models looks better than it is.</>,
-                            <>Know that the selection bias can be estimated from the evaluation you already have.</>,
-                            <>Know the steps of a good evaluation, from picking configured models to checking the best one against the baseline model.</>,
+                            i18n.t('Know what CRPS looks at, and what it means that a model is too certain or too uncertain.'),
+                            i18n.t('Be able to explain selection bias: why the best of many models looks better than it is.'),
+                            i18n.t('Know that the selection bias can be estimated from the evaluation you already have.'),
+                            i18n.t('Know the steps of a good evaluation, from picking configured models to checking the best one against the baseline model.'),
                         ]}
                     />
                 </>
@@ -83,7 +86,7 @@ export const presentation: Presentation = {
         ...takeSlides(session1, ['There will be quizzes!'], undefined),
 
         // Part 1: recap, starting with what participants asked us to go through again --------------------------------
-        section(0, 'Metrics and model evaluation'),
+        section(0, N_('Metrics and model evaluation')),
         recapTopics,
         crpsToKnow,
         // Two invented examples. `sameMedian` (./slides/sameMedian.tsx: four configured models on Chap master with the same
@@ -96,7 +99,7 @@ export const presentation: Presentation = {
         ...certaintyQuiz,
 
         // Part 2: finding the best model, and how to know that it is good enough ------------------------------------
-        section(1, 'How do you know that the model you picked is good enough, and how good is it?'),
+        section(1, N_('How do you know that the model you picked is good enough, and how good is it?')),
         // What we want from the flow for choosing a model, from Session 2.
         ...takeSlides(session2, ['What we want when we choose a model'], 1),
         // Training, validation and test, as it opened this part in Session 2 (a made-up district, see `custom-data`).
@@ -139,7 +142,7 @@ export const presentation: Presentation = {
         // `selectionBiasShiftsOnly`.
         selectionBiasEvaluation,
         selectionBiasRough,
-        ...quizSlides(1, 'Selection bias', SELECTION_BIAS_QUESTIONS),
+        ...quizSlides(1, N_('Selection bias'), SELECTION_BIAS_QUESTIONS),
         // What the three sessions add up to: the path through an evaluation, and how much data it needs.
         bestPracticePath,
         evaluationData,
@@ -148,11 +151,11 @@ export const presentation: Presentation = {
         sessionSummary,
         // The scores of the quizzes of both parts, before the feedback questions.
         {
-            title: 'Leaderboard',
+            title: N_('Leaderboard'),
             part: 1,
             content: () => (
                 <>
-                    <Heading title="Leaderboard" />
+                    <Heading title={i18n.t('Leaderboard')} />
                     <LiveLeaderboard />
                 </>
             ),
@@ -163,7 +166,7 @@ export const presentation: Presentation = {
             live: [question],
             content: () => (
                 <>
-                    <Heading kicker="Your feedback" title={`Before you go: ${index + 1} of ${FEEDBACK_QUESTIONS.length}`} />
+                    <Heading kicker={i18n.t('Your feedback')} title={i18n.t('Before you go: {{number}} of {{total}}', { number: index + 1, total: FEEDBACK_QUESTIONS.length })} />
                     <LivePoll question={question} />
                 </>
             ),

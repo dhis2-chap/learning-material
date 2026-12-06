@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.937Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.937Z\n"
+
+msgid "Same slides, your data"
+msgstr "Same slides, your data"
+
+msgid "Demo"
+msgstr "Demo"
+
+msgid ""
+"Run the same interactive slides on the synthetic example or on a dataset in "
+"your Chap Core server."
+msgstr ""
+"Run the same interactive slides on the synthetic example or on a dataset in "
+"your Chap Core server."
+
+msgid "Switch the data"
+msgstr "Switch the data"
+
+msgid "Build on earlier sessions"
+msgstr "Build on earlier sessions"
+
+msgid ""
+"Showing <strong>{{series}}</strong> from Chap Core dataset "
+"<strong>{{dataset}}</strong>. Change it with the data button in the top bar."
+msgstr ""
+"Showing <strong>{{series}}</strong> from Chap Core dataset "
+"<strong>{{dataset}}</strong>. Change it with the data button in the top bar."
+
+msgid ""
+"Showing <strong>{{series}}</strong> from the <strong>synthetic "
+"example</strong>. Change it with the data button in the top bar."
+msgstr ""
+"Showing <strong>{{series}}</strong> from the <strong>synthetic "
+"example</strong>. Change it with the data button in the top bar."
+
+msgid "These slides use monthly data; {{dataset}} has {{periodType}} periods."
+msgstr "These slides use monthly data; {{dataset}} has {{periodType}} periods."
+
+msgid ""
+"{{orgUnit}} has fewer than 13 monthly values. Pick another org unit or "
+"dataset."
+msgstr ""
+"{{orgUnit}} has fewer than 13 monthly values. Pick another org unit or "
+"dataset."
+
+msgid ""
+"This org unit has fewer than 13 monthly values. Pick another org unit or "
+"dataset."
+msgstr ""
+"This org unit has fewer than 13 monthly values. Pick another org unit or "
+"dataset."
+
+msgid "One baseline, your district"
+msgstr "One baseline, your district"
+
+msgid ""
+"Pick a rule. The forecast is recalculated in the browser from the data you "
+"chose."
+msgstr ""
+"Pick a rule. The forecast is recalculated in the browser from the data you "
+"chose."
+
+msgid "All four baselines"
+msgstr "All four baselines"
+
+msgid "Same scale, same data. Which rule would you trust here?"
+msgstr "Same scale, same data. Which rule would you trust here?"
+
+msgid "For trainers · {{label}}"
+msgstr "For trainers · {{label}}"
+
+msgid "Two sources, one format"
+msgstr "Two sources, one format"
+
+msgid "Slides do not care where the numbers come from."
+msgstr "Slides do not care where the numbers come from."
+
+msgid "Synthetic example"
+msgstr "Synthetic example"
+
+msgid ""
+"Bundled with every presentation. Works offline, and the same numbers appear "
+"every time, so slide text can describe them."
+msgstr ""
+"Bundled with every presentation. Works offline, and the same numbers appear "
+"every time, so slide text can describe them."
+
+msgid "A dataset in Chap Core"
+msgstr "A dataset in Chap Core"
+
+msgid ""
+"Loaded from your Chap server. Participants see their own districts. Use it "
+"when the point of a slide does not depend on specific numbers."
+msgstr ""
+"Loaded from your Chap server. Participants see their own districts. Use it "
+"when the point of a slide does not depend on specific numbers."
+
+msgid ""
+"Both arrive as Chap observation rows: period, org unit, feature and value. "
+"A slide asks for one org unit's series and draws it."
+msgstr ""
+"Both arrive as Chap observation rows: period, org unit, feature and value. "
+"A slide asks for one org unit's series and draws it."
+
+msgid "What do the baselines say about your own data?"
+msgstr "What do the baselines say about your own data?"
+
+msgid "How does a new session reuse an old one?"
+msgstr "How does a new session reuse an old one?"
+
+msgid "How to make your own"
+msgstr "How to make your own"
+
+msgid "For trainers"
+msgstr "For trainers"
+
+msgid "Run <command/>, or ask Claude to use the <skill/> skill."
+msgstr "Run <command/>, or ask Claude to use the <skill/> skill."
+
+msgid ""
+"Use the shared slide blocks and teaching blocks, so every session looks the "
+"same."
+msgstr ""
+"Use the shared slide blocks and teaching blocks, so every session looks the "
+"same."
+
+msgid ""
+"Take slides from an earlier session with <takeSlides/> instead of copying "
+"them."
+msgstr ""
+"Take slides from an earlier session with <takeSlides/> instead of copying "
+"them."
+
+msgid "Keep the synthetic example for slides whose text names specific numbers."
+msgstr "Keep the synthetic example for slides whose text names specific numbers."

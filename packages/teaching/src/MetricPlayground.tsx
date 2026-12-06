@@ -1,6 +1,7 @@
 import './teaching.css';
 import './metrics.css';
 import { useState, type ReactNode } from 'react';
+import { i18n, N_, rich } from '@learning-material/deck';
 import type { Quantiles } from './baselines';
 import { crps as quantileCrps, metricById, stretchBand, winkler, winklerParts, type Metric, type MetricId } from './metrics';
 
@@ -37,7 +38,7 @@ export interface RegressionSetting {
     ticks: number[];
     /** Decimals shown. */
     digits: number;
-    /** What the numbers are, after a value: "per 1,000". */
+    /** What the numbers are, after a value: "per 1,000". Shown with `i18n.t(unit)`, so mark it with `N_`. */
     unit: string;
     /** Where the real value starts. */
     observed: number;
@@ -69,7 +70,7 @@ export const NumberLine = ({ forecast, observed, metric, setting }: { forecast: 
     const outsideMiddle = observed > high || observed < low;
     const focus = showWinkler ? ' band-focus' : '';
     return (
-        <svg className="number-line" viewBox={`0 0 ${WIDTH} 96`} role="img" aria-label={setting ? 'The prediction and the real value on a line' : 'The forecast and the real value on a line of case counts'}>
+        <svg className="number-line" viewBox={`0 0 ${WIDTH} 96`} role="img" aria-label={setting ? i18n.t('The prediction and the real value on a line') : i18n.t('The forecast and the real value on a line of case counts')}>
             <rect x={at(forecast.quantile_low)} y={y - 14} width={at(forecast.quantile_high) - at(forecast.quantile_low)} height={28}
                 className={metric.id === 'coverage_10_90' ? (inside ? 'band-light band-hit' : 'band-light band-miss') : `band-light${setting ? focus : ''}`} />
             <rect x={at(forecast.quantile_mid_low)} y={y - 14} width={at(forecast.quantile_mid_high) - at(forecast.quantile_mid_low)} height={28}
@@ -78,12 +79,12 @@ export const NumberLine = ({ forecast, observed, metric, setting }: { forecast: 
             {showMiss && <line x1={at(forecast.median)} x2={at(observed)} y1={y + 26} y2={y + 26} className="miss-line" />}
             {showMiss && !setting && miss > 0 && (
                 <text x={Math.min(Math.max((at(forecast.median) + at(observed)) / 2, PAD + 40), WIDTH - PAD - 40)} y={y + 41} className="miss-text" textAnchor="middle">
-                    {miss} cases off
+                    {i18n.t('{{miss}} cases off', { miss })}
                 </text>
             )}
             {showMiss && setting && Math.abs(observed - forecast.median) > 0 && (
                 <text x={Math.min(Math.max((at(forecast.median) + at(observed)) / 2, PAD + 40), WIDTH - PAD - 40)} y={y + 41} className="miss-text" textAnchor="middle">
-                    {Math.abs(observed - forecast.median).toFixed(setting.digits)} off
+                    {i18n.t('{{miss}} off', { miss: Math.abs(observed - forecast.median).toFixed(setting.digits) })}
                 </text>
             )}
             {showWinkler && outsideMiddle && <line x1={at(edge)} x2={at(observed)} y1={y + 26} y2={y + 26} className="penalty-line" />}
@@ -114,13 +115,15 @@ export const ScoreCurve = ({ forecast, observed, metric, setting }: { forecast: 
         .join(' ');
     const current = Math.min(cap, point(forecast, observed));
     return (
-        <svg className="score-curve" viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={`${metric.name} for every possible real value`}>
+        <svg className="score-curve" viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={i18n.t('{{metric}} for every possible real value', { metric: metric.name })}>
             <line x1={PAD} x2={WIDTH - PAD} y1={yOf(0)} y2={yOf(0)} className="axis" />
             <polyline points={path} className="curve" />
             {Number.isFinite(current) && <circle cx={at(observed)} cy={yOf(current)} r={6} className="observed-dot" />}
-            <text x={PAD} y={height - 4} className="tick">{metric.goal === 'target' ? '0 = outside' : '0 = perfect'}</text>
+            <text x={PAD} y={height - 4} className="tick">{metric.goal === 'target' ? i18n.t('0 = outside') : i18n.t('0 = perfect')}</text>
             <text x={WIDTH - PAD} y={height - 4} className="tick" textAnchor="end">
-                {metric.goal === 'target' ? (setting ? '1 = inside the 80% range' : '1 = inside the light band') : metric.id === 'mape' ? 'capped at 150% here' : 'higher = worse'}
+                {metric.goal === 'target'
+                    ? (setting ? i18n.t('1 = inside the 80% range') : i18n.t('1 = inside the light band'))
+                    : metric.id === 'mape' ? i18n.t('capped at 150% here') : i18n.t('higher = worse')}
             </text>
         </svg>
     );
@@ -130,10 +133,10 @@ export const ScoreCurve = ({ forecast, observed, metric, setting }: { forecast: 
 // The same playground for a prediction from a regression.
 
 const REGRESSION_NAMES: Partial<Record<MetricId, string>> = {
-    mae: 'The absolute error',
-    rmse: 'The absolute error',
-    coverage_10_90: 'The 80% range',
-    winkler_score_25_75_log1p: 'The Winkler score of the 80% range',
+    mae: N_('The absolute error'),
+    rmse: N_('The absolute error'),
+    coverage_10_90: N_('The 80% range'),
+    winkler_score_25_75_log1p: N_('The Winkler score of the 80% range'),
     crps_log1p: 'CRPS',
 };
 
@@ -143,19 +146,43 @@ const explainRegression = (metric: Metric, forecast: Quantiles, observed: number
     switch (metric.id) {
         case 'coverage_10_90':
             return observed >= forecast.quantile_low && observed <= forecast.quantile_high
-                ? <>The real value is inside the 80% range ({show(forecast.quantile_low)} to {show(forecast.quantile_high)}). Over many predictions, about 80% should be.</>
-                : <>The real value is outside the 80% range ({show(forecast.quantile_low)} to {show(forecast.quantile_high)}). Over many predictions, about 20% should be.</>;
+                ? i18n.t('The real value is inside the 80% range ({{low}} to {{high}}). Over many predictions, about 80% should be.', {
+                    low: show(forecast.quantile_low),
+                    high: show(forecast.quantile_high),
+                })
+                : i18n.t('The real value is outside the 80% range ({{low}} to {{high}}). Over many predictions, about 20% should be.', {
+                    low: show(forecast.quantile_low),
+                    high: show(forecast.quantile_high),
+                });
         case 'winkler_score_25_75_log1p': {
             const parts = winklerParts(forecast.quantile_low, forecast.quantile_high, observed, OUTER_ALPHA);
-            return <>Width of the 80% range: <strong>{show(parts.width)}</strong>. {parts.penalty > 0
-                ? <>The real value is outside it, so add 10 × the distance: <strong>+{show(parts.penalty)}</strong>.</>
-                : <>The real value is inside it, so nothing is added.</>}</>;
+            return parts.penalty > 0
+                ? rich(i18n.t('Width of the 80% range: <strong>{{width}}</strong>. The real value is outside it, so add 10 × the distance: <strong>+{{penalty}}</strong>.', {
+                    width: show(parts.width),
+                    penalty: show(parts.penalty),
+                }))
+                : rich(i18n.t('Width of the 80% range: <strong>{{width}}</strong>. The real value is inside it, so nothing is added.', { width: show(parts.width) }));
         }
         case 'crps_log1p':
-            return <>Low when the real value lands where the prediction put most of its weight, and when that weight is not spread wide. With no range at all, the score would be the absolute error: <strong>{miss}</strong>.</>;
+            return rich(i18n.t(
+                'Low when the real value lands where the prediction put most of its weight, and when that weight is not spread wide. With no range at all, the score would be the absolute error: <strong>{{miss}}</strong>.',
+                { miss },
+            ));
         default:
-            return <>The line said <strong>{show(forecast.median)}</strong>; the real value is <strong>{show(observed)}</strong>. The error is <strong>{miss}</strong>. The ranges play no part.</>;
+            return rich(i18n.t(
+                'The line said <strong>{{prediction}}</strong>; the real value is <strong>{{observed}}</strong>. The error is <strong>{{miss}}</strong>. The ranges play no part.',
+                { prediction: show(forecast.median), observed: show(observed), miss },
+            ));
     }
+};
+
+/** The colour keys of the legend, for `rich`. */
+const KEYS = {
+    light: <span className="key key-light" />,
+    dark: <span className="key key-dark" />,
+    median: <span className="key key-median" />,
+    observed: <span className="key key-observed" />,
+    miss: <span className="key key-miss" />,
 };
 
 /** Drag the real value (and the width of the ranges) and watch one metric score a single prediction from a regression. */
@@ -171,19 +198,23 @@ export const RegressionMetricPlayground = ({ metric: id, setting }: { metric: Me
             <div className="split-main">
                 <NumberLine forecast={forecast} observed={observed} metric={metric} setting={setting} />
                 <ScoreCurve forecast={forecast} observed={observed} metric={metric} setting={setting} />
-                <Slider label="The real value" value={observed} min={0} max={setting.axisMax} step={step} onChange={setObserved} display={`${observed.toFixed(setting.digits)} ${setting.unit}`} />
-                <Slider label="Width of the ranges" value={factor} min={0.25} max={2} step={0.05} onChange={setFactor} display={`${factor.toFixed(2)}×`} />
+                <Slider label={i18n.t('The real value')} value={observed} min={0} max={setting.axisMax} step={step} onChange={setObserved} display={`${observed.toFixed(setting.digits)} ${i18n.t(setting.unit)}`} />
+                <Slider label={i18n.t('Width of the ranges')} value={factor} min={0.25} max={2} step={0.05} onChange={setFactor} display={`${factor.toFixed(2)}×`} />
             </div>
             <div className="metric-column">
                 <div className="metric">
-                    <span className="metric-value">{metric.goal === 'target' ? (value ? 'Inside' : 'Outside') : value.toFixed(setting.digits)}</span>
-                    <span className="metric-label">{REGRESSION_NAMES[metric.id] ?? metric.name} for this prediction, {setting.unit}</span>
+                    <span className="metric-value">{metric.goal === 'target' ? (value ? i18n.t('Inside') : i18n.t('Outside')) : value.toFixed(setting.digits)}</span>
+                    <span className="metric-label">
+                        {i18n.t('{{metric}} for this prediction, {{unit}}', { metric: i18n.t(REGRESSION_NAMES[metric.id] ?? metric.name), unit: i18n.t(setting.unit) })}
+                    </span>
                     <p>{explainRegression(metric, forecast, observed, setting)}</p>
                 </div>
                 <p className="legend-line">
-                    <span className="key key-light" /> 80% range <span className="key key-dark" /> 50% range <span className="key key-median" /> the value on the line <span className="key key-observed" /> real value
-                    {(metric.id === 'mae' || metric.id === 'rmse') && <><span className="key key-miss" /> the error: from the line to the real value</>}
-                    {metric.id === 'winkler_score_25_75_log1p' && <><span className="key key-miss" /> distance outside the 80% range</>}
+                    {metric.id === 'mae' || metric.id === 'rmse'
+                        ? rich(i18n.t('<light/> 80% range <dark/> 50% range <median/> the value on the line <observed/> real value<miss/> the error: from the line to the real value'), KEYS)
+                        : metric.id === 'winkler_score_25_75_log1p'
+                            ? rich(i18n.t('<light/> 80% range <dark/> 50% range <median/> the value on the line <observed/> real value<miss/> distance outside the 80% range'), KEYS)
+                            : rich(i18n.t('<light/> 80% range <dark/> 50% range <median/> the value on the line <observed/> real value'), KEYS)}
                 </p>
             </div>
         </div>
@@ -199,7 +230,7 @@ export const ErrorsPlayground = ({ errors, max, digits = 1, unit }: { errors: nu
     return (
         <div className="split split-wide">
             <div className="split-main">
-                <div className="misses" role="img" aria-label="The size of each error of the regression">
+                <div className="misses" role="img" aria-label={i18n.t('The size of each error of the regression')}>
                     {all.map((value, index) => (
                         <div key={index} className="miss-column">
                             <span className={index === all.length - 1 ? 'miss-bar miss-bar-big' : 'miss-bar'} style={{ height: `${(value / max) * 100}%` }} />
@@ -207,18 +238,18 @@ export const ErrorsPlayground = ({ errors, max, digits = 1, unit }: { errors: nu
                         </div>
                     ))}
                 </div>
-                <p className="muted">The size of each error of the line, {unit}, without its sign. The last one is the largest: change it.</p>
-                <Slider label="The largest error" value={last} min={0} max={max} step={1 / 10 ** digits} onChange={setLast} display={`${last.toFixed(digits)} ${unit}`} />
+                <p className="muted">{i18n.t('The size of each error of the line, {{unit}}, without its sign. The last one is the largest: change it.', { unit: i18n.t(unit) })}</p>
+                <Slider label={i18n.t('The largest error')} value={last} min={0} max={max} step={1 / 10 ** digits} onChange={setLast} display={`${last.toFixed(digits)} ${i18n.t(unit)}`} />
             </div>
             <div className="metric-column">
                 <div className="metric">
                     <span className="metric-value">{mae.toFixed(digits)}</span>
-                    <span className="metric-label">MAE: plain average of the errors</span>
+                    <span className="metric-label">{i18n.t('MAE: plain average of the errors')}</span>
                 </div>
                 <div className="metric">
                     <span className="metric-value">{rmse.toFixed(digits)}</span>
-                    <span className="metric-label">RMSE: square, average, square root</span>
-                    <p>The further the largest error is from the others, the more RMSE rises above MAE.</p>
+                    <span className="metric-label">{i18n.t('RMSE: square, average, square root')}</span>
+                    <p>{i18n.t('The further the largest error is from the others, the more RMSE rises above MAE.')}</p>
                 </div>
             </div>
         </div>

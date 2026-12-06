@@ -17,6 +17,8 @@ import {
     type Leaderboard,
     type LiveResult,
 } from './responses';
+import { i18n } from './i18n';
+import { rich } from './rich';
 import { liveQuestions, type Presentation } from './types';
 import './live.css';
 
@@ -41,7 +43,7 @@ export const QrCode = ({ text, label }: { text: string; label?: string }) => {
         if (dark) path += `M${x} ${y}h1v1h-1z`;
     }));
     return (
-        <svg className="qr-code" viewBox={`-2 -2 ${size + 4} ${size + 4}`} role="img" aria-label={label ?? `QR code for ${text}`} shapeRendering="crispEdges">
+        <svg className="qr-code" viewBox={`-2 -2 ${size + 4} ${size + 4}`} role="img" aria-label={label ?? i18n.t('QR code for {{text}}', { text })} shapeRendering="crispEdges">
             <rect x={-2} y={-2} width={size + 4} height={size + 4} fill="white" />
             <path d={path} fill="#15364e" />
         </svg>
@@ -65,15 +67,15 @@ const joinLocation = () => {
 /** QR code, link and code: how people join. Shown next to every live question, and on its own with `LiveJoin`. */
 const JoinPanel = ({ presentation, large }: { presentation: string; large?: boolean }) => {
     const code = usePresenterCode(presentation);
-    const url = joinUrl(code, joinLocation());
+    const url = joinUrl(code, joinLocation(), i18n.language);
     const unreachable = isLocal() && !lanHost();
     const [copied, setCopied] = useState(false);
     const shortUrl = url.replace(/^https?:\/\//, '');
     return (
         <aside className={`live-join ${large ? 'live-join-large' : ''}`}>
-            <QrCode text={url} label="Scan to answer on your phone" />
+            <QrCode text={url} label={i18n.t('Scan to answer on your phone')} />
             <p className="live-join-text">
-                Scan to answer, or open <a href={url} target="_blank" rel="noreferrer">{shortUrl}</a>
+                {rich(i18n.t('Scan to answer, or open <link/>'), { link: <a href={url} target="_blank" rel="noreferrer">{shortUrl}</a> })}
             </p>
             <div className="live-join-actions">
                 <button
@@ -83,22 +85,22 @@ const JoinPanel = ({ presentation, large }: { presentation: string; large?: bool
                         void navigator.clipboard?.writeText(url).then(() => setCopied(true));
                     }}
                 >
-                    {copied ? 'Copied' : 'Copy link for the chat'}
+                    {copied ? i18n.t('Copied') : i18n.t('Copy link for the chat')}
                 </button>
                 <button
                     type="button"
                     className="link-button"
-                    title="Start a new room. Answers so far stay saved but are no longer shown."
+                    title={i18n.t('Start a new room. Answers so far stay saved but are no longer shown.')}
                     onClick={() => {
-                        if (window.confirm('Start a new room with a new code? Answers so far stay saved, but are no longer shown here.')) resetPresenterCode(presentation);
+                        if (window.confirm(i18n.t('Start a new room with a new code? Answers so far stay saved, but are no longer shown here.'))) resetPresenterCode(presentation);
                     }}
                 >
-                    New room
+                    {i18n.t('New room')}
                 </button>
             </div>
             {unreachable && (
                 <p className="live-join-warning">
-                    Phones cannot open this local address. Restart with <code>pnpm dev --host</code> (same wifi), or use the hosted site.
+                    {rich(i18n.t('Phones cannot open this local address. Restart with <code>pnpm dev --host</code> (same wifi), or use the hosted site.'))}
                 </p>
             )}
         </aside>
@@ -131,7 +133,7 @@ const useLiveResult = (presentation: string, code: string, question: string) => 
 /** The top of the leaderboard as a list: place, made-up name, score. */
 const LeaderboardList = ({ board, large }: { board: Leaderboard; large?: boolean }) => (
     <div className={`live-leaderboard ${large ? 'live-leaderboard-large' : ''}`}>
-        <p className="live-leaderboard-title">Leaderboard</p>
+        <p className="live-leaderboard-title">{i18n.t('Leaderboard')}</p>
         {board.top.length > 0 ? (
             <ol>
                 {board.top.map(player => (
@@ -143,9 +145,9 @@ const LeaderboardList = ({ board, large }: { board: Leaderboard; large?: boolean
                 ))}
             </ol>
         ) : (
-            <p className="live-leaderboard-note">Nobody has joined yet.</p>
+            <p className="live-leaderboard-note">{i18n.t('Nobody has joined yet.')}</p>
         )}
-        {board.players > board.top.length && <p className="live-leaderboard-note">{board.players} people playing. Your own place is on your phone.</p>}
+        {board.players > board.top.length && <p className="live-leaderboard-note">{i18n.t('{{players}} people playing. Your own place is on your phone.', { players: board.players })}</p>}
     </div>
 );
 
@@ -177,13 +179,13 @@ const useLeaderboard = (presentation: string, code: string, limit: number, every
  * a little more when it is fast; a question counts once its answer has been shown. Names are made up by the service.
  */
 export const LiveLeaderboard = ({ limit = 3 }: { limit?: number }) =>
-    useExporting() ? <p className="export-live-note">In the live session, the leaderboard of the quiz shows here.</p> : <PresenterLeaderboard limit={limit} />;
+    useExporting() ? <p className="export-live-note">{i18n.t('In the live session, the leaderboard of the quiz shows here.')}</p> : <PresenterLeaderboard limit={limit} />;
 
 const PresenterLeaderboard = ({ limit }: { limit: number }) => {
     const presentation = usePresentationSlug() ?? '';
     const code = useRoomCode(presentation);
     const { board, offline } = useLeaderboard(presentation, code, limit, 5000);
-    if (!board) return offline ? <p className="live-leaderboard-note">Cannot reach the answers service.</p> : null;
+    if (!board) return offline ? <p className="live-leaderboard-note">{i18n.t('Cannot reach the answers service.')}</p> : null;
     return <LeaderboardList board={board} large />;
 };
 
@@ -196,7 +198,7 @@ const useRoomCode = (presentation: string) => {
     return selfPacedCodeFromUrl() ?? code;
 };
 
-const peopleText = (count: number) => (count === 1 ? '1 answer' : `${count} answers`);
+const peopleText = (count: number) => i18n.t('{{count}} answers', { count, defaultValue: '{{count}} answer', defaultValue_plural: '{{count}} answers' });
 
 /**
  * A question on the presenter's screen with a QR code: people answer on their phones and the totals update live.
@@ -223,19 +225,23 @@ const ExportedPoll = ({ question, figure }: { question: LiveQuestion; figure?: R
     return (
         <div className="live live-exported">
             <div className="live-main">
-                <p className="quiz-question">{question.question}</p>
+                <p className="quiz-question">{i18n.t(question.question)}</p>
                 {figure && <div className="live-figure">{figure}</div>}
                 {options.length > 0 && (
                     <ol className="live-bars">
                         {options.map((option, index) => (
                             <li key={option.label} className="live-bar">
                                 <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
-                                <span className="live-bar-label">{option.label}</span>
+                                <span className="live-bar-label">{i18n.t(option.label)}</span>
                             </li>
                         ))}
                     </ol>
                 )}
-                <p className="live-status">{options.length > 0 ? 'Answered on phones in the live session.' : `Answered on phones in the live session${question.help ? `: ${question.help}` : '.'}`}</p>
+                <p className="live-status">
+                    {options.length > 0 || !question.help
+                        ? i18n.t('Answered on phones in the live session.')
+                        : i18n.t('Answered on phones in the live session: {{help}}', { help: i18n.t(question.help) })}
+                </p>
             </div>
         </div>
     );
@@ -278,7 +284,7 @@ const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: 
     return (
         <div className="live">
             <div className="live-main">
-                <p className="quiz-question">{question.question}</p>
+                <p className="quiz-question">{i18n.t(question.question)}</p>
                 {figure && <div className="live-figure">{figure}</div>}
                 {options.length > 0 ? (
                     <ol className="live-bars">
@@ -291,7 +297,7 @@ const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: 
                             return (
                                 <li key={option.label} className={`live-bar ${state}`}>
                                     <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
-                                    <span className="live-bar-label">{option.label}</span>
+                                    <span className="live-bar-label">{i18n.t(option.label)}</span>
                                     {showCounts && <span className="live-bar-count">{count}{total ? ` · ${Math.round(share * 100)}%` : ''}</span>}
                                     {showCounts && <span className="live-bar-fill" style={{ width: `${share * 100}%` }} aria-hidden="true" />}
                                 </li>
@@ -303,21 +309,21 @@ const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: 
                         {(result?.texts ?? []).slice(0, 30).map(item => (
                             <li key={`${item.receivedAt}-${item.text}`}>{item.text}</li>
                         ))}
-                        {result && result.texts.length === 0 && <li className="live-empty">Answers appear here as people send them.</li>}
+                        {result && result.texts.length === 0 && <li className="live-empty">{i18n.t('Answers appear here as people send them.')}</li>}
                     </ul>
                 )}
                 <div className="live-status">
                     <span className={`live-dot ${offline ? 'offline' : ''}`} aria-hidden="true" />
-                    <span>{offline ? 'Cannot reach the answers service.' : peopleText(result?.participants ?? 0)}</span>
+                    <span>{offline ? i18n.t('Cannot reach the answers service.') : peopleText(result?.participants ?? 0)}</span>
                     {isQuiz && (
                         <button type="button" className="button" onClick={toggleAnswer}>
-                            {revealed ? 'Hide the answer' : 'Show the answer'}
+                            {revealed ? i18n.t('Hide the answer') : i18n.t('Show the answer')}
                         </button>
                     )}
                 </div>
                 {revealed && right && (
                     <p className="quiz-feedback right">
-                        <strong>{right.label}.</strong> {right.explanation}
+                        <strong>{i18n.t(right.label)}.</strong> {right.explanation && i18n.t(right.explanation)}
                     </p>
                 )}
             </div>
@@ -332,7 +338,7 @@ const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: 
  */
 export const LiveJoin = () => {
     const exporting = useExporting();
-    if (exporting) return <p className="export-live-note">In the live session, a QR code here lets people join from their phones.</p>;
+    if (exporting) return <p className="export-live-note">{i18n.t('In the live session, a QR code here lets people join from their phones.')}</p>;
     return selfPacedCodeFromUrl() ? null : <PresenterJoin />;
 };
 
@@ -367,12 +373,12 @@ const JoinedCount = () => {
         <div className="live-joined" aria-live="polite">
             <p className="live-joined-number">
                 <span key={count} className={count ? 'live-joined-bump' : undefined}>{count}</span>
-                <span className="live-joined-label">{count === 1 ? 'person connected' : 'people connected'}</span>
+                <span className="live-joined-label">{i18n.t('people connected', { count, defaultValue: 'person connected', defaultValue_plural: 'people connected' })}</span>
             </p>
             <ul className="live-joined-names" aria-hidden="true">
                 {names.map(name => <li key={name} className="live-joined-name">{name}</li>)}
             </ul>
-            {offline && <p className="live-joined-offline">Cannot reach the answers service.</p>}
+            {offline && <p className="live-joined-offline">{i18n.t('Cannot reach the answers service.')}</p>}
         </div>
     );
 };
@@ -452,8 +458,8 @@ const PhoneQuestion = ({
     const pickedRight = sent?.choice !== undefined && Boolean(options[sent.choice]?.correct);
     return (
         <section className="phone-question">
-            <p className="quiz-question">{question.question}</p>
-            {question.help && <p className="field-help">{question.help}</p>}
+            <p className="quiz-question">{i18n.t(question.question)}</p>
+            {question.help && <p className="field-help">{i18n.t(question.help)}</p>}
             {options.length > 0 ? (
                 <div className="quiz-options">
                     {options.map((option, index) => (
@@ -466,7 +472,7 @@ const PhoneQuestion = ({
                             onClick={() => void send({ choice: index })}
                         >
                             <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
-                            {option.label}
+                            {i18n.t(option.label)}
                         </button>
                     ))}
                 </div>
@@ -477,31 +483,31 @@ const PhoneQuestion = ({
                         if (text.trim()) void send({ text: text.trim() });
                     }}
                 >
-                    <textarea value={text} onChange={event => setText(event.target.value)} rows={3} maxLength={280} aria-label={question.question} />
+                    <textarea value={text} onChange={event => setText(event.target.value)} rows={3} maxLength={280} aria-label={i18n.t(question.question)} />
                     <button type="submit" className="button button-primary" disabled={!text.trim() || text.trim() === sent?.text || state === 'sending'}>
-                        {sent?.text ? 'Send the new answer' : 'Send'}
+                        {sent?.text ? i18n.t('Send the new answer') : i18n.t('Send')}
                     </button>
                 </form>
             )}
             <p className="phone-status" aria-live="polite">
                 {state === 'failed'
-                    ? 'Not sent. Check your connection and try again.'
+                    ? i18n.t('Not sent. Check your connection and try again.')
                     : state === 'sending'
-                      ? 'Sending…'
+                      ? i18n.t('Sending…')
                       : shown
                         ? sent?.choice === undefined
-                            ? 'The answer has been shown.'
+                            ? i18n.t('The answer has been shown.')
                             : pickedRight
                               ? points
-                                  ? `Right: ${points} points.`
-                                  : 'Right.'
-                              : 'Not right this time.'
+                                  ? i18n.t('Right: {{points}} points.', { points })
+                                  : i18n.t('Right.')
+                              : i18n.t('Not right this time.')
                         : sent
                           ? isQuiz
-                              ? 'Sent. Your first answer counts.'
+                              ? i18n.t('Sent. Your first answer counts.')
                               : options.length
-                                ? 'Sent. You can change your answer.'
-                                : 'Sent. A new answer replaces this one.'
+                                ? i18n.t('Sent. You can change your answer.')
+                                : i18n.t('Sent. A new answer replaces this one.')
                           : ''}
             </p>
         </section>
@@ -571,7 +577,7 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
     }, [current.question, viewing, sent]);
 
     useEffect(() => {
-        document.title = `Answer · ${presentation.label} · Chap`;
+        document.title = i18n.t('Answer · {{label}} · Chap', { label: i18n.t(presentation.label) });
     }, [presentation.label]);
 
     // This phone's made-up name, score and place. Asked for after joining and each time an answer is shown; the
@@ -616,8 +622,8 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
         <div className="phone">
             <header className="phone-header">
                 <img className="chap-mark" src={chapIcon} alt="" />
-                <strong>Chap</strong>
-                <span>{presentation.label}</span>
+                <strong>{'Chap'}</strong>
+                <span>{i18n.t(presentation.label)}</span>
                 <span className="phone-code">{code}</span>
             </header>
             <main className="phone-main">
@@ -636,45 +642,45 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                         <span className={`live-dot ${current.offline ? 'offline' : ''}`} aria-hidden="true" />
                         <p>
                             {current.offline
-                                ? 'Cannot reach the answers service. This page keeps trying.'
+                                ? i18n.t('Cannot reach the answers service. This page keeps trying.')
                                 : current.loaded
-                                  ? 'Waiting for the next question. Keep this page open: it changes by itself.'
-                                  : 'Connecting…'}
+                                  ? i18n.t('Waiting for the next question. Keep this page open: it changes by itself.')
+                                  : i18n.t('Connecting…')}
                         </p>
                     </section>
                 )}
                 {released.length > 0 && (
-                    <nav className="phone-nav" aria-label="Questions">
+                    <nav className="phone-nav" aria-label={i18n.t('Questions')}>
                         <button type="button" className="button" disabled={position <= 0} onClick={() => go(released[position - 1])}>
-                            ← Previous
+                            {i18n.t('← Previous')}
                         </button>
                         {question && current.question && !isLive ? (
                             <button type="button" className="link-button" onClick={() => setViewing(null)}>
-                                Back to live
+                                {i18n.t('Back to live')}
                             </button>
                         ) : (
                             <span className="phone-nav-label">
-                                {isLive && <span className="live-badge">Live now</span>}
-                                {question ? `${position + 1} of ${released.length}` : 'Waiting'}
+                                {isLive && <span className="live-badge">{i18n.t('Live now')}</span>}
+                                {question ? i18n.t('{{position}} of {{total}}', { position: position + 1, total: released.length }) : i18n.t('Waiting')}
                             </span>
                         )}
                         <button type="button" className="button" disabled={position >= released.length - 1} onClick={() => go(released[position + 1])}>
-                            Next →
+                            {i18n.t('Next →')}
                         </button>
                     </nav>
                 )}
-                {current.offline && question && <p className="phone-status">Cannot reach the answers service. Check your connection; this page keeps trying.</p>}
+                {current.offline && question && <p className="phone-status">{i18n.t('Cannot reach the answers service. Check your connection; this page keeps trying.')}</p>}
                 {me?.you && (
                     <p className="phone-player">
-                        You are <strong>{me.you.name}</strong>
+                        {rich(i18n.t('You are <strong>{{name}}</strong>', { name: me.you.name }))}
                         {revealedCount > 0 && (
                             <span>
-                                {me.you.score} points · place {me.you.rank} of {me.players}
+                                {i18n.t('{{score}} points · place {{rank}} of {{players}}', { score: me.you.score, rank: me.you.rank, players: me.players })}
                             </span>
                         )}
                     </p>
                 )}
-                <p className="phone-note">Anonymous: your name here is made up. Only a random number for this phone and your answers are saved.</p>
+                <p className="phone-note">{i18n.t('Anonymous: your name here is made up. Only a random number for this phone and your answers are saved.')}</p>
             </main>
         </div>
     );

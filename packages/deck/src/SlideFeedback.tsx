@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { i18n } from './i18n';
 import { recordThumb, sendSlideComment, slideFeedbackId, useThumbs } from './responses';
 
 type Sending = 'idle' | 'sending' | 'sent' | 'failed';
@@ -45,8 +46,8 @@ export const SlideFeedback = ({ presentation, title }: { presentation: string; t
                 type="button"
                 className="feedback-button"
                 aria-pressed={thumb === 1}
-                aria-label="This slide was clear"
-                title="This slide was clear"
+                aria-label={i18n.t('This slide was clear')}
+                title={i18n.t('This slide was clear')}
                 onClick={() => thumb !== 1 && recordThumb(presentation, title, 1)}
             >
                 👍
@@ -55,14 +56,14 @@ export const SlideFeedback = ({ presentation, title }: { presentation: string; t
                 type="button"
                 className="feedback-button"
                 aria-pressed={thumb === 0}
-                aria-label="This slide was not clear"
-                title="This slide was not clear"
+                aria-label={i18n.t('This slide was not clear')}
+                title={i18n.t('This slide was not clear')}
                 onClick={() => thumb !== 0 && recordThumb(presentation, title, 0)}
             >
                 👎
             </button>
             <button type="button" className="feedback-button" aria-expanded={open} onClick={() => setOpen(on => !on)}>
-                Comment
+                {i18n.t('Comment')}
             </button>
             {open && (
                 <form
@@ -72,7 +73,7 @@ export const SlideFeedback = ({ presentation, title }: { presentation: string; t
                         void submit();
                     }}
                 >
-                    <label htmlFor="slide-feedback-text"><strong>Comment or question on this slide</strong></label>
+                    <label htmlFor="slide-feedback-text"><strong>{i18n.t('Comment or question on this slide')}</strong></label>
                     <textarea
                         id="slide-feedback-text"
                         value={text}
@@ -86,9 +87,9 @@ export const SlideFeedback = ({ presentation, title }: { presentation: string; t
                     />
                     <div className="feedback-popover-actions">
                         <span className="muted" aria-live="polite">
-                            {sending === 'sent' ? 'Sent. Thank you.' : sending === 'failed' ? 'Could not send it. Try again.' : 'Anonymous. The Chap team reads it.'}
+                            {sending === 'sent' ? i18n.t('Sent. Thank you.') : sending === 'failed' ? i18n.t('Could not send it. Try again.') : i18n.t('Anonymous. The Chap team reads it.')}
                         </span>
-                        <button type="submit" className="button button-primary" disabled={!text.trim() || sending === 'sending'}>Send</button>
+                        <button type="submit" className="button button-primary" disabled={!text.trim() || sending === 'sending'}>{i18n.t('Send')}</button>
                     </div>
                 </form>
             )}

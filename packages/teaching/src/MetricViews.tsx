@@ -3,6 +3,7 @@ import './metrics.css';
 import { useMemo, useState, type ReactNode } from 'react';
 import { ResultPlot } from '@chap-blocks/ui';
 import type { CaseSeries } from '@learning-material/data';
+import { i18n, N_, rich } from '@learning-material/deck';
 import { BASELINES, baselineById, type Quantiles } from './baselines';
 import { BACKTEST_HORIZON, TEST_YEARS, backtest, toResultPlotData, type BacktestPoint, type TestYear } from './backtest';
 import { BaselineChips, YearToggle } from './BacktestViews';
@@ -35,27 +36,57 @@ export type PeriodUnit = 'month' | 'week';
 
 const explain = (metric: Metric, forecast: Quantiles, observed: number, unit: PeriodUnit): ReactNode => {
     const miss = Math.round(Math.abs(observed - forecast.median));
+    const week = unit === 'week';
     switch (metric.id) {
         case 'mae':
         case 'rmse':
-            return <>The middle line said <strong>{forecast.median}</strong>; <strong>{observed}</strong> happened. That is <strong>{miss} cases</strong> off. The band does not matter.</>;
+            return rich(i18n.t(
+                'The middle line said <strong>{{forecast}}</strong>; <strong>{{observed}}</strong> happened. That is <strong>{{miss}} cases</strong> off. The band does not matter.',
+                { forecast: forecast.median, observed, miss },
+            ));
         case 'mape':
-            return observed === 0
-                ? <>Zero cases happened, so there is nothing to take a percentage of. Chap <strong>leaves this {unit} out</strong> of MAPE.</>
-                : <><strong>{miss}</strong> cases off out of <strong>{observed}</strong> that happened: <strong>{Math.round((miss / observed) * 100)}%</strong>.</>;
-        case 'coverage_10_90':
-            return observed >= forecast.quantile_low && observed <= forecast.quantile_high
-                ? <>Inside the light band ({Math.round(forecast.quantile_low)}–{Math.round(forecast.quantile_high)}): this {unit} <strong>counts as a hit</strong>.</>
-                : <>Outside the light band ({Math.round(forecast.quantile_low)}–{Math.round(forecast.quantile_high)}): this {unit} <strong>counts as a miss</strong>.</>;
+            if (observed === 0) {
+                return week
+                    ? rich(i18n.t('Zero cases happened, so there is nothing to take a percentage of. Chap <strong>leaves this week out</strong> of MAPE.'))
+                    : rich(i18n.t('Zero cases happened, so there is nothing to take a percentage of. Chap <strong>leaves this month out</strong> of MAPE.'));
+            }
+            return rich(i18n.t('<strong>{{miss}}</strong> cases off out of <strong>{{observed}}</strong> that happened: <strong>{{percent}}%</strong>.', {
+                miss,
+                observed,
+                percent: Math.round((miss / observed) * 100),
+            }));
+        case 'coverage_10_90': {
+            const band = { low: Math.round(forecast.quantile_low), high: Math.round(forecast.quantile_high) };
+            if (observed >= forecast.quantile_low && observed <= forecast.quantile_high) {
+                return week
+                    ? rich(i18n.t('Inside the light band ({{low}}–{{high}}): this week <strong>counts as a hit</strong>.', band))
+                    : rich(i18n.t('Inside the light band ({{low}}–{{high}}): this month <strong>counts as a hit</strong>.', band));
+            }
+            return week
+                ? rich(i18n.t('Outside the light band ({{low}}–{{high}}): this week <strong>counts as a miss</strong>.', band))
+                : rich(i18n.t('Outside the light band ({{low}}–{{high}}): this month <strong>counts as a miss</strong>.', band));
+        }
         case 'winkler_score_25_75_log1p': {
             const parts = winklerParts(Math.log1p(forecast.quantile_mid_low), Math.log1p(forecast.quantile_mid_high), Math.log1p(observed), 0.5);
-            return <>Width of the dark band: <strong>{parts.width.toFixed(2)}</strong>. {parts.penalty > 0
-                ? <>Outside it, so add 4 × the distance: <strong>+{parts.penalty.toFixed(2)}</strong>.</>
-                : <>Inside it, so no penalty.</>}</>;
+            return parts.penalty > 0
+                ? rich(i18n.t('Width of the dark band: <strong>{{width}}</strong>. Outside it, so add 4 × the distance: <strong>+{{penalty}}</strong>.', {
+                    width: parts.width.toFixed(2),
+                    penalty: parts.penalty.toFixed(2),
+                }))
+                : rich(i18n.t('Width of the dark band: <strong>{{width}}</strong>. Inside it, so no penalty.', { width: parts.width.toFixed(2) }));
         }
         case 'crps_log1p':
-            return <>Low when the real value lands where the forecast put most of its weight, and when that weight is not spread wide.</>;
+            return i18n.t('Low when the real value lands where the forecast put most of its weight, and when that weight is not spread wide.');
     }
+};
+
+/** The colour keys of the legends, for `rich`. */
+const KEYS = {
+    light: <span className="key key-light" />,
+    dark: <span className="key key-dark" />,
+    median: <span className="key key-median" />,
+    observed: <span className="key key-observed" />,
+    miss: <span className="key key-miss" />,
 };
 
 /** Drag the real value (and the band width) and watch one metric score a single forecast month (or week). */
@@ -70,26 +101,30 @@ export const MetricPlayground = ({ metric: id, defaultObserved = 160, unit = 'mo
             <div className="split-main">
                 <NumberLine forecast={forecast} observed={observed} metric={metric} />
                 <ScoreCurve forecast={forecast} observed={observed} metric={metric} />
-                <Slider label="What really happened" value={observed} min={0} max={AXIS_MAX} step={1} onChange={setObserved} display={`${observed} cases`} />
-                <Slider label="Band width" value={factor} min={0.25} max={2} step={0.05} onChange={setFactor} display={`${factor.toFixed(2)}×`} />
+                <Slider label={i18n.t('What really happened')} value={observed} min={0} max={AXIS_MAX} step={1} onChange={setObserved} display={i18n.t('{{value}} cases', { value: observed })} />
+                <Slider label={i18n.t('Band width')} value={factor} min={0.25} max={2} step={0.05} onChange={setFactor} display={`${factor.toFixed(2)}×`} />
             </div>
             <div className="metric-column">
                 <div className="metric">
-                    <span className="metric-value">{Number.isFinite(value) ? (metric.goal === 'target' ? (value ? 'Hit' : 'Miss') : metric.format(value)) : 'Left out'}</span>
-                    <span className="metric-label">{metric.name} for this {unit}</span>
+                    <span className="metric-value">{Number.isFinite(value) ? (metric.goal === 'target' ? (value ? i18n.t('Hit') : i18n.t('Miss')) : metric.format(value)) : i18n.t('Left out')}</span>
+                    <span className="metric-label">
+                        {unit === 'week' ? i18n.t('{{metric}} for this week', { metric: metric.name }) : i18n.t('{{metric}} for this month', { metric: metric.name })}
+                    </span>
                     <p>{explain(metric, forecast, observed, unit)}</p>
                 </div>
                 {metric.onCases && (
                     <div className="metric">
                         <span className="metric-value">{Math.round(metric.onCases(forecast, observed))}</span>
-                        <span className="metric-label">the same score in cases</span>
-                        <p>Chap scores on log(1 + cases), so the number above is small and has no unit.</p>
+                        <span className="metric-label">{i18n.t('the same score in cases')}</span>
+                        <p>{i18n.t('Chap scores on log(1 + cases), so the number above is small and has no unit.')}</p>
                     </div>
                 )}
                 <p className="legend-line">
-                    <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line <span className="key key-observed" /> real value
-                    {(metric.id === 'mae' || metric.id === 'rmse' || metric.id === 'mape') && <><span className="key key-miss" /> how far off: from the middle line to the real value</>}
-                    {metric.id === 'winkler_score_25_75_log1p' && <><span className="key key-miss" /> distance outside the dark band</>}
+                    {metric.id === 'mae' || metric.id === 'rmse' || metric.id === 'mape'
+                        ? rich(i18n.t('<light/> 10–90% <dark/> 25–75% <median/> middle line <observed/> real value<miss/> how far off: from the middle line to the real value'), KEYS)
+                        : metric.id === 'winkler_score_25_75_log1p'
+                            ? rich(i18n.t('<light/> 10–90% <dark/> 25–75% <median/> middle line <observed/> real value<miss/> distance outside the dark band'), KEYS)
+                            : rich(i18n.t('<light/> 10–90% <dark/> 25–75% <median/> middle line <observed/> real value'), KEYS)}
                 </p>
             </div>
         </div>
@@ -113,7 +148,7 @@ export const MissesPlayground = ({ unit = 'month' }: { unit?: PeriodUnit }) => {
     return (
         <div className="split split-wide">
             <div className="split-main">
-                <div className="misses" role="img" aria-label={`How many cases each ${unit} was off`}>
+                <div className="misses" role="img" aria-label={unit === 'week' ? i18n.t('How many cases each week was off') : i18n.t('How many cases each month was off')}>
                     {misses.map((miss, index) => (
                         <div key={index} className="miss-column">
                             <span className={index === misses.length - 1 ? 'miss-bar miss-bar-big' : 'miss-bar'} style={{ height: `${(miss / top) * 100}%` }} />
@@ -121,18 +156,30 @@ export const MissesPlayground = ({ unit = 'month' }: { unit?: PeriodUnit }) => {
                         </div>
                     ))}
                 </div>
-                <p className="muted">Cases off in each of six forecast {unit}s. The last one is yours.</p>
-                <Slider label={`Last ${unit}'s miss`} value={big} min={0} max={BIGGEST_MISS} step={5} onChange={setBig} display={`${big} cases`} />
+                <p className="muted">
+                    {unit === 'week'
+                        ? i18n.t('Cases off in each of six forecast weeks. The last one is yours.')
+                        : i18n.t('Cases off in each of six forecast months. The last one is yours.')}
+                </p>
+                <Slider
+                    label={unit === 'week' ? i18n.t("Last week's miss") : i18n.t("Last month's miss")}
+                    value={big}
+                    min={0}
+                    max={BIGGEST_MISS}
+                    step={5}
+                    onChange={setBig}
+                    display={i18n.t('{{value}} cases', { value: big })}
+                />
             </div>
             <div className="metric-column">
                 <div className="metric">
                     <span className="metric-value">{Math.round(mae)}</span>
-                    <span className="metric-label">MAE: plain average of the misses</span>
+                    <span className="metric-label">{i18n.t('MAE: plain average of the misses')}</span>
                 </div>
                 <div className="metric">
                     <span className="metric-value">{Math.round(rmse)}</span>
-                    <span className="metric-label">RMSE: square, average, square root</span>
-                    <p>{big >= 60 ? 'One big miss now decides most of the score.' : 'With no big miss, RMSE is close to MAE.'}</p>
+                    <span className="metric-label">{i18n.t('RMSE: square, average, square root')}</span>
+                    <p>{big >= 60 ? i18n.t('One big miss now decides most of the score.') : i18n.t('With no big miss, RMSE is close to MAE.')}</p>
                 </div>
             </div>
         </div>
@@ -162,14 +209,14 @@ export const MetricByBaseline = ({ data, metric: id }: { data: CaseSeries; metri
             <table className="scoreboard">
                 <thead>
                     <tr>
-                        <th scope="col">Baseline</th>
-                        {years.map(({ year }) => <th key={year.year} scope="col">{year.label}</th>)}
+                        <th scope="col">{i18n.t('Baseline')}</th>
+                        {years.map(({ year }) => <th key={year.year} scope="col">{i18n.t(year.label)}</th>)}
                     </tr>
                 </thead>
                 <tbody>
                     {BASELINES.map((baseline, row) => (
                         <tr key={baseline.id}>
-                            <th scope="row">{baseline.name}</th>
+                            <th scope="row">{i18n.t(baseline.name)}</th>
                             {years.map(({ year, values }) => (
                                 <td key={year.year}>
                                     <Bar value={values[row]} max={max} best={bestOf(metric, values).includes(row)} label={metric.format(values[row])} />
@@ -180,8 +227,11 @@ export const MetricByBaseline = ({ data, metric: id }: { data: CaseSeries; metri
                 </tbody>
             </table>
             <p className="muted">
-                ★ {metric.goal === 'target' ? `reaches the ${Math.round((metric.target ?? 0) * 100)}% target, or comes closest` : 'best (lowest) in that year'}.
-                Each year is 12 forecast months: 4 rounds × 3 months ahead.
+                {metric.goal === 'target'
+                    ? i18n.t('★ reaches the {{target}}% target, or comes closest. Each year is 12 forecast months: 4 rounds × 3 months ahead.', {
+                        target: Math.round((metric.target ?? 0) * 100),
+                    })
+                    : i18n.t('★ best (lowest) in that year. Each year is 12 forecast months: 4 rounds × 3 months ahead.')}
             </p>
         </div>
     );
@@ -204,27 +254,27 @@ export const MetricsScoreboard = ({ data }: { data: CaseSeries }) => {
                 <table className="scoreboard scoreboard-metrics">
                     <thead>
                         <tr>
-                            <th scope="col">Metric</th>
-                            {BASELINES.map(baseline => <th key={baseline.id} scope="col">{baseline.name}</th>)}
+                            <th scope="col">{i18n.t('Metric')}</th>
+                            {BASELINES.map(baseline => <th key={baseline.id} scope="col">{i18n.t(baseline.name)}</th>)}
                         </tr>
                     </thead>
                     <tbody>
                         {table.map(({ metric, values, best }) => (
                             <tr key={metric.id}>
-                                <th scope="row">{metric.name}<span className="metric-plain">{metric.plain}</span></th>
+                                <th scope="row">{metric.name}<span className="metric-plain">{i18n.t(metric.plain)}</span></th>
                                 {values.map((value, row) => (
                                     <td key={row} className={best.includes(row) ? 'cell-best' : undefined}>{metric.format(value)}{best.includes(row) && ' ★'}</td>
                                 ))}
                             </tr>
                         ))}
                         <tr className="row-total">
-                            <th scope="row">Metrics won</th>
-                            {wins.map((count, row) => <td key={row}>{count} of {METRICS.length}</td>)}
+                            <th scope="row">{i18n.t('Metrics won')}</th>
+                            {wins.map((count, row) => <td key={row}>{i18n.t('{{won}} of {{total}}', { won: count, total: METRICS.length })}</td>)}
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p className="muted">★ best in the row: lowest score, or for coverage reaching 80% (several can share it).</p>
+            <p className="muted">{i18n.t('★ best in the row: lowest score, or for coverage reaching 80% (several can share it).')}</p>
         </div>
     );
 };
@@ -245,23 +295,23 @@ export const SkillTable = ({ data }: { data: CaseSeries }) => {
                 <YearToggle />
             </div>
             <div className="callout">
-                <p><strong>Compared with:</strong></p>
+                <p><strong>{i18n.t('Compared with:')}</strong></p>
                 <BaselineChips />
             </div>
             <div className="scoreboard-wrap">
                 <table className="scoreboard">
                     <thead>
                         <tr>
-                            <th scope="col">Baseline</th>
+                            <th scope="col">{i18n.t('Baseline')}</th>
                             {errorMetrics.map(metric => <th key={metric.id} scope="col">{metric.name}</th>)}
                         </tr>
                     </thead>
                     <tbody>
                         {BASELINES.map((baseline, row) => (
                             <tr key={baseline.id} aria-current={row === referenceRow ? 'true' : undefined}>
-                                <th scope="row">{baseline.name}</th>
+                                <th scope="row">{i18n.t(baseline.name)}</th>
                                 {errorMetrics.map((metric, column) => {
-                                    if (row === referenceRow) return <td key={metric.id} className="muted">reference</td>;
+                                    if (row === referenceRow) return <td key={metric.id} className="muted">{i18n.t('reference')}</td>;
                                     const skill = skillRatio(scores[row][column], scores[referenceRow][column]);
                                     return <td key={metric.id} className={skill > 0 ? 'skill-better' : skill < 0 ? 'skill-worse' : undefined}>{signedPercent(skill)}</td>;
                                 })}
@@ -271,8 +321,7 @@ export const SkillTable = ({ data }: { data: CaseSeries }) => {
                 </table>
             </div>
             <p className="muted">
-                +20% means a 20% smaller error than the reference; −50% means 50% larger. Coverage is not in the table: Chap
-                compares it with its 80% target instead.
+                {i18n.t('+20% means a 20% smaller error than the reference; −50% means 50% larger. Coverage is not in the table: Chap compares it with its 80% target instead.')}
             </p>
         </div>
     );
@@ -325,9 +374,9 @@ export const BandStretch = ({ data, metrics: ids }: { data: CaseSeries; metrics:
             <div className="split split-wide">
                 <div className="split-main">
                     <div className="chart chart-short">
-                        <ResultPlot data={toResultPlotData(window, stretched)} modelName={baselineById(baseline).name} />
+                        <ResultPlot data={toResultPlotData(window, stretched)} modelName={i18n.t(baselineById(baseline).name)} />
                     </div>
-                    <Slider label="Band width" value={factor} min={0.25} max={3.75} step={0.1} onChange={setFactor} display={`${factor.toFixed(2)}×`} />
+                    <Slider label={i18n.t('Band width')} value={factor} min={0.25} max={3.75} step={0.1} onChange={setFactor} display={`${factor.toFixed(2)}×`} />
                 </div>
                 <div className="spark-grid">
                     {series.map(({ metric, values }) => (
@@ -337,7 +386,7 @@ export const BandStretch = ({ data, metrics: ids }: { data: CaseSeries; metrics:
                             <Spark metric={metric} values={values} current={factor} />
                         </div>
                     ))}
-                    <p className="muted">Each line: the score at every band width, from narrow (left) to wide (right). Green dot: best.</p>
+                    <p className="muted">{i18n.t('Each line: the score at every band width, from narrow (left) to wide (right). Green dot: best.')}</p>
                 </div>
             </div>
         </div>
@@ -351,24 +400,24 @@ const SMALL: Quantiles = { quantile_low: 12, quantile_mid_low: 16, median: 20, q
 const LARGE: Quantiles = { quantile_low: 120, quantile_mid_low: 160, median: 200, quantile_mid_high: 250, quantile_high: 300 };
 
 const SCALE_ROWS = [
-    { name: 'Small district', forecast: SMALL, observed: 30 },
-    { name: 'Large district', forecast: LARGE, observed: 300 },
+    { name: N_('Small district'), forecast: SMALL, observed: 30 },
+    { name: N_('Large district'), forecast: LARGE, observed: 300 },
 ];
 
 const SCALES = [
     {
         key: 'cases',
-        title: 'Normal scale: cases',
+        title: N_('Normal scale: cases'),
         transform: (value: number) => value,
         ticks: [0, 100, 200, 300],
-        text: 'The large district’s miss looks ten times bigger, so it would decide any average.',
+        text: N_('The large district’s miss looks ten times bigger, so it would decide any average.'),
     },
     {
         key: 'log',
-        title: 'Log scale: log(1 + cases)',
+        title: N_('Log scale: log(1 + cases)'),
         transform: Math.log1p,
         ticks: [0, 10, 30, 100, 300],
-        text: 'Each step is “times 3” or so, not “plus 100”. Both misses are now the same size.',
+        text: N_('Each step is “times 3” or so, not “plus 100”. Both misses are now the same size.'),
     },
 ] as const;
 
@@ -382,13 +431,13 @@ const ScalePlot = ({ transform, ticks }: { transform: (value: number) => number;
     const height = SCALE_PLOT.top + SCALE_ROWS.length * SCALE_PLOT.rowHeight + SCALE_PLOT.axis;
     const axisY = SCALE_PLOT.top + SCALE_ROWS.length * SCALE_PLOT.rowHeight;
     return (
-        <svg className="scale-plot" viewBox={`0 0 ${SCALE_PLOT.width} ${height}`} role="img" aria-label="The two districts' forecasts and real values on this scale">
+        <svg className="scale-plot" viewBox={`0 0 ${SCALE_PLOT.width} ${height}`} role="img" aria-label={i18n.t("The two districts' forecasts and real values on this scale")}>
             {SCALE_ROWS.map((row, index) => {
                 const y = SCALE_PLOT.top + index * SCALE_PLOT.rowHeight + SCALE_PLOT.rowHeight / 2;
                 const { forecast } = row;
                 return (
                     <g key={row.name}>
-                        <text x={0} y={y + 5} className="scale-tick">{row.name}</text>
+                        <text x={0} y={y + 5} className="scale-tick">{i18n.t(row.name)}</text>
                         <rect x={xOf(forecast.quantile_low)} y={y - 14} width={xOf(forecast.quantile_high) - xOf(forecast.quantile_low)} height={28} className="band-light" />
                         <rect x={xOf(forecast.quantile_mid_low)} y={y - 14} width={xOf(forecast.quantile_mid_high) - xOf(forecast.quantile_mid_low)} height={28} className="band-dark" />
                         <line x1={xOf(forecast.median)} x2={xOf(row.observed)} y1={y + 20} y2={y + 20} className="miss-line" />
@@ -418,20 +467,23 @@ export const ScaleComparison = ({ metric: id }: { metric: MetricId }) => {
             <div className="cards cards-2">
                 {SCALES.map(scale => (
                     <div key={scale.key} className="card">
-                        <h3>{scale.title}</h3>
+                        <h3>{i18n.t(scale.title)}</h3>
                         <ScalePlot transform={scale.transform} ticks={scale.ticks} />
                         <p className="scale-scores">
                             {SCALE_ROWS.map(row => (
-                                <span key={row.name}>{row.name}: <strong>{score(scale.key, row)}</strong> {metric.name}</span>
+                                <span key={row.name}>
+                                    {rich(i18n.t('{{district}}: <strong>{{score}}</strong> {{metric}}', { district: i18n.t(row.name), score: score(scale.key, row), metric: metric.name }))}
+                                </span>
                             ))}
                         </p>
-                        <p className="muted">{scale.text}</p>
+                        <p className="muted">{i18n.t(scale.text)}</p>
                     </div>
                 ))}
             </div>
             <p className="legend-line">
-                <span className="key key-light" /> 10–90% <span className="key key-dark" /> 25–75% <span className="key key-median" /> middle line <span className="key key-observed" /> real value <span className="key key-miss" /> how far off.
-                Small district: forecast 20, real 30. Large district: forecast 200, real 300.
+                {rich(i18n.t(
+                    '<light/> 10–90% <dark/> 25–75% <median/> middle line <observed/> real value <miss/> how far off. Small district: forecast 20, real 30. Large district: forecast 200, real 300.',
+                ), KEYS)}
             </p>
         </div>
     );

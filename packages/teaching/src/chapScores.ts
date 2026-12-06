@@ -1,10 +1,11 @@
 import type { ChapBacktestScores, ChapMetricId } from '@learning-material/data';
+import { i18n } from '@learning-material/deck/i18n';
 import { badness, metricById, type MetricId } from './metrics';
 
 /** A Chap score for display: cases with one decimal (MAE, RMSE, CRPS on cases), the rest as the metric guides show them. */
 export const formatChapScore = (id: ChapMetricId, value: number | null | undefined) => {
     if (value == null || !Number.isFinite(value)) return '–';
-    if (id === 'mae' || id === 'rmse' || id === 'crps') return `${value.toFixed(1)} cases`;
+    if (id === 'mae' || id === 'rmse' || id === 'crps') return i18n.t('{{value}} cases', { value: value.toFixed(1) });
     return metricById(id).format(value);
 };
 

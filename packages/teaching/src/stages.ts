@@ -4,6 +4,19 @@
  * then gives a forecast. Three example packages show how different the middle two stages can look.
  */
 import { configuredModelName, type Template } from './templates';
+import { N_ } from '@learning-material/deck/i18n';
+
+/**
+ * What the stage texts are translated with: the view passes the deck's `i18n`. Without it they stay English, with the
+ * values filled in, so this module and its tests do not load the deck.
+ */
+export interface Translator {
+    t: (text: string, values?: Record<string, string | number>) => string;
+}
+
+const ENGLISH: Translator = {
+    t: (text, values = {}) => text.replace(/\{\{(\w+)\}\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole)),
+};
 
 export type StageKey = 'package' | 'configured' | 'trained' | 'forecast';
 
@@ -15,20 +28,20 @@ export interface Stage {
 }
 
 export const STAGES: Stage[] = [
-    { key: 'package', title: 'Modeling package', line: 'The model’s code, with choices still open.' },
-    { key: 'configured', title: 'Configured model', line: 'Every choice made. This is what Chap trains, and what a score belongs to.' },
-    { key: 'trained', title: 'Trained model', line: 'The configured model after learning from past data. This is what makes the forecast.' },
-    { key: 'forecast', title: 'Forecast', line: 'Many samples, shown as a band. Not one number.' },
+    { key: 'package', title: N_('Modeling package'), line: N_('The model’s code, with choices still open.') },
+    { key: 'configured', title: N_('Configured model'), line: N_('Every choice made. This is what Chap trains, and what a score belongs to.') },
+    { key: 'trained', title: N_('Trained model'), line: N_('The configured model after learning from past data. This is what makes the forecast.') },
+    { key: 'forecast', title: N_('Forecast'), line: N_('Many samples, shown as a band. Not one number.') },
 ];
 
 /** Who did the work at a stage. The view shows it as a small badge. */
 export type StageMode = 'you' | 'automatic' | 'chap' | 'before';
 
 export const MODE_LABELS: Record<StageMode, string> = {
-    you: 'You choose',
-    automatic: 'Automatic',
-    chap: 'Chap does it',
-    before: 'Done before you got it',
+    you: N_('You choose'),
+    automatic: N_('Automatic'),
+    chap: N_('Chap does it'),
+    before: N_('Done before you got it'),
 };
 
 export interface StageFill {
@@ -54,21 +67,21 @@ export interface Example {
 export const EXAMPLES: Example[] = [
     {
         id: 'regression',
-        label: 'Flexible regression',
+        label: N_('Flexible regression'),
         packageName: 'ewars_template',
-        summary: 'A statistical model that can use climate data. You pick which data and how it is fitted.',
+        summary: N_('A statistical model that can use climate data. You pick which data and how it is fitted.'),
     },
     {
         id: 'baseline',
-        label: 'Seasonal median baseline',
+        label: N_('Seasonal median baseline'),
         packageName: 'seasonal_median',
-        summary: 'A simple rule: each month gets the middle value of the same month in earlier years.',
+        summary: N_('A simple rule: each month gets the middle value of the same month in earlier years.'),
     },
     {
         id: 'mechanistic',
-        label: 'Transmission model',
+        label: N_('Transmission model'),
         packageName: 'transmission_model',
-        summary: 'Equations for how infection moves between people and mosquitoes, set up by its developers.',
+        summary: N_('Equations for how infection moves between people and mosquitoes, set up by its developers.'),
     },
 ];
 
@@ -80,9 +93,9 @@ export const FORECAST_YEAR = '2025';
 /* The flexible regression package: its open choices, and how a set of choices becomes a configured model. */
 
 export const REGRESSION_COVARIATES = [
-    { key: 'rainfall', label: 'Rainfall', short: 'rain' },
-    { key: 'mean_temperature', label: 'Temperature', short: 'temp' },
-    { key: 'relative_humidity', label: 'Humidity', short: 'humidity' },
+    { key: 'rainfall', label: N_('Rainfall'), short: 'rain' },
+    { key: 'mean_temperature', label: N_('Temperature'), short: 'temp' },
+    { key: 'relative_humidity', label: N_('Humidity'), short: 'humidity' },
 ] as const;
 
 export type CovariateKey = (typeof REGRESSION_COVARIATES)[number]['key'];
@@ -94,9 +107,9 @@ export type CovariateKey = (typeof REGRESSION_COVARIATES)[number]['key'];
  */
 export const LAG_CHOICES = [1, 2, 3, 6] as const;
 export const PRECISION_CHOICES: { value: number; help: string }[] = [
-    { value: 0.01, help: 'climate effects barely held back' },
-    { value: 1, help: 'climate effects held back a little' },
-    { value: 10, help: 'climate effects held back strongly' },
+    { value: 0.01, help: N_('climate effects barely held back') },
+    { value: 1, help: N_('climate effects held back a little') },
+    { value: 10, help: N_('climate effects held back strongly') },
 ];
 
 export interface RegressionChoices {
@@ -153,111 +166,126 @@ export const regressionConfiguredModel = (choices: RegressionChoices) => ({
     ),
 });
 
-export const monthsBack = (nLags: number) => (nLags === 1 ? '1 month back' : `up to ${nLags} months back`);
+export const monthsBack = (nLags: number, i18n: Translator = ENGLISH) =>
+    (nLags === 1 ? i18n.t('1 month back') : i18n.t('up to {{months}} months back', { months: nLags }));
 
-const covariateLabels = (choices: RegressionChoices) =>
-    REGRESSION_COVARIATES.filter(covariate => choices.covariates.includes(covariate.key)).map(covariate => covariate.label.toLowerCase());
+/** The chosen covariates' labels, translated. */
+const covariateLabels = (choices: RegressionChoices, i18n: Translator) =>
+    REGRESSION_COVARIATES.filter(covariate => choices.covariates.includes(covariate.key)).map(covariate => i18n.t(covariate.label));
 
-const list = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+const list = (items: string[], i18n: Translator) =>
+    (items.length <= 1 ? items.join('') : i18n.t('{{items}} and {{last}}', { items: items.slice(0, -1).join(', '), last: items[items.length - 1] }));
 
-const regressionStages = (choices: RegressionChoices): Record<StageKey, StageFill> => {
-    const labels = covariateLabels(choices);
+const regressionStages = (choices: RegressionChoices, i18n: Translator): Record<StageKey, StageFill> => {
+    const labels = covariateLabels(choices, i18n);
+    const lower = labels.map(label => label.toLowerCase());
     const precision = PRECISION_CHOICES.find(item => item.value === choices.precision);
     const configured = regressionConfiguredModel(choices);
     const climate = labels.length > 0;
+    const uses = !climate
+        ? i18n.t('Uses no climate data, only past cases.')
+        : choices.nLags === 1
+            ? i18n.t('Uses {{climateData}}, 1 month back.', { climateData: list(lower, i18n) })
+            : i18n.t('Uses {{climateData}}, up to {{months}} months back.', { climateData: list(lower, i18n), months: choices.nLags });
     return {
         package: {
             mode: 'you',
             headline: 'ewars_template',
             code: true,
-            detail: 'Open choices: which climate data, how many months back, how hard to hold effects back, and one season or one per district.',
+            detail: i18n.t('Open choices: which climate data, how many months back, how hard to hold effects back, and one season or one per district.'),
         },
         configured: {
             mode: 'you',
             headline: configured.name,
             code: true,
-            detail:
-                (climate ? `Uses ${list(labels)}, ${monthsBack(choices.nLags)}. ` : 'Uses no climate data, only past cases. ') +
-                (climate && precision ? `Precision ${choices.precision}: ${precision.help}. ` : '') +
-                (choices.regionSeasonal ? 'Each district gets its own season.' : 'One season shape for all districts.'),
+            detail: [
+                uses,
+                climate && precision ? i18n.t('Precision {{precision}}: {{effect}}.', { precision: choices.precision, effect: i18n.t(precision.help) }) : '',
+                choices.regionSeasonal ? i18n.t('Each district gets its own season.') : i18n.t('One season shape for all districts.'),
+            ].filter(Boolean).join(' '),
             chips: [
-                ...labels.map(label => label[0].toUpperCase() + label.slice(1)),
-                ...(climate ? [`${choices.nLags} mo. back`, `Precision ${choices.precision}`] : []),
-                choices.regionSeasonal ? 'Season per district' : 'Shared season',
+                ...labels,
+                ...(climate ? [i18n.t('{{months}} mo. back', { months: choices.nLags }), i18n.t('Precision {{precision}}', { precision: choices.precision })] : []),
+                choices.regionSeasonal ? i18n.t('Season per district') : i18n.t('Shared season'),
             ],
-            aside: configured.name === 'ewars_template' ? 'The default choices keep the package name.' : undefined,
+            aside: configured.name === 'ewars_template' ? i18n.t('The default choices keep the package name.') : undefined,
         },
         trained: {
             mode: 'chap',
-            headline: `Fitted on ${TRAINING_YEARS}`,
+            headline: i18n.t('Fitted on {{years}}', { years: TRAINING_YEARS }),
             detail: climate
-                ? `Learned how cases follow ${list(labels)} in the months before, and the usual season.`
-                : 'Learned the usual season, and how cases in one month follow the months before.',
+                ? i18n.t('Learned how cases follow {{climateData}} in the months before, and the usual season.', { climateData: list(lower, i18n) })
+                : i18n.t('Learned the usual season, and how cases in one month follow the months before.'),
         },
         forecast: {
             mode: 'chap',
-            headline: `${FORECAST_YEAR}: a band for each month`,
-            detail: 'Chap draws many samples from the fitted model. Their spread is the band.',
+            headline: i18n.t('{{year}}: a band for each month', { year: FORECAST_YEAR }),
+            detail: i18n.t('Chap draws many samples from the fitted model. Their spread is the band.'),
         },
     };
 };
 
-const baselineStages = (): Record<StageKey, StageFill> => ({
+const baselineStages = (i18n: Translator): Record<StageKey, StageFill> => ({
     package: {
         mode: 'automatic',
         headline: 'seasonal_median',
         code: true,
-        detail: 'Nothing to choose. One rule, no climate data.',
-        chips: ['No open choices'],
+        detail: i18n.t('Nothing to choose. One rule, no climate data.'),
+        chips: [i18n.t('No open choices')],
     },
     configured: {
         mode: 'automatic',
         headline: 'seasonal_median',
         code: true,
-        detail: 'Only one configuration exists, so Chap makes it for you. You never see this step.',
+        detail: i18n.t('Only one configuration exists, so Chap makes it for you. You never see this step.'),
     },
     trained: {
         mode: 'chap',
-        headline: `Remembers ${TRAINING_YEARS}`,
-        detail: 'Training is just storing the history: the middle value of each month across past years.',
+        headline: i18n.t('Remembers {{years}}', { years: TRAINING_YEARS }),
+        detail: i18n.t('Training is just storing the history: the middle value of each month across past years.'),
     },
     forecast: {
         mode: 'chap',
-        headline: `${FORECAST_YEAR}: the same months of past years`,
-        detail: 'The band comes from how much the same month varied between years.',
+        headline: i18n.t('{{year}}: the same months of past years', { year: FORECAST_YEAR }),
+        detail: i18n.t('The band comes from how much the same month varied between years.'),
     },
 });
 
-const mechanisticStages = (): Record<StageKey, StageFill> => ({
+const mechanisticStages = (i18n: Translator): Record<StageKey, StageFill> => ({
     package: {
         mode: 'before',
         headline: 'transmission_model',
         code: true,
-        detail: 'Equations with biting rate, incubation time and more. The developers set them.',
-        chips: ['Biting rate: fixed', 'Incubation time: fixed'],
+        detail: i18n.t('Equations with biting rate, incubation time and more. The developers set them.'),
+        chips: [i18n.t('Biting rate: fixed'), i18n.t('Incubation time: fixed')],
     },
     configured: {
         mode: 'before',
         headline: 'transmission_model',
         code: true,
-        detail: 'Every choice was made by the developers. You get it ready to use.',
+        detail: i18n.t('Every choice was made by the developers. You get it ready to use.'),
     },
     trained: {
         mode: 'before',
-        headline: 'Calibrated earlier, outside Chap',
-        detail: 'The developers tuned it on data from elsewhere. Chap does not run a training step.',
-        aside: 'Some packages do the fitting inside the predict step instead, each time you ask for a forecast.',
+        headline: i18n.t('Calibrated earlier, outside Chap'),
+        detail: i18n.t('The developers tuned it on data from elsewhere. Chap does not run a training step.'),
+        aside: i18n.t('Some packages do the fitting inside the predict step instead, each time you ask for a forecast.'),
     },
     forecast: {
         mode: 'chap',
-        headline: `${FORECAST_YEAR}: the equations run forward`,
-        detail: 'Many runs with slightly different starting points. Their spread is the band.',
+        headline: i18n.t('{{year}}: the equations run forward', { year: FORECAST_YEAR }),
+        detail: i18n.t('Many runs with slightly different starting points. Their spread is the band.'),
     },
 });
 
-/** What each stage shows for an example. `choices` only matters for the flexible regression package. */
-export const stageFills = (example: ExampleId, choices: RegressionChoices = DEFAULT_REGRESSION_CHOICES): Record<StageKey, StageFill> => {
-    if (example === 'regression') return regressionStages(choices);
-    if (example === 'baseline') return baselineStages();
-    return mechanisticStages();
+/**
+ * What each stage shows for an example, in the language of `i18n` (English without it). `choices` only matters for
+ * the flexible regression package.
+ */
+export const stageFills = (
+    example: ExampleId, choices: RegressionChoices = DEFAULT_REGRESSION_CHOICES, i18n: Translator = ENGLISH,
+): Record<StageKey, StageFill> => {
+    if (example === 'regression') return regressionStages(choices, i18n);
+    if (example === 'baseline') return baselineStages(i18n);
+    return mechanisticStages(i18n);
 };

@@ -2,6 +2,7 @@ import './views.css';
 import './signals.css';
 import { useMemo, useState } from 'react';
 import { buildPredictionSeries, UncertaintyAreaChart } from '@chap-blocks/ui';
+import { i18n } from '@learning-material/deck';
 import { chap } from '../chap-data';
 import { exceedanceShare } from '../decisions';
 import { longWeek, shortWeek } from './periods';
@@ -19,17 +20,24 @@ const first = (value: number | number[] | null | undefined) => (Array.isArray(va
 export const describeThreshold = (params: LevelParams) => {
     if (params.type === 'seasonal') {
         const k = first('stdMultiplier' in params ? params.stdMultiplier : undefined) ?? 2;
-        return `average of the same week in earlier years + ${k} standard deviation${k === 1 ? '' : 's'}`;
+        return i18n.t('average of the same week in earlier years + {{count}} standard deviations', {
+            count: k,
+            defaultValue: 'average of the same week in earlier years + {{count}} standard deviation',
+            defaultValue_plural: 'average of the same week in earlier years + {{count}} standard deviations',
+        });
     }
     const quantile = first('quantile' in params ? params.quantile : undefined) ?? 0.75;
-    return `${Math.round(quantile * 100)}th percentile of the same week in earlier years`;
+    return i18n.t('{{percentile}}th percentile of the same week in earlier years', { percentile: Math.round(quantile * 100) });
 };
 
 export const LEVELS = policy.levels.map((level, index) => ({
     index,
     name: level.name,
     required: level.exceedanceThreshold,
-    description: describeThreshold(level.threshold),
+    /** The threshold in words, in the language shown: read it while rendering. */
+    get description() {
+        return describeThreshold(level.threshold);
+    },
 }));
 
 /** The weeks of the forecast that have a threshold at this level, with the probability of crossing it. */
@@ -44,7 +52,7 @@ export const weeksAt = (level: number) =>
 export const percent = (share: number) => `${Math.round(share * 100)}%`;
 
 const LevelChips = ({ level, onChange }: { level: number; onChange: (level: number) => void }) => (
-    <div className="chips" role="radiogroup" aria-label="Level of the signal policy">
+    <div className="chips" role="radiogroup" aria-label={i18n.t('Level of the signal policy')}>
         {LEVELS.map(item => (
             <button key={item.name} type="button" role="radio" aria-checked={item.index === level}
                 className={item.index === level ? 'chip chip-on' : 'chip'} onClick={() => onChange(item.index)}>
@@ -62,16 +70,22 @@ export const ForecastWithThresholds = () => {
         label: `${level.name}: ${level.description}`,
         points: weeks.map(week => ({ period: week.period, value: week.thresholds[level.index] ?? null })),
     })), []);
-    if (!series) return <p className="muted">This presentation has no forecast saved from Chap.</p>;
+    if (!series) return <p className="muted">{i18n.t('This presentation has no forecast saved from Chap.')}</p>;
     return (
         <div className="stack decision-view signal-view">
             <div className="signal-chart">
-                <UncertaintyAreaChart series={series} predictionTargetName="Cases" thresholdLines={lines} chartHeight={380} />
+                <UncertaintyAreaChart series={series} predictionTargetName={i18n.t('Cases')} thresholdLines={lines} chartHeight={380} />
             </div>
             <p className="legend-line signal-legend">
-                <span><span className="key key-observed" /> reported cases (simulated)</span>
-                <span><span className="key key-median" /> median forecast, with the 50% and 80% bands</span>
-                <span><span className="key key-threshold" /> thresholds, lower line: {LEVELS[0]?.name}{LEVELS[1] ? `, upper line: ${LEVELS[1].name}` : ''}</span>
+                <span><span className="key key-observed" /> {i18n.t('reported cases (simulated)')}</span>
+                <span><span className="key key-median" /> {i18n.t('median forecast, with the 50% and 80% bands')}</span>
+                <span>
+                    <span className="key key-threshold" />
+                    {' '}
+                    {LEVELS[1]
+                        ? i18n.t('thresholds, lower line: {{lower}}, upper line: {{upper}}', { lower: LEVELS[0].name, upper: LEVELS[1].name })
+                        : i18n.t('thresholds, lower line: {{lower}}', { lower: LEVELS[0]?.name ?? '' })}
+                </span>
             </p>
         </div>
     );
@@ -87,7 +101,7 @@ export const ValuesAboveThreshold = () => {
     const likeliest = useMemo(() => options.reduce((best, week, index) => (week.share > options[best].share ? index : best), 0), [options]);
     const [chosen, setChosen] = useState<string | null>(null);
     const week = options.find(item => item.period === chosen) ?? options[likeliest];
-    if (!week) return <p className="muted">Chap has no threshold for the weeks of this forecast.</p>;
+    if (!week) return <p className="muted">{i18n.t('Chap has no threshold for the weeks of this forecast.')}</p>;
 
     const max = Math.max(...week.values, week.threshold) * 1.08 || 1;
     const plotWidth = DOTS.width - DOTS.left - DOTS.right;
@@ -110,48 +124,50 @@ export const ValuesAboveThreshold = () => {
         <div className="stack decision-view signal-view">
             <div className="toolbar">
                 <label className="decision-pick">
-                    Week
+                    {i18n.t('Week')}
                     <select value={week.period} onChange={event => setChosen(event.target.value)}>
                         {options.map(item => <option key={item.period} value={item.period}>{longWeek(item.period)}</option>)}
                     </select>
                 </label>
-                <span className="decision-pick">Level <LevelChips level={level} onChange={setLevel} /></span>
+                <span className="decision-pick">{i18n.t('Level')} <LevelChips level={level} onChange={setLevel} /></span>
             </div>
             <div className="split split-wide">
                 <div className="split-main">
                     <svg className="signal-svg" viewBox={`0 0 ${DOTS.width} ${DOTS.height}`} role="img"
-                        aria-label={`${week.above} of ${week.values.length} possible values are above the threshold of ${week.threshold} cases`}>
+                        aria-label={i18n.t('{{above}} of {{total}} possible values are above the threshold of {{threshold}} cases', { above: week.above, total: week.values.length, threshold: week.threshold })}>
                         <line className="axis" x1={DOTS.left} x2={DOTS.width - DOTS.right} y1={baseline} y2={baseline} />
                         {ticks.map(tick => (
                             <text key={tick} className="tick" x={x(tick)} y={baseline + 24} textAnchor="middle">{tick.toFixed(1)}</text>
                         ))}
-                        <text className="tick" x={DOTS.width - DOTS.right} y={DOTS.height - 4} textAnchor="end">cases in {longWeek(week.period)}</text>
+                        <text className="tick" x={DOTS.width - DOTS.right} y={DOTS.height - 4} textAnchor="end">{i18n.t('cases in {{week}}', { week: longWeek(week.period) })}</text>
                         {placed.map((dot, index) => (
                             <circle key={index} className={dot.value > week.threshold ? 'dot-above' : 'dot-below'}
                                 cx={DOTS.left + (dot.bin + 0.5) * (plotWidth / DOTS.bins)} cy={baseline - (dot.height + 0.5) * size} r={size * 0.42} />
                         ))}
                         <line className="threshold" x1={x(week.threshold)} x2={x(week.threshold)} y1={DOTS.top - 14} y2={baseline} />
                         <text className="label-strong" x={x(week.threshold)} y={DOTS.top - 22} textAnchor={x(week.threshold) > DOTS.width * 0.7 ? 'end' : 'start'}>
-                            threshold: {week.threshold} cases
+                            {i18n.t('threshold: {{threshold}} cases', { threshold: week.threshold })}
                         </text>
                     </svg>
                     <p className="legend-line signal-legend">
-                        <span><span className="key key-below" /> possible value at or below the threshold</span>
-                        <span><span className="key key-above" /> possible value above the threshold</span>
+                        <span><span className="key key-below" /> {i18n.t('possible value at or below the threshold')}</span>
+                        <span><span className="key key-above" /> {i18n.t('possible value above the threshold')}</span>
                     </p>
                 </div>
                 <div className="metric-column">
                     <div className="metric">
-                        <span className="metric-value">{week.above} of {week.values.length}</span>
-                        <span className="metric-label">possible values are above the threshold</span>
+                        <span className="metric-value">{i18n.t('{{above}} of {{total}}', { above: week.above, total: week.values.length })}</span>
+                        <span className="metric-label">{i18n.t('possible values are above the threshold')}</span>
                     </div>
                     <div className="metric">
                         <span className="metric-value">{percent(week.share)}</span>
-                        <span className="metric-label">probability that cases cross the threshold</span>
+                        <span className="metric-label">{i18n.t('probability that cases cross the threshold')}</span>
                     </div>
                     <div className="metric">
                         <span className={raised ? 'metric-label signal-raised' : 'metric-label'}>
-                            {raised ? 'A signal is raised' : 'No signal'}: the level asks for {percent(required)}
+                            {raised
+                                ? i18n.t('A signal is raised: the level asks for {{required}}', { required: percent(required) })
+                                : i18n.t('No signal: the level asks for {{required}}', { required: percent(required) })}
                         </span>
                     </div>
                 </div>
@@ -172,7 +188,7 @@ export const SignalDemo = () => {
     const [chosen, setChosen] = useState<number | null>(null);
     const required = chosen ?? policyValue;
     const options = useMemo(() => weeksAt(level), [level]);
-    if (!options.length) return <p className="muted">Chap has no threshold for the weeks of this forecast.</p>;
+    if (!options.length) return <p className="muted">{i18n.t('Chap has no threshold for the weeks of this forecast.')}</p>;
     const plotWidth = BARS.width - BARS.left - BARS.right;
     const plotHeight = BARS.height - BARS.top - BARS.bottom;
     const baseline = BARS.height - BARS.bottom;
@@ -182,21 +198,21 @@ export const SignalDemo = () => {
     return (
         <div className="stack decision-view signal-view">
             <div className="toolbar">
-                <span className="decision-pick">Level <LevelChips level={level} onChange={(next) => { setLevel(next); setChosen(null); }} /></span>
+                <span className="decision-pick">{i18n.t('Level')} <LevelChips level={level} onChange={(next) => { setLevel(next); setChosen(null); }} /></span>
                 <label className="decision-pick">
-                    Required probability
+                    {i18n.t('Required probability')}
                     <input type="range" min={5} max={95} step={5} value={Math.round(required * 100)}
                         onChange={event => setChosen(Number(event.target.value) / 100)} />
                     <output>{percent(required)}</output>
                 </label>
                 <button type="button" className="button" disabled={chosen === null || chosen === policyValue} onClick={() => setChosen(null)}>
-                    The policy’s value: {percent(policyValue)}
+                    {i18n.t('The policy’s value: {{value}}', { value: percent(policyValue) })}
                 </button>
             </div>
             <div className="split split-wide">
                 <div className="split-main">
                     <svg className="signal-svg" viewBox={`0 0 ${BARS.width} ${BARS.height}`} role="img"
-                        aria-label={`${raised.length} of ${options.length} weeks raise a signal when the required probability is ${percent(required)}`}>
+                        aria-label={i18n.t('{{raised}} of {{total}} weeks raise a signal when the required probability is {{required}}', { raised: raised.length, total: options.length, required: percent(required) })}>
                         {[0, 0.25, 0.5, 0.75, 1].map(tick => (
                             <g key={tick}>
                                 <line className={tick === 0 ? 'axis' : 'grid'} x1={BARS.left} x2={BARS.width - BARS.right} y1={y(tick)} y2={y(tick)} />
@@ -218,19 +234,19 @@ export const SignalDemo = () => {
                         <line className="required" x1={BARS.left} x2={BARS.width - BARS.right} y1={y(required)} y2={y(required)} />
                     </svg>
                     <p className="legend-line signal-legend">
-                        <span><span className="key key-below" /> probability of crossing the threshold</span>
-                        <span><span className="key key-required" /> required probability</span>
-                        <span><span className="key key-above" /> week that raises a signal</span>
+                        <span><span className="key key-below" /> {i18n.t('probability of crossing the threshold')}</span>
+                        <span><span className="key key-required" /> {i18n.t('required probability')}</span>
+                        <span><span className="key key-above" /> {i18n.t('week that raises a signal')}</span>
                     </p>
                 </div>
                 <div className="metric-column">
                     <div className="metric">
-                        <span className={raised.length ? 'metric-value signal-raised' : 'metric-value'}>{raised.length} of {options.length}</span>
-                        <span className="metric-label">weeks raise a signal at the level “{LEVELS[level].name}”</span>
+                        <span className={raised.length ? 'metric-value signal-raised' : 'metric-value'}>{i18n.t('{{raised}} of {{total}}', { raised: raised.length, total: options.length })}</span>
+                        <span className="metric-label">{i18n.t('weeks raise a signal at the level “{{level}}”', { level: LEVELS[level].name })}</span>
                     </div>
                     <div className="metric">
-                        <span className="metric-label">Threshold of this level</span>
-                        <p>The {LEVELS[level].description}.</p>
+                        <span className="metric-label">{i18n.t('Threshold of this level')}</span>
+                        <p>{i18n.t('The {{threshold}}.', { threshold: LEVELS[level].description })}</p>
                     </div>
                 </div>
             </div>

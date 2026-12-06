@@ -8,3 +8,5 @@ export { parseSlide, parseStep, slideHref, useSlideIndex, useSlideStep } from '.
 export { createSharedState } from './store';
 export { liveQuestions, reuseSlides, takeSlides, type Presentation, type Slide, type SlideState } from './types';
 export * from './Slides';
+export { i18n, N_, languageFromUrl } from './i18n';
+export { rich } from './rich';

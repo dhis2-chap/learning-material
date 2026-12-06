@@ -1,3 +1,4 @@
+import { N_ } from '@learning-material/deck/i18n';
 import saved from './validationResults.json';
 
 // Results of the team's validation-evaluation research (commit 9e00fb5, 2026-11-17), cleared for this deck: backtests
@@ -15,19 +16,19 @@ import saved from './validationResults.json';
 export type Country = 'laos' | 'vietnam' | 'thailand';
 
 export const COUNTRIES: { id: Country; name: string }[] = [
-    { id: 'laos', name: 'Laos' },
-    { id: 'vietnam', name: 'Vietnam' },
-    { id: 'thailand', name: 'Thailand' },
+    { id: 'laos', name: N_('Laos') },
+    { id: 'vietnam', name: N_('Vietnam') },
+    { id: 'thailand', name: N_('Thailand') },
 ];
 
 /** The six configured models: three modeling packages and three of Chap's built-in baselines. */
 export const MODELS = [
-    { id: 'ar_monthly_light', name: 'Auto-regressive', baseline: false },
-    { id: 'mstl_multistep', name: 'MSTL multistep', baseline: false },
-    { id: 'mstl_arima', name: 'MSTL ARIMA', baseline: false },
-    { id: 'baseline_persistence', name: 'Persistence (baseline)', baseline: true },
-    { id: 'baseline_seasonal_median', name: 'Seasonal median (baseline)', baseline: true },
-    { id: 'baseline_global_median', name: 'Global median (baseline)', baseline: true },
+    { id: 'ar_monthly_light', name: N_('Auto-regressive'), baseline: false },
+    { id: 'mstl_multistep', name: N_('MSTL multistep'), baseline: false },
+    { id: 'mstl_arima', name: N_('MSTL ARIMA'), baseline: false },
+    { id: 'baseline_persistence', name: N_('Persistence (baseline)'), baseline: true },
+    { id: 'baseline_seasonal_median', name: N_('Seasonal median (baseline)'), baseline: true },
+    { id: 'baseline_global_median', name: N_('Global median (baseline)'), baseline: true },
 ];
 
 interface Results {

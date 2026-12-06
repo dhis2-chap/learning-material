@@ -1,4 +1,5 @@
 import './practice.css';
+import { i18n } from '@learning-material/deck';
 import { sharedMax, weekNumber, type PlotData } from './plots';
 
 // An evaluation plot in the colours of Chap's own: the 80% and 50% bands, the median, and what was reported, with the
@@ -55,7 +56,7 @@ export const EvaluationPlot = ({ plot, width = 640, height = 300, max, label }: 
                 </g>
             ))}
             {labelled.map(({ period, index }) => (
-                <text key={period} x={xOf(index)} y={height - 8} className="practice-plot-tick" textAnchor="middle">W{weekNumber(period)}</text>
+                <text key={period} x={xOf(index)} y={height - 8} className="practice-plot-tick" textAnchor="middle">{i18n.t('W{{week}}', { week: weekNumber(period) })}</text>
             ))}
             {weeks.length > 0 && <path d={area(1, 5)} className="practice-plot-wide" />}
             {weeks.length > 0 && <path d={area(2, 4)} className="practice-plot-mid" />}
@@ -63,7 +64,7 @@ export const EvaluationPlot = ({ plot, width = 640, height = 300, max, label }: 
             {before.length > 0 && (
                 <>
                     <line x1={splitX} x2={splitX} y1={MARGIN.top - 6} y2={MARGIN.top + plotHeight} className="practice-plot-split" />
-                    <text x={splitX + 6} y={MARGIN.top - 10} className="practice-plot-tick">forecast →</text>
+                    <text x={splitX + 6} y={MARGIN.top - 10} className="practice-plot-tick">{i18n.t('forecast →')}</text>
                 </>
             )}
             <polyline points={reported.map(item => `${item.x},${yOf(item.value)}`).join(' ')} className="practice-plot-reported" />
@@ -74,9 +75,9 @@ export const EvaluationPlot = ({ plot, width = 640, height = 300, max, label }: 
 /** What the lines and bands of the plots are; without `bands` for a forecast that has none. */
 export const PlotLegend = ({ bands = true }: { bands?: boolean }) => (
     <p className="practice-legend">
-        <span><i className="practice-key practice-key-reported" />reported</span>
-        <span><i className="practice-key practice-key-median" />median</span>
-        {bands && <span><i className="practice-key practice-key-mid" />50% band</span>}
-        {bands && <span><i className="practice-key practice-key-wide" />80% band</span>}
+        <span><i className="practice-key practice-key-reported" />{i18n.t('reported')}</span>
+        <span><i className="practice-key practice-key-median" />{i18n.t('median')}</span>
+        {bands && <span><i className="practice-key practice-key-mid" />{i18n.t('50% band')}</span>}
+        {bands && <span><i className="practice-key practice-key-wide" />{i18n.t('80% band')}</span>}
     </p>
 );

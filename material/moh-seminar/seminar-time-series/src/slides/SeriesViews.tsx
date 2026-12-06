@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
+import { i18n } from '@learning-material/deck';
 import { Plot, type Mark } from '@learning-material/seminar-statistics/plot';
 import {
-    CLIMATE_PREDICTIONS, CLIMATE_SCORES, count, DISTRICTS, ERROR_CORRELATION, ERROR_CORRELATION_WITHIN, ERRORS, EXAMPLE, EXAMPLE_DISTRICT, EXAMPLE_SERIES, LEVELS_SCORES, PERIODS, POINTS, REFERENCES, ROWS, SPLIT_YEAR, THREE_MONTHS_OLD,
+    CLIMATE_PREDICTIONS, CLIMATE_SCORES, count, DISTRICTS, ERROR_CORRELATION, ERROR_CORRELATION_WITHIN, ERRORS, EXAMPLE, EXAMPLE_DISTRICT, EXAMPLE_SERIES, FOLDS, LEVELS_SCORES, PERIODS, POINTS, REFERENCES, ROWS, SPLIT_YEAR, THREE_MONTHS_OLD,
     two, YEARS,
 } from '../series';
 import './series.css';
@@ -30,7 +31,7 @@ const View = ({ plot, legend, children }: { plot: ReactNode; legend: ReactNode; 
         </div>
         <div className="metric-column">
             {children}
-            <p className="muted">Malawi, {DISTRICTS.length} districts, monthly, {FIRST_YEAR} to {LAST_YEAR}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land.</p>
+            <p className="muted">{i18n.t('Malawi, {{districts}} districts, monthly, {{first}} to {{last}}. Cases: Elling et al. (2025). Rainfall: CHIRPS v3. Temperature: ERA5-Land.', { districts: DISTRICTS.length, first: FIRST_YEAR, last: LAST_YEAR })}</p>
         </div>
     </div>
 );
@@ -40,14 +41,14 @@ export const DistrictSeries = () => (
     <View
         plot={(
             <Plot x={[FIRST_YEAR, LAST_YEAR + 1]} y={[0, roundUp(Math.max(...EXAMPLE_SERIES.map(item => item.incidence)), 20)]} xTicks={YEARS.filter(year => (year - FIRST_YEAR) % 3 === 1)}
-                xLabel="Year" yLabel="Cases per 1,000 people" label={`The monthly incidence in ${EXAMPLE_DISTRICT} district, ${FIRST_YEAR} to ${LAST_YEAR}`}
+                xLabel={i18n.t('Year')} yLabel={i18n.t('Cases per 1,000 people')} label={i18n.t('The monthly incidence in {{district}} district, {{first}} to {{last}}', { district: EXAMPLE_DISTRICT, first: FIRST_YEAR, last: LAST_YEAR })}
                 marks={[{ kind: 'curve', className: 'stat-cases-line', data: EXAMPLE_SERIES.map(item => ({ x: item.year, y: item.incidence })) }]} />
         )}
-        legend={<span><span className="key key-week" /> the incidence of each month in {EXAMPLE_DISTRICT} district</span>}
+        legend={<span><span className="key key-week" /> {i18n.t('the incidence of each month in {{district}} district', { district: EXAMPLE_DISTRICT })}</span>}
     >
-        <Metric value={count(POINTS)} label={`points: ${DISTRICTS.length} districts times ${YEARS.length * 12} months`} />
-        <Metric label="Each point is one district in one month">
-            <p>Its incidence, with the rainfall and the temperature of the three months before. The first year is only used as the months before.</p>
+        <Metric value={count(POINTS)} label={i18n.t('points: {{districts}} districts times {{months}} months', { districts: DISTRICTS.length, months: YEARS.length * 12 })} />
+        <Metric label={i18n.t('Each point is one district in one month')}>
+            <p>{i18n.t('Its incidence, with the rainfall and the temperature of the three months before. The first year is only used as the months before.')}</p>
         </Metric>
     </View>
 );
@@ -58,7 +59,7 @@ export const ClimateFit = () => {
     return (
         <View
             plot={(
-                <Plot x={[0, reach]} y={[0, reach]} xLabel="Predicted, cases per 1,000" yLabel="Reported, cases per 1,000" label="What linear regression on rainfall and temperature predicts for each district and month, against what was reported"
+                <Plot x={[0, reach]} y={[0, reach]} xLabel={i18n.t('Predicted, cases per 1,000')} yLabel={i18n.t('Reported, cases per 1,000')} label={i18n.t('What linear regression on rainfall and temperature predicts for each district and month, against what was reported')}
                     marks={[
                         { kind: 'points', className: 'series-cloud', radius: 3, data: ROWS.map((row, index) => ({ x: CLIMATE_PREDICTIONS[index], y: row.incidence })) },
                         { kind: 'curve', className: 'series-diagonal', data: [{ x: 0, y: 0 }, { x: reach, y: reach }] },
@@ -66,14 +67,14 @@ export const ClimateFit = () => {
             )}
             legend={(
                 <>
-                    <span><span className="key key-week" /> one district in one month</span>
-                    <span><span className="key key-diagonal" /> where the points would lie if the predictions were right</span>
+                    <span><span className="key key-week" /> {i18n.t('one district in one month')}</span>
+                    <span><span className="key key-diagonal" /> {i18n.t('where the points would lie if the predictions were right')}</span>
                 </>
             )}
         >
-            <Metric value={two(scoreOf(CLIMATE_SCORES, 'years'))} label="R squared on years not used in training" />
-            <Metric value={two(CLIMATE_SCORES.trained)} label="R squared on the training data">
-                <p>Six covariates and {count(POINTS)} points: the training data and unseen years give nearly the same.</p>
+            <Metric value={two(scoreOf(CLIMATE_SCORES, 'years'))} label={i18n.t('R squared on years not used in training')} />
+            <Metric value={two(CLIMATE_SCORES.trained)} label={i18n.t('R squared on the training data')}>
+                <p>{i18n.t('Six covariates and {{points}} points: the training data and unseen years give nearly the same.', { points: count(POINTS) })}</p>
             </Metric>
         </View>
     );
@@ -86,15 +87,15 @@ export const ErrorsInTime = () => {
     return (
         <View
             plot={(
-                <Plot x={[YEARS[0], LAST_YEAR + 1]} y={[-reach, reach]} xTicks={YEARS.filter(year => (year - YEARS[0]) % 3 === 0)} xLabel="Year" yLabel="Reported minus predicted, per 1,000"
-                    label={`The errors of the regression in ${EXAMPLE_DISTRICT} district, month by month`}
+                <Plot x={[YEARS[0], LAST_YEAR + 1]} y={[-reach, reach]} xTicks={YEARS.filter(year => (year - YEARS[0]) % 3 === 0)} xLabel={i18n.t('Year')} yLabel={i18n.t('Reported minus predicted, per 1,000')}
+                    label={i18n.t('The errors of the regression in {{district}} district, month by month', { district: EXAMPLE_DISTRICT })}
                     marks={[{ kind: 'bars', className: 'stat-bar', data: series.map(item => ({ x: item.year, y: item.error, width: 1 / 12 })) }]} />
             )}
-            legend={<span><span className="key key-bar" /> the error of one month in {EXAMPLE_DISTRICT} district</span>}
+            legend={<span><span className="key key-bar" /> {i18n.t('the error of one month in {{district}} district', { district: EXAMPLE_DISTRICT })}</span>}
         >
-            <Metric value={two(ERROR_CORRELATION)} label="the correlation between the error of one month and the next, in the same district" />
-            <Metric value={two(ERROR_CORRELATION_WITHIN)} label="the same, after taking away the average error of each district">
-                <p>Linear regression assumes that the errors are independent. Here one error says much about the next, so the points are not separate pieces of evidence.</p>
+            <Metric value={two(ERROR_CORRELATION)} label={i18n.t('the correlation between the error of one month and the next, in the same district')} />
+            <Metric value={two(ERROR_CORRELATION_WITHIN)} label={i18n.t('the same, after taking away the average error of each district')}>
+                <p>{i18n.t('Linear regression assumes that the errors are independent. Here one error says much about the next, so the points are not separate pieces of evidence.')}</p>
             </Metric>
         </View>
     );
@@ -114,14 +115,21 @@ const NamedBars = ({ bars, step, label, yLabel, top }: { bars: { name: string; v
 export const HoldOutWays = ({ step }: { step: number }) => {
     const schemes = LEVELS_SCORES.schemes;
     const at = Math.min(step, schemes.length - 1);
+    const names: Record<string, string> = { forward: i18n.t('{{year}} onwards', { year: SPLIT_YEAR }) };
+    const legends: Record<string, string> = {
+        random: i18n.t('the same model, validated by leaving out {{folds}} random folds of district-months', { folds: FOLDS }),
+        years: i18n.t('the same model, validated by leaving out one year at a time, all districts'),
+        forward: i18n.t('the same model, validated by leaving out fitted to the years before {{year}}', { year: SPLIT_YEAR }),
+        districts: i18n.t('the same model, validated by leaving out one district at a time, all years'),
+    };
     return (
         <View
-            plot={<NamedBars step={step} top={0.8} yLabel="R squared on the held-out data" label="R squared of the model with levels for four ways to hold data out" bars={schemes.map(scheme => ({ name: scheme.name, value: scheme.r2, className: 'series-bar' }))} />}
-            legend={<span><span className="key key-series-bar" /> the same model, validated by leaving out {schemes[at].detail}</span>}
+            plot={<NamedBars step={step} top={0.8} yLabel={i18n.t('R squared on the held-out data')} label={i18n.t('R squared of the model with levels for four ways to hold data out')} bars={schemes.map(scheme => ({ name: names[scheme.key] ?? i18n.t(scheme.name), value: scheme.r2, className: 'series-bar' }))} />}
+            legend={<span><span className="key key-series-bar" /> {legends[schemes[at].key]}</span>}
         >
-            <Metric value={two(LEVELS_SCORES.trained)} label="R squared on the training data" />
-            <Metric label="Why random months score highest">
-                <p>The level of a year is learned from the other months of that same year. A year or district that is left out gets the average level, as it would when we predict ahead.</p>
+            <Metric value={two(LEVELS_SCORES.trained)} label={i18n.t('R squared on the training data')} />
+            <Metric label={i18n.t('Why random months score highest')}>
+                <p>{i18n.t('The level of a year is learned from the other months of that same year. A year or district that is left out gets the average level, as it would when we predict ahead.')}</p>
             </Metric>
         </View>
     );
@@ -131,19 +139,19 @@ export const HoldOutWays = ({ step }: { step: number }) => {
 export const AgainstReferences = ({ step }: { step: number }) => (
     <View
         plot={(
-            <NamedBars step={step} top={0.8} yLabel={`R squared, ${SPLIT_YEAR} onwards`} label={`R squared from ${SPLIT_YEAR} onwards of two regressions and three baseline models`}
-                bars={REFERENCES.map(item => ({ name: item.name, value: item.r2, className: item.kind === 'model' ? 'series-bar' : 'series-bar-reference' }))} />
+            <NamedBars step={step} top={0.8} yLabel={i18n.t('R squared, {{year}} onwards', { year: SPLIT_YEAR })} label={i18n.t('R squared from {{year}} onwards of two regressions and three baseline models', { year: SPLIT_YEAR })}
+                bars={REFERENCES.map(item => ({ name: i18n.t(item.name), value: item.r2, className: item.kind === 'model' ? 'series-bar' : 'series-bar-reference' }))} />
         )}
         legend={(
             <>
-                <span><span className="key key-series-bar" /> linear regression, fitted to the years before {SPLIT_YEAR}</span>
-                <span><span className="key key-series-reference" /> a baseline model: a simple rule from the district's own earlier incidence</span>
+                <span><span className="key key-series-bar" /> {i18n.t('linear regression, fitted to the years before {{year}}', { year: SPLIT_YEAR })}</span>
+                <span><span className="key key-series-reference" /> {i18n.t('a baseline model: a simple rule from the district\'s own earlier incidence')}</span>
             </>
         )}
     >
-        <Metric value={two(REFERENCES[REFERENCES.length - 1].r2)} label="R squared of saying: the same as the month before" />
-        <Metric value={two(THREE_MONTHS_OLD)} label="for the same rule when the newest value we have is three months old">
-            <p>R squared compares with guessing one mean for all districts, from the years before {SPLIT_YEAR}. The baseline models use the reported incidence up to the month they predict; the regressions have seen none since {SPLIT_YEAR - 1}.</p>
+        <Metric value={two(REFERENCES[REFERENCES.length - 1].r2)} label={i18n.t('R squared of saying: the same as the month before')} />
+        <Metric value={two(THREE_MONTHS_OLD)} label={i18n.t('for the same rule when the newest value we have is three months old')}>
+            <p>{i18n.t('R squared compares with guessing one mean for all districts, from the years before {{year}}. The baseline models use the reported incidence up to the month they predict; the regressions have seen none since {{lastYear}}.', { year: SPLIT_YEAR, lastYear: SPLIT_YEAR - 1 })}</p>
         </Metric>
     </View>
 );

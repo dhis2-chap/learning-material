@@ -1,5 +1,5 @@
 import './crpsExamples.css';
-import { Callout, Heading, type Slide } from '@learning-material/deck';
+import { Callout, Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { BEFORE, DIFFERENT_PICKS, SAME_MEDIAN, scored, type ScoredForecast } from './crpsExamples.data';
 
 // Two examples of what CRPS sees and MAE does not, on invented forecasts (crpsExamples.data.ts). Both start with the
@@ -11,6 +11,24 @@ const decimal = (value: number) => value.toFixed(1);
 const points = (xs: number[], ys: number[]) => xs.map((x, index) => `${x},${ys[index]}`).join(' ');
 const area = (xs: number[], low: number[], high: number[]) => `M${points(xs, high).replaceAll(' ', ' L')} L${points([...xs].reverse(), [...low].reverse()).replaceAll(' ', ' L')} Z`;
 const hide = (hidden: boolean) => (hidden ? ' reveal-hidden' : '');
+
+/** What the chart says to a screen reader: which bands it draws, and with `dots` how many weeks are inside the 80% band. */
+const chartLabel = (forecast: ScoredForecast, bands: boolean, only80: boolean | undefined, dots: boolean | undefined) => {
+    const values = { name: i18n.t(forecast.name), weeks: forecast.weeks.length, inside: forecast.inside };
+    if (!bands) {
+        return dots
+            ? i18n.t('{{name}}: an invented {{weeks}}-week forecast with its median and the cases reported, inside the 80% band in {{inside}} of {{weeks}} weeks', values)
+            : i18n.t('{{name}}: an invented {{weeks}}-week forecast with its median and the cases reported', values);
+    }
+    if (only80) {
+        return dots
+            ? i18n.t('{{name}}: an invented {{weeks}}-week forecast with its median, its 80% band and the cases reported, inside the 80% band in {{inside}} of {{weeks}} weeks', values)
+            : i18n.t('{{name}}: an invented {{weeks}}-week forecast with its median, its 80% band and the cases reported', values);
+    }
+    return dots
+        ? i18n.t('{{name}}: an invented {{weeks}}-week forecast with its median, its 50% and 80% bands and the cases reported, inside the 80% band in {{inside}} of {{weeks}} weeks', values)
+        : i18n.t('{{name}}: an invented {{weeks}}-week forecast with its median, its 50% and 80% bands and the cases reported', values);
+};
 
 /**
  * `peakGap` marks the week with most reported cases: a red line from the median up to what was reported, with the distance in cases.
@@ -33,14 +51,14 @@ export const ExampleChart = ({ forecast, bands, maxY, width, height, peakGap, do
     const peakX = xs[peak.week - 1];
     return (
         <svg className="crps-example-chart" viewBox={`0 0 ${width} ${height}`} role="img"
-            aria-label={`${forecast.name}: an invented ${weeks.length}-week forecast with its median${bands ? (only80 ? ', its 80% band' : ', its 50% and 80% bands') : ''} and the cases reported${dots ? `, inside the 80% band in ${forecast.inside} of ${weeks.length} weeks` : ''}`}>
+            aria-label={chartLabel(forecast, bands, only80, dots)}>
             {ticks.map(value => (
                 <g key={value}>
                     <line x1={box.left} x2={width - box.right} y1={yOf(value)} y2={yOf(value)} className="crps-example-grid" />
                     <text x={box.left - 8} y={yOf(value) + 6} className="crps-example-tick" textAnchor="end">{value}</text>
                 </g>
             ))}
-            <text x={splitX + 8} y={height - 8} className="crps-example-tick">forecast weeks →</text>
+            <text x={splitX + 8} y={height - 8} className="crps-example-tick">{i18n.t('forecast weeks →')}</text>
             <path d={area(xs, weeks.map(week => yOf(week.low)), weeks.map(week => yOf(week.high)))} className={`crps-example-wide${hide(!bands)}`} />
             {!only80 && <path d={area(xs, weeks.map(week => yOf(week.midLow)), weeks.map(week => yOf(week.midHigh)))} className={`crps-example-mid${hide(!bands)}`} />}
             <line x1={splitX} x2={splitX} y1={box.top} y2={box.top + plotHeight} className="crps-example-split" />
@@ -52,7 +70,7 @@ export const ExampleChart = ({ forecast, bands, maxY, width, height, peakGap, do
             {peakGap && (
                 <>
                     <line x1={peakX} x2={peakX} y1={yOf(peak.median)} y2={yOf(peak.reported)} className="crps-example-gap" />
-                    <text x={peakX} y={yOf(peak.reported) - 10} className="crps-example-gap-label" textAnchor="middle">{Math.round(peak.reported - peak.median)} cases</text>
+                    <text x={peakX} y={yOf(peak.reported) - 10} className="crps-example-gap-label" textAnchor="middle">{i18n.t('{{cases}} cases', { cases: Math.round(peak.reported - peak.median) })}</text>
                 </>
             )}
         </svg>
@@ -69,27 +87,31 @@ const Examples = ({ forecasts, step, maxY, width, height, peakGap }: { forecasts
             <div className="crps-example-row" style={{ gridTemplateColumns: `repeat(${forecasts.length}, minmax(0, 1fr))` }}>
                 {forecasts.map(forecast => (
                     <div key={forecast.name} className="crps-example-item">
-                        <h3>{forecast.name}</h3>
+                        <h3>{i18n.t(forecast.name)}</h3>
                         <ExampleChart forecast={forecast} bands={step >= 1} maxY={maxY} width={width} height={height} peakGap={peakGap} />
                         <p className={!sameMae && forecast.mae === bestMae ? 'crps-example-best' : undefined}>
-                            MAE <strong>{decimal(forecast.mae)}</strong>{!sameMae && forecast.mae === bestMae ? ' · lowest' : ''}
+                            {!sameMae && forecast.mae === bestMae
+                                ? rich(i18n.t('MAE <strong>{{mae}}</strong> · lowest', { mae: decimal(forecast.mae) }))
+                                : rich(i18n.t('MAE <strong>{{mae}}</strong>', { mae: decimal(forecast.mae) }))}
                         </p>
                         <p className={`${forecast.crps === bestCrps ? 'crps-example-best' : ''}${hide(step < 2)}`} aria-hidden={step < 2 || undefined}>
-                            CRPS <strong>{decimal(forecast.crps)}</strong>{forecast.crps === bestCrps ? ' · lowest' : ''}
+                            {forecast.crps === bestCrps
+                                ? rich(i18n.t('CRPS <strong>{{crps}}</strong> · lowest', { crps: decimal(forecast.crps) }))
+                                : rich(i18n.t('CRPS <strong>{{crps}}</strong>', { crps: decimal(forecast.crps) }))}
                         </p>
                         <p className={`crps-example-inside${hide(step < 2)}`} aria-hidden={step < 2 || undefined}>
-                            Reported inside the 80% band: {forecast.inside} of {forecast.weeks.length} weeks
+                            {i18n.t('Reported inside the 80% band: {{inside}} of {{weeks}} weeks', { inside: forecast.inside, weeks: forecast.weeks.length })}
                         </p>
                     </div>
                 ))}
             </div>
             <p className="crps-example-legend">
-                <span><i className="crps-example-key crps-example-key-reported" />reported</span>
-                <span><i className="crps-example-key crps-example-key-median" />median</span>
-                <span className={hide(step < 1).trim() || undefined}><i className="crps-example-key crps-example-key-mid" />50% band</span>
-                <span className={hide(step < 1).trim() || undefined}><i className="crps-example-key crps-example-key-wide" />80% band</span>
-                {peakGap && <span><i className="crps-example-key crps-example-key-gap" />median to reported at the peak</span>}
-                <span>Invented forecasts.</span>
+                <span><i className="crps-example-key crps-example-key-reported" />{i18n.t('reported')}</span>
+                <span><i className="crps-example-key crps-example-key-median" />{i18n.t('median')}</span>
+                <span className={hide(step < 1).trim() || undefined}><i className="crps-example-key crps-example-key-mid" />{i18n.t('50% band')}</span>
+                <span className={hide(step < 1).trim() || undefined}><i className="crps-example-key crps-example-key-wide" />{i18n.t('80% band')}</span>
+                {peakGap && <span><i className="crps-example-key crps-example-key-gap" />{i18n.t('median to reported at the peak')}</span>}
+                <span>{i18n.t('Invented forecasts.')}</span>
             </p>
         </>
     );
@@ -97,8 +119,8 @@ const Examples = ({ forecasts, step, maxY, width, height, peakGap }: { forecasts
 
 const SAME = SAME_MEDIAN.map(scored);
 const PICKS = DIFFERENT_PICKS.map(scored);
-const SAME_TITLE = 'Three forecasts with the same median';
-const PICKS_TITLE = 'MAE and CRPS pick different models';
+const SAME_TITLE = N_('Three forecasts with the same median');
+const PICKS_TITLE = N_('MAE and CRPS pick different models');
 
 export const sameMedianExample: Slide = {
     title: SAME_TITLE,
@@ -106,11 +128,11 @@ export const sameMedianExample: Slide = {
     steps: 3,
     content: ({ step }) => (
         <>
-            <Heading title={SAME_TITLE} lede="MAE looks only at the median, so it is the same for all three." />
+            <Heading title={i18n.t(SAME_TITLE)} lede={i18n.t('MAE looks only at the median, so it is the same for all three.')} />
             <Examples forecasts={SAME} step={step} maxY={200} width={380} height={230} />
             <div className={`crps-example-callout${hide(step < 3)}`} aria-hidden={step < 3 || undefined}>
                 <Callout>
-                    <p>MAE cannot tell the three forecasts apart. CRPS can, because it looks at all the predicted values. The band shows how they are spread.</p>
+                    <p>{i18n.t('MAE cannot tell the three forecasts apart. CRPS can, because it looks at all the predicted values. The band shows how they are spread.')}</p>
                 </Callout>
             </div>
         </>
@@ -123,13 +145,15 @@ export const differentPicks: Slide = {
     steps: 3,
     content: ({ step }) => (
         <>
-            <Heading title={PICKS_TITLE} lede="Model A’s median is closer to what was reported, so MAE picks model A." />
+            <Heading title={i18n.t(PICKS_TITLE)} lede={i18n.t('Model A’s median is closer to what was reported, so MAE picks model A.')} />
             <Examples forecasts={PICKS} step={step} maxY={118} width={560} height={180} peakGap />
             <div className={`crps-example-callout${hide(step < 3)}`} aria-hidden={step < 3 || undefined}>
                 <Callout>
                     <p>
-                        Model A is far too certain: what was reported is outside its 80% band in {PICKS[0].weeks.length - PICKS[0].inside} of {PICKS[0].weeks.length} weeks.
-                        CRPS picks model B.
+                        {i18n.t('Model A is far too certain: what was reported is outside its 80% band in {{outside}} of {{weeks}} weeks. CRPS picks model B.', {
+                            outside: PICKS[0].weeks.length - PICKS[0].inside,
+                            weeks: PICKS[0].weeks.length,
+                        })}
                     </p>
                 </Callout>
             </div>

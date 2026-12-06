@@ -1,0 +1,331 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-06T09:45:45.460Z\n"
+"PO-Revision-Date: 2026-12-06T09:45:45.460Z\n"
+
+msgid "Reading the metrics together"
+msgstr "Reading the metrics together"
+
+msgid "Metrics"
+msgstr "Metrics"
+
+msgid "Six questions"
+msgstr "Six questions"
+
+msgid "When they disagree"
+msgstr "When they disagree"
+
+msgid "Against the baseline"
+msgstr "Against the baseline"
+
+msgid "Reads: the whole forecast"
+msgstr "Reads: the whole forecast"
+
+msgid "Reads: the middle band"
+msgstr "Reads: the middle band"
+
+msgid "Reads: the middle line"
+msgstr "Reads: the middle line"
+
+msgid "Reads: the light band"
+msgstr "Reads: the light band"
+
+msgid "Evaluation metrics"
+msgstr "Evaluation metrics"
+
+msgid ""
+"The six headline metrics Chap shows on every evaluation: what each asks, "
+"when they disagree, and how to compare a model with a baseline."
+msgstr ""
+"The six headline metrics Chap shows on every evaluation: what each asks, "
+"when they disagree, and how to compare a model with a baseline."
+
+msgid "What you will be able to do"
+msgstr "What you will be able to do"
+
+msgid "Today"
+msgstr "Today"
+
+msgid "By the end you can…"
+msgstr "By the end you can…"
+
+msgid ""
+"Say which <strong>question</strong> each of the six headline metrics "
+"answers."
+msgstr ""
+"Say which <strong>question</strong> each of the six headline metrics "
+"answers."
+
+msgid ""
+"Explain why metrics can <strong>disagree</strong> on the best model, and "
+"what that tells you."
+msgstr ""
+"Explain why metrics can <strong>disagree</strong> on the best model, and "
+"what that tells you."
+
+msgid ""
+"Read a score <strong>against a baseline</strong>: “20% better than the "
+"baseline”."
+msgstr ""
+"Read a score <strong>against a baseline</strong>: “20% better than the "
+"baseline”."
+
+msgid ""
+"All scores come from Chap: {{models}} configured models backtested on the "
+"same simulated weekly dengue cases. Each metric also has its own short "
+"guide in this folder."
+msgstr ""
+"All scores come from Chap: {{models}} configured models backtested on the "
+"same simulated weekly dengue cases. Each metric also has its own short "
+"guide in this folder."
+
+msgid "Part 1: Six questions"
+msgstr "Part 1: Six questions"
+
+msgid "What does each number on an evaluation actually ask?"
+msgstr "What does each number on an evaluation actually ask?"
+
+msgid "Six metrics, six questions"
+msgstr "Six metrics, six questions"
+
+msgid ""
+"In the order Chap shows them by default. Lower is better for all but "
+"coverage."
+msgstr ""
+"In the order Chap shows them by default. Lower is better for all but "
+"coverage."
+
+msgid "Part 2: When they disagree"
+msgstr "Part 2: When they disagree"
+
+msgid "If the metrics pick different winners, which one is right?"
+msgstr "If the metrics pick different winners, which one is right?"
+
+msgid "Do they agree?"
+msgstr "Do they agree?"
+
+msgid "All six, for {{models}} configured models"
+msgstr "All six, for {{models}} configured models"
+
+msgid "Four of the six pick {{model}}. RMSE and coverage pick others."
+msgstr "Four of the six pick {{model}}. RMSE and coverage pick others."
+
+msgid "Why they disagree"
+msgstr "Why they disagree"
+
+msgid "They disagree because they ask different questions"
+msgstr "They disagree because they ask different questions"
+
+msgid "Middle line only"
+msgstr "Middle line only"
+
+msgid ""
+"MAE, RMSE and MAPE ignore the band. {{arima}}’s middle line is closer on "
+"average, but {{multistep}}’s biggest misses are a little smaller, so RMSE "
+"picks it."
+msgstr ""
+"MAE, RMSE and MAPE ignore the band. {{arima}}’s middle line is closer on "
+"average, but {{multistep}}’s biggest misses are a little smaller, so RMSE "
+"picks it."
+
+msgid "The band too"
+msgstr "The band too"
+
+msgid ""
+"Winkler also scores the band, and CRPS scores all the predicted values. "
+"They pick {{arima}}, though its band caught fewer real values "
+"({{arimaCoverage}}) than {{multistep}}’s ({{multistepCoverage}})."
+msgstr ""
+"Winkler also scores the band, and CRPS scores all the predicted values. "
+"They pick {{arima}}, though its band caught fewer real values "
+"({{arimaCoverage}}) than {{multistep}}’s ({{multistepCoverage}})."
+
+msgid "Coverage alone"
+msgstr "Coverage alone"
+
+msgid ""
+"Coverage rewards a wide band, so it picks {{widest}} ({{coverage}}). On "
+"CRPS, {{ahead}} configured models score better."
+msgstr ""
+"Coverage rewards a wide band, so it picks {{widest}} ({{coverage}}). On "
+"CRPS, {{ahead}} configured models score better."
+
+msgid ""
+"Disagreement is information, not a problem. Ask which question matters for "
+"the decision, and never rank by coverage alone."
+msgstr ""
+"Disagreement is information, not a problem. Ask which question matters for "
+"the decision, and never rank by coverage alone."
+
+msgid "Four band widths"
+msgstr "Four band widths"
+
+msgid "The same middle line with four band widths"
+msgstr "The same middle line with four band widths"
+
+msgid ""
+"Four configurations of configurable_baseline_model in Chap. Watch which "
+"metrics move, and where each one is best."
+msgstr ""
+"Four configurations of configurable_baseline_model in Chap. Watch which "
+"metrics move, and where each one is best."
+
+msgid "Check: which metric?"
+msgstr "Check: which metric?"
+
+msgid "Check"
+msgstr "Check"
+
+msgid "Which metric answers it?"
+msgstr "Which metric answers it?"
+
+msgid ""
+"A district wants to know whether the forecast’s range can be trusted when "
+"they plan for a bad month. Which metric answers that most directly?"
+msgstr ""
+"A district wants to know whether the forecast’s range can be trusted when "
+"they plan for a bad month. Which metric answers that most directly?"
+
+msgid ""
+"MAE reads only the middle line. It says how close, not whether the range is "
+"honest."
+msgstr ""
+"MAE reads only the middle line. It says how close, not whether the range is "
+"honest."
+
+msgid "Coverage 10-90"
+msgstr "Coverage 10-90"
+
+msgid ""
+"Yes: how often the real value landed inside the band. Then check the band "
+"is not uselessly wide."
+msgstr ""
+"Yes: how often the real value landed inside the band. Then check the band "
+"is not uselessly wide."
+
+msgid "MAPE is the middle line’s miss as a percentage. It ignores the range."
+msgstr "MAPE is the middle line’s miss as a percentage. It ignores the range."
+
+msgid "Part 3: Against the baseline"
+msgstr "Part 3: Against the baseline"
+
+msgid "Is {{score}} good? Compared with what?"
+msgstr "Is {{score}} good? Compared with what?"
+
+msgid "Better than the baseline?"
+msgstr "Better than the baseline?"
+
+msgid "A score means nothing without a baseline"
+msgstr "A score means nothing without a baseline"
+
+msgid ""
+"Chap shows how much better or worse a model scores than a baseline, in "
+"percent. Pick the reference."
+msgstr ""
+"Chap shows how much better or worse a model scores than a baseline, in "
+"percent. Pick the reference."
+
+msgid "The best of many"
+msgstr "The best of many"
+
+msgid "Picking the best of many flatters the winner"
+msgstr "Picking the best of many flatters the winner"
+
+msgid "What happens"
+msgstr "What happens"
+
+msgid ""
+"Try twenty models or settings on the same backtest and keep the best score. "
+"Part of why it won is luck in those particular months, so its score is "
+"better than it will be on new data."
+msgstr ""
+"Try twenty models or settings on the same backtest and keep the best score. "
+"Part of why it won is luck in those particular months, so its score is "
+"better than it will be on new data."
+
+msgid "What to do"
+msgstr "What to do"
+
+msgid ""
+"Decide the metric before you look. Test on more than one period, such as a "
+"normal and an outbreak year. Keep a baseline in every comparison, and be "
+"wary of a winner that only just beats it."
+msgstr ""
+"Decide the metric before you look. Test on more than one period, such as a "
+"normal and an outbreak year. Keep a baseline in every comparison, and be "
+"wary of a winner that only just beats it."
+
+msgid "Take home"
+msgstr "Take home"
+
+msgid "Summary"
+msgstr "Summary"
+
+msgid ""
+"Each metric answers its own question: <strong>middle line</strong> (MAE, "
+"RMSE, MAPE), <strong>band</strong> (coverage, Winkler) or <strong>whole "
+"forecast</strong> (CRPS)."
+msgstr ""
+"Each metric answers its own question: <strong>middle line</strong> (MAE, "
+"RMSE, MAPE), <strong>band</strong> (coverage, Winkler) or <strong>whole "
+"forecast</strong> (CRPS)."
+
+msgid ""
+"When metrics <strong>disagree</strong>, ask which question matters for the "
+"decision."
+msgstr ""
+"When metrics <strong>disagree</strong>, ask which question matters for the "
+"decision."
+
+msgid ""
+"Read error metrics next to a band metric, and <strong>never rank by "
+"coverage alone</strong>."
+msgstr ""
+"Read error metrics next to a band metric, and <strong>never rank by "
+"coverage alone</strong>."
+
+msgid ""
+"Every score is read <strong>against a baseline</strong>: “20% better than "
+"the baseline”."
+msgstr ""
+"Every score is read <strong>against a baseline</strong>: “20% better than "
+"the baseline”."
+
+msgid ""
+"Test over <strong>more than one period</strong>, and distrust the best of "
+"many tries."
+msgstr ""
+"Test over <strong>more than one period</strong>, and distrust the best of "
+"many tries."
+
+msgid "Discuss"
+msgstr "Discuss"
+
+msgid "Your turn"
+msgstr "Your turn"
+
+msgid ""
+"For the decisions your team makes with a forecast, which question matters "
+"most: how close, how honest, or how big the worst miss?"
+msgstr ""
+"For the decisions your team makes with a forecast, which question matters "
+"most: how close, how honest, or how big the worst miss?"
+
+msgid ""
+"Your districts have very different sizes. Which metrics would you compare "
+"across them, and which not?"
+msgstr ""
+"Your districts have very different sizes. Which metrics would you compare "
+"across them, and which not?"
+
+msgid ""
+"A new model is 5% better than the baseline on CRPS but worse on coverage. "
+"Would you use it? What else would you check?"
+msgstr ""
+"A new model is 5% better than the baseline on CRPS but worse on coverage. "
+"Would you use it? What else would you check?"

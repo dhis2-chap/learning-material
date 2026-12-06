@@ -1,6 +1,6 @@
 import './forecastByWeek.css';
 import { useMemo, useState } from 'react';
-import { Note } from '@learning-material/deck';
+import { i18n, Note, rich } from '@learning-material/deck';
 import { chap } from '../chap-data';
 import { cases, forecastByPeriod, periodName, periodTick, periodWord, type PeriodForecast } from '../forecast';
 
@@ -13,6 +13,15 @@ const WIDTH = 760;
 const HEIGHT = 400;
 const PAD = { top: 16, right: 12, bottom: 64, left: 64 };
 
+/** The text for the forecast's kind of period ('week', 'month' or 'period'): each a whole sentence for the translators. */
+const byUnit = (unit: string, week: string, month: string, period: string) => (unit === 'week' ? week : unit === 'month' ? month : period);
+
+/** `periodName`, translated: "week 46, 2026". Month names stay as the date formatting gives them. */
+const periodText = (period: string) => {
+    const week = /^(\d{4})W(\d{1,2})$/.exec(period);
+    return week ? i18n.t('week {{week}}, {{year}}', { week: Number(week[2]), year: week[1] }) : periodName(period);
+};
+
 const Chart = ({ rows, selected, onSelect, unit }: { rows: PeriodForecast[]; selected: number; onSelect: (index: number) => void; unit: string }) => {
     const top = Math.max(...rows.map(row => row.high80)) * 1.08 || 1;
     const plotWidth = WIDTH - PAD.left - PAD.right;
@@ -22,14 +31,20 @@ const Chart = ({ rows, selected, onSelect, unit }: { rows: PeriodForecast[]; sel
     const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(size => top / size <= 5) ?? Math.ceil(top / 5);
     const ticks = Array.from({ length: Math.floor(top / step) + 1 }, (_, index) => index * step);
     return (
-        <svg className="by-week-chart" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label={`The forecast, one column per ${unit} ahead`}>
+        <svg className="by-week-chart" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label={byUnit(
+                unit,
+                i18n.t('The forecast, one column per week ahead'),
+                i18n.t('The forecast, one column per month ahead'),
+                i18n.t('The forecast, one column per period ahead'),
+            )}
+        >
             {ticks.map(tick => (
                 <g key={tick}>
                     <line className="by-week-grid" x1={PAD.left} x2={WIDTH - PAD.right} y1={y(tick)} y2={y(tick)} />
                     <text className="by-week-tick" x={PAD.left - 10} y={y(tick) + 6} textAnchor="end">{tick}</text>
                 </g>
             ))}
-            <text className="by-week-axis" transform={`translate(18 ${PAD.top + plotHeight / 2}) rotate(-90)`} textAnchor="middle">Cases</text>
+            <text className="by-week-axis" transform={`translate(18 ${PAD.top + plotHeight / 2}) rotate(-90)`} textAnchor="middle">{i18n.t('Cases')}</text>
             {rows.map((row, index) => {
                 const x = PAD.left + column * index;
                 const inset = column * 0.18;
@@ -41,7 +56,27 @@ const Chart = ({ rows, selected, onSelect, unit }: { rows: PeriodForecast[]; sel
                         role="button"
                         tabIndex={0}
                         aria-pressed={on}
-                        aria-label={`${row.ahead} ${unit}${row.ahead === 1 ? '' : 's'} ahead, ${periodName(row.period)}`}
+                        aria-label={byUnit(
+                            unit,
+                            i18n.t('{{count}} weeks ahead, {{period}}', {
+                                count: row.ahead,
+                                period: periodText(row.period),
+                                defaultValue: '{{count}} week ahead, {{period}}',
+                                defaultValue_plural: '{{count}} weeks ahead, {{period}}',
+                            }),
+                            i18n.t('{{count}} months ahead, {{period}}', {
+                                count: row.ahead,
+                                period: periodText(row.period),
+                                defaultValue: '{{count}} month ahead, {{period}}',
+                                defaultValue_plural: '{{count}} months ahead, {{period}}',
+                            }),
+                            i18n.t('{{count}} periods ahead, {{period}}', {
+                                count: row.ahead,
+                                period: periodText(row.period),
+                                defaultValue: '{{count}} period ahead, {{period}}',
+                                defaultValue_plural: '{{count}} periods ahead, {{period}}',
+                            }),
+                        )}
                         onClick={() => onSelect(index)}
                         onKeyDown={event => {
                             if (event.key === 'Enter' || event.key === ' ') {
@@ -63,26 +98,55 @@ const Chart = ({ rows, selected, onSelect, unit }: { rows: PeriodForecast[]; sel
     );
 };
 
-const ahead = (row: PeriodForecast, unit: string) => `${row.ahead} ${unit}${row.ahead === 1 ? '' : 's'} ahead`;
+const ahead = (row: PeriodForecast, unit: string) =>
+    byUnit(
+        unit,
+        i18n.t('{{count}} weeks ahead', { count: row.ahead, defaultValue: '{{count}} week ahead', defaultValue_plural: '{{count}} weeks ahead' }),
+        i18n.t('{{count}} months ahead', { count: row.ahead, defaultValue: '{{count}} month ahead', defaultValue_plural: '{{count}} months ahead' }),
+        i18n.t('{{count}} periods ahead', { count: row.ahead, defaultValue: '{{count}} period ahead', defaultValue_plural: '{{count}} periods ahead' }),
+    );
+
+const capital = (text: string) => text.replace(/^./, char => char.toUpperCase());
 
 const Values = ({ row, unit }: { row: PeriodForecast; unit: string }) => (
     <div className="by-week-text">
-        <h3>{periodName(row.period).replace(/^./, char => char.toUpperCase())}: {ahead(row, unit)}</h3>
-        <p><span className="by-week-key by-week-key-median" /> <strong>Median: {cases(row.median)} cases.</strong> Half of the possible values are below it, half above.</p>
-        <p><span className="by-week-key by-week-key-50" /> <strong>50% band: {cases(row.low50)} to {cases(row.high50)}.</strong> Half of the possible values are in here.</p>
-        <p><span className="by-week-key by-week-key-80" /> <strong>80% band: {cases(row.low80)} to {cases(row.high80)}.</strong> 8 of every 10 possible values are in here.</p>
-        <p>1 in 10 possible values is above {cases(row.high80)}{row.low80 > 0 ? `, and 1 in 10 below ${cases(row.low80)}` : ''}.</p>
+        <h3>{i18n.t('{{period}}: {{ahead}}', { period: capital(periodText(row.period)), ahead: ahead(row, unit) })}</h3>
+        <p>
+            <span className="by-week-key by-week-key-median" />{' '}
+            {rich(i18n.t('<strong>Median: {{median}} cases.</strong> Half of the possible values are below it, half above.', { median: cases(row.median) }))}
+        </p>
+        <p>
+            <span className="by-week-key by-week-key-50" />{' '}
+            {rich(i18n.t('<strong>50% band: {{low}} to {{high}}.</strong> Half of the possible values are in here.', { low: cases(row.low50), high: cases(row.high50) }))}
+        </p>
+        <p>
+            <span className="by-week-key by-week-key-80" />{' '}
+            {rich(i18n.t('<strong>80% band: {{low}} to {{high}}.</strong> 8 of every 10 possible values are in here.', { low: cases(row.low80), high: cases(row.high80) }))}
+        </p>
+        <p>
+            {row.low80 > 0
+                ? i18n.t('1 in 10 possible values is above {{high}}, and 1 in 10 below {{low}}.', { high: cases(row.high80), low: cases(row.low80) })
+                : i18n.t('1 in 10 possible values is above {{high}}.', { high: cases(row.high80) })}
+        </p>
     </div>
 );
 
+/** The first period's numbers, for the sentence that compares with it. */
+const compared = (first: PeriodForecast) => ({ median: cases(first.median), low: cases(first.low80), high: cases(first.high80), width: cases(first.high80 - first.low80) });
+
 const Horizon = ({ row, first, unit }: { row: PeriodForecast; first: PeriodForecast; unit: string }) => (
     <div className="by-week-text">
-        <h3>{ahead(row, unit).replace(/^./, char => char.toUpperCase())}: {periodName(row.period)}</h3>
-        <p><strong>Median: {cases(row.median)} cases.</strong></p>
-        <p><strong>80% band: {cases(row.low80)} to {cases(row.high80)}</strong>, {cases(row.high80 - row.low80)} cases wide.</p>
+        <h3>{capital(i18n.t('{{ahead}}: {{period}}', { ahead: ahead(row, unit), period: periodText(row.period) }))}</h3>
+        <p><strong>{i18n.t('Median: {{median}} cases.', { median: cases(row.median) })}</strong></p>
+        <p>{rich(i18n.t('<strong>80% band: {{low}} to {{high}}</strong>, {{width}} cases wide.', { low: cases(row.low80), high: cases(row.high80), width: cases(row.high80 - row.low80) }))}</p>
         {row !== first && (
             <p className="by-week-compare">
-                1 {unit} ahead: median {cases(first.median)}, 80% band {cases(first.low80)} to {cases(first.high80)}, {cases(first.high80 - first.low80)} cases wide.
+                {byUnit(
+                    unit,
+                    i18n.t('1 week ahead: median {{median}}, 80% band {{low}} to {{high}}, {{width}} cases wide.', compared(first)),
+                    i18n.t('1 month ahead: median {{median}}, 80% band {{low}} to {{high}}, {{width}} cases wide.', compared(first)),
+                    i18n.t('1 period ahead: median {{median}}, 80% band {{low}} to {{high}}, {{width}} cases wide.', compared(first)),
+                )}
             </p>
         )}
     </div>
@@ -92,19 +156,19 @@ export const ForecastByWeek = ({ focus }: { focus: 'values' | 'horizon' }) => {
     const rows = useMemo(() => forecastByPeriod(chap.data.forecast.entries), []);
     const [selected, setSelected] = useState(focus === 'horizon' ? Math.max(0, rows.length - 1) : 0);
     const unit = periodWord(rows[0]?.period);
-    if (!rows.length) return <Note>The forecast saved with this presentation has no values to show.</Note>;
+    if (!rows.length) return <Note>{i18n.t('The forecast saved with this presentation has no values to show.')}</Note>;
     const row = rows[Math.min(selected, rows.length - 1)];
     return (
         <>
             <div className="by-week">
                 <div>
                     <Chart rows={rows} selected={selected} onSelect={setSelected} unit={unit} />
-                    <p className="by-week-caption">{unit === 'period' ? 'Periods' : `${unit.replace(/^./, char => char.toUpperCase())}s`} ahead. Click a column.</p>
+                    <p className="by-week-caption">{byUnit(unit, i18n.t('Weeks ahead. Click a column.'), i18n.t('Months ahead. Click a column.'), i18n.t('Periods ahead. Click a column.'))}</p>
                 </div>
                 {focus === 'values' ? <Values row={row} unit={unit} /> : <Horizon row={row} first={rows[0]} unit={unit} />}
             </div>
             <Note>
-                The latest forecast saved from Chap for one province. The case numbers are simulated.
+                {i18n.t('The latest forecast saved from Chap for one province. The case numbers are simulated.')}
             </Note>
         </>
     );

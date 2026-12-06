@@ -122,6 +122,9 @@ Then edit `material/<collection>/<slug>/presentation.yaml` (`level`, `duration`,
   in the slide list. A title that is not there fails with the titles the deck has. Text slides come as they are; a
   slide that draws data keeps the data of the presentation it came from, so check that it is Chap data.
 - Hooks only inside components: `content: () => <MySlide />`, never `useX()` in `content` itself.
+- Text is translated (`AGENTS.md`, "Translations"): `i18n.t('…')` where it shows, `N_('…')` for titles, parts,
+  constants and questions, one text per sentence with `rich()` for bold words and links. Run `pnpm i18n` and commit
+  `i18n/en.pot` with the slides.
 - Data-reading slides: `useCaseSeries()` / `useDataset()`; guard for <13 values and non-monthly periods (see
   `material/for-trainers/your-data`; setup 2 is weekly). Anything else from Chap (metrics, forecasts, predictions,
   alerts): a request in `src/chap-data.ts` (recipes in `AGENTS.md`, "Chap data"), `pnpm snapshot <collection>/<slug>`,

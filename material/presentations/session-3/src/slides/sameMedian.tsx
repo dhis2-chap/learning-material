@@ -1,5 +1,5 @@
 import './sameMedian.css';
-import { Callout, Heading, type Slide } from '@learning-material/deck';
+import { Callout, Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { chap } from '../chap-data';
 
 // 'Four forecasts with the same median and different bands'. What CRPS captures and MAE does not, on Chap data: four configured models from one modeling package (the
@@ -7,9 +7,9 @@ import { chap } from '../chap-data';
 // (`spread_factor` 0, 0.5, 1 and 2). Their MAE is the same; their CRPS is not. The metrics are for each whole backtest,
 // the plots one org unit at one split (`sameMedian` in chap-data.ts).
 
-const TITLE = 'Four forecasts with the same median and different bands';
+const TITLE = N_('Four forecasts with the same median and different bands');
 /** What each configuration is called on the slide, by its `spread_factor`. */
-const NAMES: Record<string, string> = { '0': 'No band', '0.5': 'Narrow band', '1': 'Band unchanged', '2': 'Wide band' };
+const NAMES: Record<string, string> = { '0': N_('No band'), '0.5': N_('Narrow band'), '1': N_('Band unchanged'), '2': N_('Wide band') };
 const CHART = { width: 300, height: 170, left: 38, right: 6, top: 10, bottom: 10 };
 /** The top of every plot. The wide band goes far above it and is cut there, so the four plots share one scale. */
 const MAX_Y = 60;
@@ -34,7 +34,7 @@ const BandChart = ({ configuration, name }: { configuration: Configuration; name
     const clip = `same-median-clip-${name.replaceAll(' ', '-')}`;
     return (
         <svg className="same-median-chart" viewBox={`0 0 ${CHART.width} ${CHART.height}`} role="img"
-            aria-label={`${name}: a ${configuration.forecast.length}-week forecast for one org unit with its 80% and 50% bands, its median and the cases reported (simulated)`}>
+            aria-label={i18n.t('{{name}}: a {{weeks}}-week forecast for one org unit with its 80% and 50% bands, its median and the cases reported (simulated)', { name: i18n.t(name), weeks: configuration.forecast.length })}>
             <clipPath id={clip}>
                 <rect x={CHART.left} y={CHART.top} width={plotWidth} height={plotHeight} />
             </clipPath>
@@ -62,30 +62,30 @@ const SameMedianSlide = ({ step }: { step: number }) => {
     const top = Math.round(Math.max(...configurations.flatMap(item => item.forecast.map(week => week.quantiles[4]))) / 10) * 10;
     return (
         <>
-            <Heading title={TITLE} lede="Four configured models from one modeling package. The same median forecast, so the same MAE." />
+            <Heading title={i18n.t(TITLE)} lede={i18n.t('Four configured models from one modeling package. The same median forecast, so the same MAE.')} />
             <div className="same-median-row">
                 {configurations.map((configuration, index) => {
                     const name = NAMES[String((configuration.options as { spread_factor?: number } | null)?.spread_factor)] ?? configuration.model;
                     return (
                         <div key={configuration.model} className={step < index ? 'same-median-item reveal-hidden' : 'same-median-item'} aria-hidden={step < index || undefined}>
-                            <h3>{name}</h3>
+                            <h3>{i18n.t(name)}</h3>
                             <BandChart configuration={configuration} name={name} />
-                            <p>MAE <strong>{decimal(configuration.mae)}</strong></p>
-                            <p className="same-median-crps">CRPS <strong>{decimal(configuration.crps)}</strong></p>
+                            <p>{rich(i18n.t('MAE <strong>{{mae}}</strong>', { mae: decimal(configuration.mae) }))}</p>
+                            <p className="same-median-crps">{rich(i18n.t('CRPS <strong>{{crps}}</strong>', { crps: decimal(configuration.crps) }))}</p>
                         </div>
                     );
                 })}
             </div>
             <p className="same-median-legend">
-                <span><i className="same-median-key same-median-key-reported" />reported (simulated cases)</span>
-                <span><i className="same-median-key same-median-key-median" />median</span>
-                <span><i className="same-median-key same-median-key-mid" />50% band</span>
-                <span><i className="same-median-key same-median-key-wide" />80% band</span>
-                <span>MAE and CRPS: the whole backtest ({splits} splits, {orgUnits} org units). Plots: one org unit, one split. The wide band goes up to {top} cases, above the plot.</span>
+                <span><i className="same-median-key same-median-key-reported" />{i18n.t('reported (simulated cases)')}</span>
+                <span><i className="same-median-key same-median-key-median" />{i18n.t('median')}</span>
+                <span><i className="same-median-key same-median-key-mid" />{i18n.t('50% band')}</span>
+                <span><i className="same-median-key same-median-key-wide" />{i18n.t('80% band')}</span>
+                <span>{i18n.t('MAE and CRPS: the whole backtest ({{splits}} splits, {{orgUnits}} org units). Plots: one org unit, one split. The wide band goes up to {{top}} cases, above the plot.', { splits: splits ?? '', orgUnits: orgUnits ?? '', top })}</span>
             </p>
             <div className={step < last ? 'same-median-callout reveal-hidden' : 'same-median-callout'} aria-hidden={step < last || undefined}>
                 <Callout>
-                    <p>MAE is the same for all four. CRPS is lowest for the third, and higher with a narrower or a wider band.</p>
+                    <p>{i18n.t('MAE is the same for all four. CRPS is lowest for the third, and higher with a narrower or a wider band.')}</p>
                 </Callout>
             </div>
         </>

@@ -1,7 +1,7 @@
 import './readingBands.css';
 import './sameMisses.css';
 import { useMemo } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { chap } from '../chap-data';
 import { missesAtHorizon, type Miss, type ScoredForecast } from './sameMisses.compute';
 
@@ -10,7 +10,7 @@ import { missesAtHorizon, type Miss, type ScoredForecast } from './sameMisses.co
 // Within one org unit the scale is the same all the way, so a large miss looks large; large against small org units
 // is the next slide's point ('Why we use the log scale').
 
-const TITLE = 'The same misses in MAE and in RMSE';
+const TITLE = N_('The same misses in MAE and in RMSE');
 /** The org unit with the largest misses in the backtest, so one miss stands out. Chap knows org units by id only. */
 const ORG_UNIT = 'rO2RVJWHpCe';
 /** Weeks ahead. The backtest has a split every 4 weeks, so one horizon gives one forecast every 4 weeks. */
@@ -71,14 +71,14 @@ const SameMissesChart = ({ misses, reported, step }: { misses: Miss[]; reported:
     const topShare = Math.max(...misses.flatMap(miss => [miss.shareMae, miss.shareRmse]), 0.01);
     return (
         <svg className="reading-bands-chart" viewBox={`0 0 ${CHART.width} ${height}`} role="img"
-            aria-label={`Reported cases in one org unit, its forecasts made ${HORIZON} weeks ahead, and each forecast's share of MAE and of RMSE`}>
+            aria-label={i18n.t("Reported cases in one org unit, its forecasts made {{horizon}} weeks ahead, and each forecast's share of MAE and of RMSE", { horizon: HORIZON })}>
             {ticks.map(value => (
                 <g key={value}>
                     <line x1={CHART.left} x2={CHART.width - CHART.right} y1={yOf(value)} y2={yOf(value)} className="reading-bands-grid" />
                     <text x={CHART.left - 8} y={yOf(value) + 5} className="reading-bands-tick" textAnchor="end">{value}</text>
                 </g>
             ))}
-            <text x={0} y={CHART.top + 5} className="reading-bands-tick">cases</text>
+            <text x={0} y={CHART.top + 5} className="reading-bands-tick">{i18n.t('cases')}</text>
             {misses.map((miss, index) => (
                 <g key={miss.period}>
                     <rect x={xs[index] - 9} y={yOf(miss.q90)} width={18} height={Math.max(yOf(miss.q10) - yOf(miss.q90), 1)} className="reading-bands-wide" />
@@ -94,28 +94,30 @@ const SameMissesChart = ({ misses, reported, step }: { misses: Miss[]; reported:
                     <circle cx={xs[index]} cy={yOf(miss.reported)} r={5} className="same-misses-dot" />
                 </g>
             ))}
-            <ShareRow label="Share of MAE" note="the misses" shares={misses.map(miss => miss.shareMae)} xs={xs} y={maeY} top={topShare} kind="mae" hidden={step < 1} />
-            <ShareRow label="Share of RMSE" note="the misses squared" shares={misses.map(miss => miss.shareRmse)} xs={xs} y={rmseY} top={topShare} kind="rmse" hidden={step < 2} />
+            <ShareRow label={i18n.t('Share of MAE')} note={i18n.t('the misses')} shares={misses.map(miss => miss.shareMae)} xs={xs} y={maeY} top={topShare} kind="mae" hidden={step < 1} />
+            <ShareRow label={i18n.t('Share of RMSE')} note={i18n.t('the misses squared')} shares={misses.map(miss => miss.shareRmse)} xs={xs} y={rmseY} top={topShare} kind="rmse" hidden={step < 2} />
         </svg>
     );
 };
 
 const SameMisses = ({ step }: { step: number }) => {
     const { misses, reported } = useMemo(() => missesAtHorizon(savedForecasts(), ORG_UNIT, HORIZON), []);
-    if (misses.length < 2) return <p className="muted">Too few forecasts {HORIZON} weeks ahead for this org unit in the saved backtest.</p>;
+    if (misses.length < 2) return <p className="muted">{i18n.t('Too few forecasts {{horizon}} weeks ahead for this org unit in the saved backtest.', { horizon: HORIZON })}</p>;
     const largest = misses.reduce((best, miss) => (miss.absoluteError > best.absoluteError ? miss : best));
     return (
         <>
             <SameMissesChart misses={misses} reported={reported} step={step} />
             <p className="muted same-misses-legend">
-                <span className="same-misses-key same-misses-key-reported" />reported
-                <span className="same-misses-key same-misses-key-forecast" />forecast made {HORIZON} weeks ahead: median, 50% and 80% bands
-                <span className="same-misses-key same-misses-key-error" />how far off
-                <span className="same-misses-source">Org unit {ORG_UNIT}, backtest of {chap.data.metricScores.backtest.model}. Cases are simulated.</span>
+                <span className="same-misses-key same-misses-key-reported" />{i18n.t('reported')}
+                <span className="same-misses-key same-misses-key-forecast" />{i18n.t('forecast made {{horizon}} weeks ahead: median, 50% and 80% bands', { horizon: HORIZON })}
+                <span className="same-misses-key same-misses-key-error" />{i18n.t('how far off')}
+                <span className="same-misses-source">{i18n.t('Org unit {{orgUnit}}, backtest of {{model}}. Cases are simulated.', { orgUnit: ORG_UNIT, model: chap.data.metricScores.backtest.model })}</span>
             </p>
             <p className={step < 2 ? 'same-misses-conclusion reveal-hidden' : 'same-misses-conclusion'} aria-hidden={step < 2 || undefined}>
-                The miss in {week(largest.period)} ({Math.round(largest.absoluteError)} cases) is <strong>{percent(largest.shareMae)} of MAE</strong> but{' '}
-                <strong>{percent(largest.shareRmse)} of RMSE</strong>. RMSE is mostly about the largest misses; in MAE every case off counts the same.
+                {rich(i18n.t(
+                    'The miss in {{week}} ({{cases}} cases) is <strong>{{maeShare}} of MAE</strong> but <strong>{{rmseShare}} of RMSE</strong>. RMSE is mostly about the largest misses; in MAE every case off counts the same.',
+                    { week: week(largest.period), cases: Math.round(largest.absoluteError), maeShare: percent(largest.shareMae), rmseShare: percent(largest.shareRmse) },
+                ))}
             </p>
         </>
     );
@@ -127,7 +129,7 @@ export const sameMisses: Slide = {
     steps: 2,
     content: ({ step }) => (
         <>
-            <Heading title={TITLE} lede={`One org unit, one forecast every 4 weeks, each made ${HORIZON} weeks ahead. How much of each metric does each forecast stand for?`} />
+            <Heading title={i18n.t(TITLE)} lede={i18n.t('One org unit, one forecast every 4 weeks, each made {{horizon}} weeks ahead. How much of each metric does each forecast stand for?', { horizon: HORIZON })} />
             <SameMisses step={step} />
         </>
     ),

@@ -1,12 +1,12 @@
 import './maeByHand.css';
 import './logScale.css';
 import { useMemo } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { ForecastChart } from './forecastChart';
 import { bandsView } from './readingBands.data';
 import { maeOfWeeks, type MaeRow } from './maeByHand.compute';
 
-const TITLE = 'Working out the MAE metric by hand';
+const TITLE = N_('Working out the MAE metric by hand');
 
 const decimal = (value: number) => value.toFixed(1);
 const count = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
@@ -17,10 +17,10 @@ const RowsTable = ({ rows, step }: { rows: MaeRow[]; step: number }) => {
         <table className="mae-table">
             <thead>
                 <tr>
-                    <th scope="col">Week</th>
-                    <th scope="col" className="num">Median</th>
-                    <th scope="col" className="num">Reported</th>
-                    <th scope="col" className={`num mae-error ${hidden ?? ''}`}>How far off</th>
+                    <th scope="col">{i18n.t('Week')}</th>
+                    <th scope="col" className="num">{i18n.t('Median')}</th>
+                    <th scope="col" className="num">{i18n.t('Reported')}</th>
+                    <th scope="col" className={`num mae-error ${hidden ?? ''}`}>{i18n.t('How far off')}</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,27 +46,27 @@ const MaeByHandSlide = ({ step }: { step: number }) => {
     return (
         <>
             <Heading
-                title={TITLE}
-                lede="MAE is the mean absolute error. The same forecast. Each week: how far was the median (blue) from what was reported (orange)?"
+                title={i18n.t(TITLE)}
+                lede={i18n.t('MAE is the mean absolute error. The same forecast. Each week: how far was the median (blue) from what was reported (orange)?')}
             />
             <div className="mae-layout">
                 <div>
                     <ForecastChart view={view} show={{ median: true, reported: true, wide: step < 1, errors: step >= 2 }} width={700} height={235} splitLabels={false} />
                     <p className="muted log-scale-legend">
-                        <span className="log-scale-key log-scale-key-median" />median
-                        <span className="log-scale-key log-scale-key-reported" />reported
+                        <span className="log-scale-key log-scale-key-median" />{i18n.t('median')}
+                        <span className="log-scale-key log-scale-key-reported" />{i18n.t('reported')}
                         <span className={step < 2 ? 'mae-legend-error reveal-hidden' : 'mae-legend-error'} aria-hidden={step < 2 || undefined}>
-                            <span className="log-scale-key log-scale-key-error" />how far off: the distance from the median to what was reported
+                            <span className="log-scale-key log-scale-key-error" />{i18n.t('how far off: the distance from the median to what was reported')}
                         </span>
                     </p>
                     <div className={step < 3 ? 'mae-result reveal-hidden' : 'mae-result'} aria-hidden={step < 3 || undefined}>
                         <div>
                             <span className="mae-value">{decimal(mae)}</span>
-                            <span className="mae-label">MAE: mean absolute error, in cases</span>
+                            <span className="mae-label">{i18n.t('MAE: mean absolute error, in cases')}</span>
                         </div>
                         <div>
                             <p className="mae-sum">({sum}) ÷ {rows.length} = {decimal(total)} ÷ {rows.length} = <strong>{decimal(mae)}</strong></p>
-                            <p>On average, the median was <strong>{decimal(mae)} cases</strong> off. The band does not matter for MAE.</p>
+                            <p>{rich(i18n.t('On average, the median was <strong>{{mae}} cases</strong> off. The band does not matter for MAE.', { mae: decimal(mae) }))}</p>
                         </div>
                     </div>
                 </div>

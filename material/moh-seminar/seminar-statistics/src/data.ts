@@ -1,4 +1,5 @@
 import saved from './data/malawi-seasons.json';
+import { N_ } from '@learning-material/deck/i18n';
 import {
     correlation, crossValidated, linearFit, linePrediction, mae, mean, regressionFit, rmse, rSquared, rSquaredUnseen, scores, spread, subsets, withSquaresAndProducts,
 } from './regression';
@@ -15,16 +16,16 @@ export const DISTRICTS = [...new Set(ROWS.map(row => row.district))];
 export const SEASONS = { first: Math.min(...ROWS.map(row => row.season)), last: Math.max(...ROWS.map(row => row.season)) };
 export const EXAMPLE = saved.example;
 
-/** The covariates: rainfall and temperature summed up over 1, 3, 6 and 12 months, all ending in January. */
+/** The covariates: rainfall and temperature summed up over 1, 3, 6 and 12 months, all ending in January. Labels are English, marked with N_. */
 export const COVARIATES = [
-    { key: 'r1', label: 'Rainfall in January', short: 'Rain 1' },
-    { key: 'r3', label: 'Rainfall, November to January', short: 'Rain 3' },
-    { key: 'r6', label: 'Rainfall, August to January', short: 'Rain 6' },
-    { key: 'r12', label: 'Rainfall, February to January', short: 'Rain 12' },
-    { key: 't1', label: 'Mean temperature in January', short: 'Temp. 1' },
-    { key: 't3', label: 'Mean temperature, November to January', short: 'Temp. 3' },
-    { key: 't6', label: 'Mean temperature, August to January', short: 'Temp. 6' },
-    { key: 't12', label: 'Mean temperature, February to January', short: 'Temp. 12' },
+    { key: 'r1', label: N_('Rainfall in January'), short: N_('Rain 1') },
+    { key: 'r3', label: N_('Rainfall, November to January'), short: N_('Rain 3') },
+    { key: 'r6', label: N_('Rainfall, August to January'), short: N_('Rain 6') },
+    { key: 'r12', label: N_('Rainfall, February to January'), short: N_('Rain 12') },
+    { key: 't1', label: N_('Mean temperature in January'), short: N_('Temp. 1') },
+    { key: 't3', label: N_('Mean temperature, November to January'), short: N_('Temp. 3') },
+    { key: 't6', label: N_('Mean temperature, August to January'), short: N_('Temp. 6') },
+    { key: 't12', label: N_('Mean temperature, February to January'), short: N_('Temp. 12') },
 ] as const;
 
 // The whole country: one point for each season, the mean over the districts of the peak and of each covariate.
@@ -188,7 +189,8 @@ export const FLEXIBLE_RIDGE = scores(withSquaresAndProducts(CLIMATE), countryPea
 // Count data: the cases of the whole country month by month, grouped by month of the year ---------------------------
 /** The months without a seasonal pattern, in the period the source adjusted for underreporting, are left out. */
 export const FLAT_PERIOD = { from: '2012-07', to: '2013-12' };
-export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** English, marked with N_: show them with `i18n.t(name)`. */
+export const MONTH_NAMES = [N_('January'), N_('February'), N_('March'), N_('April'), N_('May'), N_('June'), N_('July'), N_('August'), N_('September'), N_('October'), N_('November'), N_('December')];
 export const monthName = (month: number) => MONTH_NAMES[month - 1] ?? '';
 const usable = saved.national.filter(row => row.period < FLAT_PERIOD.from || row.period > FLAT_PERIOD.to);
 export const MONTH_CASES = MONTH_NAMES.map((name, index) => {

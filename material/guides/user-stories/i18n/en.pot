@@ -1,0 +1,284 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-04T16:46:17.894Z\n"
+"PO-Revision-Date: 2026-12-04T16:46:17.894Z\n"
+
+msgid "Who is the reader?"
+msgstr "Who is the reader?"
+
+msgid "In a few words, such as “district health officer” or “data manager”."
+msgstr "In a few words, such as “district health officer” or “data manager”."
+
+msgid "What do they need to be able to do?"
+msgstr "What do they need to be able to do?"
+
+msgid "One sentence. If it needs two, it is two stories."
+msgstr "One sentence. If it needs two, it is two stories."
+
+msgid "Who asked for it, and why?"
+msgstr "Who asked for it, and why?"
+
+msgid ""
+"Where the need came from: a workshop, a country, a support question. No "
+"personal names."
+msgstr ""
+"Where the need came from: a workshop, a country, a support question. No "
+"personal names."
+
+msgid "Done when (optional)"
+msgstr "Done when (optional)"
+
+msgid "What someone can check once the reader has got there. One per line."
+msgstr "What someone can check once the reader has got there. One per line."
+
+msgid "Domain"
+msgstr "Domain"
+
+msgid "Your story"
+msgstr "Your story"
+
+msgid "Send as a GitHub issue"
+msgstr "Send as a GitHub issue"
+
+msgid "Copied"
+msgstr "Copied"
+
+msgid "Copy the YAML"
+msgstr "Copy the YAML"
+
+msgid ""
+"The issue opens on GitHub, filled in, for you to check and submit; you need "
+"a GitHub account. To make a pull request instead, copy the YAML, check the "
+"<code>id</code> (it can never be reused) and add it to "
+"<file>{{domain}}.yaml</file>. The team goes through proposals at its team "
+"meeting. For an idea that is not a story yet, <issue>open an issue</issue> "
+"in your own words."
+msgstr ""
+"The issue opens on GitHub, filled in, for you to check and submit; you need "
+"a GitHub account. To make a pull request instead, copy the YAML, check the "
+"<code>id</code> (it can never be reused) and add it to "
+"<file>{{domain}}.yaml</file>. The team goes through proposals at its team "
+"meeting. For an idea that is not a story yet, <issue>open an issue</issue> "
+"in your own words."
+
+msgid "Reader not named"
+msgstr "Reader not named"
+
+msgid "Done when"
+msgstr "Done when"
+
+msgid "Starts at"
+msgstr "Starts at"
+
+msgid "Not known yet."
+msgstr "Not known yet."
+
+msgid "Notes for the team"
+msgstr "Notes for the team"
+
+msgid "Suggest a change"
+msgstr "Suggest a change"
+
+msgid "Reading the stories from GitHub…"
+msgstr "Reading the stories from GitHub…"
+
+msgid ""
+"Could not read the stories from GitHub ({{message}}). Open them in "
+"<link>the repository</link>, or try again."
+msgstr ""
+"Could not read the stories from GitHub ({{message}}). Open them in "
+"<link>the repository</link>, or try again."
+
+msgid "Try again"
+msgstr "Try again"
+
+msgid "All"
+msgstr "All"
+
+msgid "Search readers and goals"
+msgstr "Search readers and goals"
+
+msgid "Search stories"
+msgstr "Search stories"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "No story matches. Clear the search or pick another status."
+msgstr "No story matches. Clear the search or pick another status."
+
+msgid ""
+"{{shown}} of {{total}} stories, read from "
+"<link>dhis2-chap/user-stories</link> at {{time}}."
+msgstr ""
+"{{shown}} of {{total}} stories, read from "
+"<link>dhis2-chap/user-stories</link> at {{time}}."
+
+msgid "Read again"
+msgstr "Read again"
+
+msgid "Not read: {{problems}}."
+msgstr "Not read: {{problems}}."
+
+msgid "User stories"
+msgstr "User stories"
+
+msgid "Guide"
+msgstr "Guide"
+
+msgid "How a story is written"
+msgstr "How a story is written"
+
+msgid "The stories"
+msgstr "The stories"
+
+msgid "Propose a story"
+msgstr "Propose a story"
+
+msgid ""
+"Someone suggests a story, in a pull request or an issue, and says who asked "
+"for it and why."
+msgstr ""
+"Someone suggests a story, in a pull request or an issue, and says who asked "
+"for it and why."
+
+msgid ""
+"Accepted at the team meeting, but not true yet. It becomes current when the "
+"work is done."
+msgstr ""
+"Accepted at the team meeting, but not true yet. It becomes current when the "
+"work is done."
+
+msgid ""
+"Should work today, and docs-review checks it against the docs. An accepted "
+"story that already works comes straight here."
+msgstr ""
+"Should work today, and docs-review checks it against the docs. An accepted "
+"story that already works comes straight here."
+
+msgid "User stories for Chap and the climate data tools"
+msgstr "User stories for Chap and the climate data tools"
+
+msgid ""
+"Who uses the Chap modeling platform and the climate data tools, and what "
+"each of them needs to be able to do. The stories are read from GitHub when "
+"you open the page, so you see the latest version."
+msgstr ""
+"Who uses the Chap modeling platform and the climate data tools, and what "
+"each of them needs to be able to do. The stories are read from GitHub when "
+"you open the page, so you see the latest version."
+
+msgid "What a story says"
+msgstr "What a story says"
+
+msgid ""
+"Each story is one reader with one goal. The team keeps them in one "
+"repository, apart from the code, so a story can span several products."
+msgstr ""
+"Each story is one reader with one goal. The team keeps them in one "
+"repository, apart from the code, so a story can span several products."
+
+msgid "Reader"
+msgstr "Reader"
+
+msgid ""
+"Who it is, in a few words, such as a newcomer model developer or a data "
+"manager. The team has not yet agreed one set of reader names."
+msgstr ""
+"Who it is, in a few words, such as a newcomer model developer or a data "
+"manager. The team has not yet agreed one set of reader names."
+
+msgid "Goal"
+msgstr "Goal"
+
+msgid ""
+"What they need to be able to do, in one sentence. A story with two goals is "
+"split into two stories."
+msgstr ""
+"What they need to be able to do, in one sentence. A story with two goals is "
+"split into two stories."
+
+msgid ""
+"The pages where the reader starts, in order. Tools walk through the docs "
+"from there as that reader. Not always known yet for planned and proposed "
+"stories."
+msgstr ""
+"The pages where the reader starts, in order. Tools walk through the docs "
+"from there as that reader. Not always known yet for planned and proposed "
+"stories."
+
+msgid ""
+"Outcomes someone can check once the reader has got there, such as “the "
+"import runs again the next night without manual steps”."
+msgstr ""
+"Outcomes someone can check once the reader has got there, such as “the "
+"import runs again the next night without manual steps”."
+
+msgid "From proposed to current"
+msgstr "From proposed to current"
+
+msgid "A story is never closed. Once it works, it stays and should keep working."
+msgstr "A story is never closed. Once it works, it stays and should keep working."
+
+msgid ""
+"A proposal the team drops is closed with a reason. If it was already in a "
+"file as proposed, it is deleted."
+msgstr ""
+"A proposal the team drops is closed with a reason. If it was already in a "
+"file as proposed, it is deleted."
+
+msgid "All stories"
+msgstr "All stories"
+
+msgid "Filter by domain and status, or search."
+msgstr "Filter by domain and status, or search."
+
+msgid "Anyone can propose a story. Fill in what you know; the team adds the rest."
+msgstr "Anyone can propose a story. Fill in what you know; the team adds the rest."
+
+msgid "Where the stories live"
+msgstr "Where the stories live"
+
+msgid ""
+"The stories are YAML files in <link>dhis2-chap/user-stories</link>, one per "
+"domain. Each team owns its file. Its README explains the format and how a "
+"proposal becomes a story."
+msgstr ""
+"The stories are YAML files in <link>dhis2-chap/user-stories</link>, one per "
+"domain. Each team owns its file. Its README explains the format and how a "
+"proposal becomes a story."
+
+msgid "When a story links to Jira, the background and discussion are there."
+msgstr "When a story links to Jira, the background and discussion are there."
+
+msgid "Should work today"
+msgstr "Should work today"
+
+msgid "Where we want to get to"
+msgstr "Where we want to get to"
+
+msgid "Suggested, not yet decided"
+msgstr "Suggested, not yet decided"
+
+msgid "Modeling platform"
+msgstr "Modeling platform"
+
+msgid "Modeling App"
+msgstr "Modeling App"
+
+msgid "Climate data"
+msgstr "Climate data"
+
+msgid "Across domains"
+msgstr "Across domains"
+
+msgid "{{file}}: GitHub answered {{status}}"
+msgstr "{{file}}: GitHub answered {{status}}"
+
+msgid "No story files found."
+msgstr "No story files found."

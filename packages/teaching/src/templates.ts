@@ -1,3 +1,5 @@
+import { N_ } from '@learning-material/deck/i18n';
+
 /**
  * Two model templates, simplified from chap-core: `ewars_template` as set up in
  * `config/configured_models/default.yaml`, and the built-in `seasonal_median` baseline, which has nothing to set.
@@ -25,26 +27,26 @@ export const TEMPLATES: Template[] = [
     {
         name: 'ewars_template',
         displayName: 'EWARS',
-        summary: 'A statistical model adapted from the WHO early warning system. It can use climate data.',
+        summary: N_('A statistical model adapted from the WHO early warning system. It can use climate data.'),
         options: [
             {
                 key: 'n_lags',
-                label: 'Months of delay',
-                help: 'How many months back the model looks at the weather. Rain today can mean more mosquitoes in 1–3 months.',
+                label: N_('Months of delay'),
+                help: N_('How many months back the model looks at the weather. Rain today can mean more mosquitoes in 1–3 months.'),
                 min: 1,
                 max: 6,
                 default: 3,
             },
         ],
         covariates: [
-            { key: 'rainfall', label: 'Rainfall', default: true },
-            { key: 'mean_temperature', label: 'Mean temperature', default: true },
+            { key: 'rainfall', label: N_('Rainfall'), default: true },
+            { key: 'mean_temperature', label: N_('Mean temperature'), default: true },
         ],
     },
     {
         name: 'seasonal_median',
-        displayName: 'Seasonal median',
-        summary: 'A baseline that needs no settings and no climate data.',
+        displayName: N_('Seasonal median'),
+        summary: N_('A baseline that needs no settings and no climate data.'),
         options: [],
         covariates: [],
     },

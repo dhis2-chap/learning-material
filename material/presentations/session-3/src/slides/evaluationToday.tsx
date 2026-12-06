@@ -1,6 +1,6 @@
 import './evaluationToday.css';
 import type { ReactNode } from 'react';
-import { Heading, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, rich, type Slide } from '@learning-material/deck';
 import { EXAMPLE } from './selectionBias.data';
 
 // Four slides on one drawing, a backtest with one row per split point and time along the x-axis:
@@ -63,7 +63,7 @@ const SplitChart = ({ window, tests, notYet, count = N }: { window?: [number, nu
     const years = [...new Set(months.map(month => month.year))];
     return (
         <svg className="eval-today-chart" viewBox={`0 0 ${width} ${height}`} role="img"
-            aria-label={`${n} split points from ${splits[0]} to ${splits.at(-1)}, one per row: the data the model is trained on, and the ${AHEAD} months it forecasts`}>
+            aria-label={i18n.t('{{splits}} split points from {{first}} to {{last}}, one per row: the data the model is trained on, and the {{ahead}} months it forecasts', { splits: n, first: splits[0], last: splits.at(-1) ?? '', ahead: AHEAD })}>
             {splits.map((period, index) => {
                 const inWindow = window !== undefined && index >= window[0] && index < window[1];
                 const leftOut = window !== undefined && Boolean(tests) && index >= window[1] && index < window[1] + LEFT_OUT;
@@ -104,7 +104,7 @@ const SplitChart = ({ window, tests, notYet, count = N }: { window?: [number, nu
                     </g>
                 );
             })}
-            <text x={4} y={axisY + 16} className="eval-today-tick">← earlier data</text>
+            <text x={4} y={axisY + 16} className="eval-today-tick">{i18n.t('← earlier data')}</text>
         </svg>
     );
 };
@@ -115,7 +115,8 @@ interface Step {
     tests?: boolean;
     /** Show the split points after the evaluation, which have not happened yet. */
     notYet?: boolean;
-    text: ReactNode;
+    /** Called when the slide is drawn, so the text is in the language shown. */
+    text: () => ReactNode;
 }
 
 /** The points stay on the slide as they come, one under the other, so the whole slide can be read at the end. */
@@ -127,19 +128,19 @@ const splitSlide = (title: string, steps: Step[], count?: number): Slide => ({
         const { window, tests, notYet } = steps[Math.min(step, steps.length - 1)];
         return (
             <>
-                <Heading title={title} />
+                <Heading title={i18n.t(title)} />
                 <SplitChart window={window} tests={tests} notYet={notYet} count={count} />
                 <p className="eval-today-legend">
-                    <span><i className="eval-today-key" style={{ background: '#c4dcf2' }} />data the model is trained on</span>
-                    <span><i className="eval-today-key" style={{ background: '#5d84c4' }} />months it forecasts, and is scored on</span>
-                    {window && <span><i className="eval-today-key" style={{ background: 'var(--accent)' }} />the window</span>}
-                    {window && tests && <span><i className="eval-today-key" style={{ background: '#9aa3b2' }} />left out</span>}
-                    {window && tests && <span><i className="eval-today-key" style={{ background: 'var(--observed)' }} />tests</span>}
-                    {notYet && <span><i className="eval-today-key eval-today-key-not-yet" />months that have not happened yet</span>}
+                    <span><i className="eval-today-key" style={{ background: '#c4dcf2' }} />{i18n.t('data the model is trained on')}</span>
+                    <span><i className="eval-today-key" style={{ background: '#5d84c4' }} />{i18n.t('months it forecasts, and is scored on')}</span>
+                    {window && <span><i className="eval-today-key" style={{ background: 'var(--accent)' }} />{i18n.t('the window')}</span>}
+                    {window && tests && <span><i className="eval-today-key" style={{ background: '#9aa3b2' }} />{i18n.t('left out')}</span>}
+                    {window && tests && <span><i className="eval-today-key" style={{ background: 'var(--observed)' }} />{i18n.t('tests')}</span>}
+                    {notYet && <span><i className="eval-today-key eval-today-key-not-yet" />{i18n.t('months that have not happened yet')}</span>}
                 </p>
                 <ul className="eval-today-points">
                     {steps.map((item, index) => (
-                        <li key={index} className={index > step ? 'reveal-hidden' : undefined} aria-hidden={index > step || undefined}>{item.text}</li>
+                        <li key={index} className={index > step ? 'reveal-hidden' : undefined} aria-hidden={index > step || undefined}>{item.text()}</li>
                     ))}
                 </ul>
             </>
@@ -155,26 +156,26 @@ const SHORT_WINDOW: [number, number] = [10, 11];
 /** Split points drawn on the first slide: the evaluation's last year, so the rows are large enough to read. */
 const SHOWN = 12;
 
-export const evaluationToday = splitSlide('How an evaluation picks a model today', [
-    { text: <><strong>Each row is one split point.</strong> The model is trained on the data up to it and forecasts the next {AHEAD} months. Rows are one month apart, so the forecasts overlap.</> },
-    { text: <><strong>Every model gets a score for each forecast, and the model with the best average over all {SHOWN} rows is picked.</strong> It may be the best model. It may also have been lucky on these months.</> },
-    { notYet: true, text: <><strong>What we would like: test the model we picked on the months after these,</strong> to see how much of its lead is left. But they have not happened yet.</> },
+export const evaluationToday = splitSlide(N_('How an evaluation picks a model today'), [
+    { text: () => rich(i18n.t('<strong>Each row is one split point.</strong> The model is trained on the data up to it and forecasts the next {{ahead}} months. Rows are one month apart, so the forecasts overlap.', { ahead: AHEAD })) },
+    { text: () => rich(i18n.t('<strong>Every model gets a score for each forecast, and the model with the best average over all {{rows}} rows is picked.</strong> It may be the best model. It may also have been lucky on these months.', { rows: SHOWN })) },
+    { notYet: true, text: () => rich(i18n.t('<strong>What we would like: test the model we picked on the months after these,</strong> to see how much of its lead is left. But they have not happened yet.')) },
 ], SHOWN);
 
-export const samePickWithLessData = splitSlide('Would we have picked the same model with less data?', [
-    { notYet: true, text: <><strong>We cannot test on months that have not happened.</strong> So Chap moves the same situation back in time.</> },
-    { window: EXAMPLE_WINDOW, text: <><strong>It picks the model again on only some split points in a row,</strong> for example these 3, as if they were all we had. We call them a window.</> },
-    { window: EXAMPLE_WINDOW, text: <><strong>A model that is clearly better than the others wins on almost any window.</strong> A model whose lead is small, or partly luck, wins on some and loses on others.</> },
+export const samePickWithLessData = splitSlide(N_('Would we have picked the same model with less data?'), [
+    { notYet: true, text: () => rich(i18n.t('<strong>We cannot test on months that have not happened.</strong> So Chap moves the same situation back in time.')) },
+    { window: EXAMPLE_WINDOW, text: () => rich(i18n.t('<strong>It picks the model again on only some split points in a row,</strong> for example these 3, as if they were all we had. We call them a window.')) },
+    { window: EXAMPLE_WINDOW, text: () => rich(i18n.t('<strong>A model that is clearly better than the others wins on almost any window.</strong> A model whose lead is small, or partly luck, wins on some and loses on others.')) },
 ]);
 
-export const picksOnLaterSplitPoints = splitSlide('The two picks on later split points', [
-    { window: EXAMPLE_WINDOW, tests: true, text: <><strong>The split points after the window are a future we do have,</strong> so they can work as tests. The first {LEFT_OUT} are left out: they share months with the window.</> },
-    { window: EXAMPLE_WINDOW, tests: true, text: <><strong>On each test, Chap compares the model picked on all {N} with the window’s pick.</strong> The difference in score is the gap.</> },
-    { window: EXAMPLE_WINDOW, tests: true, text: <><strong>The same model: the gap is 0.</strong> Different models: the gap shows how much of the lead may be luck.</> },
+export const picksOnLaterSplitPoints = splitSlide(N_('The two picks on later split points'), [
+    { window: EXAMPLE_WINDOW, tests: true, text: () => rich(i18n.t('<strong>The split points after the window are a future we do have,</strong> so they can work as tests. The first {{leftOut}} are left out: they share months with the window.', { leftOut: LEFT_OUT })) },
+    { window: EXAMPLE_WINDOW, tests: true, text: () => rich(i18n.t('<strong>On each test, Chap compares the model picked on all {{splits}} with the window’s pick.</strong> The difference in score is the gap.', { splits: N })) },
+    { window: EXAMPLE_WINDOW, tests: true, text: () => rich(i18n.t('<strong>The same model: the gap is 0.</strong> Different models: the gap shows how much of the lead may be luck.')) },
 ]);
 
-export const everyWindow = splitSlide('Every window of every size', [
-    { window: LONG_WINDOW, tests: true, text: <><strong>3 split points was only an example.</strong> Chap does this for every window, from 1 split point to {LONGEST} in a row: here {WINDOWS} windows, and {PAIRS.toLocaleString('en')} pairs of a window and a test.</> },
-    { window: SHORT_WINDOW, tests: true, text: <><strong>A short window picks another model more often, so its gap is larger.</strong> A long window seldom does.</> },
-    { notYet: true, text: <><strong>For all {N} split points the gap cannot be measured:</strong> the months to test on have not happened. Chap reads it off the trend from the shorter windows.</> },
+export const everyWindow = splitSlide(N_('Every window of every size'), [
+    { window: LONG_WINDOW, tests: true, text: () => rich(i18n.t('<strong>3 split points was only an example.</strong> Chap does this for every window, from 1 split point to {{longest}} in a row: here {{windows}} windows, and {{pairs}} pairs of a window and a test.', { longest: LONGEST, windows: WINDOWS, pairs: PAIRS.toLocaleString('en') })) },
+    { window: SHORT_WINDOW, tests: true, text: () => rich(i18n.t('<strong>A short window picks another model more often, so its gap is larger.</strong> A long window seldom does.')) },
+    { notYet: true, text: () => rich(i18n.t('<strong>For all {{splits}} split points the gap cannot be measured:</strong> the months to test on have not happened. Chap reads it off the trend from the shorter windows.', { splits: N })) },
 ]);

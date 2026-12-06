@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useExporting } from './context';
+import { i18n, N_ } from './i18n';
 import { VideoStill } from './VideoStill';
 
 /** The common slide building blocks. Prefer these over one-off markup so every presentation looks the same. */
@@ -21,7 +22,7 @@ export const TitleSlide = ({ eyebrow, title, lede, parts }: { eyebrow: string; t
 
 export const SectionSlide = ({ part, of, title, question }: { part: number; of: number; title: string; question?: string }) => (
     <div className="section-slide">
-        <p className="section-number">Part {part + 1} of {of}</p>
+        <p className="section-number">{i18n.t('Part {{part}} of {{of}}', { part: part + 1, of })}</p>
         <h1>{title}</h1>
         {question && <p className="section-question">{question}</p>}
     </div>
@@ -59,6 +60,9 @@ export const Card = ({ title, children }: { title: ReactNode; children: ReactNod
     <div className="card"><h3>{title}</h3>{children}</div>
 );
 
+const RECORDING_TO_COME = N_('Recording to come');
+const SCREENSHOT_TO_COME = N_('Screenshot to come');
+
 /** A screenshot rather than a recording: an image file (as Vite names it, or inlined as a data URL). */
 export const isImage = (src: string) => /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(src) || src.startsWith('data:image/');
 
@@ -68,9 +72,13 @@ export const isImage = (src: string) => /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$
  * while the presenter talks. Without `src` it shows where the recording goes (`missing="Screenshot to come"` for a
  * screenshot), so a deck can be drafted before the clips are made.
  */
-export const Video = ({ src, caption, missing = 'Recording to come' }: { src?: string; caption: string; missing?: string }) => {
+export const Video = ({ src, caption, missing }: { src?: string; caption: string; missing?: string }) => {
     // In an export a recording is a still of its last moments (VideoStill).
     const exporting = useExporting();
+    // The built-in texts are translated here; a caller's own `missing` comes translated. The icon is decided on the
+    // English text, or on the default, so it does not change with the language.
+    const missingText = missing === undefined || missing === RECORDING_TO_COME ? i18n.t(RECORDING_TO_COME) : missing === SCREENSHOT_TO_COME ? i18n.t(SCREENSHOT_TO_COME) : missing;
+    const isRecording = missing === undefined || missing.startsWith('Recording') || missing === i18n.t(RECORDING_TO_COME);
     return (
         <figure className="video">
             {src && isImage(src) ? (
@@ -80,9 +88,9 @@ export const Video = ({ src, caption, missing = 'Recording to come' }: { src?: s
             ) : src ? (
                 <video src={src} autoPlay muted loop playsInline controls aria-label={caption} />
             ) : (
-                <div className="video-missing" role="img" aria-label={`${missing}: ${caption}`}>
-                    <span className="video-missing-icon" aria-hidden="true">{missing.startsWith('Recording') ? '▶' : '▣'}</span>
-                    <span>{missing}</span>
+                <div className="video-missing" role="img" aria-label={i18n.t('{{missing}}: {{caption}}', { missing: missingText, caption })}>
+                    <span className="video-missing-icon" aria-hidden="true">{isRecording ? '▶' : '▣'}</span>
+                    <span>{missingText}</span>
                 </div>
             )}
             <figcaption>{caption}</figcaption>
@@ -157,7 +165,7 @@ export const Feature = <K extends string>({ caption, src, shots, points, step }:
                                 <figcaption>{item.caption}</figcaption>
                             </figure>
                         ) : (
-                            <Video src={item.src} caption={item.caption} missing="Screenshot to come" />
+                            <Video src={item.src} caption={item.caption} missing={SCREENSHOT_TO_COME} />
                         )}
                     </div>
                 ))}

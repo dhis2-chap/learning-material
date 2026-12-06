@@ -1,6 +1,6 @@
 import './modelPool.css';
 import { useState } from 'react';
-import { Heading, Note, Points, type Slide } from '@learning-material/deck';
+import { Heading, i18n, N_, Note, Points, rich, type Slide } from '@learning-material/deck';
 import { COUNTRIES, MODELS, type Country } from './validationResults.data';
 import saved from './modelPoolSelection.json';
 import exampleLaos from './modelPoolExampleLaos.json';
@@ -18,10 +18,10 @@ type Pool = Country | 'laos_with_ar_trials';
 const data = saved.countries as Record<Pool, { firstYear: number; lastYear: number; yearPairs: number; byN: Row[] }>;
 /** The means slide also shows Laos with four more configured models of the auto-regressive modeling package. */
 const POOLS: { id: Pool; name: string; place: string }[] = [
-    { id: 'laos', name: 'Laos', place: 'Laos' },
-    { id: 'vietnam', name: 'Vietnam', place: 'Vietnam' },
-    { id: 'thailand', name: 'Thailand', place: 'Thailand' },
-    { id: 'laos_with_ar_trials', name: 'Laos, 11 models', place: 'Laos (with four more configurations of the auto-regressive model)' },
+    { id: 'laos', name: N_('Laos'), place: N_('Laos') },
+    { id: 'vietnam', name: N_('Vietnam'), place: N_('Vietnam') },
+    { id: 'thailand', name: N_('Thailand'), place: N_('Thailand') },
+    { id: 'laos_with_ar_trials', name: N_('Laos, 11 models'), place: N_('Laos (with four more configurations of the auto-regressive model)') },
 ];
 
 const PLOT = { width: 420, height: 300, left: 52, right: 12, top: 12, bottom: 44 };
@@ -62,12 +62,12 @@ const BoxPlot = ({ rows, pick, range, ticks, label }: {
                         <line x1={x - half} x2={x + half} y1={yOf(median)} y2={yOf(median)} className="mp-median" />
                         <text x={x} y={height - bottom + 18} textAnchor="middle" className="mp-axis">{row.n}</text>
                         <rect x={x - step / 2} y={top} width={step} height={height - top - bottom} className="mp-hit">
-                            <title>{`${row.n} models (${row.benchmarks} evaluations): median ${signed(median)}, middle half ${signed(q1)} to ${signed(q3)}, 5–95% ${signed(p5)} to ${signed(p95)}`}</title>
+                            <title>{i18n.t('{{models}} models ({{evaluations}} evaluations): median {{median}}, middle half {{q1}} to {{q3}}, 5–95% {{p5}} to {{p95}}', { models: row.n, evaluations: row.benchmarks, median: signed(median), q1: signed(q1), q3: signed(q3), p5: signed(p5), p95: signed(p95) })}</title>
                         </rect>
                     </g>
                 );
             })}
-            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Number of models in the evaluation, the baseline included</text>
+            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">{i18n.t('Number of models in the evaluation, the baseline included')}</text>
         </svg>
     );
 };
@@ -78,7 +78,7 @@ const CountryTabs = <T extends string>({ country, onChange, items = COUNTRIES as
     <div className="mp-tabs" role="tablist">
         {items.map(item => (
             <button key={item.id} role="tab" aria-selected={country === item.id} className={country === item.id ? 'active' : ''} onClick={() => onChange(item.id)}>
-                {item.name}
+                {i18n.t(item.name)}
             </button>
         ))}
     </div>
@@ -89,48 +89,57 @@ const ModelPool = ({ step }: { step: number }) => {
     const { byN, firstYear, lastYear, yearPairs } = data[country];
     const first = byN[0];
     const last = byN[byN.length - 1];
-    const name = COUNTRIES.find(item => item.id === country)!.name;
+    const name = i18n.t(COUNTRIES.find(item => item.id === country)!.name);
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
     return (
         <div className="mp-layout">
             <CountryTabs country={country} onChange={setCountry} />
             <div className="mp-panels">
                 <div>
-                    <h3>The pick against the baseline, the next year</h3>
+                    <h3>{i18n.t('The pick against the baseline, the next year')}</h3>
                     <BoxPlot rows={byN} pick={row => row.next} range={[-0.08, 0.3]} ticks={[-0.05, 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]}
-                        label={`${name}: how much better than the baseline the picked model is the next year, by number of models`} />
+                        label={i18n.t('{{country}}: how much better than the baseline the picked model is the next year, by number of models', { country: name })} />
                     <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                        Median <strong>{signed(first.next[2])}</strong> with {first.n} models, <strong>{signed(last.next[2])}</strong> with {last.n}.
-                        Worse than the baseline in {percent(first.worse)} of the evaluations with {first.n} models and <strong>{percent(last.worse)}</strong> with {last.n}.
+                        {rich(i18n.t(
+                            'Median <strong>{{firstMedian}}</strong> with {{firstModels}} models, <strong>{{lastMedian}}</strong> with {{lastModels}}. Worse than the baseline in {{firstWorse}} of the evaluations with {{firstModels}} models and <strong>{{lastWorse}}</strong> with {{lastModels}}.',
+                            { firstMedian: signed(first.next[2]), firstModels: first.n, lastMedian: signed(last.next[2]), lastModels: last.n, firstWorse: percent(first.worse), lastWorse: percent(last.worse) },
+                        ))}
                     </p>
                 </div>
                 <div className={hidden(2)} aria-hidden={step < 2 || undefined}>
-                    <h3>How much the validation year overstates it</h3>
+                    <h3>{i18n.t('How much the validation year overstates it')}</h3>
                     <BoxPlot rows={byN} pick={row => row.overstated} range={[-0.2, 0.4]} ticks={[-0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4]}
-                        label={`${name}: the pick's gain over the baseline on the validation year minus its gain the next year, by number of models`} />
+                        label={i18n.t("{{country}}: the pick's gain over the baseline on the validation year minus its gain the next year, by number of models", { country: name })} />
                     <p>
-                        Median <strong>{signed(first.overstated[2])}</strong> with {first.n} models, <strong>{signed(last.overstated[2])}</strong> with {last.n}.
-                        For a single evaluation the whiskers (5% to 95%) run from <strong>{signed(Math.min(...byN.map(row => row.overstated[0])))}</strong> to <strong>{signed(Math.max(...byN.map(row => row.overstated[4])))}</strong>.
+                        {rich(i18n.t(
+                            'Median <strong>{{firstMedian}}</strong> with {{firstModels}} models, <strong>{{lastMedian}}</strong> with {{lastModels}}. For a single evaluation the whiskers (5% to 95%) run from <strong>{{low}}</strong> to <strong>{{high}}</strong>.',
+                            {
+                                firstMedian: signed(first.overstated[2]), firstModels: first.n, lastMedian: signed(last.overstated[2]), lastModels: last.n,
+                                low: signed(Math.min(...byN.map(row => row.overstated[0]))), high: signed(Math.max(...byN.map(row => row.overstated[4]))),
+                            },
+                        ))}
                     </p>
                 </div>
             </div>
             <p className="mp-note">
-                {name}, {firstYear} to {lastYear}: each box covers every set of models, picked on one year and scored on the next, over {yearPairs} pairs of years.
-                Box: the middle half, line: the median, whiskers: 5% to 95%.
+                {i18n.t(
+                    '{{country}}, {{firstYear}} to {{lastYear}}: each box covers every set of models, picked on one year and scored on the next, over {{yearPairs}} pairs of years. Box: the middle half, line: the median, whiskers: 5% to 95%.',
+                    { country: name, firstYear, lastYear, yearPairs },
+                )}
             </p>
         </div>
     );
 };
 
 export const modelPool: Slide = {
-    title: 'More models in the evaluation',
+    title: N_('More models in the evaluation'),
     part: 2,
     steps: 2,
     content: ({ step }) => (
         <>
             <Heading
-                title="More models in the evaluation"
-                lede="Seven real models, the seasonal shift persistence baseline among them. Evaluate some of them on one year, pick the best, and score it on the next year. Monthly dengue cases per province, one month ahead."
+                title={i18n.t('More models in the evaluation')}
+                lede={i18n.t('Seven real models, the seasonal shift persistence baseline among them. Evaluate some of them on one year, pick the best, and score it on the next year. Monthly dengue cases per province, one month ahead.')}
             />
             <ModelPool step={step} />
         </>
@@ -140,13 +149,13 @@ export const modelPool: Slide = {
 // --- What the experiment is, before its results ------------------------------------------------------------------
 
 const SIZES = data.thailand.byN.map(row => row.n);
-const EXPERIMENT_TITLE = 'An experiment with more models in the evaluation';
+const EXPERIMENT_TITLE = N_('An experiment with more models in the evaluation');
 const EXPERIMENT_ITEMS = [
-    <><strong>Seven models:</strong> three configured models from modeling packages, three simple baseline models, and seasonal shift persistence.</>,
-    <><strong>Each evaluation</strong> has seasonal shift persistence and some of the other six: from {SIZES[0]} models to all {SIZES[SIZES.length - 1]}.</>,
-    <><strong>Pick the best</strong> model in the evaluation on one year, by CRPS. Then see how that pick does the next year.</>,
-    <><strong>Compare with seasonal shift persistence:</strong> how much better is the pick on the validation year, and on the next year?</>,
-    <><strong>Repeat</strong> for every set of models and every pair of years. Does the pick get better with more models in the evaluation?</>,
+    N_('<strong>Seven models:</strong> three configured models from modeling packages, three simple baseline models, and seasonal shift persistence.'),
+    N_('<strong>Each evaluation</strong> has seasonal shift persistence and some of the other six: from {{fewest}} models to all {{most}}.'),
+    N_('<strong>Pick the best</strong> model in the evaluation on one year, by CRPS. Then see how that pick does the next year.'),
+    N_('<strong>Compare with seasonal shift persistence:</strong> how much better is the pick on the validation year, and on the next year?'),
+    N_('<strong>Repeat</strong> for every set of models and every pair of years. Does the pick get better with more models in the evaluation?'),
 ];
 
 export const modelPoolExperiment: Slide = {
@@ -155,8 +164,8 @@ export const modelPoolExperiment: Slide = {
     steps: EXPERIMENT_ITEMS.length - 1,
     content: ({ step }) => (
         <>
-            <Heading title={EXPERIMENT_TITLE} lede="Monthly dengue cases per province in Laos, Vietnam and Thailand, forecast one month ahead." />
-            <Points items={EXPERIMENT_ITEMS} step={step} />
+            <Heading title={i18n.t(EXPERIMENT_TITLE)} lede={i18n.t('Monthly dengue cases per province in Laos, Vietnam and Thailand, forecast one month ahead.')} />
+            <Points items={EXPERIMENT_ITEMS.map(item => rich(i18n.t(item, { fewest: SIZES[0], most: SIZES[SIZES.length - 1] })))} step={step} />
         </>
     ),
 };
@@ -165,15 +174,16 @@ export const modelPoolExperiment: Slide = {
 
 const SSP = 'seasonal_shift_persistence';
 const POOL_MODELS = [
-    { id: SSP, name: 'Seasonal shift persistence' },
+    { id: SSP, name: N_('Seasonal shift persistence') },
     ...MODELS,
     // Four more configurations of the auto-regressive model, in the Laos pool with eleven models.
-    { id: 'ar_es_trial_7', name: 'Auto-regressive 2' },
-    { id: 'ar_es_trial_19', name: 'Auto-regressive 3' },
-    { id: 'ar_es_trial_62', name: 'Auto-regressive 4' },
-    { id: 'ar_es_trial_10', name: 'Auto-regressive 5' },
+    { id: 'ar_es_trial_7', name: N_('Auto-regressive 2') },
+    { id: 'ar_es_trial_19', name: N_('Auto-regressive 3') },
+    { id: 'ar_es_trial_62', name: N_('Auto-regressive 4') },
+    { id: 'ar_es_trial_10', name: N_('Auto-regressive 5') },
 ];
-const nameOf = (id: string) => POOL_MODELS.find(model => model.id === id)?.name ?? id;
+/** The model's name, translated. */
+const nameOf = (id: string) => i18n.t(POOL_MODELS.find(model => model.id === id)?.name ?? id);
 
 /** One real case: the yearly CRPS of each model on a validation year and the year after, and the order models are added. */
 interface RoundExample {
@@ -200,12 +210,12 @@ const GainBars = ({ example, range, title, year, ids, picked, kind }: {
             const width = (Math.min(Math.abs(gain), range) / range) * 50;
             return (
                 <div key={id} className={`mpx-row${id === picked ? ' mpx-row-picked' : ''}`}>
-                    <span className="mpx-name">{nameOf(id)}{id === picked && <span className="mpx-tag">picked</span>}</span>
+                    <span className="mpx-name">{nameOf(id)}{id === picked && <span className="mpx-tag">{i18n.t('picked')}</span>}</span>
                     <span className="mpx-track">
                         <span className="mpx-zero" />
                         {id !== SSP && <span className="mpx-bar" style={gain >= 0 ? { left: '50%', width: `${width}%` } : { right: '50%', width: `${width}%` }} />}
                     </span>
-                    <span className="mpx-value">{id === SSP ? 'reference' : signed(gain)}</span>
+                    <span className="mpx-value">{id === SSP ? i18n.t('reference') : signed(gain)}</span>
                 </div>
             );
         })}
@@ -233,31 +243,40 @@ const roundSlide = ({ title, place, example, note, range }: {
             const size = step === 0 ? 0 : sizes[step - 1];
             const { ids, picked } = evaluationOf(Math.max(size, 1));
             const caption = step === 0
-                ? `${example.order.length} models. Seasonal shift persistence is in every evaluation.`
+                ? i18n.t('{{models}} models. Seasonal shift persistence is in every evaluation.', { models: example.order.length })
                 : picked === SSP
-                    ? `${size} models. On ${example.validationYear} none beats seasonal shift persistence, so it is the pick.`
-                    : `${size} models. The pick on ${example.validationYear}, ${nameOf(picked)}, is ${signed(gainOf(example, picked, example.validationYear))} against seasonal shift persistence. The year after: ${signed(gainOf(example, picked, example.nextYear))}.`;
+                    ? i18n.t('{{models}} models. On {{validationYear}} none beats seasonal shift persistence, so it is the pick.', { models: size, validationYear: example.validationYear })
+                    : i18n.t(
+                        '{{models}} models. The pick on {{validationYear}}, {{model}}, is {{gain}} against seasonal shift persistence. The year after: {{nextGain}}.',
+                        {
+                            models: size, validationYear: example.validationYear, model: nameOf(picked),
+                            gain: signed(gainOf(example, picked, example.validationYear)), nextGain: signed(gainOf(example, picked, example.nextYear)),
+                        },
+                    );
             return (
                 <>
-                    <Heading title={title} lede={`One real case: the models picked on ${example.validationYear} in ${place}, and how they did in ${example.nextYear}. One model is added at each step.`} />
+                    <Heading
+                        title={i18n.t(title)}
+                        lede={i18n.t('One real case: the models picked on {{validationYear}} in {{place}}, and how they did in {{nextYear}}. One model is added at each step.', { validationYear: example.validationYear, place: i18n.t(place), nextYear: example.nextYear })}
+                    />
                     <div className="mpx">
                         <div className="mpx-models" style={{ gridTemplateColumns: `repeat(${example.order.length}, minmax(0, 1fr))` }}>
                             {example.order.map(id => (
                                 <div key={id} className={`mpx-chip${id === SSP ? ' mpx-chip-ssp' : ''}${step === 0 || ids.includes(id) ? '' : ' mpx-chip-out'}`}>
                                     {nameOf(id)}
-                                    {id === SSP && <span className="mpx-chip-note">in every evaluation</span>}
+                                    {id === SSP && <span className="mpx-chip-note">{i18n.t('in every evaluation')}</span>}
                                 </div>
                             ))}
                         </div>
                         <p className="mpx-caption">{caption}</p>
                         <div className="mpx-stage">
                             <div className={`mpx-years${step === 0 ? ' reveal-hidden' : ''}`}>
-                                <GainBars example={example} range={range} title="Validation year" year={example.validationYear} ids={ids} picked={picked} kind="validation" />
-                                <GainBars example={example} range={range} title="The year after" year={example.nextYear} ids={ids} picked={picked} kind="next" />
+                                <GainBars example={example} range={range} title={i18n.t('Validation year')} year={example.validationYear} ids={ids} picked={picked} kind="validation" />
+                                <GainBars example={example} range={range} title={i18n.t('The year after')} year={example.nextYear} ids={ids} picked={picked} kind="next" />
                             </div>
                         </div>
                     </div>
-                    <Note>{note}</Note>
+                    <Note>{i18n.t(note)}</Note>
                 </>
             );
         },
@@ -265,10 +284,10 @@ const roundSlide = ({ title, place, example, note, range }: {
 };
 
 export const modelPoolRound = roundSlide({
-    title: 'One round of the experiment',
-    place: 'Laos',
+    title: N_('One round of the experiment'),
+    place: N_('Laos'),
     example: exampleLaos,
-    note: 'Gains over seasonal shift persistence by CRPS, monthly dengue cases in Laos. Auto-regressive 2 to 5 are four more configurations of the auto-regressive model. The three simple baseline models are left out.',
+    note: N_('Gains over seasonal shift persistence by CRPS, monthly dengue cases in Laos. Auto-regressive 2 to 5 are four more configurations of the auto-regressive model. The three simple baseline models are left out.'),
     range: 0.3,
 });
 
@@ -300,8 +319,8 @@ export const MeanPlot = ({ rows, showValidation, label, range: MEAN_RANGE = DEFA
                 </g>
             ))}
             {rows.map(row => <text key={row.n} x={xOf(row.n)} y={height - bottom + 18} textAnchor="middle" className="mp-axis">{row.n}</text>)}
-            <text transform={`translate(14 ${top + (height - top - bottom) / 2}) rotate(-90)`} textAnchor="middle" className="mp-axis">Relative improvement over the baseline (CRPS)</text>
-            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">Number of models in the evaluation, the baseline included</text>
+            <text transform={`translate(14 ${top + (height - top - bottom) / 2}) rotate(-90)`} textAnchor="middle" className="mp-axis">{i18n.t('Relative improvement over the baseline (CRPS)')}</text>
+            <text x={left + (width - left - right) / 2} y={height - 6} textAnchor="middle" className="mp-axis">{i18n.t('Number of models in the evaluation, the baseline included')}</text>
             {showValidation && <polygon points={gap} className="mp-gap" />}
             {showValidation && <polyline points={line(row => row.mean.validation)} className="mp-line mp-line-validation" />}
             <polyline points={line(row => row.mean.next)} className="mp-line mp-line-next" />
@@ -310,12 +329,12 @@ export const MeanPlot = ({ rows, showValidation, label, range: MEAN_RANGE = DEFA
                     {showValidation && <circle cx={xOf(row.n)} cy={yOf(row.mean.validation)} r={4.5} className="mp-dot mp-dot-validation" />}
                     <circle cx={xOf(row.n)} cy={yOf(row.mean.next)} r={4.5} className="mp-dot mp-dot-next" />
                     <rect x={xOf(row.n) - 20} y={top} width={40} height={height - top - bottom} className="mp-hit">
-                        <title>{`${row.n} models: mean ${format(row.mean.validation)} on the validation year, ${format(row.mean.next)} the next year`}</title>
+                        <title>{i18n.t('{{models}} models: mean {{validation}} on the validation year, {{next}} the next year', { models: row.n, validation: format(row.mean.validation), next: format(row.mean.next) })}</title>
                     </rect>
                 </g>
             ))}
-            {showValidation && <text x={xOf(last.n) + 10} y={yOf(last.mean.validation) - 2} className="mp-line-label mp-label-validation">Validation year</text>}
-            <text x={xOf(last.n) + 10} y={yOf(last.mean.next) + (showValidation ? 14 : 4)} className="mp-line-label mp-label-next">Next year</text>
+            {showValidation && <text x={xOf(last.n) + 10} y={yOf(last.mean.validation) - 2} className="mp-line-label mp-label-validation">{i18n.t('Validation year')}</text>}
+            <text x={xOf(last.n) + 10} y={yOf(last.mean.next) + (showValidation ? 14 : 4)} className="mp-line-label mp-label-next">{i18n.t('Next year')}</text>
         </svg>
     );
 };
@@ -324,26 +343,31 @@ const ModelPoolMeans = ({ step }: { step: number }) => {
     const [pool, setPool] = useState<Pool>('laos');
     const { byN, firstYear, lastYear, yearPairs } = data[pool];
     const last = byN[byN.length - 1];
-    const name = POOLS.find(item => item.id === pool)!.place;
+    const name = i18n.t(POOLS.find(item => item.id === pool)!.place);
     const hidden = (at: number) => (step < at ? 'reveal-hidden' : undefined);
     return (
         <div className="mp-means">
             <div>
                 <CountryTabs country={pool} onChange={setPool} items={POOLS} />
                 <MeanPlot rows={byN} showValidation={step >= 1}
-                    label={`${name}: the mean gain over the baseline of the picked model, on the validation year and the next year, by number of models`} />
+                    label={i18n.t('{{place}}: the mean gain over the baseline of the picked model, on the validation year and the next year, by number of models', { place: name })} />
             </div>
             <div className="mp-means-text">
                 <p>
-                    <strong>Each point is an average of many picks.</strong> We take that number of models and pick the best one, again and again:
-                    for every set of models and every pair of years, {Math.min(...byN.map(row => row.benchmarks))} to {Math.max(...byN.map(row => row.benchmarks))} times.
+                    {rich(i18n.t(
+                        '<strong>Each point is an average of many picks.</strong> We take that number of models and pick the best one, again and again: for every set of models and every pair of years, {{fewest}} to {{most}} times.',
+                        { fewest: Math.min(...byN.map(row => row.benchmarks)), most: Math.max(...byN.map(row => row.benchmarks)) },
+                    ))}
                 </p>
-                <p>The more models in the evaluation, the better the pick does the next year.</p>
+                <p>{i18n.t('The more models in the evaluation, the better the pick does the next year.')}</p>
                 <p className={hidden(1)} aria-hidden={step < 1 || undefined}>
-                    But on the validation year it looks better still. With {last.n} models: <strong>{signed(last.mean.validation)}</strong> on the validation year, <strong>{signed(last.mean.next)}</strong> the next year.
+                    {rich(i18n.t(
+                        'But on the validation year it looks better still. With {{models}} models: <strong>{{validation}}</strong> on the validation year, <strong>{{next}}</strong> the next year.',
+                        { models: last.n, validation: signed(last.mean.validation), next: signed(last.mean.next) },
+                    ))}
                 </p>
                 <p className={`mp-note ${hidden(1) ?? ''}`} aria-hidden={step < 1 || undefined}>
-                    Shaded: how much better the pick looks than it is. {name}, {firstYear} to {lastYear}, {yearPairs} pairs of years.
+                    {i18n.t('Shaded: how much better the pick looks than it is. {{place}}, {{firstYear}} to {{lastYear}}, {{yearPairs}} pairs of years.', { place: name, firstYear, lastYear, yearPairs })}
                 </p>
             </div>
         </div>
@@ -351,14 +375,14 @@ const ModelPoolMeans = ({ step }: { step: number }) => {
 };
 
 export const modelPoolMeans: Slide = {
-    title: 'More models: the validation year and the next, on average',
+    title: N_('More models: the validation year and the next, on average'),
     part: 2,
     steps: 1,
     content: ({ step }) => (
         <>
             <Heading
-                title="More models: the validation year and the next, on average"
-                lede="Pick the best model on one year and score it on the next. The average gain over the seasonal shift persistence baseline."
+                title={i18n.t('More models: the validation year and the next, on average')}
+                lede={i18n.t('Pick the best model on one year and score it on the next. The average gain over the seasonal shift persistence baseline.')}
             />
             <ModelPoolMeans step={step} />
         </>

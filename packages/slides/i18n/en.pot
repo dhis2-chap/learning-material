@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: i18next-conv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"POT-Creation-Date: 2026-12-06T09:45:45.394Z\n"
+"PO-Revision-Date: 2026-12-06T09:45:45.394Z\n"
+
+msgid ""
+"This presentation has not saved {{requests}} from Chap. Add CHAP_REQUESTS "
+"to its src/chap-data.ts and run pnpm snapshot."
+msgstr ""
+"This presentation has not saved {{requests}} from Chap. Add CHAP_REQUESTS "
+"to its src/chap-data.ts and run pnpm snapshot."
+
+msgid "Cases"
+msgstr "Cases"
+
+msgid "The latest forecast"
+msgstr "The latest forecast"
+
+msgid ""
+"Made on {{date}} by the prediction setup's model, for the next {{weeks}} "
+"weeks in one province."
+msgstr ""
+"Made on {{date}} by the prediction setup's model, for the next {{weeks}} "
+"weeks in one province."
+
+msgid ""
+"Orange is what was reported. Blue is the median forecast, with the 50% and "
+"80% prediction intervals around it. The case numbers are simulated."
+msgstr ""
+"Orange is what was reported. Blue is the median forecast, with the 50% and "
+"80% prediction intervals around it. The case numbers are simulated."
+
+msgid "Backtest"
+msgstr "Backtest"
+
+msgid "A backtest forecast against what happened"
+msgstr "A backtest forecast against what happened"
+
+msgid ""
+"The prediction setup's model forecast from {{period}}, using only the case "
+"data before it. What was reported is drawn on top."
+msgstr ""
+"The prediction setup's model forecast from {{period}}, using only the case "
+"data before it. What was reported is drawn on top."
+
+msgid "The case numbers are simulated."
+msgstr "The case numbers are simulated."
+
+msgid "Models compared on CRPS"
+msgstr "Models compared on CRPS"
+
+msgid "Backtests on the same dataset. A lower CRPS is better."
+msgstr "Backtests on the same dataset. A lower CRPS is better."
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Splits"
+msgstr "Splits"
+
+msgid "The highlighted row is the model the prediction setup uses."
+msgstr "The highlighted row is the model the prediction setup uses."
+
+msgid "Alerts raised for one province"
+msgstr "Alerts raised for one province"
+
+msgid "By the prediction setup's alert policy, \"unnamed\"."
+msgstr "By the prediction setup's alert policy, \"unnamed\"."
+
+msgid "By the prediction setup's alert policy, \"{{policy}}\"."
+msgstr "By the prediction setup's alert policy, \"{{policy}}\"."
+
+msgid "Week"
+msgstr "Week"
+
+msgid "Level"
+msgstr "Level"
+
+msgid "Forecasts that raised it"
+msgstr "Forecasts that raised it"
+
+msgid ""
+"Each forecast looks several weeks ahead, so more than one forecast can "
+"raise an alert for the same week. The case numbers are simulated."
+msgstr ""
+"Each forecast looks several weeks ahead, so more than one forecast can "
+"raise an alert for the same week. The case numbers are simulated."

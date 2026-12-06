@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { i18n } from './i18n';
 import './edit-text.css';
 
 /** The text in the clicked element nearest the pointer, and the caret offset in it. */
@@ -86,10 +87,14 @@ export const EditText = () => {
             })
                 .then(async response => {
                     const result = await response.json();
-                    if (!response.ok) return failed(result.error ?? 'Could not save.');
-                    setStatus({ text: `${result.removed ? 'Removed from' : 'Saved in'} ${result.file}${result.count > 1 ? ` (${result.count} places)` : ''}`, saved: true });
+                    if (!response.ok) return failed(result.error ?? i18n.t('Could not save.'));
+                    const where = { file: result.file, places: result.count };
+                    const text = result.count > 1
+                        ? result.removed ? i18n.t('Removed from {{file}} ({{places}} places)', where) : i18n.t('Saved in {{file}} ({{places}} places)', where)
+                        : result.removed ? i18n.t('Removed from {{file}}', where) : i18n.t('Saved in {{file}}', where);
+                    setStatus({ text, saved: true });
                 })
-                .catch(() => failed('Could not save: is pnpm dev running?'));
+                .catch(() => failed(i18n.t('Could not save: is pnpm dev running?')));
         };
 
         const stop = (save: boolean) => {
@@ -225,9 +230,9 @@ export const EditText = () => {
                 className="icon-button"
                 aria-pressed={on}
                 onClick={() => setOn(value => !value)}
-                title="Click a text on the slide to change it. Enter or a click elsewhere saves, Shift+Enter adds a line, Esc cancels. Deleting all of a text removes it. Alt+click changes only one part of a sentence with bold words."
+                title={i18n.t('Click a text on the slide to change it. Enter or a click elsewhere saves, Shift+Enter adds a line, Esc cancels. Deleting all of a text removes it. Alt+click changes only one part of a sentence with bold words.')}
             >
-                {on ? 'Done editing' : 'Edit text'}
+                {on ? i18n.t('Done editing') : i18n.t('Edit text')}
             </button>
             {status && (
                 <p className={`edit-text-status${status.saved ? ' edit-text-saved' : ''}`} role={status.saved ? 'status' : 'alert'}>

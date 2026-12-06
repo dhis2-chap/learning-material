@@ -1,6 +1,7 @@
 // From the playground's own file, not the package's front door: that one also loads Chap's charts, which only run in a browser.
 import { ErrorsPlayground, RegressionMetricPlayground, type RegressionSetting } from '@learning-material/teaching/metric-playground';
 import type { MetricId } from '@learning-material/teaching';
+import { N_ } from '@learning-material/deck';
 import { COUNTRY_ERRORS } from '../data';
 import { ALL_FIT, crpsNormal, SAMPLE_AT, SAMPLES } from '../more';
 
@@ -22,7 +23,7 @@ const PREDICTION: RegressionSetting = {
     axisMax: 80,
     ticks: [0, 20, 40, 60, 80],
     digits: 1,
-    unit: 'cases per 1,000',
+    unit: N_('cases per 1,000'),
     observed: Math.round(SAMPLES.middle + 1.6 * ALL_FIT.sd),
     // The ranges are those of a normal distribution, so its CRPS has a formula: the same one the scores of the session use.
     crps: (forecast, observed) => crpsNormal(forecast.median, (forecast.quantile_high - forecast.median) / Z80, observed),
@@ -35,4 +36,4 @@ export const MetricTry = ({ metric }: { metric: MetricId }) => <RegressionMetric
 
 const SIZES = COUNTRY_ERRORS.map(Math.abs).sort((a, b) => a - b);
 /** The errors of the line for the seasons, smallest first: change the largest and watch MAE and RMSE. */
-export const ErrorsTry = () => <ErrorsPlayground errors={SIZES} max={Math.ceil((SIZES[SIZES.length - 1] * 1.5) / 5) * 5} unit="cases per 1,000" />;
+export const ErrorsTry = () => <ErrorsPlayground errors={SIZES} max={Math.ceil((SIZES[SIZES.length - 1] * 1.5) / 5) * 5} unit={N_('cases per 1,000')} />;

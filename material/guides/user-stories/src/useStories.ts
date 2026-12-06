@@ -1,3 +1,4 @@
+import { i18n } from '@learning-material/deck/i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { KNOWN_FILES, parseStoryFile, REPO, sortFiles, yamlFiles, type Story } from './stories';
 
@@ -26,7 +27,7 @@ const load = async (): Promise<StoriesState> => {
         files.map(async file => {
             try {
                 const response = await fetch(RAW + file, { cache: 'no-store' });
-                if (!response.ok) return { file, stories: [] as Story[], problem: `${file}: GitHub answered ${response.status}` };
+                if (!response.ok) return { file, stories: [] as Story[], problem: i18n.t('{{file}}: GitHub answered {{status}}', { file, status: response.status }) };
                 return { file, stories: parseStoryFile(await response.text(), file), problem: null };
             } catch (error) {
                 return { file, stories: [] as Story[], problem: `${file}: ${error instanceof Error ? error.message : String(error)}` };
@@ -34,7 +35,7 @@ const load = async (): Promise<StoriesState> => {
         }),
     );
     const problems = results.flatMap(result => (result.problem ? [result.problem] : []));
-    if (problems.length === results.length) return { state: 'error', message: problems[0] ?? 'No story files found.' };
+    if (problems.length === results.length) return { state: 'error', message: problems[0] ?? i18n.t('No story files found.') };
     return {
         state: 'ready',
         stories: results.flatMap(result => result.stories),

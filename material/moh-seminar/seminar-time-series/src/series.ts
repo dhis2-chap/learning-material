@@ -1,5 +1,6 @@
 import { solve } from '@learning-material/seminar-statistics/regression';
 import saved from './data/malawi-months.json';
+import { N_ } from '@learning-material/deck/i18n';
 
 // Every number the slides name, worked out once from the data saved with this presentation
 // (data/malawi-months.json): the cases, population, rainfall and temperature of each district of Malawi in each month,
@@ -149,10 +150,10 @@ export const SPLIT_YEAR = 2018;
 
 /** Four ways to hold data out, from the one that is easiest for the model to the ones that ask more of it. */
 export const SCHEMES = [
-    { key: 'random', name: 'Random months', detail: `${FOLDS} random folds of district-months`, score: (model: Model) => heldOut(model, row => foldOf.get(row)!) },
-    { key: 'years', name: 'Whole years', detail: 'one year at a time, all districts', score: (model: Model) => heldOut(model, row => row.year) },
+    { key: 'random', name: N_('Random months'), detail: `${FOLDS} random folds of district-months`, score: (model: Model) => heldOut(model, row => foldOf.get(row)!) },
+    { key: 'years', name: N_('Whole years'), detail: 'one year at a time, all districts', score: (model: Model) => heldOut(model, row => row.year) },
     { key: 'forward', name: `${SPLIT_YEAR} onwards`, detail: `fitted to the years before ${SPLIT_YEAR}`, score: (model: Model) => heldOut(model, row => (row.year < SPLIT_YEAR ? 0 : 1), [1]) },
-    { key: 'districts', name: 'Whole districts', detail: 'one district at a time, all years', score: (model: Model) => heldOut(model, row => row.district) },
+    { key: 'districts', name: N_('Whole districts'), detail: 'one district at a time, all years', score: (model: Model) => heldOut(model, row => row.district) },
 ] as const;
 const scored = (model: Model) => ({ model: model.name, trained: fitted(model).r2, schemes: SCHEMES.map(scheme => ({ key: scheme.key, name: scheme.name, detail: scheme.detail, r2: scheme.score(model) })) });
 export const CLIMATE_SCORES = scored(CLIMATE_MODEL);
@@ -189,11 +190,11 @@ const forward = (scores: ReturnType<typeof scored>) => scores.schemes.find(schem
 const districtMeans = DISTRICTS.map((_, at) => mean(ROWS.filter(row => row.district === at && row.year < SPLIT_YEAR).map(row => row.incidence)));
 /** Everything judged the same way: on the months from `SPLIT_YEAR` onwards, against the same guess. */
 export const REFERENCES = [
-    { name: 'Weather only', kind: 'model', r2: forward(CLIMATE_SCORES) },
-    { name: 'With levels', kind: 'model', r2: forward(LEVELS_SCORES) },
-    { name: 'District mean', kind: 'baseline', r2: naive(row => districtMeans[row.district]) },
-    { name: 'A year before', kind: 'baseline', r2: naive(row => row.lastYear) },
-    { name: 'A month before', kind: 'baseline', r2: naive(row => row.lastMonth) },
+    { name: N_('Weather only'), kind: 'model', r2: forward(CLIMATE_SCORES) },
+    { name: N_('With levels'), kind: 'model', r2: forward(LEVELS_SCORES) },
+    { name: N_('District mean'), kind: 'baseline', r2: naive(row => districtMeans[row.district]) },
+    { name: N_('A year before'), kind: 'baseline', r2: naive(row => row.lastYear) },
+    { name: N_('A month before'), kind: 'baseline', r2: naive(row => row.lastMonth) },
 ] as const;
 /** "A month before" when the newest value known is three months old. */
 export const THREE_MONTHS_OLD = naive(row => row.threeMonthsAgo);
