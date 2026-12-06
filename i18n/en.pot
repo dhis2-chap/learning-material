@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T12:36:47.162Z\n"
+"POT-Creation-Date: 2026-12-06T12:48:03.203Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -585,6 +585,7 @@ msgstr "Synthetic data. Where the numbers on the slides come from"
 
 #: packages/data/src/DataSource.tsx
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Loading…"
 msgstr "Loading…"
@@ -1651,6 +1652,7 @@ msgstr "In a backtest"
 #: material/presentations/session-2/src/slides.tsx
 #: material/presentations/session-3/src/slides.tsx
 #: material/presentations/session-3/src/slides/certainty.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
 #: material/metrics/metrics-together/src/slides.tsx
 msgid "Check"
 msgstr "Check"
@@ -7036,6 +7038,7 @@ msgstr "Your answers"
 #: material/presentations/session-1-practice/src/slides.tsx
 #: material/presentations/session-2-practice/src/slides.tsx
 #: material/presentations/session-3-practice/src/slides.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "Done"
 msgstr "Done"
 
@@ -14240,6 +14243,147 @@ msgstr "Before you go"
 msgid "Scan the code and answer two short questions."
 msgstr "Scan the code and answer two short questions."
 
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Too many checks. Wait a minute and try again."
+msgstr "Too many checks. Wait a minute and try again."
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid ""
+"Checking your progress is not available right now. You can still do the "
+"tasks and send feedback."
+msgstr ""
+"Checking your progress is not available right now. You can still do the "
+"tasks and send feedback."
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "The training Chap did not answer. Try again in a minute."
+msgstr "The training Chap did not answer. Try again in a minute."
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "Could not reach the server. Check your connection and try again."
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid ""
+"Type your practice label here to see what the training Chap has saved for "
+"it."
+msgstr ""
+"Type your practice label here to see what the training Chap has saved for "
+"it."
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Your practice label"
+msgstr "Your practice label"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "e.g. W17"
+msgstr "e.g. W17"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Checking…"
+msgstr "Checking…"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "To check"
+msgstr "To check"
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"No data with a decision name starting with {{label}} yet. Finish the "
+"import, and check that the name starts with your label."
+msgstr ""
+"No data with a decision name starting with {{label}} yet. Finish the "
+"import, and check that the name starts with your label."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "rainfall"
+msgstr "rainfall"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "air temperature"
+msgstr "air temperature"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Found “{{name}}” with {{count}} places."
+msgid_plural "Found “{{name}}” with {{count}} places."
+msgstr[0] "Found “{{name}}” with {{count}} places."
+msgstr[1] "Found “{{name}}” with {{count}} places."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Months {{first}} to {{last}}."
+msgstr "Months {{first}} to {{last}}."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"Periods {{first}} to {{last}}. The exercise uses monthly data from January "
+"2020 to December 2024."
+msgstr ""
+"Periods {{first}} to {{last}}. The exercise uses monthly data from January "
+"2020 to December 2024."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Missing {{names}}. Map rainfall and air temperature when you import."
+msgstr "Missing {{names}}. Map rainfall and air temperature when you import."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Has rainfall and air temperature."
+msgstr "Has rainfall and air temperature."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"No finished evaluation on “{{name}}” yet. If you started one, it may still "
+"be running: check again in a few minutes."
+msgstr ""
+"No finished evaluation on “{{name}}” yet. If you started one, it may still "
+"be running: check again in a few minutes."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "{{model}} forecast two months ahead in the evaluation."
+msgstr "{{model}} forecast two months ahead in the evaluation."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"{{model}} forecast {{count}} periods ahead in the evaluation. The exercise "
+"uses two months."
+msgid_plural ""
+"{{model}} forecast {{count}} periods ahead in the evaluation. The exercise "
+"uses two months."
+msgstr[0] ""
+"{{model}} forecast {{count}} periods ahead in the evaluation. The exercise "
+"uses two months."
+msgstr[1] ""
+"{{model}} forecast {{count}} periods ahead in the evaluation. The exercise "
+"uses two months."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"No prediction setup yet. If you decided to hold off, that is a valid "
+"outcome: say why in the feedback."
+msgstr ""
+"No prediction setup yet. If you decided to hold off, that is a valid "
+"outcome: say why in the feedback."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Prediction setup “{{name}}” uses {{model}}."
+msgstr "Prediction setup “{{name}}” uses {{model}}."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Nothing in Chap yet"
+msgstr "Nothing in Chap yet"
+
+#: material/presentations/session-5/src/progress.ts
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Data imported"
+msgstr "Data imported"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Model evaluated"
+msgstr "Model evaluated"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Prediction setup created"
+msgstr "Prediction setup created"
+
 #: material/presentations/session-5/src/questions.ts
 msgid "Finished on my own"
 msgstr "Finished on my own"
@@ -14333,6 +14477,7 @@ msgid "Decision and data"
 msgstr "Decision and data"
 
 #: material/presentations/session-5/src/slides.tsx
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
 msgid "Prediction setup"
 msgstr "Prediction setup"
 
@@ -14349,16 +14494,28 @@ msgid "Your experience in the Modeling App"
 msgstr "Your experience in the Modeling App"
 
 #: material/presentations/session-5/src/slides.tsx
+msgid "What the training Chap saved"
+msgstr "What the training Chap saved"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The team sees what Chap saved for each practice label, and when it was "
+"checked here. It shows us where people get stuck."
+msgstr ""
+"The team sees what Chap saved for each practice label, and when it was "
+"checked here. It shows us where people get stuck."
+
+#: material/presentations/session-5/src/slides.tsx
 msgid "Session 5 · Self-paced practice"
 msgstr "Session 5 · Self-paced practice"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Your district needs two months to get extra staff ready for dengue season. "
+"Your province needs two months to get extra staff ready for dengue season. "
 "Could a forecast help you decide when to start? Try the new flow and tell "
 "us where it helps or gets in your way."
 msgstr ""
-"Your district needs two months to get extra staff ready for dengue season. "
+"Your province needs two months to get extra staff ready for dengue season. "
 "Could a forecast help you decide when to start? Try the new flow and tell "
 "us where it helps or gets in your way."
 
@@ -14377,12 +14534,14 @@ msgstr "Your training account"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "Use your invitation to sign in to DHIS2, then open the Modeling App. Put "
-"your assigned practice label at the start of each name you enter. Everyone "
-"shares the training instance. Work only on your own setup."
+"your assigned practice label at the start of each name you enter. After "
+"each task, this workbook finds your work by it. Everyone shares the "
+"training instance. Work only on your own setup."
 msgstr ""
 "Use your invitation to sign in to DHIS2, then open the Modeling App. Put "
-"your assigned practice label at the start of each name you enter. Everyone "
-"shares the training instance. Work only on your own setup."
+"your assigned practice label at the start of each name you enter. After "
+"each task, this workbook finds your work by it. Everyone shares the "
+"training instance. Work only on your own setup."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14459,6 +14618,18 @@ msgstr ""
 "(ERA5-Land). Remove the unused population column."
 
 #: material/presentations/session-5/src/slides.tsx
+msgid "Check your data"
+msgstr "Check your data"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Type your practice label to see what Chap saved from your import. Fix what "
+"is marked in the Modeling App, then check again."
+msgstr ""
+"Type your practice label to see what Chap saved from your import. Fix what "
+"is marked in the Modeling App, then check again."
+
+#: material/presentations/session-5/src/slides.tsx
 msgid "How did the data import go?"
 msgstr "How did the data import go?"
 
@@ -14521,6 +14692,18 @@ msgstr ""
 "example</example>. Return to your own setup for Task 3."
 
 #: material/presentations/session-5/src/slides.tsx
+msgid "Check your evaluation"
+msgstr "Check your evaluation"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"An evaluation shows here once it has finished. The check repeats every 30 "
+"seconds while this slide is open."
+msgstr ""
+"An evaluation shows here once it has finished. The check repeats every 30 "
+"seconds while this slide is open."
+
+#: material/presentations/session-5/src/slides.tsx
 msgid "How did the comparison go?"
 msgstr "How did the comparison go?"
 
@@ -14548,13 +14731,15 @@ msgstr "If you would use it"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Create a prediction setup for the configured model you chose. Keep your "
-"practice label in the name. Find your new prediction setup and check which "
-"model it uses."
+"If it beat the baseline and its past forecasts look useful for that "
+"province, create a prediction setup for the configured model you chose. "
+"Keep your practice label in the name. Find your new prediction setup and "
+"check which model it uses."
 msgstr ""
-"Create a prediction setup for the configured model you chose. Keep your "
-"practice label in the name. Find your new prediction setup and check which "
-"model it uses."
+"If it beat the baseline and its past forecasts look useful for that "
+"province, create a prediction setup for the configured model you chose. "
+"Keep your practice label in the name. Find your new prediction setup and "
+"check which model it uses."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "If you would hold off"
@@ -14562,10 +14747,10 @@ msgstr "If you would hold off"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Leave the prediction setup uncreated. Pick one reason from the baseline "
+"Do not create a prediction setup. Pick one reason from the baseline "
 "comparison or the forecast plot that you would give your team."
 msgstr ""
-"Leave the prediction setup uncreated. Pick one reason from the baseline "
+"Do not create a prediction setup. Pick one reason from the baseline "
 "comparison or the forecast plot that you would give your team."
 
 #: material/presentations/session-5/src/slides.tsx
@@ -14581,6 +14766,18 @@ msgstr ""
 "Continue from the evaluation to “Create prediction setup”. Choose a model "
 "in the table to see its forecasts. For this exercise you can leave signals "
 "and DHIS2 output empty."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Check your prediction setup"
+msgstr "Check your prediction setup"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"If you created a prediction setup, check that it uses the model you chose. "
+"If you held off, nothing shows here."
+msgstr ""
+"If you created a prediction setup, check that it uses the model you chose. "
+"If you held off, nothing shows here."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "What did you decide?"
@@ -14622,13 +14819,13 @@ msgstr "Optional · No training account needed"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"The next slide uses saved results from backtests on weekly simulated dengue "
-"cases. You can read it while the training instance is unavailable or your "
-"evaluation is running."
+"The next slide uses saved results from evaluations on weekly simulated "
+"dengue cases. You can read it while the training instance is unavailable or "
+"your evaluation is running."
 msgstr ""
-"The next slide uses saved results from backtests on weekly simulated dengue "
-"cases. You can read it while the training instance is unavailable or your "
-"evaluation is running."
+"The next slide uses saved results from evaluations on weekly simulated "
+"dengue cases. You can read it while the training instance is unavailable or "
+"your evaluation is running."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14653,14 +14850,16 @@ msgstr "Check your reading after looking at the table"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "The highlighted model scored {{model}} and the baseline scored "
-"{{baseline}}. Lower CRPS is better. These scores cover the whole "
-"evaluation. Look at past forecasts in your province before deciding whether "
-"to use a model there."
+"{{baseline}}. CRPS measures how far the forecasts were from the reported "
+"cases: lower is better. These scores cover the whole evaluation. Look at "
+"past forecasts in your province before deciding whether to use a model "
+"there."
 msgstr ""
 "The highlighted model scored {{model}} and the baseline scored "
-"{{baseline}}. Lower CRPS is better. These scores cover the whole "
-"evaluation. Look at past forecasts in your province before deciding whether "
-"to use a model there."
+"{{baseline}}. CRPS measures how far the forecasts were from the reported "
+"cases: lower is better. These scores cover the whole evaluation. Look at "
+"past forecasts in your province before deciding whether to use a model "
+"there."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -23438,6 +23637,7 @@ msgstr ""
 "month they predict; the regressions have seen none since {{lastYear}}."
 
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "The answers service replied {{status}}."
 msgstr "The answers service replied {{status}}."
@@ -23477,6 +23677,40 @@ msgstr "No feedback yet."
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 msgid "last {{date}}"
 msgstr "last {{date}}"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Nothing yet"
+msgstr "Nothing yet"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Evaluated"
+msgstr "Evaluated"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Progress in the training Chap Core, by practice label"
+msgstr "Progress in the training Chap Core, by practice label"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Label"
+msgstr "Label"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Got to"
+msgstr "Got to"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Checked in the workbook"
+msgstr "Checked in the workbook"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "{{count}} browser, last {{date}}"
+msgid_plural "{{count}} browser, last {{date}}"
+msgstr[0] "{{count}} browser, last {{date}}"
+msgstr[1] "{{count}} browsers, last {{date}}"
+
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Not checked"
+msgstr "Not checked"
 
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Session 5 · Decision support setup"

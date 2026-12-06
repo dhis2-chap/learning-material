@@ -1,0 +1,51 @@
+.progress-check {
+    display: grid;
+    gap: 14px;
+    max-width: 920px;
+}
+.progress-check .field-label {
+    font-size: 22px;
+}
+.progress-label .session-code-row {
+    max-width: 420px;
+}
+.progress-result {
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+}
+.progress-stage {
+    margin: 0 0 8px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.progress-items {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.progress-items li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+}
+.progress-mark {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: 700;
+}
+.progress-ok .progress-mark {
+    background: var(--good-soft);
+    color: var(--good);
+}
+.progress-todo .progress-mark {
+    background: var(--warn-soft);
+    color: var(--ink);
+}

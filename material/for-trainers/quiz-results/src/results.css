@@ -111,3 +111,21 @@
         grid-row: 2;
     }
 }
+
+/* Session 5: how far each practice label got in the training Chap Core. */
+.progress-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+.progress-table th,
+.progress-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.progress-table thead th {
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+}

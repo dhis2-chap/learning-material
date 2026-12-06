@@ -30,6 +30,14 @@ first shown; see `pointsFor` in `app.ts`). Nobody types a name: the service give
 ("Swift Heron") from the lists in `names.ts`, worked out on each request and never stored. Phones say themselves
 whether a pick was right, so someone who wants to can cheat; this is a game, not a test.
 
+The Session 5 workbook checks a participant's progress in a training Chap Core. The participant types their practice
+label (such as `W17`, which they put at the start of the names they enter in the Modeling App). The service reads the
+datasets, backtests and prediction setups from Chap Core with a `viewer` token, and returns what has that label: the data
+(org units, months, covariates), the evaluations (model, horizon) and the prediction setups. Anyone on the training
+instance already sees these in the Modeling App. The token stays on the server. Each time the stage found for a browser
+and label changes (`none`, `imported`, `evaluated`, `setup`), a row goes into `progress`, so trainers see when people
+got where, next to their task feedback. Chap Core is read at most every 15 seconds, however many people check.
+
 ## Run it
 
 | Variable | Default | Meaning |
@@ -38,6 +46,8 @@ whether a pick was right, so someone who wants to can cheat; this is a game, not
 | `DB_PATH` | `data/answers.db` | The SQLite file. Keep it on a volume and back it up. |
 | `ANSWERS_PER_MINUTE` | `300` | Per address. Raise it for very large rooms on one connection. |
 | `PORT` | `8787` | |
+| `CHAP_PROGRESS_URL` | none | The training Chap Core, e.g. `https://chap-learning.edvinas.no`. With the token, switches on `/progress`. |
+| `CHAP_PROGRESS_TOKEN` | none | A Chap Core named token with the `viewer` tier. Never an analyst or admin token. |
 
 ```sh
 # Locally, from the repository root (results key "dev"); presentations started with `pnpm dev` forward /quiz-api here.
@@ -87,6 +97,13 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
   answer is shown. `403` when the key is not the room's.
 - `GET /quiz-api/leaderboard?presentation=<slug>&session=LIVE-…[&participant=<id>][&limit=10]`: no key.
   `{ players, top: [{ rank, name, score, right }], you }`; `you` is the participant asked for, with their points per question.
+- `GET /quiz-api/progress?label=<W17>[&presentation=<slug>&session=<code>&participant=<id>]`: no key.
+  `{ label, stage, datasets, evaluations, setups }` for names starting with the label (see `progress.ts`). Records the
+  stage when the presentation, session and participant are given. `503` when Chap Core is not set up, `502` when it does
+  not answer.
+- `GET /quiz-api/progress/all?presentation=<slug>` with `Authorization: Bearer <RESULTS_KEY>`: every label found in
+  Chap Core or checked from the workbook, with when it was imported, evaluated and made a prediction setup, and how
+  many browsers checked it.
 - `GET /quiz-api/health`.
 
 To export everything: `sqlite3 answers.db -csv -header "SELECT * FROM answers" > answers.csv`.

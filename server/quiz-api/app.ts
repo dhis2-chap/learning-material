@@ -5,6 +5,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { assignNames } from './names.ts';
+import { type ChapReader, LABEL, overview, summarizeProgress } from './progress.ts';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SESSION = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
@@ -72,6 +73,18 @@ export const openDatabase = (path: string) => {
             question TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS revealed_by_session ON revealed (session, id);
+        -- What a participant's progress check found in the training Chap Core: one row each time the stage it found
+        -- for a browser and practice label changes, so trainers see when people got where, next to their feedback.
+        CREATE TABLE IF NOT EXISTS progress (
+            id INTEGER PRIMARY KEY,
+            received_at TEXT NOT NULL,
+            presentation TEXT NOT NULL,
+            session TEXT NOT NULL,
+            participant TEXT NOT NULL,
+            label TEXT NOT NULL,
+            stage TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS progress_by_label ON progress (presentation, label, participant, id);
     `);
     return db;
 };
@@ -426,11 +439,13 @@ export interface AppOptions {
     /** Needed to read results. Without it, results are switched off. */
     resultsKey?: string;
     answersPerMinute?: number;
+    /** Reads the training Chap Core for progress checks. Without it, they are switched off. */
+    chap?: ChapReader;
     now?: () => number;
 }
 
 /** The request handler. Paths are the same with or without the /quiz-api prefix, so a proxy may strip it or not. */
-export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.now }: AppOptions) => {
+export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, now = Date.now }: AppOptions) => {
     const insertAnswer = 'INSERT INTO answers (received_at, presentation, session, participant, question, attempt, choice, label, correct, text)';
     const insert = db.prepare(`${insertAnswer} VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const sameQuestion = 'presentation = ? AND session = ? AND participant = ? AND question = ?';
@@ -443,6 +458,13 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.n
     const addRoom = db.prepare('INSERT INTO rooms (session, presentation, key_hash, created_at) VALUES (?, ?, ?, ?)');
     const addOpened = db.prepare('INSERT INTO opened (received_at, presentation, session, question) VALUES (?, ?, ?, ?)');
     const addRevealed = db.prepare('INSERT INTO revealed (received_at, presentation, session, question) VALUES (?, ?, ?, ?)');
+    // One write: a row only when the stage differs from the last one recorded for this browser and label.
+    const recordProgress = db.prepare(`INSERT INTO progress (received_at, presentation, session, participant, label, stage)
+        SELECT ?, ?, ?, ?, ?, ? WHERE ? IS NOT (SELECT stage FROM progress
+            WHERE presentation = ? AND label = ? AND participant = ? AND session = ? ORDER BY id DESC LIMIT 1)`);
+    const checks = db.prepare(`SELECT label, COUNT(DISTINCT participant) AS browsers, MAX(received_at) AS lastCheck,
+        GROUP_CONCAT(DISTINCT session) AS sessions FROM progress WHERE presentation = ? GROUP BY label`);
+    const allowCheck = rateLimiter(answersPerMinute, now);
 
     return async (req: IncomingMessage, res: ServerResponse) => {
         const url = new URL(req.url ?? '/', 'http://localhost');
@@ -555,6 +577,73 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.n
                 const session = (url.searchParams.get('session') ?? '').toUpperCase();
                 if (!SLUG.test(presentation) || !LIVE_SESSION.test(session)) return send(res, 400, { error: 'expected a presentation and a live code' });
                 return send(res, 200, readCurrent(db, presentation, session));
+            }
+
+            // A participant's progress in the training Chap Core, found by their practice label. What it returns is
+            // what everyone on the training instance already sees in the Modeling App.
+            if (path === '/progress' && req.method === 'GET') {
+                if (!chap) return send(res, 503, { error: 'progress checks are switched off: set CHAP_PROGRESS_URL and CHAP_PROGRESS_TOKEN on the server' });
+                const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
+                if (!allowCheck(address)) return send(res, 429, { error: 'too many checks, wait a minute' });
+                const label = url.searchParams.get('label') ?? '';
+                if (!LABEL.test(label)) return send(res, 400, { error: 'a practice label is 2 to 12 letters and digits' });
+                const presentation = url.searchParams.get('presentation') ?? '';
+                const session = (url.searchParams.get('session') || 'NONE').toUpperCase();
+                const participant = url.searchParams.get('participant') ?? '';
+                let report;
+                try {
+                    report = summarizeProgress(label, await chap.read());
+                } catch (error) {
+                    console.error(error);
+                    return send(res, 502, { error: 'the training Chap Core did not answer' });
+                }
+                if (SLUG.test(presentation) && SESSION.test(session) && PARTICIPANT.test(participant)) {
+                    recordProgress.run(new Date(now()).toISOString(), presentation, session, participant, report.label, report.stage,
+                        report.stage, presentation, report.label, participant, session);
+                }
+                return send(res, 200, report);
+            }
+
+            // Every practice label in the training Chap Core, with who checked it from the workbook. For trainers.
+            if (path === '/progress/all' && req.method === 'GET') {
+                if (!resultsKey) return send(res, 503, { error: 'results are switched off: set RESULTS_KEY on the server' });
+                const given = (req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
+                if (!given || !sameKey(given, resultsKey)) return send(res, 401, { error: 'wrong results key' });
+                const presentation = url.searchParams.get('presentation') ?? '';
+                if (!SLUG.test(presentation)) return send(res, 400, { error: 'presentation must be a slug' });
+                const checked = new Map((checks.all(presentation) as { label: string; browsers: number; lastCheck: string; sessions: string }[])
+                    .map(row => [row.label, row]));
+                let found: ReturnType<typeof overview> = [];
+                let error: string | null = null;
+                if (chap) {
+                    try {
+                        found = overview(await chap.read());
+                    } catch (reason) {
+                        console.error(reason);
+                        error = 'the training Chap Core did not answer';
+                    }
+                } else {
+                    error = 'progress checks are switched off: set CHAP_PROGRESS_URL and CHAP_PROGRESS_TOKEN on the server';
+                }
+                const labels = new Set([...found.map(row => row.label), ...checked.keys()]);
+                const rows = [...labels].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(label => {
+                    const inChap = found.find(row => row.label === label);
+                    const check = checked.get(label);
+                    return {
+                        label,
+                        stage: inChap?.stage ?? 'none',
+                        imported: inChap?.imported ?? null,
+                        evaluated: inChap?.evaluated ?? null,
+                        setup: inChap?.setup ?? null,
+                        datasets: inChap?.datasets ?? [],
+                        models: inChap?.models ?? [],
+                        setups: inChap?.setups ?? [],
+                        browsers: check?.browsers ?? 0,
+                        lastCheck: check?.lastCheck ?? null,
+                        sessions: check?.sessions ? check.sessions.split(',') : [],
+                    };
+                });
+                return send(res, 200, { error, labels: rows });
             }
 
             // Thumbs and comments on slides, for the team only.

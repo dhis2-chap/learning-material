@@ -7,6 +7,7 @@ import { ALL_QUESTIONS as SESSION_3_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_3_F
 import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
 import { OPEN_QUESTION as SESSION_2_OPEN, RESULT_QUESTIONS as SESSION_2_QUESTIONS } from '@learning-material/session-2-practice/questions';
 import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/guided-setup/questions';
+import { ProgressTable } from './ProgressTable';
 import { OPEN_QUESTIONS as SESSION_5_COMMENTS, RESULT_QUESTIONS as SESSION_5_POLLS } from '@learning-material/session-5/questions';
 
 /**
@@ -207,7 +208,12 @@ export const ResultsView = () => {
     const [key, setKey] = useState(readKey);
     const [presentation, setPresentation] = useState(PRACTICES[0].slug);
     const [session, setSession] = useState('');
-    const [state, refresh] = useResults(key, presentation, session);
+    const [state, refreshResults] = useResults(key, presentation, session);
+    const [reload, setReload] = useState(0);
+    const refresh = () => {
+        refreshResults();
+        setReload(value => value + 1);
+    };
     const practice = PRACTICES.find(item => item.slug === presentation)!;
     const changeKey = (value: string) => {
         saveKey(value);
@@ -282,6 +288,7 @@ export const ResultsView = () => {
                                     defaultValue_plural: '{{count}} people answered in {{session}}. Hardest questions first.',
                                 })}
                     </p>
+                    {presentation === 'session-5' && <ProgressTable resultsKey={key} reload={reload} />}
                     <div className="result-grid">
                         {ordered.map(question => <QuestionCard key={question.id} question={question} result={byId.get(question.id)} />)}
                     </div>
