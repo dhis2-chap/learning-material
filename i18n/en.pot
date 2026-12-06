@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T13:50:05.851Z\n"
+"POT-Creation-Date: 2026-12-06T15:49:38.886Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -1669,6 +1669,7 @@ msgstr ""
 
 #: packages/teaching/src/MetricGuide.tsx
 #: material/presentations/session-1-practice/src/slides.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
 msgid "Try it"
 msgstr "Try it"
 
@@ -16229,14 +16230,269 @@ msgstr ""
 msgid "Compare it with the <strong>baseline’s score</strong>, never on its own."
 msgstr "Compare it with the <strong>baseline’s score</strong>, never on its own."
 
-#: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
-msgid "Forecasts and signals on a DHIS2 dashboard"
-msgstr "Forecasts and signals on a DHIS2 dashboard"
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Forecast periods"
+msgstr "Forecast periods"
 
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Number of splits"
+msgstr "Number of splits"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Step between splits"
+msgstr "Step between splits"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Number of training runs"
+msgstr "Number of training runs"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Split {{number}}"
+msgstr "Split {{number}}"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "The model is trained here"
+msgstr "The model is trained here"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "trains"
+msgstr "trains"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Months the model can read"
+msgstr "Months the model can read"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Months it forecasts"
+msgstr "Months it forecasts"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Months hidden from it"
+msgstr "Months hidden from it"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "The model is first trained on {{count}} months, up to {{month}}."
+msgid_plural "The model is first trained on {{count}} months, up to {{month}}."
+msgstr[0] "The model is first trained on {{count}} months, up to {{month}}."
+msgstr[1] "The model is first trained on {{count}} months, up to {{month}}."
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid ""
+"Chap scores {{count}} forecast months in each place: {{splits}} splits × "
+"{{periods}} months."
+msgid_plural ""
+"Chap scores {{count}} forecast months in each place: {{splits}} splits × "
+"{{periods}} months."
+msgstr[0] ""
+"Chap scores {{count}} forecast months in each place: {{splits}} splits × "
+"{{periods}} months."
+msgstr[1] ""
+"Chap scores {{count}} forecast months in each place: {{splits}} splits × "
+"{{periods}} months."
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Three years of data is too short for these values."
+msgstr "Three years of data is too short for these values."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Backtest parameters"
+msgstr "Backtest parameters"
+
+#: material/guides/backtest-parameters/src/slides.tsx
 #: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
 #: material/guides/user-stories/src/slides.tsx
 msgid "Guide"
 msgstr "Guide"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "What each parameter changes"
+msgstr "What each parameter changes"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Try them"
+msgstr "Try them"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"What each backtest parameter in the Modeling App changes, with a timeline "
+"to try them on: forecast periods, splits, step, training runs and future "
+"weather."
+msgstr ""
+"What each backtest parameter in the Modeling App changes, with a timeline "
+"to try them on: forecast periods, splits, step, training runs and future "
+"weather."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "What a backtest does"
+msgstr "What a backtest does"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"Chap pretends it is an earlier month and hides what came after. The model "
+"forecasts the hidden months, and Chap compares the forecast with what was "
+"reported. Each such row is a split."
+msgstr ""
+"Chap pretends it is an earlier month and hides what came after. The model "
+"forecasts the hidden months, and Chap compares the forecast with what was "
+"reported. Each such row is a split."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "A period is a month or a week, as in your data. These pictures use months."
+msgstr "A period is a month or a week, as in your data. These pictures use months."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"How many months ahead each split forecasts. Choose as far ahead as the "
+"decision needs: forecasts further ahead are usually less certain."
+msgstr ""
+"How many months ahead each split forecasts. Choose as far ahead as the "
+"decision needs: forecasts further ahead are usually less certain."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"How many times Chap pretends it is an earlier month. More splits give more "
+"forecasts to score, so one lucky stretch counts for less. They also take "
+"longer to run."
+msgstr ""
+"How many times Chap pretends it is an earlier month. More splits give more "
+"forecasts to score, so one lucky stretch counts for less. They also take "
+"longer to run."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"How many months from one split to the next. With 1, every month is a split "
+"and the forecasts overlap. With a step as long as the forecast periods, "
+"they follow each other."
+msgstr ""
+"How many months from one split to the next. With 1, every month is a split "
+"and the forecasts overlap. With a step as long as the forecast periods, "
+"they follow each other."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"With 1, the model is trained once, before the first split, and later splits "
+"only let it read the newer months. More runs train it again at evenly "
+"spaced splits, which takes longer."
+msgstr ""
+"With 1, the model is trained once, before the first split, and later splits "
+"only let it read the newer months. More runs train it again at evenly "
+"spaced splits, which takes longer."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Try the backtest parameters"
+msgstr "Try the backtest parameters"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Change all four and watch where the splits fall."
+msgstr "Change all four and watch where the splits fall."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Enough splits to estimate selection bias"
+msgstr "Enough splits to estimate selection bias"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"When you pick the best of several models, part of its lead can be luck. "
+"Chap estimates how much, when at least two models were evaluated with the "
+"same settings and there are enough splits."
+msgstr ""
+"When you pick the best of several models, part of its lead can be luck. "
+"Chap estimates how much, when at least two models were evaluated with the "
+"same settings and there are enough splits."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Splits needed, at least"
+msgstr "Splits needed, at least"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The further ahead each split forecasts, the more splits Chap needs. Use a "
+"step of 1 and a few more splits than the table says. The estimate shows as "
+"<strong>Selection bias</strong> under the evaluation table."
+msgstr ""
+"The further ahead each split forecasts, the more splits Chap needs. Use a "
+"step of 1 and a few more splits than the table says. The estimate shows as "
+"<strong>Selection bias</strong> under the evaluation table."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Future-weather provider"
+msgstr "Future-weather provider"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"When a model uses climate data, it needs the weather of the weeks it "
+"forecasts. In real use nobody knows it yet, so the provider says what the "
+"model gets instead."
+msgstr ""
+"When a model uses climate data, it needs the weather of the weeks it "
+"forecasts. In real use nobody knows it yet, so the provider says what the "
+"model gets instead."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Seasonal climatology"
+msgstr "Seasonal climatology"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The usual weather for that week of the year in each place, from the past "
+"data. The default."
+msgstr ""
+"The usual weather for that week of the year in each place, from the past "
+"data. The default."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Damped persistence"
+msgstr "Damped persistence"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The usual weather plus how far the weather is from usual now, fading as the "
+"forecast goes further ahead."
+msgstr ""
+"The usual weather plus how far the weather is from usual now, fading as the "
+"forecast goes further ahead."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "MSTL + ARIMA"
+msgstr "MSTL + ARIMA"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"A forecast of the weather from its own past. It needs more than two years "
+"of data."
+msgstr ""
+"A forecast of the weather from its own past. It needs more than two years "
+"of data."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Observed weather"
+msgstr "Observed weather"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The weather that really happened. It looks ahead, so the scores look better "
+"than they will in real use. Only for checking a model: a prediction setup "
+"made from it cannot forecast."
+msgstr ""
+"The weather that really happened. It looks ahead, so the scores look better "
+"than they will in real use. Only for checking a model: a prediction setup "
+"made from it cannot forecast."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"A prediction setup uses the provider its backtest was run with, so pick the "
+"one you would use for real forecasts."
+msgstr ""
+"A prediction setup uses the provider its backtest was run with, so pick the "
+"one you would use for real forecasts."
+
+#: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
+msgid "Forecasts and signals on a DHIS2 dashboard"
+msgstr "Forecasts and signals on a DHIS2 dashboard"
 
 #: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
 msgid "Into DHIS2"
