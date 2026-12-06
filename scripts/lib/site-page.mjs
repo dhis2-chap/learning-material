@@ -5,6 +5,7 @@
 // `renderTopicsPage` lists the topics and `renderTopicPage` shows one: its text, its links and the material on it.
 // `renderSeriesListPage` lists the series and `renderSeriesPage` shows one: its links, then its text with the material
 // as cards where the text puts it.
+import { readdirSync } from 'node:fs';
 import { marked } from 'marked';
 import { escapeHtml, linkHref, linkLabel, SERIES, seriesOf, TOPICS } from './presentations.mjs';
 
@@ -20,6 +21,12 @@ const styles = `
       header { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: white; border-bottom: 1px solid var(--line); color: var(--ink); }
       header a { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
       header img { height: 26px; }
+      .language { position: relative; display: flex; align-items: center; margin-left: auto; color: var(--muted); }
+      .language:hover, .language:focus-within { color: var(--accent); }
+      .language svg { position: absolute; left: 11px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; pointer-events: none; }
+      .language select { padding: 7px 30px 7px 34px; border: 1px solid var(--line); border-radius: 8px; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%235c6977' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center / 16px; color: inherit; font: inherit; font-size: 14px; cursor: pointer; appearance: none; -webkit-appearance: none; }
+      .language select:hover { border-color: var(--accent); }
+      .language select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
       h1 { margin: 0 0 6px; color: var(--ink); font-size: 30px; }
       h2.section { margin: 36px 0 12px; color: var(--ink); font-size: 22px; }
@@ -106,8 +113,64 @@ const styles = `
       [hidden] { display: none !important; }
 `;
 
+/** The languages the presentations are translated into, `i18n/<lang>.po`, English first, as the deck offers them. */
+const languages = () => ['en', ...readdirSync(new URL('../../i18n/', import.meta.url)).filter(file => file.endsWith('.po')).map(file => file.slice(0, -3)).sort()];
+
+/** The name of a language in that language, as a menu shows it: `fr` is "Français" (packages/deck/src/i18n.ts). */
+const languageName = code => {
+    const tag = code.replace(/_/g, '-');
+    try {
+        const name = new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? code;
+        return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+    } catch {
+        return code;
+    }
+};
+
+/**
+ * The language to open presentations in. The pages stay in English; the choice is kept in the browser, under the key
+ * the deck's own language switch uses (LANGUAGE_KEY in packages/deck/src/i18n.ts), and added to every link to a
+ * presentation as `?lang=`. `?lang=fr` on a page chooses French too.
+ */
+const languagePicker = () => {
+    const codes = languages();
+    if (codes.length < 2) return { html: '', script: '' };
+    const html = `
+      <label class="language" title="Language of the presentations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        <select aria-label="Language of the presentations">${codes.map(code => `<option value="${attr(code)}">${escapeHtml(languageName(code))}</option>`).join('')}</select>
+      </label>`;
+    const script = `
+    <script>
+      (() => {
+        const KEY = 'learning-material-language';
+        const select = document.querySelector('.language select');
+        const known = code => code && select.querySelector('option[value="' + CSS.escape(code) + '"]') ? code : null;
+        const remember = code => { try { localStorage.setItem(KEY, code); } catch {} };
+        const fromUrl = known(new URLSearchParams(location.search).get('lang')?.replace(/-/g, '_'));
+        let saved = null;
+        try { saved = known(localStorage.getItem(KEY)); } catch {}
+        if (fromUrl) remember(fromUrl);
+        const apply = language => {
+          select.value = language;
+          document.querySelectorAll('a[data-deck]').forEach(link => {
+            const url = new URL(link.getAttribute('href'), location.href);
+            if (language === 'en') url.searchParams.delete('lang');
+            else url.searchParams.set('lang', language);
+            link.href = url.href;
+          });
+        };
+        select.addEventListener('change', () => { remember(select.value); apply(select.value); });
+        apply(fromUrl ?? saved ?? 'en');
+      })();
+    </script>`;
+    return { html, script };
+};
+
 /** The page around any content: head, header bar and styles. `up` is the relative path to the site root. */
-const shell = ({ up, title, description, body, script = '' }) => `<!doctype html>
+const shell = ({ up, title, description, body, script = '' }) => {
+    const language = languagePicker();
+    return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -118,13 +181,14 @@ const shell = ({ up, title, description, body, script = '' }) => `<!doctype html
     <style>${styles}    </style>
   </head>
   <body>
-    <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> learning material</a></header>
+    <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> learning material</a>${language.html}</header>
     <main>${body}
     </main>
-    <footer>The material is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: give credit to Chap learning material. The code is under GPL-3.0, in <a href="https://github.com/dhis2-chap/learning-material">dhis2-chap/learning-material</a>.</footer>${script}
+    <footer>The material is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: give credit to Chap learning material. The code is under GPL-3.0, in <a href="https://github.com/dhis2-chap/learning-material">dhis2-chap/learning-material</a>.</footer>${language.script}${script}
   </body>
 </html>
 `;
+};
 
 /** Line icons for each `kind` in the vocabulary, drawn on a 24-unit grid. */
 const KIND_ICONS = {
@@ -160,7 +224,7 @@ const presentationCard = ({ item, up, vocabulary, collections, topics, onSeries 
     return `
           <article class="card kind-${attr(kind)}" data-audience="${attr(item.audience.join(' '))}" data-level="${attr(item.level)}" data-search="${attr(searchText)}">
             <p class="label">${kindIcon(kind)}<span>${escapeHtml(item.label)}</span></p>
-            <h3><a href="${attr(hrefOf(item))}">${escapeHtml(item.title)}</a></h3>
+            <h3><a data-deck href="${attr(hrefOf(item))}">${escapeHtml(item.title)}</a></h3>
             <p class="summary">${escapeHtml(item.summary)}</p>
             <p class="meta">${meta.filter(Boolean).map(escapeHtml).join(' · ')}</p>${
                 onTopics.length || inSeries.length

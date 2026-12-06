@@ -69,11 +69,19 @@ export const setLanguage = async (language = languageFromUrl()) => {
     document.documentElement.dir = language.split('_')[0] === 'ckb' ? 'rtl' : i18n.dir(tag);
 };
 
-/** The name of a language in that language: `fr` is "français". */
+/** The name of a language in that language, as a menu shows it: `fr` is "Français". */
 export const languageName = (code: string) => {
+    const tag = code.replace(/_/g, '-');
     try {
-        return new Intl.DisplayNames([code.replace(/_/g, '-')], { type: 'language' }).of(code.replace(/_/g, '-')) ?? code;
+        const name = new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? code;
+        return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
     } catch {
         return code;
     }
 };
+
+/**
+ * The language last chosen, in the deck or on the overview pages (scripts/lib/site-page.mjs uses the same key), so
+ * the overview opens presentations in it.
+ */
+export const LANGUAGE_KEY = 'learning-material-language';

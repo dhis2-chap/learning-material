@@ -210,6 +210,8 @@ offers every language in `i18n/`, so pull only the languages in use (`tx pull --
   (`{{name}}`) is changed in the source.
 - What is not translated: the overview pages, `presentation.yaml`, topics and series, the glossary (its terms come
   from user-stories), data from Chap, and the labels of chap-blocks charts until chap-blocks ships its translations.
+  The overview pages stay in English but offer the languages in `i18n/`: the choice is kept in the browser
+  (`LANGUAGE_KEY`, shared with the deck's switch) and added as `?lang=` to the links to presentations.
 
 ## Working with the user
 

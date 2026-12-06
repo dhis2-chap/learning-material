@@ -6,7 +6,7 @@ import { PresentationSlug } from './context';
 import { EditText } from './EditText';
 import { everyStepFromUrl, exportModeFromUrl, exportQuery } from './exporting';
 import { fitZoom } from './fit';
-import { i18n, languageName, languages, setLanguage } from './i18n';
+import { i18n, LANGUAGE_KEY, languageName, languages, setLanguage } from './i18n';
 import { LiveRespond } from './Live';
 import { Pen } from './Pen';
 import { SlideFeedback } from './SlideFeedback';
@@ -115,12 +115,23 @@ const LanguageSwitch = ({ codes }: { codes: string[] }) => {
         const url = new URL(window.location.href);
         if (code === 'en') url.searchParams.delete('lang');
         else url.searchParams.set('lang', code);
+        try {
+            window.localStorage.setItem(LANGUAGE_KEY, code);
+        } catch {
+            // Storage blocked: the language still changes, only the overview does not remember it.
+        }
         window.location.replace(url);
     };
     return (
-        <select className="language-switch" value={i18n.language} onChange={event => choose(event.target.value)} aria-label={i18n.t('Language')}>
-            {codes.map(code => <option key={code} value={code}>{languageName(code)}</option>)}
-        </select>
+        <label className="language-switch" title={i18n.t('Language')}>
+            <svg className="language-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+            </svg>
+            <select value={i18n.language} onChange={event => choose(event.target.value)} aria-label={i18n.t('Language')}>
+                {codes.map(code => <option key={code} value={code}>{languageName(code)}</option>)}
+            </select>
+        </label>
     );
 };
 

@@ -131,6 +131,48 @@ button {
 a.icon-button {
     text-decoration: none;
 }
+/* The language of the slides: looks like the buttons next to it, with a globe and a chevron. */
+.language-switch {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--muted);
+}
+.language-switch:hover,
+.language-switch:focus-within {
+    color: var(--accent);
+}
+.language-icon {
+    position: absolute;
+    left: 10px;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    pointer-events: none;
+}
+.language-switch select {
+    padding: 6px 28px 6px 31px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%235c6977' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center / 14px;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    line-height: normal;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+.language-switch select:hover {
+    border-color: var(--accent);
+}
+.language-switch select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
 /* Out of the top bar, still measured (Deck.tsx, useRoomInBar): Export, and part names in a full bar. */
 .export-button-hidden,
 .part-short .part-label {
