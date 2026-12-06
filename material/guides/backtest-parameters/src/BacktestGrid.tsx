@@ -39,6 +39,8 @@ export const BacktestGrid = ({ initial, controls = true }: { initial: BacktestPa
         return { ...next, nRetrain: Math.min(next.nRetrain, next.nSplits) };
     });
     const layout = layoutBacktest(COUNT, values);
+    // Where the model is trained matters only once there is a choice about it.
+    const showTrains = shows('nRetrain') || values.nRetrain > 1;
 
     return (
         <div className="bp">
@@ -61,7 +63,7 @@ export const BacktestGrid = ({ initial, controls = true }: { initial: BacktestPa
                     <div key={row} className="bp-row">
                         <span className="bp-row-label">
                             {i18n.t('Split {{number}}', { number: row + 1 })}
-                            {split.trains && <span className="bp-trains" title={i18n.t('The model is trained here')}>{i18n.t('trains')}</span>}
+                            {split.trains && showTrains && <span className="bp-trains" title={i18n.t('The model is trained here')}>{i18n.t('trains')}</span>}
                         </span>
                         {MONTHS.map((_, index) => (
                             <span key={index} className={index <= split.point ? 'bp-cell bp-read' : index <= split.last ? 'bp-cell bp-forecast' : 'bp-cell'} />
@@ -79,7 +81,7 @@ export const BacktestGrid = ({ initial, controls = true }: { initial: BacktestPa
                     <li>{i18n.t('The model is first trained on {{count}} months, up to {{month}}.', {
                         count: layout.trainEnd + 1, month: monthName(MONTHS[layout.trainEnd], 'short'),
                     })}</li>
-                    <li>{i18n.t('Chap scores {{count}} forecast months in each place: {{splits}} splits × {{periods}} months.', {
+                    <li>{i18n.t('Chap scores {{count}} forecast months in each place: splits × forecast periods, {{splits}} × {{periods}}.', {
                         count: values.nSplits * values.nPeriods, splits: values.nSplits, periods: values.nPeriods,
                     })}</li>
                 </ul>
