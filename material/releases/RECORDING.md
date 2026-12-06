@@ -7,6 +7,24 @@ until it is there. `pnpm check` fails on a video over 4 MB.
 To make them, copy the prompt below into Codex (or Claude Code) started in `chap-frontend`, after filling in the
 clip list for the release.
 
+## Clips for 7 December 2026 (Modeling App 7.7, chap-core 2.9)
+
+Recorded with Playwright against a local stack: chap-core built from origin/master, and the Modeling App built from
+chap-frontend origin/main with its changesets applied (7.7.0), on the chap-frontend e2e DHIS2. Screenshots go in
+`src/screenshots/<name>.png` (under 1.5 MB).
+
+| File | Shows | Length |
+| --- | --- | --- |
+| `decision-support-overview.mp4` | Settings, Experimental features: turn on the decision support setup. Open it from the menu: the overview with three setups at different stages | 25–35 s |
+| `decision-and-data.mp4` | Start a new setup: name the decision, target data, periods, organisation units, covariates, import; the data and where values are missing | 35–45 s |
+| `evaluate-step.mp4` | The Evaluate step of an evaluated setup: the evaluation table, Compare forecasts, the selection bias box | 35–45 s |
+| `create-prediction-setup.mp4` | Step 3: choose the best model, "Is it good enough?", name and create the prediction setup | 35–45 s |
+| `new-evaluation.mp4` | New evaluation: dataset, modeling packages, the Model configuration menu (Tune automatically), a second configuration | 30–40 s |
+| `masked-ranges.mp4` | New dataset with a masked range, then the dataset page listing it | 35–45 s |
+| `selection-bias.png` | A benchmark with the selection bias box under the table | still |
+| `import-progress.png` | Check data at facility level: "Fetching data for locations … of …" | still |
+| `marketplace.png` | The model list of chap-marketplace.dhis2.org | still |
+
 ## Clips for 17 November 2026 (Modeling app 7.6, chap-core 2.8)
 
 | File | Shows | Length |

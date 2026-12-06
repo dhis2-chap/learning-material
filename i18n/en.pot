@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T15:55:49.310Z\n"
+"POT-Creation-Date: 2026-12-06T19:48:37.429Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -585,6 +585,7 @@ msgstr "Loading…"
 
 #: packages/data/src/DataSource.tsx
 #: material/presentations/guided-setup/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 msgid "Data"
 msgstr "Data"
 
@@ -16524,6 +16525,7 @@ msgstr "Import the prediction run"
 
 #: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
 #: material/guides/user-stories/src/stories.ts
+#: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "Modeling App"
 msgstr "Modeling App"
@@ -17229,6 +17231,7 @@ msgid "What is new in the Modeling app 7.6 and chap-core 2.8"
 msgstr "What is new in the Modeling app 7.6 and chap-core 2.8"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "Release notes"
 msgstr "Release notes"
@@ -17243,24 +17246,29 @@ msgid "Modeling app"
 msgstr "Modeling app"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "Around Chap"
 msgstr "Around Chap"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "{{label}}, {{date}}"
 msgstr "{{label}}, {{date}}"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 msgid "What changed in the last sprint, and what it means for you."
 msgstr "What changed in the last sprint, and what it means for you."
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 msgid "In this release"
 msgstr "In this release"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "Overview"
 msgstr "Overview"
@@ -17512,6 +17520,7 @@ msgstr ""
 "longer part of chap-core."
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 msgid "Other work in the sprint"
 msgstr "Other work in the sprint"
 
@@ -17532,6 +17541,7 @@ msgstr ""
 "more API workers and a second user. An internal tool, not for production."
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 msgid "Learning material"
 msgstr "Learning material"
 
@@ -17544,6 +17554,7 @@ msgstr ""
 "a practice set to try afterwards."
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 msgid "Get the release"
 msgstr "Get the release"
 
@@ -17560,11 +17571,13 @@ msgid "Modeling app 7.6"
 msgstr "Modeling app 7.6"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "Release notes on GitHub"
 msgstr "Release notes on GitHub"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
 msgid ""
 "Questions and feedback are welcome on the <link>DHIS2 Community of "
@@ -17572,6 +17585,658 @@ msgid ""
 msgstr ""
 "Questions and feedback are welcome on the <link>DHIS2 Community of "
 "Practice</link>."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "What is new in the Modeling App 7.7 and chap-core 2.9"
+msgstr "What is new in the Modeling App 7.7 and chap-core 2.9"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "7 December 2026"
+msgstr "7 December 2026"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"<strong>Decision support setup</strong> (experimental): from DHIS2 data to "
+"a prediction setup in three steps."
+msgstr ""
+"<strong>Decision support setup</strong> (experimental): from DHIS2 data to "
+"a prediction setup in three steps."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"<strong>Selection bias</strong>: how much of the best model's lead is "
+"expected to be luck."
+msgstr ""
+"<strong>Selection bias</strong>: how much of the best model's lead is "
+"expected to be luck."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"<strong>Several configurations</strong> of a modeling package in one "
+"evaluation, and automatic tuning."
+msgstr ""
+"<strong>Several configurations</strong> of a modeling package in one "
+"evaluation, and automatic tuning."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"<strong>Masked ranges</strong>: leave out periods that do not reflect "
+"normal transmission."
+msgstr ""
+"<strong>Masked ranges</strong>: leave out periods that do not reflect "
+"normal transmission."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"<strong>Named API tokens</strong> in chap-core, each with a tier that sets "
+"what it may do."
+msgstr ""
+"<strong>Named API tokens</strong> in chap-core, each with a tier that sets "
+"what it may do."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The decision support setup"
+msgstr "The decision support setup"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"A new, experimental path in the Modeling App from DHIS2 data to a "
+"prediction setup, in three steps."
+msgstr ""
+"A new, experimental path in the Modeling App from DHIS2 data to a "
+"prediction setup, in three steps."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Turning on the decision support setup, and its overview"
+msgstr "Turning on the decision support setup, and its overview"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Off by default: turn it on under Settings, Experimental features. This "
+"needs the F_CHAP_MODELING_APP authority and applies to every user."
+msgstr ""
+"Off by default: turn it on under Settings, Experimental features. This "
+"needs the F_CHAP_MODELING_APP authority and applies to every user."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The overview lists your setups and the stage each one is at."
+msgstr "The overview lists your setups and the stage each one is at."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "It is new and will change. Tell us what works and what does not."
+msgstr "It is new and will change. Tell us what works and what does not."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Step 1: the decision and its data"
+msgstr "Step 1: the decision and its data"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Start by saying what the predictions should help decide."
+msgstr "Start by saying what the predictions should help decide."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Starting a new decision support setup and importing its data"
+msgstr "Starting a new decision support setup and importing its data"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Name the decision, then choose the target data to predict."
+msgstr "Name the decision, then choose the target data to predict."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Then the periods, the organisation units and the covariates, and import the "
+"data."
+msgstr ""
+"Then the periods, the organisation units and the covariates, and import the "
+"data."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The step then shows the data, how complete it is, and where values are "
+"missing."
+msgstr ""
+"The step then shows the data, how complete it is, and where values are "
+"missing."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Step 2: evaluate, and compare forecasts"
+msgstr "Step 2: evaluate, and compare forecasts"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The Evaluate step: the evaluation table, two forecasts side by side, and "
+"the selection bias"
+msgstr ""
+"The Evaluate step: the evaluation table, two forecasts side by side, and "
+"the selection bias"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Choose the modeling packages to evaluate. The baseline models are evaluated "
+"as well, so you can see whether a model beats them."
+msgstr ""
+"Choose the modeling packages to evaluate. The baseline models are evaluated "
+"as well, so you can see whether a model beats them."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The backtest parameters are saved with the first evaluation and then stay "
+"the same, so every model is compared on the same splits."
+msgstr ""
+"The backtest parameters are saved with the first evaluation and then stay "
+"the same, so every model is compared on the same splits."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Compare forecasts opens two models side by side under the evaluation table."
+msgstr "Compare forecasts opens two models side by side under the evaluation table."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Step 3: create the prediction setup"
+msgstr "Step 3: create the prediction setup"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Choosing a model and creating a prediction setup from the decision support "
+"setup"
+msgstr ""
+"Choosing a model and creating a prediction setup from the decision support "
+"setup"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Choose a model. The step asks whether it is good enough: does it beat a "
+"simple baseline, and what did it predict compared with what happened?"
+msgstr ""
+"Choose a model. The step asks whether it is good enough: does it beat a "
+"simple baseline, and what did it predict compared with what happened?"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"If you want, add a signal policy and choose where in DHIS2 to send the "
+"forecasts."
+msgstr ""
+"If you want, add a signal policy and choose where in DHIS2 to send the "
+"forecasts."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Name it and create the prediction setup."
+msgstr "Name it and create the prediction setup."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "How much of the best model's lead is luck"
+msgstr "How much of the best model's lead is luck"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"When several models are evaluated, the one with the best score usually "
+"looks a little better than it is."
+msgstr ""
+"When several models are evaluated, the one with the best score usually "
+"looks a little better than it is."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The selection bias under the table of a benchmark"
+msgstr "The selection bias under the table of a benchmark"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Chap draws the splits again 2,000 times, without running any model again, "
+"and counts how often another model comes out best."
+msgstr ""
+"Chap draws the splits again 2,000 times, without running any model again, "
+"and counts how often another model comes out best."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"It needs chap-core 2.9, two or more models and enough splits. The "
+"evaluation forms now warn when there are too few."
+msgstr ""
+"It needs chap-core 2.9, two or more models and enough splits. The "
+"evaluation forms now warn when there are too few."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Marked experimental, on the Benchmarks page and in the decision support "
+"setup. The estimate is rough."
+msgstr ""
+"Marked experimental, on the Benchmarks page and in the decision support "
+"setup. The estimate is rough."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Several configurations of a modeling package in one evaluation"
+msgstr "Several configurations of a modeling package in one evaluation"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Choosing modeling packages and their configurations for a new evaluation"
+msgstr "Choosing modeling packages and their configurations for a new evaluation"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Choose modeling packages, then one or more configurations of each: saved, "
+"set there, or Tune automatically (experimental)."
+msgstr ""
+"Choose modeling packages, then one or more configurations of each: saved, "
+"set there, or Tune automatically (experimental)."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Tuning tries several configurations and evaluates the best as a new "
+"configured model."
+msgstr ""
+"Tuning tries several configurations and evaluates the best as a new "
+"configured model."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"It needs chap-core 2.9 and a modeling package that says which options to "
+"try. None that come with chap-core do yet."
+msgstr ""
+"It needs chap-core 2.9 and a modeling package that says which options to "
+"try. None that come with chap-core do yet."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Masked ranges"
+msgstr "Masked ranges"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Leave out disease cases from periods that do not reflect normal "
+"transmission, such as an outbreak response or a reporting gap, so models do "
+"not learn from them."
+msgstr ""
+"Leave out disease cases from periods that do not reflect normal "
+"transmission, such as an outbreak response or a reporting gap, so models do "
+"not learn from them."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Adding a masked range to a new dataset"
+msgstr "Adding a masked range to a new dataset"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Add one or more ranges when you create a dataset with {{column}} as its "
+"target, each with a start, an end and an optional name."
+msgstr ""
+"Add one or more ranges when you create a dataset with {{column}} as its "
+"target, each with a start, an end and an optional name."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Disease cases in these ranges are left empty. The data in DHIS2 is not "
+"changed."
+msgstr ""
+"Disease cases in these ranges are left empty. The data in DHIS2 is not "
+"changed."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"An evaluation will not run if a masked range falls in the periods it checks "
+"forecasts against."
+msgstr ""
+"An evaluation will not run if a masked range falls in the periods it checks "
+"forecasts against."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The dataset page lists its masked ranges."
+msgstr "The dataset page lists its masked ranges."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Evaluations start from a saved dataset"
+msgstr "Evaluations start from a saved dataset"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The form that imported DHIS2 data for one evaluation is gone. Create the "
+"dataset first, then evaluate on it."
+msgstr ""
+"The form that imported DHIS2 data for one evaluation is gone. Create the "
+"dataset first, then evaluate on it."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"New evaluation starts with the dataset. A dataset’s menu also has New "
+"evaluation."
+msgstr ""
+"New evaluation starts with the dataset. A dataset’s menu also has New "
+"evaluation."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Create new based on… keeps the dataset of the evaluation you copy."
+msgstr "Create new based on… keeps the dataset of the evaluation you copy."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Baseline models are no longer offered when you choose models. Chap runs "
+"them with every evaluation."
+msgstr ""
+"Baseline models are no longer offered when you choose models. Chap runs "
+"them with every evaluation."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Training material that shows the Import from DHIS2 tab of the evaluation "
+"form needs updating."
+msgstr ""
+"Training material that shows the Import from DHIS2 tab of the evaluation "
+"form needs updating."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Faster with many organisation units"
+msgstr "Faster with many organisation units"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Work at facility level, with hundreds or thousands of organisation units, "
+"is faster and less likely to time out."
+msgstr ""
+"Work at facility level, with hundreds or thousands of organisation units, "
+"is faster and less likely to time out."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Checking the data of a dataset at facility level, in batches"
+msgstr "Checking the data of a dataset at facility level, in batches"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Dataset checks, imports and prediction runs fetch DHIS2 data in batches of "
+"200 organisation units, and show how far they are."
+msgstr ""
+"Dataset checks, imports and prediction runs fetch DHIS2 data in batches of "
+"200 organisation units, and show how far they are."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Creating a dataset reuses the data its check already fetched."
+msgstr "Creating a dataset reuses the data its check already fetched."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Prediction charts load observed cases as you scroll, and only for the two "
+"years they show."
+msgstr ""
+"Prediction charts load observed cases as you scroll, and only for the two "
+"years they show."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+#: material/releases/since-september-2026/src/slides.tsx
+msgid "Smaller changes in the Modeling App"
+msgstr "Smaller changes in the Modeling App"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The datasets list shows only imported datasets, and the Origin filter is "
+"gone."
+msgstr ""
+"The datasets list shows only imported datasets, and the Origin filter is "
+"gone."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "A prediction setup has View model settings next to its model."
+msgstr "A prediction setup has View model settings next to its model."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The settings page and other shared parts, until now always in English, are "
+"translated."
+msgstr ""
+"The settings page and other shared parts, until now always in English, are "
+"translated."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The dataset import form and the evaluation forms no longer lag."
+msgstr "The dataset import form and the evaluation forms no longer lag."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The menu shows Update available when a newer Modeling App or chap-core is "
+"out. Settings says how to update."
+msgstr ""
+"The menu shows Update available when a newer Modeling App or chap-core is "
+"out. Settings says how to update."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Named API tokens, tiers and permissions"
+msgstr "Named API tokens, tiers and permissions"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"A Chap server can now give each client its own token, with a tier that "
+"decides what it may do."
+msgstr ""
+"A Chap server can now give each client its own token, with a tier that "
+"decides what it may do."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Built-in tiers: viewer reads results, analyst also runs evaluations and "
+"predictions but cannot delete, approve signals or change signal policies, "
+"admin may do everything."
+msgstr ""
+"Built-in tiers: viewer reads results, analyst also runs evaluations and "
+"predictions but cannot delete, approve signals or change signal policies, "
+"admin may do everything."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Every route that is not public needs one permission, such as "
+"read:predictions. The API docs show it for each route."
+msgstr ""
+"Every route that is not public needs one permission, such as "
+"read:predictions. The API docs show it for each route."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Chap records which token created each dataset, evaluation and prediction."
+msgstr "Chap records which token created each dataset, evaluation and prediction."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Without tokens nothing changes. CHAP_API_TOKEN keeps working, as an admin "
+"token."
+msgstr ""
+"Without tokens nothing changes. CHAP_API_TOKEN keeps working, as an admin "
+"token."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Tokens are listed in a new settings file, chap-server.yml. Set its path in "
+"CHAP_CONFIG. Environment variables still work."
+msgstr ""
+"Tokens are listed in a new settings file, chap-server.yml. Set its path in "
+"CHAP_CONFIG. Environment variables still work."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "New in the chap-core API"
+msgstr "New in the chap-core API"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "For people who build on Chap or script against it."
+msgstr "For people who build on Chap or script against it."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"The selection bias of a benchmark, and automatic tuning of a modeling "
+"package, which the Modeling App uses."
+msgstr ""
+"The selection bias of a benchmark, and automatic tuning of a modeling "
+"package, which the Modeling App uses."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"A dataset can be uploaded as Parquet files: the observations, and the "
+"locations as GeoParquet or GeoJSON."
+msgstr ""
+"A dataset can be uploaded as Parquet files: the observations, and the "
+"locations as GeoParquet or GeoJSON."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Observed cases can be asked for a range of periods."
+msgstr "Observed cases can be asked for a range of periods."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Text chap-core sends, such as metric descriptions and plot titles, can be "
+"translated, and the Modeling App asks for the user’s DHIS2 language. No "
+"translations are in this release yet."
+msgstr ""
+"Text chap-core sends, such as metric descriptions and plot titles, can be "
+"translated, and the Modeling App asks for the user’s DHIS2 language. No "
+"translations are in this release yet."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The Chap team’s terms and their definitions are served at /v1/terminology."
+msgstr "The Chap team’s terms and their definitions are served at /v1/terminology."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Before you upgrade chap-core"
+msgstr "Before you upgrade chap-core"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "For people who run a Chap server or call its API."
+msgstr "For people who run a Chap server or call its API."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"With Docker Compose, a SERVICEKIT_REGISTRATION_KEY in .env now reaches "
+"chap-core and is enforced: every model service must register with it. "
+"Without one any service can register, so set one."
+msgstr ""
+"With Docker Compose, a SERVICEKIT_REGISTRATION_KEY in .env now reaches "
+"chap-core and is enforced: every model service must register with it. "
+"Without one any service can register, so set one."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"A refused request (401) has a new body, with an id, a code and a message. "
+"Clients that read the old text need updating."
+msgstr ""
+"A refused request (401) has a new body, with an id, a code and a message. "
+"Clients that read the old text need updating."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Saving a configuration with unknown or wrong options for a chapkit modeling "
+"package is now refused, with a message naming the option."
+msgstr ""
+"Saving a configuration with unknown or wrong options for a chapkit modeling "
+"package is now refused, with a message naming the option."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Running a backtest straight from posted data is deprecated. Import a "
+"dataset first, then run the backtest on it."
+msgstr ""
+"Running a backtest straight from posted data is deprecated. Import a "
+"dataset first, then run the backtest on it."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+#: material/releases/since-september-2026/src/slides.tsx
+msgid "The Chap Model Marketplace"
+msgstr "The Chap Model Marketplace"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Verified models on the Chap Model Marketplace, with their licenses"
+msgstr "Verified models on the Chap Model Marketplace, with their licenses"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Two new verified models: MSTL + AutoARIMA, for small, noisy, seasonal data, "
+"and Timestral, a ready-trained, general-purpose model tested on monthly "
+"data."
+msgstr ""
+"Two new verified models: MSTL + AutoARIMA, for small, noisy, seasonal data, "
+"and Timestral, a ready-trained, general-purpose model tested on monthly "
+"data."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Every model shows its license, or No license when its code grants none."
+msgstr "Every model shows its license, or No license when its code grants none."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Models whose code has not been reviewed are listed apart, as unverified. "
+"There are none yet. See <link>the marketplace</link>."
+msgstr ""
+"Models whose code has not been reviewed are listed apart, as unverified. "
+"There are none yet. See <link>the marketplace</link>."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "GeoService, coming in its next release"
+msgstr "GeoService, coming in its next release"
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Open Geo Service (GeoService) prepares climate and other data for DHIS2 and "
+"Chap. This is on its main branch, not yet in a release."
+msgstr ""
+"Open Geo Service (GeoService) prepares climate and other data for DHIS2 and "
+"Chap. This is on its main branch, not yet in a release."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Sign in with a DHIS2 account (DHIS2 2.42 or later) or your organisation’s "
+"login, and let only named people read a dataset."
+msgstr ""
+"Sign in with a DHIS2 account (DHIS2 2.42 or later) or your organisation’s "
+"login, and let only named people read a dataset."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Table datasets, such as values from a CSV file, can be sent to DHIS2 after "
+"each change."
+msgstr ""
+"Table datasets, such as values from a CSV file, can be sent to DHIS2 after "
+"each change."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The data can be kept in an S3 bucket and read straight from it."
+msgstr "The data can be kept in an S3 bucket and read straight from it."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Precipitation will be stored as a total in mm, not as a daily rate. Check "
+"thresholds and models that expect a rate."
+msgstr ""
+"Precipitation will be stored as a total in mm, not as a daily rate. Check "
+"thresholds and models that expect a rate."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Read more in <link>the GeoService documentation</link>."
+msgstr "Read more in <link>the GeoService documentation</link>."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"An experimental monthly malaria dataset for 27 districts of Malawi, 2005 to "
+"2023, with climate covariates, in <link>climate-health-data</link>."
+msgstr ""
+"An experimental monthly malaria dataset for 27 districts of Malawi, 2005 to "
+"2023, with climate covariates, in <link>climate-health-data</link>."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"New blocks for apps: a benchmark table, a signal review table, charts for "
+"comparing models and a dataset builder."
+msgstr ""
+"New blocks for apps: a benchmark table, a signal review table, charts for "
+"comparing models and a dataset builder."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Now in French and Portuguese, not yet reviewed. Every presentation can be "
+"downloaded as PDF or PowerPoint."
+msgstr ""
+"Now in French and Portuguese, not yet reviewed. Every presentation can be "
+"downloaded as PDF or PowerPoint."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid ""
+"Update the Modeling App from the DHIS2 App Hub, and chap-core on your Chap "
+"server."
+msgstr ""
+"Update the Modeling App from the DHIS2 App Hub, and chap-core on your Chap "
+"server."
+
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "Modeling App 7.7"
+msgstr "Modeling App 7.7"
 
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "What is new in Chap since September 2026"
@@ -17846,10 +18511,6 @@ msgid "A rejected run lists the climate data missing in each organisation unit."
 msgstr "A rejected run lists the climate data missing in each organisation unit."
 
 #: material/releases/since-september-2026/src/slides.tsx
-msgid "Smaller changes in the Modeling App"
-msgstr "Smaller changes in the Modeling App"
-
-#: material/releases/since-september-2026/src/slides.tsx
 msgid "Modeling App 7.1 to 7.6"
 msgstr "Modeling App 7.1 to 7.6"
 
@@ -18016,10 +18677,6 @@ msgstr "Signal review, response actions"
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "2.8 for response actions"
 msgstr "2.8 for response actions"
-
-#: material/releases/since-september-2026/src/slides.tsx
-msgid "The Chap Model Marketplace"
-msgstr "The Chap Model Marketplace"
 
 #: material/releases/since-september-2026/src/slides.tsx
 msgid "A catalog of models that run in Chap, with who made them and how they score."
