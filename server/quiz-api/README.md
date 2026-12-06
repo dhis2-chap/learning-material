@@ -70,6 +70,8 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
 ## Endpoints
 
 - `POST /quiz-api/answers`: one answer as JSON (see `parseAnswer` in `app.ts`). `201` when saved.
+- `POST /quiz-api/answers/once` accepts the same body for task feedback. It saves the first answer for a participant,
+  session, presentation and question. It returns `201` on insertion, `200` on an identical retry, and `409` if a different answer already exists.
 - `GET /quiz-api/results?presentation=<slug>[&session=<code>]` with `Authorization: Bearer <RESULTS_KEY>`: totals per
   question (people who answered, right first time, first picks and all picks per option) and the free-text answers.
 - `GET /quiz-api/feedback` with `Authorization: Bearer <RESULTS_KEY>`: `{ slides: [{ presentation, slide, title, up,

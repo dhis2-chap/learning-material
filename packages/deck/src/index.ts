@@ -1,6 +1,7 @@
 export { Deck, renderPresentation } from './Deck';
 export { useExporting, usePresentationSlug } from './context';
 export { MyAnswersSummary, OpenQuestion, SessionCode } from './Practice';
+export { TaskFeedback } from './TaskFeedback';
 export { LiveJoin, LiveJoinedCount, LiveLeaderboard, LivePoll, QrCode, type LiveQuestion } from './Live';
 export { Quiz, type QuizOption, type QuizQuestion } from './Quiz';
 export { cleanSessionCode, QUIZ_API, slideFeedbackId, useMyAnswers, useSessionCode, type MyAnswers } from './responses';

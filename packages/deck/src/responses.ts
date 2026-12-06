@@ -318,8 +318,7 @@ export const fetchCurrentQuestion = async (presentation: string, session: string
     }
 };
 
-/** Send one live answer. Unlike practice answers, the participant is told when it did not arrive. */
-export const sendLive = async (body: {
+interface AnswerSubmission {
     presentation: string;
     session: string;
     question: string;
@@ -328,18 +327,25 @@ export const sendLive = async (body: {
     label?: string;
     correct?: boolean;
     text?: string;
-}) => {
+}
+
+const postAnswer = async (path: 'answers' | 'answers/once', body: AnswerSubmission) => {
     try {
-        const response = await fetch(`${QUIZ_API}/answers`, {
+        const response = await fetch(`${QUIZ_API}/${path}`, {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ ...body, attempt: Math.min(body.attempt, 50), participant: participantId() }),
         });
-        return response.ok;
+        const receipt = await response.json();
+        if (response.status === 409 && receipt.error === 'already answered') return 'conflict';
+        return response.ok && receipt.ok === true ? 'saved' : 'failed';
     } catch {
-        return false;
+        return 'failed';
     }
 };
+
+export const sendAnswer = async (body: AnswerSubmission) => (await postAnswer('answers', body)) === 'saved';
+export const sendTaskAnswer = (body: AnswerSubmission) => postAnswer('answers/once', body);
 
 export interface LiveResult {
     participants: number;

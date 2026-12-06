@@ -7,7 +7,7 @@ const PRACTICE = '../../presentations/session-1-practice/';
 export const presentation: Presentation = {
     slug: 'quiz-results',
     label: N_('Quiz results'),
-    title: N_('Where people go wrong'),
+    title: N_('Practice results and feedback'),
     parts: [N_('Results'), N_('Slide feedback'), N_('Running a practice')],
     feedback: false,
     slides: [
@@ -17,8 +17,8 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading
-                        title={i18n.t('Where people go wrong')}
-                        lede={i18n.t('For each question: how many got it right on their first try, and which wrong answers they picked first. The hardest questions come first.')}
+                        title={i18n.t('Practice results and feedback')}
+                        lede={i18n.t('Choose a presentation and session to see quiz results, task ratings and comments.')}
                     />
                     <ResultsView />
                 </>

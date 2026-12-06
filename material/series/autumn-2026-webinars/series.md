@@ -45,9 +45,13 @@ Service.
 
 ## Session 5, 10 December 2026
 
-No live session this day. Instead there will be a session you do on your own, when it suits you. Topic to be
-announced.
+**Trying the decision support setup** is a self-paced exercise, open 10–15 December. Use the training account
+from your invitation to bring dengue and climate data into the Modeling App, compare a model with a baseline
+and decide whether you would use it for staffing. Tell us how each task went. Allow about 30 minutes plus the
+time your evaluation takes to run. If you are waiting for access, the workbook includes a saved Chap example.
+
+{{material session-5}}
 
 ## Session 6, 17 December 2026
 
-Topic to be announced.
+We will discuss feedback from the self-paced exercise and what to change in the Modeling App.

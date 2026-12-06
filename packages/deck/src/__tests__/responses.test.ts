@@ -1,5 +1,27 @@
-import { describe, expect, it } from 'vitest';
-import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, newLiveCode, randomId, slideFeedbackId } from '../responses';
+import { describe, expect, it, vi } from 'vitest';
+import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, newLiveCode, randomId, sendTaskAnswer, slideFeedbackId } from '../responses';
+
+describe('ungraded answers', () => {
+    it('sends an unscored pick and only confirms a receipt from the answers service', async () => {
+        const fetch = vi.fn()
+            .mockResolvedValueOnce(new Response('<html>Static site</html>'))
+            .mockResolvedValueOnce(Response.json({ ok: true }, { status: 201 }))
+            .mockResolvedValueOnce(Response.json({ error: 'already answered' }, { status: 409 }));
+        vi.stubGlobal('fetch', fetch);
+        try {
+            const pick = { presentation: 'demo', session: 'WORKSHOP', question: 'ease', attempt: 1, choice: 0, label: '1' };
+            expect(await sendTaskAnswer(pick)).toBe('failed');
+            expect(await sendTaskAnswer(pick)).toBe('saved');
+            expect(await sendTaskAnswer(pick)).toBe('conflict');
+            for (const [url, request] of fetch.mock.calls) {
+                expect(url).toBe('/quiz-api/answers/once');
+                expect(JSON.parse(request.body)).toEqual({ ...pick, participant: expect.stringMatching(/^p-/) });
+            }
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+});
 
 describe('session codes', () => {
     it('are upper case letters, digits and hyphens, as the answers service expects', () => {

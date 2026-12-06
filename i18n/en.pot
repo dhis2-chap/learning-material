@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T11:17:02.054Z\n"
+"POT-Creation-Date: 2026-12-06T12:36:47.162Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -318,6 +318,7 @@ msgid "Not sent. Check your connection and try again."
 msgstr "Not sent. Check your connection and try again."
 
 #: packages/deck/src/Live.tsx
+#: packages/deck/src/TaskFeedback.tsx
 msgid "Sending…"
 msgstr "Sending…"
 
@@ -440,6 +441,7 @@ msgstr "No code: your answers are still saved, without a session."
 
 #: packages/deck/src/Practice.tsx
 #: packages/deck/src/SlideFeedback.tsx
+#: packages/deck/src/TaskFeedback.tsx
 msgid "Sent. Thank you."
 msgstr "Sent. Thank you."
 
@@ -543,6 +545,18 @@ msgstr "Screenshot to come"
 #: packages/deck/src/Slides.tsx
 msgid "{{missing}}: {{caption}}"
 msgstr "{{missing}}: {{caption}}"
+
+#: packages/deck/src/TaskFeedback.tsx
+msgid "Send feedback"
+msgstr "Send feedback"
+
+#: packages/deck/src/TaskFeedback.tsx
+msgid "Some feedback could not be sent. Try again to send the remaining answers."
+msgstr "Some feedback could not be sent. Try again to send the remaining answers."
+
+#: packages/deck/src/TaskFeedback.tsx
+msgid "An answer was already sent from this browser. The first answer counts."
+msgstr "An answer was already sent from this browser. The first answer counts."
 
 #: packages/deck/src/i18n.ts
 #: packages/teaching/src/MetricGuide.tsx
@@ -3198,6 +3212,7 @@ msgstr "The four steps"
 #: material/presentations/session-2/src/slides.tsx
 #: material/presentations/session-3/src/slides.tsx
 #: material/presentations/session-4/src/slides.tsx
+#: material/presentations/session-5/src/slides.tsx
 msgid "Your feedback"
 msgstr "Your feedback"
 
@@ -3206,6 +3221,7 @@ msgid "Choose data you imported, or import it from DHIS2."
 msgstr "Choose data you imported, or import it from DHIS2."
 
 #: material/presentations/guided-setup/src/slides.tsx
+#: material/presentations/session-5/src/slides.tsx
 msgid "Evaluate"
 msgstr "Evaluate"
 
@@ -6784,6 +6800,7 @@ msgstr ""
 #: material/presentations/session-1-practice/src/slides.tsx
 #: material/presentations/session-2-practice/src/slides.tsx
 #: material/presentations/session-3-practice/src/slides.tsx
+#: material/presentations/session-5/src/slides.tsx
 msgid "Before you start"
 msgstr "Before you start"
 
@@ -14222,6 +14239,436 @@ msgstr "Before you go"
 #: material/presentations/session-4/src/slides.tsx
 msgid "Scan the code and answer two short questions."
 msgstr "Scan the code and answer two short questions."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Finished on my own"
+msgstr "Finished on my own"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Finished with help"
+msgstr "Finished with help"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Got partway"
+msgstr "Got partway"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Could not start"
+msgstr "Could not start"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "1 (very difficult)"
+msgstr "1 (very difficult)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "7 (very easy)"
+msgstr "7 (very easy)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "How far did you get with the data import?"
+msgstr "How far did you get with the data import?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "How easy or difficult was it to import the training data?"
+msgstr "How easy or difficult was it to import the training data?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Which part of choosing or importing the data worked differently from what "
+"you expected? (Optional)"
+msgstr ""
+"Which part of choosing or importing the data worked differently from what "
+"you expected? (Optional)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "How far did you get with the baseline comparison?"
+msgstr "How far did you get with the baseline comparison?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "How easy or difficult was it to compare the scores?"
+msgstr "How easy or difficult was it to compare the scores?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "What helped you read the comparison, or where did you lose track? (Optional)"
+msgstr "What helped you read the comparison, or where did you lose track? (Optional)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Still waiting for results"
+msgstr "Still waiting for results"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "What did you decide about your prediction setup?"
+msgstr "What did you decide about your prediction setup?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "How easy or difficult was it to decide whether to use the model?"
+msgstr "How easy or difficult was it to decide whether to use the model?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"What evidence shaped your decision? What else did you want the app to show "
+"you? (Optional)"
+msgstr ""
+"What evidence shaped your decision? What else did you want the app to show "
+"you? (Optional)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Created my prediction setup"
+msgstr "Created my prediction setup"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Decided against using this model"
+msgstr "Decided against using this model"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Trying the decision support setup"
+msgstr "Trying the decision support setup"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Session 5"
+msgstr "Session 5"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Decision and data"
+msgstr "Decision and data"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Prediction setup"
+msgstr "Prediction setup"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Saved example"
+msgstr "Saved example"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Practice with saved results"
+msgstr "Practice with saved results"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Your experience in the Modeling App"
+msgstr "Your experience in the Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Session 5 · Self-paced practice"
+msgstr "Session 5 · Self-paced practice"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Your district needs two months to get extra staff ready for dengue season. "
+"Could a forecast help you decide when to start? Try the new flow and tell "
+"us where it helps or gets in your way."
+msgstr ""
+"Your district needs two months to get extra staff ready for dengue season. "
+"Could a forecast help you decide when to start? Try the new flow and tell "
+"us where it helps or gets in your way."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Allow about 30 minutes, plus time for Chap to run your evaluation. Keep "
+"this workbook open in a second tab."
+msgstr ""
+"Allow about 30 minutes, plus time for Chap to run your evaluation. Keep "
+"this workbook open in a second tab."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Your training account"
+msgstr "Your training account"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Use your invitation to sign in to DHIS2, then open the Modeling App. Put "
+"your assigned practice label at the start of each name you enter. Everyone "
+"shares the training instance. Work only on your own setup."
+msgstr ""
+"Use your invitation to sign in to DHIS2, then open the Modeling App. Put "
+"your assigned practice label at the start of each name you enter. Everyone "
+"shares the training instance. Work only on your own setup."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Try each task before opening its hint. On the next slide, tell us how it "
+"went, even if you stopped. The team receives the answers you send with a "
+"random browser ID. Leave personal details out of comments."
+msgstr ""
+"Try each task before opening its hint. On the next slide, tell us how it "
+"went, even if you stopped. The team receives the answers you send with a "
+"random browser ID. Leave personal details out of comments."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"If you cannot sign in, reply to your invitation for help. You can try the "
+"<example>saved example</example> while you wait."
+msgstr ""
+"If you cannot sign in, reply to your invitation for help. You can try the "
+"<example>saved example</example> while you wait."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Bring in the data for your decision"
+msgstr "Bring in the data for your decision"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Task 1 · In the Modeling App"
+msgstr "Task 1 · In the Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Start a decision support setup for deciding when to prepare extra staff for "
+"dengue. Give the decision a name you will recognise alongside other "
+"people’s work."
+msgstr ""
+"Start a decision support setup for deciding when to prepare extra staff for "
+"dengue. Give the decision a name you will recognise alongside other "
+"people’s work."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Use monthly dengue case counts for Lao provinces, January 2020 to December "
+"2024. Include rainfall and air temperature."
+msgstr ""
+"Use monthly dengue case counts for Lao provinces, January 2020 to December "
+"2024. Include rainfall and air temperature."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Import the training data. Check which places and months made it into your "
+"dataset."
+msgstr ""
+"Import the training data. Check which places and months made it into your "
+"dataset."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Hint for finding and importing the data"
+msgstr "Hint for finding and importing the data"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Look for “Decision support setup (experimental)” and start a new setup. For "
+"example, if your label were W17, you might call it “W17 dengue staffing”."
+msgstr ""
+"Look for “Decision support setup (experimental)” and start a new setup. For "
+"example, if your label were W17, you might call it “W17 dengue staffing”."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Choose the Province level. Match disease_cases to Dengue cases (any), "
+"rainfall to Precipitation (CHIRPS), and mean_temperature to Air temperature "
+"(ERA5-Land). Remove the unused population column."
+msgstr ""
+"Choose the Province level. Match disease_cases to Dengue cases (any), "
+"rainfall to Precipitation (CHIRPS), and mean_temperature to Air temperature "
+"(ERA5-Land). Remove the unused population column."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "How did the data import go?"
+msgstr "How did the data import go?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Compare a model with a baseline"
+msgstr "Compare a model with a baseline"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Task 2 · In the Modeling App"
+msgstr "Task 2 · In the Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Would this model have forecast dengue cases over the next two months better "
+"than a simple baseline model? Try it on past data from your setup."
+msgstr ""
+"Would this model have forecast dengue cases over the next two months better "
+"than a simple baseline model? Try it on past data from your setup."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Use the modeling package and configuration named in your invitation. Set "
+"the forecast horizon to two months and start one evaluation."
+msgstr ""
+"Use the modeling package and configuration named in your invitation. Set "
+"the forecast horizon to two months and start one evaluation."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Find the comparison with a baseline. For one metric, note the two model "
+"names and the value shown. Did your configured model do better, worse or "
+"about the same?"
+msgstr ""
+"Find the comparison with a baseline. For one metric, note the two model "
+"names and the value shown. Did your configured model do better, worse or "
+"about the same?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Hint for reading the scores"
+msgstr "Hint for reading the scores"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"In the evaluation table, look for “Compare with baseline”. When it is on, a "
+"positive value means your model did better on that metric, a negative value "
+"means it did worse, and zero means a tie."
+msgstr ""
+"In the evaluation table, look for “Compare with baseline”. When it is on, a "
+"positive value means your model did better on that metric, a negative value "
+"means it did worse, and zero means a tie."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"If your job is queued, leave it running. You can inspect the trainer’s "
+"Example setup without changing it, or try the <example>saved "
+"example</example>. Return to your own setup for Task 3."
+msgstr ""
+"If your job is queued, leave it running. You can inspect the trainer’s "
+"Example setup without changing it, or try the <example>saved "
+"example</example>. Return to your own setup for Task 3."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "How did the comparison go?"
+msgstr "How did the comparison go?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Decide whether to use the model"
+msgstr "Decide whether to use the model"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Task 3 · In the Modeling App"
+msgstr "Task 3 · In the Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Look at a past forecast alongside the cases reported in one province. Did "
+"the model beat the baseline, and were its past forecasts useful enough for "
+"planning extra staff in that province?"
+msgstr ""
+"Look at a past forecast alongside the cases reported in one province. Did "
+"the model beat the baseline, and were its past forecasts useful enough for "
+"planning extra staff in that province?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "If you would use it"
+msgstr "If you would use it"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Create a prediction setup for the configured model you chose. Keep your "
+"practice label in the name. Find your new prediction setup and check which "
+"model it uses."
+msgstr ""
+"Create a prediction setup for the configured model you chose. Keep your "
+"practice label in the name. Find your new prediction setup and check which "
+"model it uses."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "If you would hold off"
+msgstr "If you would hold off"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Leave the prediction setup uncreated. Pick one reason from the baseline "
+"comparison or the forecast plot that you would give your team."
+msgstr ""
+"Leave the prediction setup uncreated. Pick one reason from the baseline "
+"comparison or the forecast plot that you would give your team."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Hint for checking the model"
+msgstr "Hint for checking the model"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Continue from the evaluation to “Create prediction setup”. Choose a model "
+"in the table to see its forecasts. For this exercise you can leave signals "
+"and DHIS2 output empty."
+msgstr ""
+"Continue from the evaluation to “Create prediction setup”. Choose a model "
+"in the table to see its forecasts. For this exercise you can leave signals "
+"and DHIS2 output empty."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "What did you decide?"
+msgstr "What did you decide?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "After the exercise"
+msgstr "After the exercise"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"You can stop here. Leave your training setup in place so you can find it "
+"again."
+msgstr ""
+"You can stop here. Leave your training setup in place so you can find it "
+"again."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"For the 10–15 December exercise, send your task feedback by 15 December. In "
+"Session 6 on 17 December we will discuss where people got stuck and what to "
+"change in the app."
+msgstr ""
+"For the 10–15 December exercise, send your task feedback by 15 December. In "
+"Session 6 on 17 December we will discuss where people got stuck and what to "
+"change in the app."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"If you need help with your account or want to show the trainer something in "
+"your setup, reply privately to your invitation with your practice label."
+msgstr ""
+"If you need help with your account or want to show the trainer something in "
+"your setup, reply privately to your invitation with your practice label."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Optional · No training account needed"
+msgstr "Optional · No training account needed"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The next slide uses saved results from backtests on weekly simulated dengue "
+"cases. You can read it while the training instance is unavailable or your "
+"evaluation is running."
+msgstr ""
+"The next slide uses saved results from backtests on weekly simulated dengue "
+"cases. You can read it while the training instance is unavailable or your "
+"evaluation is running."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Find the highlighted model and the row named "
+"<code>configurable_baseline_model:baseline</code>. Which had a lower CRPS?"
+msgstr ""
+"Find the highlighted model and the row named "
+"<code>configurable_baseline_model:baseline</code>. Which had a lower CRPS?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"What else would you want to see before using that model to plan staffing in "
+"one province?"
+msgstr ""
+"What else would you want to see before using that model to plan staffing in "
+"one province?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Check your reading after looking at the table"
+msgstr "Check your reading after looking at the table"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The highlighted model scored {{model}} and the baseline scored "
+"{{baseline}}. Lower CRPS is better. These scores cover the whole "
+"evaluation. Look at past forecasts in your province before deciding whether "
+"to use a model there."
+msgstr ""
+"The highlighted model scored {{model}} and the baseline scored "
+"{{baseline}}. Lower CRPS is better. These scores cover the whole "
+"evaluation. Look at past forecasts in your province before deciding whether "
+"to use a model there."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Use the task feedback forms only for steps you tried in the app. You can "
+"return to your own evaluation when it is ready."
+msgstr ""
+"Use the task feedback forms only for steps you tried in the app. You can "
+"return to your own evaluation when it is ready."
 
 #: material/metrics/crps/src/slides.tsx
 msgid "Close and sharp"
@@ -23032,6 +23479,10 @@ msgid "last {{date}}"
 msgstr "last {{date}}"
 
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+msgid "Session 5 · Decision support setup"
+msgstr "Session 5 · Decision support setup"
+
+#: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Session 1 · Live"
 msgstr "Session 1 · Live"
 
@@ -23108,6 +23559,12 @@ msgid "{{session}} ({{participants}}, last {{date}})"
 msgstr "{{session}} ({{participants}}, last {{date}})"
 
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+msgid "{{count}} participant sent feedback."
+msgid_plural "{{count}} participant sent feedback."
+msgstr[0] "{{count}} participant sent feedback."
+msgstr[1] "{{count}} participants sent feedback."
+
+#: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "{{count}} people answered. Hardest questions first."
 msgid_plural "{{count}} people answered. Hardest questions first."
 msgstr[0] "{{count}} person answered. Hardest questions first."
@@ -23138,8 +23595,8 @@ msgid "Quiz results"
 msgstr "Quiz results"
 
 #: material/for-trainers/quiz-results/src/slides.tsx
-msgid "Where people go wrong"
-msgstr "Where people go wrong"
+msgid "Practice results and feedback"
+msgstr "Practice results and feedback"
 
 #: material/for-trainers/quiz-results/src/slides.tsx
 msgid "Results"
@@ -23155,11 +23612,11 @@ msgstr "Running a practice"
 
 #: material/for-trainers/quiz-results/src/slides.tsx
 msgid ""
-"For each question: how many got it right on their first try, and which "
-"wrong answers they picked first. The hardest questions come first."
+"Choose a presentation and session to see quiz results, task ratings and "
+"comments."
 msgstr ""
-"For each question: how many got it right on their first try, and which "
-"wrong answers they picked first. The hardest questions come first."
+"Choose a presentation and session to see quiz results, task ratings and "
+"comments."
 
 #: material/for-trainers/quiz-results/src/slides.tsx
 msgid "What people said about the slides"

@@ -1,0 +1,20 @@
+.task-feedback .field-label {
+    font-size: 22px;
+}
+.task-feedback .field-help {
+    font-size: 18px;
+}
+.task-options, .task-submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+}
+.task-options .check {
+    min-height: 36px;
+    cursor: pointer;
+}
+.task-options input {
+    width: 18px;
+    height: 18px;
+}

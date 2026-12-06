@@ -134,6 +134,24 @@ describe('readLive', () => {
 });
 
 describe('the service', () => {
+    it('saves one task response across retries and concurrent tabs, without returning earlier text', async () => {
+        const { db, base } = await start('secret', 20);
+        const send = (body: unknown) => fetch(`${base}/answers/once`, { method: 'POST', body: JSON.stringify(body) });
+        const comment = answer({ question: 'expectation', text: 'I expected a forecast' });
+        const repeated = await Promise.all([send(comment), send(comment)]);
+        expect(repeated.map(response => response.status).sort()).toEqual([200, 201]);
+        const conflict = await send({ ...comment, text: 'A different answer' });
+        expect(conflict.status).toBe(409);
+        expect(await conflict.json()).toEqual({ error: 'already answered' });
+        expect((await send({ ...comment, session: 'SECOND' })).status).toBe(201);
+        const rating = answer({ question: 'ease', choice: 0, correct: undefined });
+        const conflicting = await Promise.all([send(rating), send({ ...rating, choice: 1 })]);
+        expect(conflicting.map(response => response.status).sort()).toEqual([201, 409]);
+        const { questions } = readResults(db, comment.presentation, 'MW-2026-11');
+        expect(questions.find(item => item.question === 'expectation')?.texts).toHaveLength(1);
+        expect(questions.find(item => item.question === 'ease')?.allPicks).toHaveLength(1);
+    });
+
     it('serves live totals without a key, but only for live session codes', async () => {
         const { base, post } = await start('secret');
         await post(answer({ presentation: 'demo', session: 'LIVE-ABC123', question: 'q', choice: 1 }));

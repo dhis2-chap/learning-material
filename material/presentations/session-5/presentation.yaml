@@ -1,0 +1,16 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Trying the decision support setup"
+label: "Session 5"
+kind: practice
+summary: "Try the experimental Modeling App flow with dengue training data. Compare a model with a baseline, decide whether you would use it, and tell us where you got stuck."
+audience: [district-health-officer, hmis-staff, epidemiologist, implementer]
+level: intermediate
+duration: 30
+delivery: [self-paced]
+data: chap
+builds-on: [session-2, session-4]
+tags: [webinar, modeling-app, evaluation, dengue]
+topics: [modeling-app-user-flow]
+port: 5329

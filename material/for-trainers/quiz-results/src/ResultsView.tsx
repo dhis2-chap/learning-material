@@ -7,6 +7,7 @@ import { ALL_QUESTIONS as SESSION_3_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_3_F
 import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
 import { OPEN_QUESTION as SESSION_2_OPEN, RESULT_QUESTIONS as SESSION_2_QUESTIONS } from '@learning-material/session-2-practice/questions';
 import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/guided-setup/questions';
+import { OPEN_QUESTIONS as SESSION_5_COMMENTS, RESULT_QUESTIONS as SESSION_5_POLLS } from '@learning-material/session-5/questions';
 
 /**
  * Presentations whose answers are saved: practice sets, and live sessions (their sessions are the LIVE-… codes).
@@ -15,6 +16,7 @@ import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/
 const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open: { id: string; question: string }[] }[] = [
     { slug: 'session-1-practice', title: N_('Session 1 · Practice'), questions: SESSION_1_QUESTIONS, open: [SESSION_1_OPEN] },
     { slug: 'session-2-practice', title: N_('Session 2 · Practice'), questions: SESSION_2_QUESTIONS, open: [SESSION_2_OPEN] },
+    { slug: 'session-5', title: N_('Session 5 · Decision support setup'), questions: SESSION_5_POLLS, open: SESSION_5_COMMENTS },
     {
         slug: 'session-1',
         title: N_('Session 1 · Live'),
@@ -187,7 +189,7 @@ const QuestionCard = ({ question, result }: { question: QuizQuestion; result?: Q
                                 <span style={{ width: percent(count, firstTotal) === '–' ? '0%' : percent(count, firstTotal) }} />
                             </span>
                             <span className="result-count">
-                                {later > 0 && !option.correct
+                                {isPoll ? count : later > 0 && !option.correct
                                     ? i18n.t('{{first}} first · {{later}} later', { first: count, later })
                                     : i18n.t('{{first}} first', { first: count })}
                             </span>
@@ -195,7 +197,7 @@ const QuestionCard = ({ question, result }: { question: QuizQuestion; result?: Q
                     );
                 })}
             </ul>
-            {retries > 0 && <p className="muted">{i18n.t('{{retries}} later picks after a wrong first answer.', { retries })}</p>}
+            {!isPoll && retries > 0 && <p className="muted">{i18n.t('{{retries}} later picks after a wrong first answer.', { retries })}</p>}
         </article>
     );
 };
@@ -259,7 +261,9 @@ export const ResultsView = () => {
             {results && (
                 <>
                     <p className="summary-score">
-                        {!session
+                        {practice.questions.every(question => !question.options.some(option => option.correct))
+                            ? i18n.t('{{count}} participant sent feedback.', { count: results.participants, defaultValue_plural: '{{count}} participants sent feedback.' })
+                            : !session
                             ? i18n.t('{{count}} people answered. Hardest questions first.', {
                                 count: results.participants,
                                 defaultValue: '{{count}} person answered. Hardest questions first.',

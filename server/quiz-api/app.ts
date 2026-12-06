@@ -431,8 +431,13 @@ export interface AppOptions {
 
 /** The request handler. Paths are the same with or without the /quiz-api prefix, so a proxy may strip it or not. */
 export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.now }: AppOptions) => {
-    const insert = db.prepare(`INSERT INTO answers (received_at, presentation, session, participant, question, attempt, choice, label, correct, text)
-                               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    const insertAnswer = 'INSERT INTO answers (received_at, presentation, session, participant, question, attempt, choice, label, correct, text)';
+    const insert = db.prepare(`${insertAnswer} VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    const sameQuestion = 'presentation = ? AND session = ? AND participant = ? AND question = ?';
+    // A single SQLite write makes retries and simultaneous submissions from two tabs safe.
+    const insertFirst = db.prepare(`${insertAnswer} SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        WHERE NOT EXISTS (SELECT 1 FROM answers WHERE ${sameQuestion})`);
+    const firstMatches = db.prepare(`SELECT choice IS ? AND text IS ? AS matches FROM answers WHERE ${sameQuestion} ORDER BY id LIMIT 1`);
     const allow = rateLimiter(answersPerMinute, now);
     const findRoom = db.prepare('SELECT presentation, key_hash AS keyHash FROM rooms WHERE session = ?');
     const addRoom = db.prepare('INSERT INTO rooms (session, presentation, key_hash, created_at) VALUES (?, ?, ?, ?)');
@@ -445,7 +450,7 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.n
         try {
             if (path === '/health' && req.method === 'GET') return send(res, 200, { ok: true });
 
-            if (path === '/answers' && req.method === 'POST') {
+            if ((path === '/answers' || path === '/answers/once') && req.method === 'POST') {
                 const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
                 if (!allow(address)) return send(res, 429, { error: 'too many answers, wait a minute' });
                 const raw = await readBody(req);
@@ -458,10 +463,20 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, now = Date.n
                 }
                 const answer = parseAnswer(body);
                 if (typeof answer === 'string') return send(res, 400, { error: answer });
-                insert.run(
+                const values = [
                     new Date(now()).toISOString(), answer.presentation, answer.session, answer.participant, answer.question,
                     answer.attempt, answer.choice, answer.label, answer.correct === null ? null : Number(answer.correct), answer.text,
-                );
+                ];
+                if (path === '/answers/once') {
+                    const key = [answer.presentation, answer.session, answer.participant, answer.question];
+                    if (!insertFirst.run(...values, ...key).changes) {
+                        // Confirm the submitted value only. Previous private text stays behind the results key.
+                        const previous = firstMatches.get(answer.choice, answer.text, ...key);
+                        return previous?.matches ? send(res, 200, { ok: true }) : send(res, 409, { error: 'already answered' });
+                    }
+                } else {
+                    insert.run(...values);
+                }
                 return send(res, 201, { ok: true });
             }
 

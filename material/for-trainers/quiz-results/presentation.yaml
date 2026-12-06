@@ -1,9 +1,9 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
 # material/vocabulary.yaml; the site filters on them.
-title: "Where people go wrong"
+title: "Practice results and feedback"
 label: "Quiz results"
 kind: tool
-summary: "Where participants get practice questions wrong, per session. Needs the results key."
+summary: "Quiz answers, task ratings and comments for each session. Trainers need the results key."
 audience: [trainer]
 level: intro
 duration: 10 # minutes

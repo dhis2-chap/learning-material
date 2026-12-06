@@ -12,7 +12,7 @@ import {
     resetPresenterCode,
     revealLiveQuestion,
     selfPacedCodeFromUrl,
-    sendLive,
+    sendAnswer,
     usePresenterCode,
     type Leaderboard,
     type LiveResult,
@@ -407,7 +407,7 @@ const useSendAnswer = (presentation: string, code: string) => {
     const send = (question: LiveQuestion) => async (answer: { choice?: number; text?: string }) => {
         const attempts = (sent[question.id]?.attempts ?? 0) + 1;
         const option = answer.choice === undefined ? undefined : question.options?.[answer.choice];
-        const ok = await sendLive({
+        const ok = await sendAnswer({
             presentation,
             session: code,
             question: question.id,
@@ -607,7 +607,7 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
         } catch {
             // No storage: send anyway; the slide counts each phone once.
         }
-        void sendLive({ presentation: presentation.slug, session: code, question: JOINED_QUESTION, attempt: 1, choice: 0 }).then(ok => {
+        void sendAnswer({ presentation: presentation.slug, session: code, question: JOINED_QUESTION, attempt: 1, choice: 0 }).then(ok => {
             if (!ok) return;
             setJoined(true);
             try {

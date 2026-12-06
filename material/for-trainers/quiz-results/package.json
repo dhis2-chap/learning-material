@@ -20,6 +20,7 @@
     "@learning-material/session-2": "workspace:*",
     "@learning-material/session-2-practice": "workspace:*",
     "@learning-material/session-3": "workspace:*",
+    "@learning-material/session-5": "workspace:*",
     "@tanstack/react-query": "^4.42.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
