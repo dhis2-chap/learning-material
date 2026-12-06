@@ -1,6 +1,6 @@
 ---
 name: translate
-description: Translate the learning material into a language (French, Portuguese, ...) with agents, and upload it to Transifex as unreviewed translations for people to review. Use when the user asks to translate presentations, fill in a language, or translate new text after slides changed.
+description: Translate the learning material into a language (French, Portuguese, ...) with agents, and upload it to Transifex as unreviewed translations for people to review. Use when the user asks to translate a new or changed presentation, translate presentations, fill in a language, or translate new text after slides changed. Needs no Transifex access.
 ---
 
 # Translating the learning material
@@ -9,9 +9,27 @@ Translations are made where people make them, in Transifex (AGENTS.md, "Translat
 good first version: it goes up **unreviewed**, and people who know the language review it there. What makes it good:
 one glossary a language, the slide around each text, a second agent that checks the first, and a look at the slides.
 
-## Steps
+**No Transifex access is needed.** The translations go into `i18n/<lang>.po` in the repository and are committed with
+the slides; `pnpm translations:sync` (the workflow `sync-translations.yml`, or a maintainer) uploads to Transifex the
+ones it has no translation for yet, and brings back what translators changed there. A text Transifex has translated
+keeps its translation: to change one, change it in Transifex, or ask a maintainer.
 
-1. **Get what Transifex has**: `tx pull --branch main -l <lang> -f`. It writes `i18n/<lang>.po`, with what people
+## A new or changed presentation
+
+The usual case: only its new texts, into the languages there are (`ls i18n/*.po`, French and Portuguese now).
+
+1. `pnpm i18n`, so `i18n/en.pot` has the new texts. Text the presentation shares with others (a slide taken with
+   `takeSlides`, "Take home", ...) is translated already.
+2. For each language: `node scripts/translate.mjs batches <lang> <dir>` gives only the texts `i18n/<lang>.po` has no
+   translation for. Then steps 4 and 6 below: one agent translates, another checks. Then step 7 for the presentation
+   only: `pnpm export <slug> --pdf --lang <lang>` against the English.
+3. Commit `i18n/en.pot` and `i18n/<lang>.po` with the presentation. Run `pnpm check` first: it fails on a translation
+   that loses a `{{value}}` or a tag. The sync uploads them as unreviewed; nothing more to do.
+
+## A whole language
+
+1. **Get what Transifex has**: `i18n/<lang>.po` in the repository is what Transifex had at the last sync; for a new
+   language a maintainer runs `tx pull --branch main -l <lang> -f`. It has what people
    translated already (keep it unless it is wrong for this text) and the language's plural forms (French and
    Portuguese have 3 in Transifex: one, many, other; "many" is for millions and is the same as "other").
 2. **Glossary**: `glossary-<lang>.md` next to this file: style (register, typography, what stays English) and the
@@ -35,13 +53,12 @@ one glossary a language, the slide around each text, a second agent that checks 
 7. **Look at the slides**: `pnpm export --all --pdf --lang <lang>` against the same in English. A slide on more
    pages, or cut off, only in the translation: shorten the translation (never the font). Open a few decks with
    `?lang=<lang>` in `pnpm dev`.
-8. **Upload**: `tx push -t --branch main -l <lang>`. Uploaded translations are unreviewed in Transifex; do not mark
-   them reviewed. Check the language's numbers there (translated, reviewed 0).
-9. **Bring them in**: `tx pull --branch main -l <lang> -f`, delete the `# Translators:` names at the top of the file
-   (no personal details in the repository), and commit `i18n/<lang>.po`. The language now shows in the top bar.
-
-After slides change: `pnpm i18n`, `tx push -s --branch main`, then the steps above without `--all`, for only the new
-texts.
+8. **Commit** `i18n/<lang>.po` (and the glossary). The language now shows in the top bar and on the overview.
+9. **Upload**: the sync after the push (`.github/workflows/sync-translations.yml`), or `pnpm translations:sync` with a
+   Transifex token (`--dry-run` first: it lists what it would upload). It uploads them unreviewed, brings the file back
+   without the translators' names (no personal details in the repository), and never overwrites a translation
+   Transifex has. Do not mark uploaded translations reviewed. To replace translations Transifex has (a language
+   redone, texts shortened), a maintainer runs `tx push -t --branch main -l <lang>`, then `pnpm translations:sync`.
 
 ## What a translator agent is told
 

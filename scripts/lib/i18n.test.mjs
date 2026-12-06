@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogToBundle } from '../../config/translations.ts';
 import { gettextToI18next } from 'i18next-conv';
-import { catalogProblems, entriesOf, extract, potBody, potCreated, potOf, translationProblems, unmarkedText } from './i18n.mjs';
+import { catalogProblems, entriesOf, extract, potBody, potCreated, potOf, translationProblems, newTranslations, unmarkedText, withoutTranslatorNames } from './i18n.mjs';
 
 const source = `
 const PARTS = [N_('What is a model?'), N_('Metrics')];
@@ -118,5 +118,36 @@ describe('catalogProblems', () => {
             'msgid "Read the <strong>bands</strong> in a plot."\nmsgstr "Lisez les <strong>bandes</strong>."\n',
         ].join('\n'));
         expect(catalogProblems(pot, catalog)).toEqual(['"{{count}} points ahead" [2]: values none, not {{count}}']);
+    });
+});
+
+describe('withoutTranslatorNames', () => {
+    it('drops the translators and the last translator, and keeps the rest', () => {
+        const po = '# Translators:\n# A Person <a@example.org>, 2026\n# \nmsgid ""\nmsgstr ""\n"Project-Id-Version: learning-material\\n"\n"Last-Translator: A Person, 2026\\n"\n"Language: fr\\n"\n\nmsgid "Pen"\nmsgstr "Stylo"\n';
+        const clean = withoutTranslatorNames(po);
+        expect(clean).not.toMatch(/Person|example/);
+        expect(clean.startsWith('msgid ""')).toBe(true);
+        expect(clean).toContain('"Language: fr\\n"');
+        expect(clean).toContain('msgstr "Stylo"');
+    });
+});
+
+describe('newTranslations', () => {
+    const pot = { 'Pen': { msgid: 'Pen', msgstr: [''] }, 'Hello {{name}}': { msgid: 'Hello {{name}}', msgstr: [''] }, 'Export': { msgid: 'Export', msgstr: [''] } };
+    it('takes only what Transifex has not translated, for texts still in en.pot', () => {
+        const local = {
+            Pen: { msgid: 'Pen', msgstr: ['Crayon'] }, // Transifex has its own: it stays
+            'Hello {{name}}': { msgid: 'Hello {{name}}', msgstr: ['Bonjour {{name}}'] }, // new
+            Export: { msgid: 'Export', msgstr: [''] }, // not translated here either
+            Gone: { msgid: 'Gone', msgstr: ['Parti'] }, // no longer in en.pot
+        };
+        const remote = { Pen: { msgid: 'Pen', msgstr: ['Stylo'] }, 'Hello {{name}}': { msgid: 'Hello {{name}}', msgstr: [''] } };
+        const { added, problems } = newTranslations(pot, local, remote);
+        expect(added.map(entry => entry.msgid)).toEqual(['Hello {{name}}']);
+        expect(problems).toEqual([]);
+    });
+    it('names a new translation that would break a slide', () => {
+        const { problems } = newTranslations(pot, { 'Hello {{name}}': { msgid: 'Hello {{name}}', msgstr: ['Bonjour {{nom}}'] } }, {});
+        expect(problems).toHaveLength(1);
     });
 });

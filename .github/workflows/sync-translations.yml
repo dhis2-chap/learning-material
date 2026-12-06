@@ -1,0 +1,113 @@
+# Keeps i18n/ and Transifex (hisp-uio/modeling-app, learning-material-en-pot) in step, so nobody needs Transifex
+# access to have their presentation translated: `pnpm translations:sync` uploads the new texts of i18n/en.pot and the
+# translations made in the repository for texts Transifex has none for (the translate skill), then downloads every
+# language in i18n/ and commits what changed to main, without the translators' names.
+#
+# It runs after a push to main that changes i18n/, once a day for what translators did in Transifex, and by hand.
+# It needs a Transifex API token in the repository secret TX_TOKEN; without one it does nothing. What people
+# translated or reviewed in Transifex is never overwritten from here (scripts/sync-translations.mjs).
+
+name: Sync translations
+
+on:
+  push:
+    branches: [main]
+    paths: [i18n/**]
+  schedule:
+    # Once a day, off the full hour, where GitHub drops more scheduled runs. UTC.
+    - cron: "47 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the downloaded translations to main
+  actions: write # start the deploy: a commit made with GITHUB_TOKEN does not start it
+
+concurrency:
+  group: sync-translations
+  cancel-in-progress: false
+
+env:
+  # The Transifex CLI, as maintainers use it (tx --version).
+  TX_VERSION: v1.6.17
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: See whether there is a Transifex token
+        id: token
+        env:
+          TX_TOKEN: ${{ secrets.TX_TOKEN }}
+        run: |
+          if [ -n "$TX_TOKEN" ]; then
+            echo "set=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No TX_TOKEN secret: nothing to do. A maintainer runs pnpm translations:sync instead."
+            echo "set=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: steps.token.outputs.set == 'true'
+        with:
+          persist-credentials: false
+          ref: main
+          submodules: true
+          # As in deploy.yml: a token that can read the chap-blocks submodule (a workspace package pnpm installs).
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0; pnpm version from packageManager
+        if: steps.token.outputs.set == 'true'
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.token.outputs.set == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - if: steps.token.outputs.set == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the Transifex CLI
+        if: steps.token.outputs.set == 'true'
+        run: |
+          curl -fsSL "https://github.com/transifex/cli/releases/download/$TX_VERSION/tx-linux-amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP" tx
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Sync with Transifex
+        if: steps.token.outputs.set == 'true'
+        env:
+          TX_TOKEN: ${{ secrets.TX_TOKEN }}
+        run: pnpm translations:sync
+
+      - name: Check the translations
+        if: steps.token.outputs.set == 'true'
+        run: pnpm i18n --check
+
+      # Through the API, a commit a file, so they land on top of whatever main is now, with no pull or rebase.
+      - name: Commit what changed to main
+        id: commit
+        if: steps.token.outputs.set == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changed=$(git status --porcelain -- i18n | awk '{print $2}' | grep '\.po$' || true)
+          if [ -z "$changed" ]; then
+            echo "i18n/ is as Transifex has it."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for file in $changed; do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=main" --jq .sha 2>/dev/null || true)
+            jq -n --arg message "chore(i18n): $(basename "$file" .po) from Transifex" \
+                  --arg content "$(base64 -w0 "$file")" \
+                  --arg sha "$sha" \
+                  '{message: $message, content: $content, branch: "main"} + (if $sha == "" then {} else {sha: $sha} end)' \
+              | gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq .commit.html_url
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Start the deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

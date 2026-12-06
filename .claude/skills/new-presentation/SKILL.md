@@ -66,6 +66,8 @@ it from the sources (Jira, chap-first-brain), dating what you write under "Where
   see what the server has and pick the data that shows each slide's point best (default: the shared dataset,
   `CHAP_REQUESTS`: prediction setup 2 on master, province `XKGgynPS1WZ`, which `pnpm new` already copies in).
   Synthetic data only when the user explicitly asks for it.
+- **Languages**: English only, or also translated (French, Portuguese: the languages in `i18n/`). Translation is
+  step 6; it needs no Transifex access.
 - **Builds on**: which earlier presentation participants have seen. `pnpm dev` lists them by collection; read their
   `src/slides.tsx`. This becomes `builds-on`.
 
@@ -150,7 +152,15 @@ use and an inconsistent claim about which model makes the forecast.
 Without a clone of chap-first-brain, run the same review with the terminology from dhis2-chap/user-stories in place
 of the vault's two files, and tell the user that the check against the vault was not made.
 
-## 6. Verify
+## 6. Translate (when the user wants it in other languages)
+
+Once the English is final (after step 5): the `translate` skill, "A new or changed presentation". It translates only
+the new texts, into `i18n/<lang>.po`, each checked by a second agent and looked at on the exported slides, to be
+committed with the presentation. After the push the sync (`sync-translations.yml`) uploads them to Transifex as
+unreviewed, for people who know the language to review there. Translating before the text is final means doing it
+twice: a changed English text is a new text.
+
+## 7. Verify
 
 ```sh
 pnpm check          # also checks presentation.yaml against vocabulary.yaml
@@ -162,7 +172,7 @@ Open it and click through every slide: no console errors, interactions respond, 
 (≤760px). If a slide states a number from synthetic data, add a test like the "comparisons on the bundled data"
 block in `packages/teaching/src/__tests__/teaching.test.ts`, so the text stays true.
 
-## 7. Ship (only when the user asks)
+## 8. Ship (only when the user asks)
 
 Commit and push to `main` when the user asks; every push to `main` builds the site and deploys it to chap-sandbox
 (`.github/workflows/deploy.yml`). Use a branch and a pull request only when the user wants one. Before committing,

@@ -21,7 +21,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, the thumbs and comments readers leave under each slide (read there too), and live answers from phones (`LivePoll`, codes `LIVE-…`) with the live quiz leaderboard. Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
 | `templates/presentation` | What `pnpm new` copies |
-| `i18n/` | `en.pot`, the text to translate of all learning material (written by `pnpm i18n`), and `<lang>.po`, the translations Transifex sends back; see "Translations" |
+| `i18n/` | `en.pot`, the text to translate of all learning material (written by `pnpm i18n`), and `<lang>.po`, the translations, kept in step with Transifex by `pnpm translations:sync`; see "Translations" |
 | `templates/topic` | What `pnpm new:topic` copies |
 | `.claude/skills/new-presentation` | The skill for writing a tailored presentation |
 | `.claude/skills/live-responses` | The skill for live quizzes, polls and feedback answered from phones through a QR code |
@@ -204,12 +204,17 @@ offers every language in `i18n/`, so pull only the languages in use (`tx pull --
   the same in every language (a product name alone, code) is written `{'DHIS2'}`.
 - `pnpm i18n` writes `i18n/en.pot`; commit it with the change. `pnpm check` fails when it is behind the code or when text is written straight into JSX. `?lang=pseudo` (development only) puts ⟦ ⟧ around
   every translated text, so text that was missed stands out.
-- A first translation by agents follows the `translate` skill: one glossary a language, each batch checked by a
-  second agent, the slides compared with English, uploaded to Transifex unreviewed for people to review there.
-  `pnpm i18n --check` fails on a translation that loses or misspells a `{{value}}` or a tag.
-- Never edit `en.pot` or a `.po` file by hand: translations are made in Transifex. Until the DHIS2 apps team sets up
-  its sync for this repository (as dhis2-bot does for chap-frontend), a maintainer runs `tx push -s --branch main` and
-  `tx pull --branch main`, as Chap Core does.
+- To have a new presentation in French or Portuguese, use the `translate` skill once the English is final; it needs
+  no Transifex access. Agents translate only the texts that have no translation yet, with one glossary a language
+  (`.claude/skills/translate/glossary-<lang>.md`), each batch checked by a second agent and the slides compared with
+  English, into `i18n/<lang>.po`, committed with the presentation. `pnpm i18n --check` fails on a translation that
+  loses or misspells a `{{value}}` or a tag.
+- `pnpm translations:sync` keeps `i18n/` and Transifex in step: it uploads `en.pot` and the translations Transifex has
+  none for (unreviewed, for people to review there), then downloads every language in `i18n/` without the
+  translators' names. It never overwrites a translation Transifex has: those are changed in Transifex. The workflow
+  `sync-translations.yml` runs it after a push that changes `i18n/` and once a day, with the `TX_TOKEN` secret.
+- Never edit `en.pot` or a `.po` file by hand: `en.pot` is written by `pnpm i18n`, translations come from the
+  `translate` skill (`scripts/translate.mjs`) or from Transifex.
 - "Edit text" changes the English source, so it shows only on the English slides. A text with a value in it
   (`{{name}}`) is changed in the source.
 - What is not translated: the overview pages, `presentation.yaml`, topics and series, the glossary (its terms come
@@ -246,6 +251,8 @@ pnpm export <slug>|<collection>|--all [--pdf] [--pptx] [--every-step] [--lang fr
                              # the same in the browser)
 pnpm sync:terminology        # bring in the team's terms from dhis2-chap/user-stories for the glossary page
                              # (--check: fail if the saved copy is behind; a workflow runs the sync on a schedule)
+pnpm translations:sync [--dry-run]  # upload new texts and translations to Transifex, download every language
+                             # (needs a Transifex token; sync-translations.yml runs it with TX_TOKEN)
 pnpm i18n [--check] [<folder>]  # extract the text to translate to i18n/en.pot
                              # (--check: fail if it is behind, or if text is not marked)
 pnpm check                   # typecheck, lint, tests, translations, build every presentation and the site

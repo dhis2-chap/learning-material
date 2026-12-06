@@ -17,6 +17,7 @@
     "export": "tsx scripts/export.ts",
     "sync:terminology": "node scripts/sync-terminology.mjs",
     "i18n": "node scripts/i18n.mjs",
+    "translations:sync": "node scripts/sync-translations.mjs",
     "build": "pnpm --filter \"./material/*/*\" -r build",
     "build:site": "pnpm build && node scripts/assemble-site.mjs",
     "preview": "pnpm build:site && npx --yes serve site",

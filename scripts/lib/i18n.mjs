@@ -142,3 +142,30 @@ export const catalogProblems = (pot, po) => {
         });
     });
 };
+
+/**
+ * A `<lang>.po` from Transifex without the names of the people who translated it: the `# Translators:` comment at the
+ * top and the `Last-Translator` header. The repository is public; the names stay in Transifex.
+ */
+export const withoutTranslatorNames = po => po.replace(/^(#.*\n)+/, '').replace(/^"Last-Translator: [^"\n]*"\n/m, '');
+
+const translated = entry => Boolean(entry?.msgstr?.length) && entry.msgstr.every(Boolean);
+
+/**
+ * The translations of `local` (a parsed `<lang>.po`, its `translations['']`) that `remote` (what Transifex has) has
+ * none for, for texts `pot` still has: `{ added: [entry], problems: ["<msgid>: <problem>"] }`, the problems being those
+ * that would break a slide. A text Transifex has translated is never in `added`, whatever the repository says.
+ */
+export const newTranslations = (pot, local, remote) => {
+    const problems = [];
+    const added = Object.values(local).filter(entry => {
+        const source = pot[entry.msgid];
+        if (!entry.msgid || !source || !translated(entry) || translated(remote[entry.msgid])) return false;
+        entry.msgstr.forEach((text, form) => {
+            const english = source.msgid_plural ? source.msgstr[Math.min(form, 1)] : entry.msgid;
+            for (const problem of translationProblems(english, text)) problems.push(`${JSON.stringify(entry.msgid)}: ${problem}`);
+        });
+        return true;
+    });
+    return { added, problems };
+};
