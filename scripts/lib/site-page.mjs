@@ -21,8 +21,11 @@ const styles = `
       header { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: white; border-bottom: 1px solid var(--line); color: var(--ink); }
       header a { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
       header img { height: 26px; }
-      .language { position: relative; display: flex; align-items: center; margin-left: auto; color: var(--muted); }
-      .language:hover, .language:focus-within { color: var(--accent); }
+      .language { display: flex; align-items: center; gap: 10px; margin-left: auto; color: var(--muted); font-size: 14px; }
+      .language-box { position: relative; display: flex; align-items: center; }
+      .language-box:hover, .language-box:focus-within { color: var(--accent); }
+      .language-note { margin: 0; padding: 8px 24px; border-bottom: 1px solid var(--line); background: var(--accent-soft); color: var(--ink); font-size: 14px; text-align: right; }
+      @media (max-width: 560px) { .language-label { display: none; } .language-note { text-align: left; } }
       .language svg { position: absolute; left: 11px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; pointer-events: none; }
       .language select { padding: 7px 30px 7px 34px; border: 1px solid var(--line); border-radius: 8px; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%235c6977' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center / 16px; color: inherit; font: inherit; font-size: 14px; cursor: pointer; appearance: none; -webkit-appearance: none; }
       .language select:hover { border-color: var(--accent); }
@@ -127,6 +130,15 @@ const languageName = code => {
     }
 };
 
+/** The name of a language in English, for the line under the header: `fr` is "French". */
+const englishName = code => {
+    try {
+        return new Intl.DisplayNames(['en'], { type: 'language' }).of(code.replace(/_/g, '-')) ?? code;
+    } catch {
+        return code;
+    }
+};
+
 /**
  * The language to open presentations in. The pages stay in English; the choice is kept in the browser, under the key
  * the deck's own language switch uses (LANGUAGE_KEY in packages/deck/src/i18n.ts), and added to every link to a
@@ -134,12 +146,17 @@ const languageName = code => {
  */
 const languagePicker = () => {
     const codes = languages();
-    if (codes.length < 2) return { html: '', script: '' };
+    if (codes.length < 2) return { html: '', note: '', script: '' };
     const html = `
-      <label class="language" title="Language of the presentations">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
-        <select aria-label="Language of the presentations">${codes.map(code => `<option value="${attr(code)}">${escapeHtml(languageName(code))}</option>`).join('')}</select>
+      <label class="language">
+        <span class="language-label">Presentations in</span>
+        <span class="language-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <select aria-label="Language of the presentations">${codes.map(code => `<option value="${attr(code)}" data-english="${attr(englishName(code))}">${escapeHtml(languageName(code))}</option>`).join('')}</select>
+        </span>
       </label>`;
+    const note = `
+    <p class="language-note" hidden>The presentations open in <strong></strong>. This page is in English.</p>`;
     const script = `
     <script>
       (() => {
@@ -151,8 +168,11 @@ const languagePicker = () => {
         let saved = null;
         try { saved = known(localStorage.getItem(KEY)); } catch {}
         if (fromUrl) remember(fromUrl);
+        const note = document.querySelector('.language-note');
         const apply = language => {
           select.value = language;
+          note.hidden = language === 'en';
+          note.querySelector('strong').textContent = select.selectedOptions[0]?.dataset.english ?? language;
           document.querySelectorAll('a[data-deck]').forEach(link => {
             const url = new URL(link.getAttribute('href'), location.href);
             if (language === 'en') url.searchParams.delete('lang');
@@ -164,7 +184,7 @@ const languagePicker = () => {
         apply(fromUrl ?? saved ?? 'en');
       })();
     </script>`;
-    return { html, script };
+    return { html, note, script };
 };
 
 /** The page around any content: head, header bar and styles. `up` is the relative path to the site root. */
@@ -181,7 +201,7 @@ const shell = ({ up, title, description, body, script = '' }) => {
     <style>${styles}    </style>
   </head>
   <body>
-    <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> learning material</a>${language.html}</header>
+    <header><a href="${up}"><img src="${up}chap-icon.svg" alt="" /><strong>Chap</strong> learning material</a>${language.html}</header>${language.note}
     <main>${body}
     </main>
     <footer>The material is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: give credit to Chap learning material. The code is under GPL-3.0, in <a href="https://github.com/dhis2-chap/learning-material">dhis2-chap/learning-material</a>.</footer>${language.script}${script}
