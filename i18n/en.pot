@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T10:07:47.075Z\n"
+"POT-Creation-Date: 2026-12-06T11:17:02.054Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -164,6 +164,24 @@ msgstr "Making PowerPoint…"
 #: packages/deck/src/Export.tsx
 msgid "Download PowerPoint"
 msgstr "Download PowerPoint"
+
+#: packages/deck/src/Export.tsx
+msgid "Making the file…"
+msgstr "Making the file…"
+
+#: packages/deck/src/Export.tsx
+msgid "For Google Slides"
+msgstr "For Google Slides"
+
+#: packages/deck/src/Export.tsx
+msgid ""
+"{{file}} is downloaded. <link>Open a new presentation in Google "
+"Slides</link>, then choose File, Import slides, Upload, pick the file and "
+"import all slides."
+msgstr ""
+"{{file}} is downloaded. <link>Open a new presentation in Google "
+"Slides</link>, then choose File, Import slides, Upload, pick the file and "
+"import all slides."
 
 #: packages/deck/src/Export.tsx
 msgid ""

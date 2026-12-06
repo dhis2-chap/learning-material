@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Exporting, PresentationSlug } from './context';
 import {
     EXPORT_HEIGHT,
@@ -15,6 +15,7 @@ import {
 import { exportTasksDone } from './exportTasks';
 import { fitZoom } from './fit';
 import { i18n, languageQuery } from './i18n';
+import { rich } from './rich';
 import type { Presentation } from './types';
 import './export.css';
 
@@ -51,6 +52,9 @@ const requestsDone = async () => {
     while (requests > 0) await new Promise(resolve => window.setTimeout(resolve, 100));
 };
 const sleep = (ms: number) => new Promise<void>(resolve => window.setTimeout(resolve, ms));
+
+/** A new, empty presentation in Google Slides, to import the PowerPoint file into. */
+const GOOGLE_SLIDES_NEW = 'https://docs.google.com/presentation/create';
 
 /** Safari: html-to-image's first picture of a page can miss the images in it, so it is taken twice there. */
 const isSafari = () => /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
@@ -344,6 +348,14 @@ const useFrameScale = () => {
     return scale;
 };
 
+/** A button on the export page that shows a spinner while what it waits for is under way. */
+const ExportButton = ({ primary = false, working, disabled, onClick, children }: { primary?: boolean; working: boolean; disabled: boolean; onClick: () => void; children: ReactNode }) => (
+    <button type="button" className={`button${primary ? ' button-primary' : ''} export-button`} onClick={onClick} disabled={disabled} aria-busy={working}>
+        {working && <span className="export-spinner" aria-hidden="true" />}
+        {children}
+    </button>
+);
+
 /**
  * The export page (`?export`): save as PDF or download PowerPoint, with a preview of the pages. The pages are drawn in
  * a frame exactly one page in size, so the slides are laid out as on the printed page whatever the size of the window.
@@ -351,8 +363,10 @@ const useFrameScale = () => {
 export const ExportShell = ({ presentation }: { presentation: Presentation }) => {
     const [everyStep, setEveryStep] = useState(false);
     const [summary, setSummary] = useState<ExportSummary | null>(null);
-    const [busy, setBusy] = useState(false);
+    /** The file being made, for which button. */
+    const [busy, setBusy] = useState<'pptx' | 'slides' | null>(null);
     const [failed, setFailed] = useState(false);
+    const [forSlides, setForSlides] = useState<string | null>(null);
     const frameRef = useRef<HTMLIFrameElement>(null);
     const scale = useFrameScale();
     const frameWindow = () => frameRef.current?.contentWindow as (Window & ExportWindow) | null | undefined;
@@ -386,19 +400,23 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
         return () => window.removeEventListener('keydown', onKey);
     });
 
-    const pptx = async () => {
+    // For Google Slides the file is made first and the reader opens Slides from a link: a tab opened at the click
+    // would put this page in the background, where the browser slows the drawing of the pictures to a halt.
+    const pptx = async ({ googleSlides = false } = {}) => {
         const target = frameWindow()?.chapExport;
         if (!target) return;
-        setBusy(true);
+        setBusy(googleSlides ? 'slides' : 'pptx');
         setFailed(false);
+        setForSlides(null);
         try {
             await target.ready;
             await target.downloadPptx();
+            if (googleSlides) setForSlides(exportFileName(presentation.slug, 'pptx', everyStep, i18n.language));
         } catch (error) {
             console.error(error);
             setFailed(true);
         } finally {
-            setBusy(false);
+            setBusy(null);
         }
     };
 
@@ -417,22 +435,36 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
                 <label className="export-option">
                     <input
                         type="checkbox"
-                        disabled={busy}
+                        disabled={busy !== null}
                         checked={everyStep}
                         onChange={event => {
                             setSummary(null);
+                            setForSlides(null);
                             setEveryStep(event.target.checked);
                         }}
                     />
                     {i18n.t('A page for every step')}
                 </label>
-                <button type="button" className="button button-primary" onClick={print} disabled={!summary}>
-                    {i18n.t('Save as PDF')}
-                </button>
-                <button type="button" className="button" onClick={() => void pptx()} disabled={!summary || busy}>
-                    {busy ? i18n.t('Making PowerPoint…') : i18n.t('Download PowerPoint')}
-                </button>
+                <ExportButton primary onClick={print} disabled={!summary} working={!summary}>
+                    {summary ? i18n.t('Save as PDF') : i18n.t('Drawing the pages…')}
+                </ExportButton>
+                <ExportButton onClick={() => void pptx()} disabled={!summary || busy !== null} working={!summary || busy === 'pptx'}>
+                    {busy === 'pptx' ? i18n.t('Making PowerPoint…') : i18n.t('Download PowerPoint')}
+                </ExportButton>
+                <ExportButton onClick={() => void pptx({ googleSlides: true })} disabled={!summary || busy !== null} working={!summary || busy === 'slides'}>
+                    {busy === 'slides' ? i18n.t('Making the file…') : i18n.t('For Google Slides')}
+                </ExportButton>
             </header>
+            {forSlides && (
+                <p className="export-note" role="status">
+                    {rich(
+                        i18n.t('{{file}} is downloaded. <link>Open a new presentation in Google Slides</link>, then choose File, Import slides, Upload, pick the file and import all slides.', {
+                            file: forSlides,
+                        }),
+                        { link: <a href={GOOGLE_SLIDES_NEW} target="_blank" rel="noopener noreferrer" /> },
+                    )}
+                </p>
+            )}
             {failed && <p className="export-warning" role="alert">{i18n.t('The PowerPoint file could not be made in this browser. Try Chrome or Edge, or save as PDF.')}</p>}
             {overflowing.length > 0 && (
                 <p className="export-warning">

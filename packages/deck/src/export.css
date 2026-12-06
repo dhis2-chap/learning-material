@@ -153,13 +153,46 @@ html.exporting::-webkit-scrollbar {
     font-size: 15px;
     white-space: nowrap;
 }
-.export-warning {
+.export-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+/* Still waiting, not unavailable: clearer than a disabled button, with a spinner. */
+.export-button[aria-busy='true']:disabled {
+    opacity: 0.8;
+    cursor: progress;
+}
+.export-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: export-spin 0.8s linear infinite;
+}
+@keyframes export-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .export-spinner {
+        animation-duration: 2.4s;
+    }
+}
+.export-warning,
+.export-note {
     margin: 16px auto 0;
     max-width: 1280px;
     padding: 10px 16px;
     border-radius: 6px;
     background: var(--warn-soft);
     font-size: 15px;
+}
+.export-note {
+    background: var(--accent-soft);
 }
 .export-preview {
     margin: 16px auto 0;
@@ -179,7 +212,8 @@ html.exporting::-webkit-scrollbar {
     }
     .export-bar,
     .export-preview,
-    .export-warning {
+    .export-warning,
+    .export-note {
         display: none;
     }
 }
