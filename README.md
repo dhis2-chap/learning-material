@@ -77,8 +77,9 @@ page, at its last step so every point shows. A slide too long for one page (a lo
 next pages.
 
 **Save as PDF** prints the pages (choose "Save as PDF" in the print window); the PDF keeps the text as text.
-**Download PowerPoint** makes a `.pptx` with a picture of each slide and the slide's text in its speaker notes; Google
-Slides opens it with File, Import slides, and so does Keynote. **A page for every step** gives one page per press of
+**Download presentation** makes a `.pptx` with a picture of each slide and the slide's text in its speaker notes. It
+opens in PowerPoint and Keynote, and Google Slides takes it with File, Import slides; the page says how once it is
+downloaded. **A page for every step** gives one page per press of
 the arrow key instead, to present from the file.
 
 From the command line, with Chrome installed (or `pnpm exec playwright install chromium`):

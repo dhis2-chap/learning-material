@@ -363,10 +363,10 @@ const ExportButton = ({ primary = false, working, disabled, onClick, children }:
 export const ExportShell = ({ presentation }: { presentation: Presentation }) => {
     const [everyStep, setEveryStep] = useState(false);
     const [summary, setSummary] = useState<ExportSummary | null>(null);
-    /** The file being made, for which button. */
-    const [busy, setBusy] = useState<'pptx' | 'slides' | null>(null);
+    const [busy, setBusy] = useState(false);
     const [failed, setFailed] = useState(false);
-    const [forSlides, setForSlides] = useState<string | null>(null);
+    /** The file just downloaded, to say how to open it. */
+    const [downloaded, setDownloaded] = useState<string | null>(null);
     const frameRef = useRef<HTMLIFrameElement>(null);
     const scale = useFrameScale();
     const frameWindow = () => frameRef.current?.contentWindow as (Window & ExportWindow) | null | undefined;
@@ -400,23 +400,24 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
         return () => window.removeEventListener('keydown', onKey);
     });
 
-    // For Google Slides the file is made first and the reader opens Slides from a link: a tab opened at the click
-    // would put this page in the background, where the browser slows the drawing of the pictures to a halt.
-    const pptx = async ({ googleSlides = false } = {}) => {
+    // One file for PowerPoint, Keynote and Google Slides. For Google Slides the reader opens Slides from a link once the
+    // file is made: a tab opened at the click would put this page in the background, where the browser slows the
+    // drawing of the pictures to a halt.
+    const pptx = async () => {
         const target = frameWindow()?.chapExport;
         if (!target) return;
-        setBusy(googleSlides ? 'slides' : 'pptx');
+        setBusy(true);
         setFailed(false);
-        setForSlides(null);
+        setDownloaded(null);
         try {
             await target.ready;
             await target.downloadPptx();
-            if (googleSlides) setForSlides(exportFileName(presentation.slug, 'pptx', everyStep, i18n.language));
+            setDownloaded(exportFileName(presentation.slug, 'pptx', everyStep, i18n.language));
         } catch (error) {
             console.error(error);
             setFailed(true);
         } finally {
-            setBusy(null);
+            setBusy(false);
         }
     };
 
@@ -429,17 +430,17 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
                     <h1>{i18n.t('Export {{label}} · {{title}}', { label: i18n.t(presentation.label), title: i18n.t(presentation.title) })}</h1>
                     <p role="status">
                         {summary ? i18n.t('{{pages}} pages, 16:9; scroll the preview to see them.', { pages: summary.pages.length }) : i18n.t('Drawing the pages…')}{' '}
-                        {i18n.t('For a PDF, choose Save as PDF as the destination in the print window. PowerPoint keeps each slide as a picture, with its text in the speaker notes; Google Slides opens it with File, Import slides.')}
+                        {i18n.t('For a PDF, choose Save as PDF as the destination in the print window. The presentation, for PowerPoint, Keynote or Google Slides, keeps each slide as a picture, with its text in the speaker notes.')}
                     </p>
                 </div>
                 <label className="export-option">
                     <input
                         type="checkbox"
-                        disabled={busy !== null}
+                        disabled={busy}
                         checked={everyStep}
                         onChange={event => {
                             setSummary(null);
-                            setForSlides(null);
+                            setDownloaded(null);
                             setEveryStep(event.target.checked);
                         }}
                     />
@@ -448,18 +449,15 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
                 <ExportButton primary onClick={print} disabled={!summary} working={!summary}>
                     {summary ? i18n.t('Save as PDF') : i18n.t('Drawing the pages…')}
                 </ExportButton>
-                <ExportButton onClick={() => void pptx()} disabled={!summary || busy !== null} working={!summary || busy === 'pptx'}>
-                    {busy === 'pptx' ? i18n.t('Making PowerPoint…') : i18n.t('Download PowerPoint')}
-                </ExportButton>
-                <ExportButton onClick={() => void pptx({ googleSlides: true })} disabled={!summary || busy !== null} working={!summary || busy === 'slides'}>
-                    {busy === 'slides' ? i18n.t('Making the file…') : i18n.t('For Google Slides')}
+                <ExportButton onClick={() => void pptx()} disabled={!summary || busy} working={!summary || busy}>
+                    {busy ? i18n.t('Making the presentation…') : i18n.t('Download presentation')}
                 </ExportButton>
             </header>
-            {forSlides && (
+            {downloaded && (
                 <p className="export-note" role="status">
                     {rich(
-                        i18n.t('{{file}} is downloaded. <link>Open a new presentation in Google Slides</link>, then choose File, Import slides, Upload, pick the file and import all slides.', {
-                            file: forSlides,
+                        i18n.t('{{file}} is downloaded. Open it in PowerPoint or Keynote. For Google Slides, <link>open a new presentation</link>, then choose File, Import slides, Upload, pick the file and import all slides.', {
+                            file: downloaded,
                         }),
                         { link: <a href={GOOGLE_SLIDES_NEW} target="_blank" rel="noopener noreferrer" /> },
                     )}

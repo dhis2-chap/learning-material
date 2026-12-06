@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T13:40:00.706Z\n"
+"POT-Creation-Date: 2026-12-06T13:48:11.885Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -14267,9 +14267,37 @@ msgstr ""
 "One word, letters and digits only. Others will see it in the training "
 "Modeling App, so avoid your full name."
 
-#: material/presentations/session-5/src/LabelPicker.tsx
-msgid "{{label}} dengue staffing"
-msgstr "{{label}} dengue staffing"
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Your browser blocked the new tab. Allow pop-ups for this site and try again."
+msgstr "Your browser blocked the new tab. Allow pop-ups for this site and try again."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Signing you in…"
+msgstr "Signing you in…"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Opened. “{{decision}}” is copied: paste it in “Decision to support”."
+msgstr "Opened. “{{decision}}” is copied: paste it in “Decision to support”."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Opened in a new tab."
+msgstr "Opened in a new tab."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Sign in with username {{username}} and password {{password}}."
+msgstr "Sign in with username {{username}} and password {{password}}."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Sign in with the login in your invitation."
+msgstr "Sign in with the login in your invitation."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open the Modeling App"
+msgstr "Open the Modeling App"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open the Modeling App: new setup"
+msgstr "Open the Modeling App: new setup"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "Too many checks. Wait a minute and try again."
@@ -14327,6 +14355,10 @@ msgstr "Checking…"
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "To check"
 msgstr "To check"
+
+#: material/presentations/session-5/src/appLink.ts
+msgid "{{label}} dengue staffing"
+msgstr "{{label}} dengue staffing"
 
 #: material/presentations/session-5/src/progress.ts
 msgid "better"
@@ -14479,6 +14511,10 @@ msgid "Could not start"
 msgstr "Could not start"
 
 #: material/presentations/session-5/src/questions.ts
+msgid "Continued with the Example"
+msgstr "Continued with the Example"
+
+#: material/presentations/session-5/src/questions.ts
 msgid "1 (very difficult)"
 msgstr "1 (very difficult)"
 
@@ -14543,6 +14579,10 @@ msgid "Decided against using this model"
 msgstr "Decided against using this model"
 
 #: material/presentations/session-5/src/questions.ts
+msgid "Decided using the Example"
+msgstr "Decided using the Example"
+
+#: material/presentations/session-5/src/questions.ts
 msgid ""
 "Before you evaluate: will the configured model forecast dengue cases better "
 "than a simple baseline model?"
@@ -14596,6 +14636,42 @@ msgid "Your experience in the Modeling App"
 msgstr "Your experience in the Modeling App"
 
 #: material/presentations/session-5/src/slides.tsx
+msgid ""
+"In the Modeling App, open another setup and choose Example, the trainer’s "
+"setup. Its data is imported and its evaluation has finished, so you can do "
+"Tasks 2 and 3 by reading it. Do not change it. In the feedback, choose "
+"“Continued with the Example”."
+msgstr ""
+"In the Modeling App, open another setup and choose Example, the trainer’s "
+"setup. Its data is imported and its evaluation has finished, so you can do "
+"Tasks 2 and 3 by reading it. Do not change it. In the feedback, choose "
+"“Continued with the Example”."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"If your evaluation failed or is still running, open the Example setup and "
+"read its comparison with a baseline instead. Yours may finish while you do. "
+"In the feedback, choose “Continued with the Example”."
+msgstr ""
+"If your evaluation failed or is still running, open the Example setup and "
+"read its comparison with a baseline instead. Yours may finish while you do. "
+"In the feedback, choose “Continued with the Example”."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Decide from the Example setup’s evaluation instead, without creating a "
+"prediction setup for it. In the feedback, choose “Decided using the "
+"Example”."
+msgstr ""
+"Decide from the Example setup’s evaluation instead, without creating a "
+"prediction setup for it. In the feedback, choose “Decided using the "
+"Example”."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Didn’t manage?"
+msgstr "Didn’t manage?"
+
+#: material/presentations/session-5/src/slides.tsx
 msgid "What the training Chap saved"
 msgstr "What the training Chap saved"
 
@@ -14643,13 +14719,13 @@ msgstr "Signing in"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Sign in to the training DHIS2 with the login in your invitation, then open "
-"the Modeling App. Everyone uses the same login, so work only in the "
-"decision support setup that starts with your label."
+"Each task has a button that signs you in to the training DHIS2 and opens "
+"the Modeling App. Everyone shares one login, so work only in the decision "
+"support setup that starts with your label."
 msgstr ""
-"Sign in to the training DHIS2 with the login in your invitation, then open "
-"the Modeling App. Everyone uses the same login, so work only in the "
-"decision support setup that starts with your label."
+"Each task has a button that signs you in to the training DHIS2 and opens "
+"the Modeling App. Everyone shares one login, so work only in the decision "
+"support setup that starts with your label."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14812,16 +14888,6 @@ msgstr ""
 "In the evaluation table, look for “Compare with baseline”. When it is on, a "
 "positive value means your model did better on that metric, a negative value "
 "means it did worse, and zero means a tie."
-
-#: material/presentations/session-5/src/slides.tsx
-msgid ""
-"If your job is queued, leave it running. You can inspect the trainer’s "
-"Example setup without changing it, or try the <example>saved "
-"example</example>. Return to your own setup for Task 3."
-msgstr ""
-"If your job is queued, leave it running. You can inspect the trainer’s "
-"Example setup without changing it, or try the <example>saved "
-"example</example>. Return to your own setup for Task 3."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Check your evaluation"
