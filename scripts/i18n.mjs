@@ -3,12 +3,13 @@
 // order of the site, each text once with the files it is in. Translators work on it in Transifex (resource
 // learning-material-en-pot of project modeling-app of hisp-uio, see .tx/config), which sends back i18n/<lang>.po.
 // Text written straight into JSX is reported, since it cannot be translated. --check changes nothing and fails when
-// en.pot is behind the sources or text is left unmarked; with a folder it only reports unmarked text there.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// en.pot is behind the sources or text is left unmarked; with a folder it only reports unmarked text there. It also
+// fails on a translation in i18n/<lang>.po that would break a slide: a {{value}} or <tag> lost or misspelt.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeck } from './lib/export.mjs';
-import { entriesOf, PACKAGES, potBody, potCreated, potOf, sourceFiles, unmarkedText } from './lib/i18n.mjs';
+import { catalogProblems, entriesOf, PACKAGES, potBody, potCreated, potOf, sourceFiles, unmarkedText } from './lib/i18n.mjs';
 import { listPresentations } from './lib/presentations.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -46,4 +47,13 @@ if (!only) {
         console.log(`i18n/en.pot: ${entries.length} texts`);
     }
 }
-if (unmarked.length > 0 || (check && stale)) process.exit(1);
+let broken = 0;
+if (!only) {
+    const pot = readFileSync(join(root, 'i18n', 'en.pot'), 'utf8');
+    for (const file of readdirSync(join(root, 'i18n')).filter(name => name.endsWith('.po')).sort()) {
+        const problems = catalogProblems(pot, readFileSync(join(root, 'i18n', file), 'utf8'));
+        if (problems.length) console.error(`i18n/${file}: translations that would break a slide; fix them in Transifex and pull again.\n  ${problems.join('\n  ')}`);
+        broken += problems.length;
+    }
+}
+if (unmarked.length > 0 || (check && stale) || broken > 0) process.exit(1);

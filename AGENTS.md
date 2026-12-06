@@ -25,6 +25,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `templates/topic` | What `pnpm new:topic` copies |
 | `.claude/skills/new-presentation` | The skill for writing a tailored presentation |
 | `.claude/skills/live-responses` | The skill for live quizzes, polls and feedback answered from phones through a QR code |
+| `.claude/skills/translate` | The skill for translating the material into a language with agents (`scripts/translate.mjs`, a glossary a language), uploaded to Transifex unreviewed |
 
 ## Rules
 
@@ -203,6 +204,9 @@ offers every language in `i18n/`, so pull only the languages in use (`tx pull --
   the same in every language (a product name alone, code) is written `{'DHIS2'}`.
 - `pnpm i18n` writes `i18n/en.pot`; commit it with the change. `pnpm check` fails when it is behind the code or when text is written straight into JSX. `?lang=pseudo` (development only) puts ⟦ ⟧ around
   every translated text, so text that was missed stands out.
+- A first translation by agents follows the `translate` skill: one glossary a language, each batch checked by a
+  second agent, the slides compared with English, uploaded to Transifex unreviewed for people to review there.
+  `pnpm i18n --check` fails on a translation that loses or misspells a `{{value}}` or a tag.
 - Never edit `en.pot` or a `.po` file by hand: translations are made in Transifex. Until the DHIS2 apps team sets up
   its sync for this repository (as dhis2-bot does for chap-frontend), a maintainer runs `tx push -s --branch main` and
   `tx pull --branch main`, as Chap Core does.

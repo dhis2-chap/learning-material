@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogToBundle } from '../../config/translations.ts';
 import { gettextToI18next } from 'i18next-conv';
-import { entriesOf, extract, potBody, potCreated, potOf, unmarkedText } from './i18n.mjs';
+import { catalogProblems, entriesOf, extract, potBody, potCreated, potOf, translationProblems, unmarkedText } from './i18n.mjs';
 
 const source = `
 const PARTS = [N_('What is a model?'), N_('Metrics')];
@@ -91,5 +91,32 @@ describe('unmarkedText', () => {
     <Card title={i18n.t('Marked title')} />
 </>`);
         expect(found).toEqual(['a.tsx:2: Plain text', 'a.tsx:3: title="A title"']);
+    });
+});
+
+describe('translationProblems', () => {
+    it('lets values and tags move with the word order', () => {
+        expect(translationProblems('Read the <strong>bands</strong> for {{name}}.', 'Pour {{name}}, lisez les <strong>bandes</strong>.')).toEqual([]);
+        expect(translationProblems('See <link>the guide</link> and <median/>.', 'Voir <median/> et <link>le guide</link>.')).toEqual([]);
+    });
+
+    it('finds values and tags lost, translated or crossed', () => {
+        expect(translationProblems('{{count}} weeks', '{{nombre}} semaines')).toEqual(['values {{nombre}}, not {{count}}']);
+        expect(translationProblems('Read the <strong>bands</strong>.', 'Lisez les bandes.')).toEqual(['tags none, not </strong> <strong>']);
+        expect(translationProblems('Read the <strong>bands</strong>.', 'Lisez les </strong>bandes<strong>.')).toEqual(['tags closed in the wrong order']);
+    });
+});
+
+describe('catalogProblems', () => {
+    const pot = potOf(entriesOf([{ path: 'a.tsx', source }]));
+    const po = entries => `msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=utf-8\\n"\n"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\\n"\n\n${entries}`;
+
+    it('checks every form of a plural against the English form it stands for, and skips what is untranslated', () => {
+        const catalog = po([
+            'msgid "Take home"\nmsgstr ""\n',
+            'msgid "{{count}} points ahead"\nmsgid_plural "{{count}} points ahead"\nmsgstr[0] "{{count}} point devant"\nmsgstr[1] "{{count}} points devant"\nmsgstr[2] "points devant"\n',
+            'msgid "Read the <strong>bands</strong> in a plot."\nmsgstr "Lisez les <strong>bandes</strong>."\n',
+        ].join('\n'));
+        expect(catalogProblems(pot, catalog)).toEqual(['"{{count}} points ahead" [2]: values none, not {{count}}']);
     });
 });

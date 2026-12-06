@@ -101,3 +101,44 @@ export const unmarkedText = (file, source) => {
     visit(sourceFile);
     return found;
 };
+
+const VALUE = /{{[^{}]*}}/g;
+const TAG = /<(\/?)([a-zA-Z][\w-]*)\s*(\/?)>/g;
+const sorted = (text, pattern) => (text.match(pattern) ?? []).map(token => token.replace(/\s+/g, '')).sort().join(' ');
+
+/** Tags closed in another order than they were opened, `</strong>…<strong>`, which `rich` would show as text. */
+const crossed = text => {
+    const open = [];
+    for (const [, closing, name, selfClosing] of text.matchAll(TAG)) {
+        if (selfClosing || name === 'br') continue;
+        if (!closing) open.push(name);
+        else if (open.pop() !== name) return true;
+    }
+    return open.length > 0;
+};
+
+/**
+ * What would break a slide in one translation of `english`: a value (`{{count}}`) or a tag (`<strong>`, `<link/>`)
+ * lost, added or misspelt, or tags crossed. Word order is free: values and tags may move.
+ */
+export const translationProblems = (english, translation) => {
+    const problems = [];
+    if (sorted(english, VALUE) !== sorted(translation, VALUE)) problems.push(`values ${sorted(translation, VALUE) || 'none'}, not ${sorted(english, VALUE) || 'none'}`);
+    if (sorted(english, TAG) !== sorted(translation, TAG)) problems.push(`tags ${sorted(translation, TAG) || 'none'}, not ${sorted(english, TAG) || 'none'}`);
+    else if (crossed(translation) && !crossed(english)) problems.push('tags closed in the wrong order');
+    return problems;
+};
+
+/** The translations in a `<lang>.po` that would break a slide, against `en.pot`: `["<msgid>: <problem>", …]`. */
+export const catalogProblems = (pot, po) => {
+    const sources = gettextParser.po.parse(pot).translations[''];
+    return Object.values(gettextParser.po.parse(po).translations['']).flatMap(entry => {
+        const source = sources[entry.msgid];
+        if (!entry.msgid || !source) return [];
+        return entry.msgstr.flatMap((text, form) => {
+            if (!text) return [];
+            const english = source.msgid_plural ? source.msgstr[Math.min(form, 1)] : source.msgid;
+            return translationProblems(english, text).map(problem => `${JSON.stringify(entry.msgid)}${source.msgid_plural ? ` [${form}]` : ''}: ${problem}`);
+        });
+    });
+};
