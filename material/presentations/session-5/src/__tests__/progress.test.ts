@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { cleanLabel, isLabel, sameLabel, suggestLabel } from '../label';
-import { comparisonText, month, type ProgressReport, taskChecks, verdict } from '../progress';
+import { comparisonText, modelName, type ProgressReport, taskChecks, verdict, week } from '../progress';
 
 const dataset = {
     name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 17,
-    firstPeriod: '2020-01', lastPeriod: '2024-12', periodType: 'month', covariates: ['rainfall', 'mean_temperature'],
+    firstPeriod: '2018W01', lastPeriod: '2026W46', periodType: 'week', covariates: ['mean_temperature', 'population'],
 };
 const report = (overrides: Partial<ProgressReport> = {}): ProgressReport => ({
     label: 'W17', stage: 'imported', datasets: [dataset], evaluations: [], setups: [], ...overrides,
@@ -20,9 +20,9 @@ describe('task checks', () => {
         expect(sameLabel('heron42', 'HERON42')).toBe(true);
     });
 
-    it('suggests a label of a word and two digits', () => {
-        expect(suggestLabel(() => 0)).toBe('Heron10');
-        expect(suggestLabel(() => 0.999)).toMatch(/^[A-Z][a-z]+99$/);
+    it('makes a label of a word and four digits', () => {
+        expect(suggestLabel(() => 0)).toBe('Heron1000');
+        expect(suggestLabel(() => 0.99999)).toBe('Walnut9999');
         expect(isLabel(suggestLabel())).toBe(true);
     });
 
@@ -36,32 +36,39 @@ describe('task checks', () => {
         expect(comparisonText({ ...comparison, value: -2.5, ratio: false })).toBe('No, 2.5 worse than seasonal shift persistence');
     });
 
-    it('reads monthly periods in the forms Chap and DHIS2 write them', () => {
-        expect(month('2020-01')).toBe('202001');
-        expect(month('202412')).toBe('202412');
-        expect(month('2020-01-01')).toBe('202001');
-        expect(month('2020W01')).toBeNull();
-        expect(month(null)).toBeNull();
+    it('reads weeks in the forms Chap and DHIS2 write them', () => {
+        expect(week('2018W01')).toBe('2018W01');
+        expect(week('2018W1')).toBe('2018W01');
+        expect(week('2026W46')).toBe('2026W46');
+        expect(week('2024-12')).toBeNull();
+        expect(week(null)).toBeNull();
     });
 
-    it('checks the import for the months and climate data the exercise uses', () => {
+    it('checks the import for the weeks and covariates the exercise uses', () => {
         expect(oks('data', report())).toEqual([true, true, true]);
-        expect(oks('data', report({ datasets: [{ ...dataset, lastPeriod: '2024-06', covariates: ['rainfall'] }] }))).toEqual([true, false, false]);
-        expect(oks('data', report({ datasets: [{ ...dataset, firstPeriod: '2020W01', lastPeriod: '2024W52' }] }))).toEqual([true, false, true]);
+        expect(oks('data', report({ datasets: [{ ...dataset, firstPeriod: '2018W1', lastPeriod: '2026W46' }] }))).toEqual([true, true, true]);
+        expect(oks('data', report({ datasets: [{ ...dataset, lastPeriod: '2026W40', covariates: ['mean_temperature'] }] }))).toEqual([true, false, false]);
+        expect(oks('data', report({ datasets: [{ ...dataset, firstPeriod: '2018-01', lastPeriod: '2026-11' }] }))).toEqual([true, false, true]);
         expect(oks('data', report({ datasets: [] }))).toEqual([false]);
     });
 
     it('checks the evaluation horizon and says when nothing has finished', () => {
         expect(oks('evaluate', report())).toEqual([false]);
-        const evaluation = { name: 'W17 dengue staffing', dataset: dataset.name, model: 'monthly_webinar', horizon: 2, created: null, comparison: { metric: 'CRPS (log1p)', baseline: 'naive', value: 0.1, ratio: true } };
+        const evaluation = { name: 'W17 dengue staffing', dataset: dataset.name, model: 'mstl_multistep_model:lao_weekly', horizon: 4, created: null, comparison: { metric: 'CRPS (log1p)', baseline: 'naive', value: 0.1, ratio: true } };
         // Each evaluation: its horizon, then its comparison with the baseline once Chap has scored the baseline.
-        expect(oks('evaluate', report({ evaluations: [evaluation, { ...evaluation, horizon: 3, comparison: null }] }))).toEqual([true, true, false, false]);
+        expect(oks('evaluate', report({ evaluations: [evaluation, { ...evaluation, horizon: 12, comparison: null }] }))).toEqual([true, true, false, false]);
+    });
+
+    it('names the models as the Modeling App does', () => {
+        expect(modelName('mstl_multistep_model:lao_weekly')).toBe('MSTL + ARIMA + RF residual');
+        expect(modelName('ewars_template:lao_weekly')).toBe('CHAP-EWARS Model');
+        expect(modelName('something:else')).toBe('something:else');
     });
 
     it('treats holding off as a valid outcome', () => {
         expect(oks('setup', report())).toEqual([false]);
         expect(taskChecks(report(), 'setup')[0].text).toContain('valid outcome');
-        expect(oks('setup', report({ setups: [{ name: 'W17 dengue staffing', model: 'monthly_webinar', created: null }] }))).toEqual([true]);
+        expect(oks('setup', report({ setups: [{ name: 'W17 dengue staffing', model: 'mstl_multistep_model:lao_weekly', created: null }] }))).toEqual([true]);
     });
 });
 

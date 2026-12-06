@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { i18n, QUIZ_API, useExporting } from '@learning-material/deck';
 import { type AppTarget, appLink, decisionName, sameSite, TRAINING_DHIS2 } from './appLink';
-import { isLabel, usePracticeLabel } from './label';
+import { usePracticeLabel } from './label';
 import './progress.css';
 
 interface Login { url: string; username: string; password: string }
@@ -31,13 +31,31 @@ const signIn = async ({ url, username, password }: Login) => {
     }
 };
 
-/** Signs the participant in to the training DHIS2 with the shared login and opens the Modeling App in a new tab. */
+/** What the new tab shows while the participant is signed in, as on chap.dhis2.org. Cosmetic: skipped if not allowed. */
+const showSigningIn = (tab: Window) => {
+    try {
+        tab.document.title = i18n.t('Opening the Modeling App…');
+        const text = tab.document.createElement('p');
+        text.textContent = i18n.t('Signing you in to the training DHIS2…');
+        text.style.cssText = 'margin:0;font:20px Roboto,Helvetica,Arial,sans-serif;color:#002147';
+        tab.document.body.style.cssText = 'margin:0;height:100vh;display:flex;align-items:center;justify-content:center';
+        tab.document.body.append(text);
+    } catch {
+        // The tab still opens the app.
+    }
+};
+
+/**
+ * Signs the participant in to the training DHIS2 with the shared login and opens the Modeling App in a new tab, as
+ * chap.dhis2.org's "Try the demo" does. It works where this site and DHIS2 are on the same site (chap-sandbox.dhis2.org
+ * and climate.im.dhis2.org); elsewhere, as on localhost, the browser drops DHIS2's cookie and the login is shown instead.
+ */
 export const OpenModelingApp = ({ target }: { target: AppTarget }) => {
     const exporting = useExporting();
     const [label] = usePracticeLabel();
     const [status, setStatus] = useState('');
     const [busy, setBusy] = useState(false);
-    const decision = isLabel(label) ? decisionName(label) : undefined;
+    const decision = decisionName(label);
 
     const open = async () => {
         // Opened during the click, so pop-up blockers let it through; it moves to the app once signed in.
@@ -46,17 +64,19 @@ export const OpenModelingApp = ({ target }: { target: AppTarget }) => {
             setStatus(i18n.t('Your browser blocked the new tab. Allow pop-ups for this site and try again.'));
             return;
         }
-        if (target === 'new' && decision) void navigator.clipboard?.writeText(decision).catch(() => undefined);
+        showSigningIn(tab);
+        // Copied too, in case a Modeling App does not fill in the name from the link.
+        if (target === 'new') void navigator.clipboard?.writeText(decision).catch(() => undefined);
         setBusy(true);
         setStatus(i18n.t('Signing you in…'));
         const login = await fetchLogin();
         const base = login?.url ?? TRAINING_DHIS2;
         const signedIn = login && sameSite(window.location.hostname, new URL(base).hostname) ? await signIn(login) : false;
         setStatus(signedIn
-            ? (target === 'new' && decision ? i18n.t('Opened. “{{decision}}” is copied: paste it in “Decision to support”.', { decision }) : i18n.t('Opened in a new tab.'))
+            ? (target === 'new' ? i18n.t('Opened in a new tab, with “Decision to support” filled in as “{{decision}}”.', { decision }) : i18n.t('Opened in a new tab.'))
             : login
-                ? i18n.t('Sign in with username {{username}} and password {{password}}.', { username: login.username, password: login.password })
-                : i18n.t('Sign in with the login in your invitation.'));
+                ? i18n.t('Sign in there with username {{username}} and password {{password}}, then press this button again.', { username: login.username, password: login.password })
+                : i18n.t('Sign in there with the login in your invitation, then press this button again.'));
         tab.location.href = appLink(base, target, decision);
         setBusy(false);
     };

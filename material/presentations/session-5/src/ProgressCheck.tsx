@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { i18n, participantId, QUIZ_API, useExporting, usePresentationSlug, useSessionCode } from '@learning-material/deck';
-import { cleanLabel, isLabel, sameLabel, usePracticeLabel } from './label';
-import { comparisonText, GUESS_VERDICTS, type ProgressReport, STAGE_TEXT, type Task, taskChecks, verdict, VERDICT_TEXT } from './progress';
+import { i18n, participantId, QUIZ_API, rich, useExporting, usePresentationSlug, useSessionCode } from '@learning-material/deck';
+import { sameLabel, usePracticeLabel } from './label';
+import { comparisonText, EXPECTED, GUESS_VERDICTS, modelName, type ProgressReport, STAGE_TEXT, type Task, taskChecks, verdict, VERDICT_TEXT } from './progress';
 import { GUESS } from './questions';
 import './progress.css';
 
@@ -39,43 +39,54 @@ const useGuess = (session: string) => {
     }
 };
 
-/** The participant's guess next to what Chap found: whether the model beat the baseline. */
-const GuessReveal = ({ report, guess }: { report: ProgressReport; guess: number | null }) => {
-    const compared = report.evaluations.filter(evaluation => evaluation.comparison);
-    if (!compared.length) return null;
+/** Each finished evaluation in a row: the model, how far ahead it forecast, whether it beat the baseline, and the guess. */
+const EvaluationTable = ({ report, guess }: { report: ProgressReport; guess: number | null }) => {
     const guessed = guess == null ? undefined : GUESS_VERDICTS[guess];
     return (
-        <div className="guess-reveal">
-            {compared.map(evaluation => {
-                const found = verdict(evaluation.comparison!.value);
-                return (
-                    <p key={`${evaluation.model}-${evaluation.created}`}>
-                        <strong>{evaluation.model}: {comparisonText(evaluation.comparison!)}</strong>
-                        {guessed !== undefined && (
-                            <span className="muted"> · {guessed === null
-                                ? i18n.t('you had no guess')
-                                : guessed === found ? i18n.t('as you guessed') : i18n.t('you guessed {{guess}}', { guess: i18n.t(VERDICT_TEXT[guessed]) })}</span>
-                        )}
-                    </p>
-                );
-            })}
-        </div>
+        <table className="progress-table">
+            <thead>
+                <tr>
+                    <th>{i18n.t('Model')}</th>
+                    <th>{i18n.t('Weeks ahead')}</th>
+                    <th>{i18n.t('Does it beat a simple baseline?')}</th>
+                    {guessed !== undefined && <th>{i18n.t('Your guess')}</th>}
+                </tr>
+            </thead>
+            <tbody>
+                {report.evaluations.map(evaluation => {
+                    const { comparison, horizon } = evaluation;
+                    const found = comparison ? verdict(comparison.value) : undefined;
+                    return (
+                        <tr key={`${evaluation.model}-${evaluation.created}`}>
+                            <td>{modelName(evaluation.model)}</td>
+                            <td className={horizon === EXPECTED.horizon ? undefined : 'progress-wrong'}>
+                                {horizon ?? '?'}{horizon !== EXPECTED.horizon && ` · ${i18n.t('use {{count}}', { count: EXPECTED.horizon })}`}
+                            </td>
+                            <td>{comparison ? comparisonText(comparison) : <span className="muted">{i18n.t('Not compared yet')}</span>}</td>
+                            {guessed !== undefined && (
+                                <td className="muted">{found === undefined ? '' : guessed === null
+                                    ? i18n.t('no guess')
+                                    : guessed === found ? i18n.t('as you guessed') : i18n.t('you guessed {{guess}}', { guess: i18n.t(VERDICT_TEXT[guessed]) })}</td>
+                            )}
+                        </tr>
+                    );
+                })}
+            </tbody>
+        </table>
     );
 };
 
 /** What the training Chap Core has for the participant's practice label, checked against one task. */
 export const ProgressCheck = ({ task }: { task: Task }) => {
     const exporting = useExporting();
-    const [label, setLabel] = usePracticeLabel();
-    const [draft, setDraft] = useState(label);
+    const [label] = usePracticeLabel();
     const [session] = useSessionCode();
     const [state, setState] = useState<State>({ status: 'idle' });
     const guess = useGuess(session);
     const [asked, setAsked] = useState(0);
 
-    useEffect(() => setDraft(label), [label]);
     useEffect(() => {
-        if (exporting || !isLabel(label)) return;
+        if (exporting) return;
         let stopped = false;
         const check = async () => {
             setState(previous => ({ status: 'loading', report: 'report' in previous ? previous.report : undefined }));
@@ -94,43 +105,34 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
     }, [label, session, asked, exporting]);
 
     if (exporting) {
-        return <p className="progress-check muted">{i18n.t('Type your practice label here to see what the training Chap has saved for it.')}</p>;
+        return <p className="progress-check muted">{i18n.t('What the training Chap saved under your label shows here.')}</p>;
     }
 
     const report = 'report' in state ? state.report : undefined;
     const shown = report && sameLabel(report.label, label) ? report : undefined;
     return (
         <div className="progress-check">
-            <form className="progress-label" onSubmit={event => {
-                event.preventDefault();
-                const value = cleanLabel(draft);
-                if (value === label) setAsked(count => count + 1);
-                else setLabel(value);
-            }}>
-                <label className="field">
-                    <span className="field-label">{i18n.t('Your label')}</span>
-                    <span className="session-code-row">
-                        <input type="text" value={draft} maxLength={24} placeholder={i18n.t('e.g. Heron42')}
-                            onChange={event => setDraft(event.target.value)} />
-                        <button type="submit" className="button button-primary" disabled={!isLabel(cleanLabel(draft)) || state.status === 'loading'}>
-                            {state.status === 'loading' ? i18n.t('Checking…') : i18n.t('Check')}
-                        </button>
-                    </span>
-                </label>
-            </form>
+            <p className="progress-label-row">
+                <span>{rich(i18n.t('Your label: <strong>{{label}}</strong>', { label }))}</span>
+                <button type="button" className="button button-primary" disabled={state.status === 'loading'}
+                    onClick={() => setAsked(count => count + 1)}>
+                    {state.status === 'loading' ? i18n.t('Checking…') : i18n.t('Check now')}
+                </button>
+            </p>
             {state.status === 'error' && <p className="data-source-error">{state.message}</p>}
             {shown && (
                 <div className="progress-result" aria-live="polite">
                     <p className="progress-stage">{i18n.t(STAGE_TEXT[shown.stage])}</p>
-                    {task === 'evaluate' && <GuessReveal report={shown} guess={guess} />}
-                    <ul className="progress-items">
-                        {taskChecks({ ...shown, label }, task).map(item => (
-                            <li key={item.text} className={item.ok ? 'progress-ok' : 'progress-todo'}>
-                                <span className="progress-mark" aria-label={item.ok ? i18n.t('Done') : i18n.t('To check')}>{item.ok ? '✓' : '!'}</span>
-                                {item.text}
-                            </li>
-                        ))}
-                    </ul>
+                    {task === 'evaluate' && shown.evaluations.length ? <EvaluationTable report={shown} guess={guess} /> : (
+                        <ul className="progress-items">
+                            {taskChecks({ ...shown, label }, task).map(item => (
+                                <li key={item.text} className={item.ok ? 'progress-ok' : 'progress-todo'}>
+                                    <span className="progress-mark" aria-label={item.ok ? i18n.t('Done') : i18n.t('To check')}>{item.ok ? '✓' : '!'}</span>
+                                    {item.text}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
             )}
         </div>

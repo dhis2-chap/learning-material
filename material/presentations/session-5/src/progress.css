@@ -1,7 +1,7 @@
 .progress-check {
     display: grid;
     gap: 14px;
-    max-width: 920px;
+    max-width: 1100px;
 }
 .progress-check .field-label {
     font-size: 22px;
@@ -70,27 +70,39 @@
     font-weight: 700;
     letter-spacing: 0.02em;
 }
-.label-picker .field-label {
-    font-size: 22px;
+.label-steps {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-left: 1.4em;
+}
+.label-restore summary {
+    cursor: pointer;
+    color: var(--muted);
+}
+.label-restore .progress-label {
+    margin-top: 10px;
+}
+.progress-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
 }
 .label-picker .field-help {
     font-size: 18px;
-}
-.guess-reveal {
-    margin: 0 0 10px;
-    padding: 10px 14px;
-    border-radius: 6px;
-    background: var(--accent-soft);
-}
-.guess-reveal p {
-    margin: 0;
 }
 .open-app {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 16px;
-    margin: 14px 0;
+    margin: 16px 0 20px;
+}
+/* The task slides: room between the goals and what to do next, with its button. */
+.goals + p {
+    margin-top: 28px;
 }
 .open-app .button {
     font-size: 18px;
@@ -98,4 +110,30 @@
 .open-app-status {
     color: var(--muted);
     font-size: 18px;
+}
+
+.progress-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 20px;
+}
+.progress-table th,
+.progress-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.progress-table th {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 600;
+}
+.progress-wrong {
+    color: var(--bad);
+}
+.data-elements {
+    max-width: 960px;
+    margin: 8px 0 18px;
+    font-size: 24px;
 }

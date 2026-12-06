@@ -1117,6 +1117,9 @@ importers:
 
   material/presentations/session-5:
     dependencies:
+      '@learning-material/backtest-parameters':
+        specifier: workspace:*
+        version: link:../../guides/backtest-parameters
       '@learning-material/data':
         specifier: workspace:*
         version: link:../../../packages/data
