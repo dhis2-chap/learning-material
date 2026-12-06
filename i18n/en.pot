@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T12:48:03.203Z\n"
+"POT-Creation-Date: 2026-12-06T13:40:00.706Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -141,13 +141,13 @@ msgstr "Drawing the pages…"
 
 #: packages/deck/src/Export.tsx
 msgid ""
-"For a PDF, choose Save as PDF as the destination in the print window. "
-"PowerPoint keeps each slide as a picture, with its text in the speaker "
-"notes; Google Slides opens it with File, Import slides."
+"For a PDF, choose Save as PDF as the destination in the print window. The "
+"presentation, for PowerPoint, Keynote or Google Slides, keeps each slide as "
+"a picture, with its text in the speaker notes."
 msgstr ""
-"For a PDF, choose Save as PDF as the destination in the print window. "
-"PowerPoint keeps each slide as a picture, with its text in the speaker "
-"notes; Google Slides opens it with File, Import slides."
+"For a PDF, choose Save as PDF as the destination in the print window. The "
+"presentation, for PowerPoint, Keynote or Google Slides, keeps each slide as "
+"a picture, with its text in the speaker notes."
 
 #: packages/deck/src/Export.tsx
 msgid "A page for every step"
@@ -158,30 +158,22 @@ msgid "Save as PDF"
 msgstr "Save as PDF"
 
 #: packages/deck/src/Export.tsx
-msgid "Making PowerPoint…"
-msgstr "Making PowerPoint…"
+msgid "Making the presentation…"
+msgstr "Making the presentation…"
 
 #: packages/deck/src/Export.tsx
-msgid "Download PowerPoint"
-msgstr "Download PowerPoint"
-
-#: packages/deck/src/Export.tsx
-msgid "Making the file…"
-msgstr "Making the file…"
-
-#: packages/deck/src/Export.tsx
-msgid "For Google Slides"
-msgstr "For Google Slides"
+msgid "Download presentation"
+msgstr "Download presentation"
 
 #: packages/deck/src/Export.tsx
 msgid ""
-"{{file}} is downloaded. <link>Open a new presentation in Google "
-"Slides</link>, then choose File, Import slides, Upload, pick the file and "
-"import all slides."
+"{{file}} is downloaded. Open it in PowerPoint or Keynote. For Google "
+"Slides, <link>open a new presentation</link>, then choose File, Import "
+"slides, Upload, pick the file and import all slides."
 msgstr ""
-"{{file}} is downloaded. <link>Open a new presentation in Google "
-"Slides</link>, then choose File, Import slides, Upload, pick the file and "
-"import all slides."
+"{{file}} is downloaded. Open it in PowerPoint or Keynote. For Google "
+"Slides, <link>open a new presentation</link>, then choose File, Import "
+"slides, Upload, pick the file and import all slides."
 
 #: packages/deck/src/Export.tsx
 msgid ""
@@ -212,6 +204,7 @@ msgid "Scan to answer, or open <link/>"
 msgstr "Scan to answer, or open <link/>"
 
 #: packages/deck/src/Live.tsx
+#: material/presentations/session-5/src/LabelPicker.tsx
 #: material/guides/user-stories/src/ProposeStory.tsx
 msgid "Copied"
 msgstr "Copied"
@@ -1415,6 +1408,7 @@ msgstr "{{metric}} weighs it more"
 
 #: packages/teaching/src/MetricContrastViews.tsx
 #: material/presentations/guided-setup/src/questions.ts
+#: material/presentations/session-5/src/questions.ts
 msgid "About the same"
 msgstr "About the same"
 
@@ -2317,6 +2311,7 @@ msgstr ""
 "the order counts, not how close the numbers are."
 
 #: packages/teaching/src/SamplingViews.tsx
+#: material/presentations/session-5/src/progress.ts
 msgid "about the same"
 msgstr "about the same"
 
@@ -3173,6 +3168,7 @@ msgid "Somewhat better"
 msgstr "Somewhat better"
 
 #: material/presentations/guided-setup/src/questions.ts
+#: material/presentations/session-5/src/questions.ts
 msgid "Worse"
 msgstr "Worse"
 
@@ -14243,6 +14239,38 @@ msgstr "Before you go"
 msgid "Scan the code and answer two short questions."
 msgstr "Scan the code and answer two short questions."
 
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "Your label shows here, for example Heron42."
+msgstr "Your label shows here, for example Heron42."
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "Copy"
+msgstr "Copy"
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "Or use a word of your own"
+msgstr "Or use a word of your own"
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "e.g. a nickname and a number"
+msgstr "e.g. a nickname and a number"
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "Use it"
+msgstr "Use it"
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid ""
+"One word, letters and digits only. Others will see it in the training "
+"Modeling App, so avoid your full name."
+msgstr ""
+"One word, letters and digits only. Others will see it in the training "
+"Modeling App, so avoid your full name."
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "{{label}} dengue staffing"
+msgstr "{{label}} dengue staffing"
+
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "Too many checks. Wait a minute and try again."
 msgstr "Too many checks. Wait a minute and try again."
@@ -14264,6 +14292,18 @@ msgid "Could not reach the server. Check your connection and try again."
 msgstr "Could not reach the server. Check your connection and try again."
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "you had no guess"
+msgstr "you had no guess"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "as you guessed"
+msgstr "as you guessed"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "you guessed {{guess}}"
+msgstr "you guessed {{guess}}"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
 msgid ""
 "Type your practice label here to see what the training Chap has saved for "
 "it."
@@ -14272,12 +14312,13 @@ msgstr ""
 "it."
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "Your practice label"
-msgstr "Your practice label"
+#: material/presentations/session-5/src/slides.tsx
+msgid "Your label"
+msgstr "Your label"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "e.g. W17"
-msgstr "e.g. W17"
+msgid "e.g. Heron42"
+msgstr "e.g. Heron42"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "Checking…"
@@ -14288,12 +14329,33 @@ msgid "To check"
 msgstr "To check"
 
 #: material/presentations/session-5/src/progress.ts
+msgid "better"
+msgstr "better"
+
+#: material/presentations/session-5/src/progress.ts
+#: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
+msgid "worse"
+msgstr "worse"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Yes, {{amount}} better than {{baseline}}"
+msgstr "Yes, {{amount}} better than {{baseline}}"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "No, the same as {{baseline}}"
+msgstr "No, the same as {{baseline}}"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "No, {{amount}} worse than {{baseline}}"
+msgstr "No, {{amount}} worse than {{baseline}}"
+
+#: material/presentations/session-5/src/progress.ts
 msgid ""
-"No data with a decision name starting with {{label}} yet. Finish the "
-"import, and check that the name starts with your label."
+"Nothing found whose “Decision to support” starts with {{label}}. Finish the "
+"import, and check that it starts with your label."
 msgstr ""
-"No data with a decision name starting with {{label}} yet. Finish the "
-"import, and check that the name starts with your label."
+"Nothing found whose “Decision to support” starts with {{label}}. Finish the "
+"import, and check that it starts with your label."
 
 #: material/presentations/session-5/src/progress.ts
 msgid "rainfall"
@@ -14354,6 +14416,22 @@ msgstr[0] ""
 msgstr[1] ""
 "{{model}} forecast {{count}} periods ahead in the evaluation. The exercise "
 "uses two months."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"Compared with a simple baseline on {{metric}}, as in the Modeling App’s "
+"“Does it beat a simple baseline?”."
+msgstr ""
+"Compared with a simple baseline on {{metric}}, as in the Modeling App’s "
+"“Does it beat a simple baseline?”."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"The comparison with a simple baseline is not ready yet. Chap scores the "
+"baselines after your evaluation."
+msgstr ""
+"The comparison with a simple baseline is not ready yet. Chap scores the "
+"baselines after your evaluation."
 
 #: material/presentations/session-5/src/progress.ts
 msgid ""
@@ -14464,6 +14542,26 @@ msgstr "Created my prediction setup"
 msgid "Decided against using this model"
 msgstr "Decided against using this model"
 
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Before you evaluate: will the configured model forecast dengue cases better "
+"than a simple baseline model?"
+msgstr ""
+"Before you evaluate: will the configured model forecast dengue cases better "
+"than a simple baseline model?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Better"
+msgstr "Better"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "I have no idea"
+msgstr "I have no idea"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Why do you think so? (Optional)"
+msgstr "Why do you think so? (Optional)"
+
 #: material/presentations/session-5/src/slides.tsx
 msgid "Trying the decision support setup"
 msgstr "Trying the decision support setup"
@@ -14471,6 +14569,10 @@ msgstr "Trying the decision support setup"
 #: material/presentations/session-5/src/slides.tsx
 msgid "Session 5"
 msgstr "Session 5"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "The ideas you need"
+msgstr "The ideas you need"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Decision and data"
@@ -14499,11 +14601,19 @@ msgstr "What the training Chap saved"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"The team sees what Chap saved for each practice label, and when it was "
-"checked here. It shows us where people get stuck."
+"The team sees what Chap saved for each label, and when it was checked here. "
+"It shows us where people get stuck."
 msgstr ""
-"The team sees what Chap saved for each practice label, and when it was "
-"checked here. It shows us where people get stuck."
+"The team sees what Chap saved for each label, and when it was checked here. "
+"It shows us where people get stuck."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Check the ideas"
+msgstr "Check the ideas"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Question {{number}} of {{total}}"
+msgstr "Question {{number}} of {{total}}"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Session 5 · Self-paced practice"
@@ -14528,20 +14638,18 @@ msgstr ""
 "this workbook open in a second tab."
 
 #: material/presentations/session-5/src/slides.tsx
-msgid "Your training account"
-msgstr "Your training account"
+msgid "Signing in"
+msgstr "Signing in"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Use your invitation to sign in to DHIS2, then open the Modeling App. Put "
-"your assigned practice label at the start of each name you enter. After "
-"each task, this workbook finds your work by it. Everyone shares the "
-"training instance. Work only on your own setup."
+"Sign in to the training DHIS2 with the login in your invitation, then open "
+"the Modeling App. Everyone uses the same login, so work only in the "
+"decision support setup that starts with your label."
 msgstr ""
-"Use your invitation to sign in to DHIS2, then open the Modeling App. Put "
-"your assigned practice label at the start of each name you enter. After "
-"each task, this workbook finds your work by it. Everyone shares the "
-"training instance. Work only on your own setup."
+"Sign in to the training DHIS2 with the login in your invitation, then open "
+"the Modeling App. Everyone uses the same login, so work only in the "
+"decision support setup that starts with your label."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14560,6 +14668,16 @@ msgid ""
 msgstr ""
 "If you cannot sign in, reply to your invitation for help. You can try the "
 "<example>saved example</example> while you wait."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Start what you type in “Decision to support” with this word. It keeps your "
+"work apart from everyone else’s, and lets this workbook find it after each "
+"task."
+msgstr ""
+"Start what you type in “Decision to support” with this word. It keeps your "
+"work apart from everyone else’s, and lets this workbook find it after each "
+"task."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Bring in the data for your decision"
@@ -14572,12 +14690,12 @@ msgstr "Task 1 · In the Modeling App"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "Start a decision support setup for deciding when to prepare extra staff for "
-"dengue. Give the decision a name you will recognise alongside other "
-"people’s work."
+"dengue. Start what you type in “Decision to support” with your label, for "
+"example <name/>."
 msgstr ""
 "Start a decision support setup for deciding when to prepare extra staff for "
-"dengue. Give the decision a name you will recognise alongside other "
-"people’s work."
+"dengue. Start what you type in “Decision to support” with your label, for "
+"example <name/>."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14600,12 +14718,8 @@ msgid "Hint for finding and importing the data"
 msgstr "Hint for finding and importing the data"
 
 #: material/presentations/session-5/src/slides.tsx
-msgid ""
-"Look for “Decision support setup (experimental)” and start a new setup. For "
-"example, if your label were W17, you might call it “W17 dengue staffing”."
-msgstr ""
-"Look for “Decision support setup (experimental)” and start a new setup. For "
-"example, if your label were W17, you might call it “W17 dengue staffing”."
+msgid "Look for “Decision support setup (experimental)” and start a new setup."
+msgstr "Look for “Decision support setup (experimental)” and start a new setup."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14623,15 +14737,33 @@ msgstr "Check your data"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Type your practice label to see what Chap saved from your import. Fix what "
-"is marked in the Modeling App, then check again."
+"This is what Chap saved from your import. Fix what is marked in the "
+"Modeling App, then check again."
 msgstr ""
-"Type your practice label to see what Chap saved from your import. Fix what "
-"is marked in the Modeling App, then check again."
+"This is what Chap saved from your import. Fix what is marked in the "
+"Modeling App, then check again."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "How did the data import go?"
 msgstr "How did the data import go?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Your guess before evaluating"
+msgstr "Your guess before evaluating"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Before Task 2"
+msgstr "Before Task 2"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"You will compare a configured model with a baseline model on past data. "
+"Guess first: after the task, this workbook shows your guess next to what "
+"Chap found."
+msgstr ""
+"You will compare a configured model with a baseline model on past data. "
+"Guess first: after the task, this workbook shows your guess next to what "
+"Chap found."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Compare a model with a baseline"
@@ -14697,11 +14829,11 @@ msgstr "Check your evaluation"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"An evaluation shows here once it has finished. The check repeats every 30 "
-"seconds while this slide is open."
+"An evaluation shows here once it has finished, with the comparison and your "
+"guess. The check repeats every 30 seconds while this slide is open."
 msgstr ""
-"An evaluation shows here once it has finished. The check repeats every 30 "
-"seconds while this slide is open."
+"An evaluation shows here once it has finished, with the comparison and your "
+"guess. The check repeats every 30 seconds while this slide is open."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "How did the comparison go?"
@@ -14732,14 +14864,14 @@ msgstr "If you would use it"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "If it beat the baseline and its past forecasts look useful for that "
-"province, create a prediction setup for the configured model you chose. "
-"Keep your practice label in the name. Find your new prediction setup and "
-"check which model it uses."
+"province, create a prediction setup for the configured model you chose. Its "
+"name starts as your decision, so keep your label at the start. Find your "
+"new prediction setup and check which model it uses."
 msgstr ""
 "If it beat the baseline and its past forecasts look useful for that "
-"province, create a prediction setup for the configured model you chose. "
-"Keep your practice label in the name. Find your new prediction setup and "
-"check which model it uses."
+"province, create a prediction setup for the configured model you chose. Its "
+"name starts as your decision, so keep your label at the start. Find your "
+"new prediction setup and check which model it uses."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "If you would hold off"
@@ -23954,10 +24086,6 @@ msgstr "Times drawn"
 #: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
 msgid "better than the baseline"
 msgstr "better than the baseline"
-
-#: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
-msgid "worse"
-msgstr "worse"
 
 #: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
 msgid "a drawn block"

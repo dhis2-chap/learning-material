@@ -30,10 +30,12 @@ first shown; see `pointsFor` in `app.ts`). Nobody types a name: the service give
 ("Swift Heron") from the lists in `names.ts`, worked out on each request and never stored. Phones say themselves
 whether a pick was right, so someone who wants to can cheat; this is a game, not a test.
 
-The Session 5 workbook checks a participant's progress in a training Chap Core. The participant types their practice
-label (such as `W17`, which they put at the start of the names they enter in the Modeling App). The service reads the
-datasets, backtests and prediction setups from Chap Core with a `viewer` token, and returns what has that label: the data
-(org units, months, covariates), the evaluations (model, horizon) and the prediction setups. Anyone on the training
+The Session 5 workbook checks a participant's progress in a training Chap Core. Everyone signs in with the same
+login, so each participant starts their decision name with a label of their own: one word, such as `Heron42` (the
+workbook suggests one) or a nickname, in any script. The service reads the datasets, backtests and prediction setups
+from Chap Core with a `viewer` token, and returns what has that label: the data (org units, months, covariates), the
+evaluations (model, horizon, CRPS, and the CRPS of the baseline the Modeling App compares with, from the backtest
+specification) and the prediction setups, found through their evaluation. Anyone on the training
 instance already sees these in the Modeling App. The token stays on the server. Each time the stage found for a browser
 and label changes (`none`, `imported`, `evaluated`, `setup`), a row goes into `progress`, so trainers see when people
 got where, next to their task feedback. Chap Core is read at most every 15 seconds, however many people check.
@@ -97,7 +99,7 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
   answer is shown. `403` when the key is not the room's.
 - `GET /quiz-api/leaderboard?presentation=<slug>&session=LIVE-…[&participant=<id>][&limit=10]`: no key.
   `{ players, top: [{ rank, name, score, right }], you }`; `you` is the participant asked for, with their points per question.
-- `GET /quiz-api/progress?label=<W17>[&presentation=<slug>&session=<code>&participant=<id>]`: no key.
+- `GET /quiz-api/progress?label=<Heron42>[&presentation=<slug>&session=<code>&participant=<id>]`: no key.
   `{ label, stage, datasets, evaluations, setups }` for names starting with the label (see `progress.ts`). Records the
   stage when the presentation, session and participant are given. `503` when Chap Core is not set up, `502` when it does
   not answer.

@@ -18,22 +18,52 @@ export interface ProgressReport {
         periodType: string | null;
         covariates: string[];
     }[];
-    evaluations: { name: string; dataset: string; model: string; horizon: number | null; created: string | null }[];
+    evaluations: {
+        name: string;
+        dataset: string;
+        model: string;
+        horizon: number | null;
+        created: string | null;
+        /** The Modeling App's "Does it beat a simple baseline?": positive is better; with `ratio` a share (0.2 is 20%). */
+        comparison: { metric: string; baseline: string; value: number; ratio: boolean } | null;
+    }[];
     setups: { name: string; model: string; created: string | null }[];
 }
 
 /** The data the exercise asks for. */
 export const EXPECTED = { first: '202001', last: '202412', covariates: ['rainfall', 'mean_temperature'], horizon: 2 };
 
-/** A practice label as the server takes it: 2 to 12 letters and digits. */
-export const cleanLabel = (value: string) => value.replace(/[^A-Za-z0-9]/g, '').slice(0, 12).toUpperCase();
-export const isLabel = (value: string) => /^[A-Z0-9]{2,12}$/.test(value);
-
 /** A month as YYYYMM, from "2020-01", "202001" or "2020-01-01". Weeks and other periods give null. */
 export const month = (period: string | null) => {
     const match = /^(\d{4})-?(\d{2})(?:-\d{2})?$/.exec(period ?? '');
     return match ? match[1] + match[2] : null;
 };
+
+export type Verdict = 'better' | 'same' | 'worse';
+
+/** As the Modeling App's check reads a comparison: any gain is better, exactly zero is the same. */
+export const verdict = (value: number): Verdict => (value > 0 ? 'better' : value === 0 ? 'same' : 'worse');
+
+export const VERDICT_TEXT: Record<Verdict, string> = {
+    better: N_('better'),
+    same: N_('about the same'),
+    worse: N_('worse'),
+};
+
+/** The comparison in the Modeling App's words: "Yes, 12% better than seasonal shift persistence". */
+export const comparisonText = ({ baseline, value, ratio }: NonNullable<ProgressReport['evaluations'][number]['comparison']>) => {
+    const amount = (part: number) => ratio
+        ? part.toLocaleString(undefined, { style: 'percent', maximumFractionDigits: 0 })
+        : part.toLocaleString(undefined, { maximumSignificantDigits: 3 });
+    return value > 0
+        ? i18n.t('Yes, {{amount}} better than {{baseline}}', { amount: amount(value), baseline })
+        : value === 0
+            ? i18n.t('No, the same as {{baseline}}', { baseline })
+            : i18n.t('No, {{amount}} worse than {{baseline}}', { amount: amount(-value), baseline });
+};
+
+/** The guess options, in the order of the question (questions.ts, GUESS), as verdicts; the last is "no idea". */
+export const GUESS_VERDICTS: (Verdict | null)[] = ['better', 'same', 'worse', null];
 
 export interface Check {
     ok: boolean;
@@ -45,7 +75,7 @@ export const taskChecks = (report: ProgressReport, task: Task): Check[] => {
     const label = report.label;
     const dataset = report.datasets.at(-1);
     if (!dataset) {
-        return [{ ok: false, text: i18n.t('No data with a decision name starting with {{label}} yet. Finish the import, and check that the name starts with your label.', { label }) }];
+        return [{ ok: false, text: i18n.t('Nothing found whose “Decision to support” starts with {{label}}. Finish the import, and check that it starts with your label.', { label }) }];
     }
     if (task === 'data') {
         const first = month(dataset.firstPeriod);
@@ -66,9 +96,14 @@ export const taskChecks = (report: ProgressReport, task: Task): Check[] => {
         if (!report.evaluations.length) {
             return [{ ok: false, text: i18n.t('No finished evaluation on “{{name}}” yet. If you started one, it may still be running: check again in a few minutes.', { name: dataset.name }) }];
         }
-        return report.evaluations.map(evaluation => evaluation.horizon === EXPECTED.horizon
-            ? { ok: true, text: i18n.t('{{model}} forecast two months ahead in the evaluation.', { model: evaluation.model }) }
-            : { ok: false, text: i18n.t('{{model}} forecast {{count}} periods ahead in the evaluation. The exercise uses two months.', { model: evaluation.model, count: evaluation.horizon ?? '?' }) });
+        return report.evaluations.flatMap(evaluation => [
+            evaluation.horizon === EXPECTED.horizon
+                ? { ok: true, text: i18n.t('{{model}} forecast two months ahead in the evaluation.', { model: evaluation.model }) }
+                : { ok: false, text: i18n.t('{{model}} forecast {{count}} periods ahead in the evaluation. The exercise uses two months.', { model: evaluation.model, count: evaluation.horizon ?? '?' }) },
+            evaluation.comparison
+                ? { ok: true, text: i18n.t('Compared with a simple baseline on {{metric}}, as in the Modeling App’s “Does it beat a simple baseline?”.', { metric: evaluation.comparison.metric }) }
+                : { ok: false, text: i18n.t('The comparison with a simple baseline is not ready yet. Chap scores the baselines after your evaluation.') },
+        ]);
     }
     if (!report.setups.length) {
         return [{ ok: false, text: i18n.t('No prediction setup yet. If you decided to hold off, that is a valid outcome: say why in the feedback.') }];

@@ -1,5 +1,9 @@
 import type { QuizQuestion } from '@learning-material/deck';
 import { N_ } from '@learning-material/deck/i18n';
+import { QUESTIONS as SESSION_1 } from '@learning-material/session-1-practice/questions';
+
+/** Three questions on the ideas the tasks need, from the Session 1 practice. Saved here under their own ids. */
+export const CONCEPT_QUESTIONS: QuizQuestion[] = [SESSION_1.packageOrConfigured, SESSION_1.whatModelSees, SESSION_1.skillRatio];
 
 const options = (labels: string[]) => labels.map(label => ({ label, explanation: '' }));
 const progress = options([
@@ -39,6 +43,19 @@ export const SETUP_FEEDBACK = feedback('setup',
     options([N_('Created my prediction setup'), N_('Decided against using this model'), N_('Got partway'), N_('Could not start')]),
 );
 
-const tasks = [DATA_FEEDBACK, EVALUATION_FEEDBACK, SETUP_FEEDBACK];
-export const RESULT_QUESTIONS = tasks.flatMap(task => task.choices);
+/**
+ * The guess before Task 2. The check after it shows the guess next to what Chap found, in the order of
+ * GUESS_VERDICTS in progress.ts.
+ */
+export const GUESS = {
+    choices: [{
+        id: 'guess-baseline',
+        question: N_('Before you evaluate: will the configured model forecast dengue cases better than a simple baseline model?'),
+        options: options([N_('Better'), N_('About the same'), N_('Worse'), N_('I have no idea')]),
+    }],
+    comment: { id: 'guess-why', question: N_('Why do you think so? (Optional)') },
+};
+
+const tasks = [GUESS, DATA_FEEDBACK, EVALUATION_FEEDBACK, SETUP_FEEDBACK];
+export const RESULT_QUESTIONS = [...CONCEPT_QUESTIONS, ...tasks.flatMap(task => task.choices)];
 export const OPEN_QUESTIONS = tasks.map(task => task.comment);

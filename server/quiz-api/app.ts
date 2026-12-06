@@ -5,7 +5,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { assignNames } from './names.ts';
-import { type ChapReader, LABEL, overview, summarizeProgress } from './progress.ts';
+import { type ChapReader, LABEL, matchLabel, overview, readSpecifications, summarizeProgress } from './progress.ts';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SESSION = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
@@ -586,13 +586,15 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, now = 
                 const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
                 if (!allowCheck(address)) return send(res, 429, { error: 'too many checks, wait a minute' });
                 const label = url.searchParams.get('label') ?? '';
-                if (!LABEL.test(label)) return send(res, 400, { error: 'a practice label is 2 to 12 letters and digits' });
+                if (!LABEL.test(label)) return send(res, 400, { error: 'a practice label is one word of 2 to 24 letters and digits' });
                 const presentation = url.searchParams.get('presentation') ?? '';
                 const session = (url.searchParams.get('session') || 'NONE').toUpperCase();
                 const participant = url.searchParams.get('participant') ?? '';
                 let report;
                 try {
-                    report = summarizeProgress(label, await chap.read());
+                    const lists = await chap.read();
+                    const ids = matchLabel(label, lists).backtests.flatMap(backtest => backtest.specificationId != null ? [backtest.specificationId] : []);
+                    report = summarizeProgress(label, lists, await readSpecifications(chap, lists, ids));
                 } catch (error) {
                     console.error(error);
                     return send(res, 502, { error: 'the training Chap Core did not answer' });

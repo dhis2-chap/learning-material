@@ -49,3 +49,39 @@
     background: var(--warn-soft);
     color: var(--ink);
 }
+.label-picker {
+    display: grid;
+    gap: 18px;
+    max-width: 920px;
+}
+.label-current {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+}
+.label-value {
+    padding: 8px 18px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+.label-picker .field-label {
+    font-size: 22px;
+}
+.label-picker .field-help {
+    font-size: 18px;
+}
+.guess-reveal {
+    margin: 0 0 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+}
+.guess-reveal p {
+    margin: 0;
+}

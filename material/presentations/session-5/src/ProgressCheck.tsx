@@ -1,35 +1,11 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { i18n, participantId, QUIZ_API, useExporting, useSessionCode } from '@learning-material/deck';
-import { cleanLabel, isLabel, type ProgressReport, STAGE_TEXT, type Task, taskChecks } from './progress';
+import { useEffect, useState } from 'react';
+import { i18n, participantId, QUIZ_API, useExporting, usePresentationSlug, useSessionCode } from '@learning-material/deck';
+import { cleanLabel, isLabel, sameLabel, usePracticeLabel } from './label';
+import { comparisonText, GUESS_VERDICTS, type ProgressReport, STAGE_TEXT, type Task, taskChecks, verdict, VERDICT_TEXT } from './progress';
+import { GUESS } from './questions';
 import './progress.css';
 
-const LABEL_KEY = 'chap-learning:practice-label';
 const REFRESH = 30_000;
-
-const listeners = new Set<() => void>();
-let memoryLabel = '';
-const readLabel = () => {
-    try {
-        return window.localStorage.getItem(LABEL_KEY) ?? memoryLabel;
-    } catch {
-        return memoryLabel;
-    }
-};
-const saveLabel = (value: string) => {
-    memoryLabel = value;
-    try {
-        window.localStorage.setItem(LABEL_KEY, value);
-    } catch {
-        // Kept for this page only.
-    }
-    listeners.forEach(listener => listener());
-};
-const subscribe = (listener: () => void) => {
-    listeners.add(listener);
-    return () => listeners.delete(listener);
-};
-/** The participant's practice label, kept in this browser and shared by every check in the workbook. */
-const usePracticeLabel = () => [useSyncExternalStore(subscribe, readLabel), saveLabel] as const;
 
 type State =
     | { status: 'idle' }
@@ -51,6 +27,42 @@ const fetchProgress = async (label: string, session: string): Promise<ProgressRe
     }
 };
 
+/** The guess this browser sent before Task 2, from TaskFeedback's receipt (its key: presentation, session, browser, question). */
+const useGuess = (session: string) => {
+    const presentation = usePresentationSlug();
+    try {
+        const value: unknown = JSON.parse(window.localStorage.getItem(
+            `chap-learning:task:${presentation}:${session.startsWith('LIVE-') ? '' : session}:${participantId()}:${GUESS.choices[0].id}`) ?? 'null');
+        return typeof value === 'number' ? value : null;
+    } catch {
+        return null;
+    }
+};
+
+/** The participant's guess next to what Chap found: whether the model beat the baseline. */
+const GuessReveal = ({ report, guess }: { report: ProgressReport; guess: number | null }) => {
+    const compared = report.evaluations.filter(evaluation => evaluation.comparison);
+    if (!compared.length) return null;
+    const guessed = guess == null ? undefined : GUESS_VERDICTS[guess];
+    return (
+        <div className="guess-reveal">
+            {compared.map(evaluation => {
+                const found = verdict(evaluation.comparison!.value);
+                return (
+                    <p key={`${evaluation.model}-${evaluation.created}`}>
+                        <strong>{evaluation.model}: {comparisonText(evaluation.comparison!)}</strong>
+                        {guessed !== undefined && (
+                            <span className="muted"> · {guessed === null
+                                ? i18n.t('you had no guess')
+                                : guessed === found ? i18n.t('as you guessed') : i18n.t('you guessed {{guess}}', { guess: i18n.t(VERDICT_TEXT[guessed]) })}</span>
+                        )}
+                    </p>
+                );
+            })}
+        </div>
+    );
+};
+
 /** What the training Chap Core has for the participant's practice label, checked against one task. */
 export const ProgressCheck = ({ task }: { task: Task }) => {
     const exporting = useExporting();
@@ -58,6 +70,7 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
     const [draft, setDraft] = useState(label);
     const [session] = useSessionCode();
     const [state, setState] = useState<State>({ status: 'idle' });
+    const guess = useGuess(session);
     const [asked, setAsked] = useState(0);
 
     useEffect(() => setDraft(label), [label]);
@@ -85,7 +98,7 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
     }
 
     const report = 'report' in state ? state.report : undefined;
-    const shown = report && report.label === label ? report : undefined;
+    const shown = report && sameLabel(report.label, label) ? report : undefined;
     return (
         <div className="progress-check">
             <form className="progress-label" onSubmit={event => {
@@ -95,9 +108,9 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
                 else setLabel(value);
             }}>
                 <label className="field">
-                    <span className="field-label">{i18n.t('Your practice label')}</span>
+                    <span className="field-label">{i18n.t('Your label')}</span>
                     <span className="session-code-row">
-                        <input type="text" value={draft} maxLength={12} placeholder={i18n.t('e.g. W17')}
+                        <input type="text" value={draft} maxLength={24} placeholder={i18n.t('e.g. Heron42')}
                             onChange={event => setDraft(event.target.value)} />
                         <button type="submit" className="button button-primary" disabled={!isLabel(cleanLabel(draft)) || state.status === 'loading'}>
                             {state.status === 'loading' ? i18n.t('Checking…') : i18n.t('Check')}
@@ -109,6 +122,7 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
             {shown && (
                 <div className="progress-result" aria-live="polite">
                     <p className="progress-stage">{i18n.t(STAGE_TEXT[shown.stage])}</p>
+                    {task === 'evaluate' && <GuessReveal report={shown} guess={guess} />}
                     <ul className="progress-items">
                         {taskChecks(shown, task).map(item => (
                             <li key={item.text} className={item.ok ? 'progress-ok' : 'progress-todo'}>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cleanLabel, isLabel, month, type ProgressReport, taskChecks } from '../progress';
+import { cleanLabel, isLabel, sameLabel, suggestLabel } from '../label';
+import { comparisonText, month, type ProgressReport, taskChecks, verdict } from '../progress';
 
 const dataset = {
     name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 17,
@@ -11,10 +12,28 @@ const report = (overrides: Partial<ProgressReport> = {}): ProgressReport => ({
 const oks = (task: Parameters<typeof taskChecks>[1], value: ProgressReport) => taskChecks(value, task).map(check => check.ok);
 
 describe('task checks', () => {
-    it('cleans practice labels the way the server takes them', () => {
-        expect(cleanLabel(' w-17 ')).toBe('W17');
-        expect(isLabel(cleanLabel('w17'))).toBe(true);
+    it('cleans labels the way the server takes them, in any script', () => {
+        expect(cleanLabel(' Heron-42 ')).toBe('Heron42');
+        expect(isLabel(cleanLabel('Anna'))).toBe(true);
+        expect(isLabel(cleanLabel('ສົມໃຈ'))).toBe(true);
         expect(isLabel(cleanLabel('w'))).toBe(false);
+        expect(sameLabel('heron42', 'HERON42')).toBe(true);
+    });
+
+    it('suggests a label of a word and two digits', () => {
+        expect(suggestLabel(() => 0)).toBe('Heron10');
+        expect(suggestLabel(() => 0.999)).toMatch(/^[A-Z][a-z]+99$/);
+        expect(isLabel(suggestLabel())).toBe(true);
+    });
+
+    it('reads the comparison with the baseline as the Modeling App does: any gain is better', () => {
+        expect(verdict(0.12)).toBe('better');
+        expect(verdict(0)).toBe('same');
+        expect(verdict(-0.01)).toBe('worse');
+        const comparison = { metric: 'CRPS (log1p)', baseline: 'seasonal shift persistence', value: 0.12, ratio: true };
+        expect(comparisonText(comparison)).toBe('Yes, 12% better than seasonal shift persistence');
+        expect(comparisonText({ ...comparison, value: -0.3 })).toBe('No, 30% worse than seasonal shift persistence');
+        expect(comparisonText({ ...comparison, value: -2.5, ratio: false })).toBe('No, 2.5 worse than seasonal shift persistence');
     });
 
     it('reads monthly periods in the forms Chap and DHIS2 write them', () => {
@@ -34,8 +53,9 @@ describe('task checks', () => {
 
     it('checks the evaluation horizon and says when nothing has finished', () => {
         expect(oks('evaluate', report())).toEqual([false]);
-        const evaluation = { name: 'W17 dengue staffing', dataset: dataset.name, model: 'monthly_webinar', horizon: 2, created: null };
-        expect(oks('evaluate', report({ evaluations: [evaluation, { ...evaluation, horizon: 3 }] }))).toEqual([true, false]);
+        const evaluation = { name: 'W17 dengue staffing', dataset: dataset.name, model: 'monthly_webinar', horizon: 2, created: null, comparison: { metric: 'CRPS (log1p)', baseline: 'naive', value: 0.1, ratio: true } };
+        // Each evaluation: its horizon, then its comparison with the baseline once Chap has scored the baseline.
+        expect(oks('evaluate', report({ evaluations: [evaluation, { ...evaluation, horizon: 3, comparison: null }] }))).toEqual([true, true, false, false]);
     });
 
     it('treats holding off as a valid outcome', () => {

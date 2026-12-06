@@ -2,7 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createApp, openDatabase } from '../app.ts';
-import { chapReader, type ChapLists, leadingLabel, overview, startsWithLabel, summarizeProgress } from '../progress.ts';
+import { chapReader, type ChapLists, type ChapSpecification, compareWithBaseline, leadingLabel, overview, startsWithLabel, summarizeProgress } from '../progress.ts';
 
 const LISTS: ChapLists = {
     datasets: [
@@ -12,7 +12,7 @@ const LISTS: ChapLists = {
         { id: 4, name: 'w4-dengue', created: '2026-12-11T09:00:00' },
     ],
     backtests: [
-        { id: 10, datasetId: 1, name: 'W17 dengue staffing', modelId: 'chapkit_simple_multistep_model', created: '2026-12-10T09:20:00', nPeriods: 2, configuredModel: { name: 'monthly_webinar' } },
+        { id: 10, datasetId: 1, name: 'W17 dengue staffing', modelId: 'chapkit_simple_multistep_model', created: '2026-12-10T09:20:00', nPeriods: 2, configuredModel: { name: 'monthly_webinar' }, specificationId: 7 },
         { id: 11, datasetId: 3, name: 'Example', modelId: 'x', created: '2026-12-08T09:10:00', nPeriods: 2, configuredModel: null },
         { id: 12, datasetId: 4, name: 'w4-dengue', modelId: 'chapkit_simple_multistep_model', created: '2026-12-11T09:30:00', nPeriods: 3 },
     ],
@@ -29,6 +29,11 @@ describe('progress in Chap Core', () => {
         expect(startsWithLabel('W170 dengue', 'W17')).toBe(false);
         expect(startsWithLabel('My W17 dengue', 'W17')).toBe(false);
         expect(startsWithLabel(null, 'W17')).toBe(false);
+        // A name of the participant's own, in any script, with - or _ inside.
+        expect(startsWithLabel('Anna dengue', 'anna')).toBe(true);
+        expect(startsWithLabel('Annabel dengue', 'anna')).toBe(false);
+        expect(startsWithLabel('heron42-staffing', 'Heron42')).toBe(true);
+        expect(startsWithLabel('ສົມ dengue', 'ສົມ')).toBe(true);
     });
 
     it('follows a label from its data to the evaluations on it and the prediction setup made from them', () => {
@@ -36,7 +41,7 @@ describe('progress in Chap Core', () => {
         expect(report.label).toBe('W17');
         expect(report.stage).toBe('setup');
         expect(report.datasets).toEqual([{ name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 2, firstPeriod: '2020-01', lastPeriod: '2024-12', periodType: 'month', covariates: ['rainfall', 'mean_temperature'] }]);
-        expect(report.evaluations).toEqual([{ name: 'W17 dengue staffing', dataset: 'W17 dengue staffing', model: 'monthly_webinar', horizon: 2, created: '2026-12-10T09:20:00' }]);
+        expect(report.evaluations).toEqual([{ name: 'W17 dengue staffing', dataset: 'W17 dengue staffing', model: 'monthly_webinar', horizon: 2, created: '2026-12-10T09:20:00', comparison: null }]);
         // Found through its backtest, although its name lost the label.
         expect(report.setups).toEqual([{ name: 'Dengue staffing', model: 'monthly_webinar', created: '2026-12-10T10:00:00' }]);
         expect(summarizeProgress('W4', LISTS).stage).toBe('evaluated');
@@ -44,12 +49,41 @@ describe('progress in Chap Core', () => {
         expect(summarizeProgress('W99', LISTS)).toEqual({ label: 'W99', stage: 'none', datasets: [], evaluations: [], setups: [] });
     });
 
-    it('lists every label for trainers, leaving out names without one', () => {
-        expect(leadingLabel('Example')).toBeNull();
+    it('compares as the guided setup check does: the default baseline, on the first default metric', () => {
+        const reference = (id: number, name: string, status = 'done') => ({ status, configuredModel: { id, name: `baseline/${name}`, modelTemplate: { name, displayName: name.replace(/_/g, ' ') } } });
+        const specification: ChapSpecification = {
+            id: 7,
+            defaultBaselineModel: 'seasonal_shift_persistence',
+            baselines: [reference(1, 'persistence'), reference(2, 'seasonal_shift_persistence'), reference(3, 'global_median', 'pending')],
+            metrics: [
+                { id: 'crps', displayName: 'CRPS', sortOrder: 2, isSelected: false, comparisonOp: 'skill_ratio' },
+                { id: 'crps_log1p', displayName: 'CRPS (log1p)', sortOrder: 1, isSelected: true, comparisonOp: 'skill_ratio' },
+                { id: 'mae', displayName: 'MAE', sortOrder: 3, isSelected: true, comparisonOp: 'difference' },
+            ],
+            backtests: [{
+                id: 10,
+                aggregateMetrics: { crps: 3.5, crps_log1p: 0.4, mae: 12, sample_count: 100 },
+                comparisons: [{ configuredModelId: 1, values: { crps_log1p: 0.3 } }, { configuredModelId: 2, values: { crps_log1p: 0.12, mae: -2 } }],
+            }],
+        };
+        expect(compareWithBaseline(specification, 10)).toEqual({ metric: 'CRPS (log1p)', baseline: 'seasonal shift persistence', value: 0.12, ratio: true });
+        // No default baseline scored: the first scored one, as the app picks it.
+        expect(compareWithBaseline({ ...specification, defaultBaselineModel: 'global_median' }, 10)).toMatchObject({ baseline: 'persistence', value: 0.3 });
+        // Without the metric catalogue, the app's headline order.
+        expect(compareWithBaseline({ ...specification, metrics: [] }, 10)).toEqual({ metric: 'crps_log1p', baseline: 'seasonal shift persistence', value: 0.12, ratio: false });
+        expect(compareWithBaseline(specification, 11)).toBeNull();
+        expect(compareWithBaseline(undefined, 10)).toBeNull();
+        const report = summarizeProgress('W17', LISTS, new Map([[7, specification]]));
+        expect(report.evaluations[0].comparison).toMatchObject({ value: 0.12, ratio: true });
+    });
+
+    it('lists every label for trainers, by the first word of each name', () => {
+        expect(leadingLabel('Example')).toBe('EXAMPLE');
         expect(leadingLabel('w4-dengue')).toBe('W4');
+        expect(leadingLabel('ສົມ dengue')).toBe('ສົມ');
         const rows = overview(LISTS);
-        expect(rows.map(row => [row.label, row.stage])).toEqual([['W4', 'evaluated'], ['W17', 'setup'], ['W170', 'imported']]);
-        expect(rows[1]).toMatchObject({ imported: '2026-12-10T09:00:00', evaluated: '2026-12-10T09:20:00', setup: '2026-12-10T10:00:00', models: ['monthly_webinar'] });
+        expect(rows.map(row => [row.label, row.stage])).toEqual([['EXAMPLE', 'evaluated'], ['W4', 'evaluated'], ['W17', 'setup'], ['W170', 'imported']]);
+        expect(rows[2]).toMatchObject({ imported: '2026-12-10T09:00:00', evaluated: '2026-12-10T09:20:00', setup: '2026-12-10T10:00:00', models: ['monthly_webinar'] });
     });
 
     it('reads Chap Core with the token at most once in a while, and again after a failure', async () => {
@@ -77,7 +111,7 @@ describe('progress in Chap Core', () => {
 let server: Server | undefined;
 afterEach(() => server?.close());
 
-const start = async (chap?: { read: () => Promise<ChapLists> }) => {
+const start = async (chap?: { read: () => Promise<ChapLists>; specification?: (id: number) => Promise<ChapSpecification> }) => {
     const db = openDatabase(':memory:');
     server = createServer(createApp({ db, resultsKey: 'secret', answersPerMinute: 20, chap }));
     await new Promise<void>(resolve => server!.listen(0, '127.0.0.1', resolve));
@@ -89,12 +123,21 @@ describe('the progress routes', () => {
 
     it('reports a label and records each stage once per browser', async () => {
         let lists: ChapLists = { datasets: [], backtests: [], setups: [] };
-        const { db, base } = await start({ read: async () => lists });
+        const { db, base } = await start({
+            read: async () => lists,
+            specification: async id => ({
+                id, defaultBaselineModel: 'naive',
+                baselines: [{ status: 'done', configuredModel: { id: 5, name: 'naive', modelTemplate: { name: 'naive' } } }],
+                metrics: [{ id: 'crps_log1p', displayName: 'CRPS (log1p)', sortOrder: 1, isSelected: true, comparisonOp: 'skill_ratio' }],
+                backtests: [{ id: 10, aggregateMetrics: { crps_log1p: 0.4 }, comparisons: [{ configuredModelId: 5, values: { crps_log1p: -0.05 } }] }],
+            }),
+        });
         expect((await (await fetch(`${base}/progress?label=W17&${check}`)).json()).stage).toBe('none');
         expect((await fetch(`${base}/progress?label=W17&${check}`)).status).toBe(200);
         lists = LISTS;
         const report = await (await fetch(`${base}/progress?label=W17&${check}`)).json();
         expect(report.stage).toBe('setup');
+        expect(report.evaluations[0].comparison).toEqual({ metric: 'CRPS (log1p)', baseline: 'naive', value: -0.05, ratio: true });
         await fetch(`${base}/progress?label=w17&${check}`);
         const rows = db.prepare('SELECT session, participant, label, stage FROM progress ORDER BY id').all();
         expect(rows).toEqual([
@@ -110,6 +153,8 @@ describe('the progress routes', () => {
         const { base } = await start({ read: async () => { throw new Error('down'); } });
         expect((await fetch(`${base}/progress?label=W`)).status).toBe(400);
         expect((await fetch(`${base}/progress?label=W17%20x`)).status).toBe(400);
+        expect((await fetch(`${base}/progress?label=W-17`)).status).toBe(400);
+        expect((await fetch(`${base}/progress?label=${encodeURIComponent('ສົມ')}`)).status).toBe(502);
         expect((await fetch(`${base}/progress?label=W17`)).status).toBe(502);
         server!.close();
         const off = await start();
@@ -124,7 +169,7 @@ describe('the progress routes', () => {
         const { error, labels } = await response.json();
         expect(error).toBeNull();
         expect(labels.map((row: { label: string; stage: string; browsers: number }) => [row.label, row.stage, row.browsers]))
-            .toEqual([['W4', 'evaluated', 0], ['W17', 'setup', 0], ['W99', 'none', 1], ['W170', 'imported', 0]]);
-        expect(labels[2].sessions).toEqual(['WEBINAR-5']);
+            .toEqual([['EXAMPLE', 'evaluated', 0], ['W4', 'evaluated', 0], ['W17', 'setup', 0], ['W99', 'none', 1], ['W170', 'imported', 0]]);
+        expect(labels[3].sessions).toEqual(['WEBINAR-5']);
     });
 });

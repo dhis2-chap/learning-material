@@ -1,17 +1,20 @@
 import type { ReactNode } from 'react';
 import {
-    Card, Cards, Goals, Heading, i18n, N_, Note, reuseSlides, rich, slideHref,
-    TaskFeedback, TitleSlide, useExporting, type Presentation, type Slide,
+    Card, Cards, Goals, Heading, i18n, N_, Note, Quiz, reuseSlides, rich, slideHref, takeSlides,
+    TaskFeedback, TitleSlide, useExporting, type Presentation, type QuizQuestion, type Slide,
 } from '@learning-material/deck';
+import { presentation as session1 } from '@learning-material/session-1/slides';
+import { presentation as session2 } from '@learning-material/session-2/slides';
 import { chap } from './chap-data';
 import { modelsByCrps } from '@learning-material/slides';
-import { DATA_FEEDBACK, EVALUATION_FEEDBACK, SETUP_FEEDBACK } from './questions';
+import { CONCEPT_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, GUESS, SETUP_FEEDBACK } from './questions';
+import { DecisionName, LabelPicker } from './LabelPicker';
 import { ProgressCheck } from './ProgressCheck';
 import type { Task } from './progress';
 
 const TITLE = N_('Trying the decision support setup');
 const LABEL = N_('Session 5');
-const PARTS = [N_('Decision and data'), N_('Evaluate'), N_('Prediction setup'), N_('Saved example')];
+const PARTS = [N_('The ideas you need'), N_('Decision and data'), N_('Evaluate'), N_('Prediction setup'), N_('Saved example')];
 const EXAMPLE = N_('Practice with saved results');
 
 const exampleLink = () => <a href={slideHref(presentation.slides.findIndex(slide => slide.title === EXAMPLE))} />;
@@ -45,11 +48,23 @@ function checkSlide(part: number, task: Task, title: string, lede: string): Slid
             <>
                 <Heading kicker={i18n.t('What the training Chap saved')} title={i18n.t(title)} lede={i18n.t(lede)} />
                 <ProgressCheck task={task} />
-                <Note>{i18n.t('The team sees what Chap saved for each practice label, and when it was checked here. It shows us where people get stuck.')}</Note>
+                <Note>{i18n.t('The team sees what Chap saved for each label, and when it was checked here. It shows us where people get stuck.')}</Note>
             </>
         ),
     };
 }
+
+/** One question a slide, saved under its id, so trainers see which ideas were clear before people tried the app. */
+const conceptQuiz = (questions: QuizQuestion[]): Slide[] => questions.map((question, index) => ({
+    title: `Check the ideas: question ${index + 1}`,
+    part: 0,
+    content: () => (
+        <>
+            <Heading kicker={i18n.t('Check the ideas')} title={i18n.t('Question {{number}} of {{total}}', { number: index + 1, total: questions.length })} />
+            <Quiz id={question.id} question={question.question} options={question.options} />
+        </>
+    ),
+}));
 
 export const presentation: Presentation = {
     slug: 'session-5',
@@ -71,8 +86,8 @@ export const presentation: Presentation = {
                 <>
                     <Heading title={i18n.t('Before you start')} lede={i18n.t('Allow about 30 minutes, plus time for Chap to run your evaluation. Keep this workbook open in a second tab.')} />
                     <Cards columns={2}>
-                        <Card title={i18n.t('Your training account')}>
-                            <p>{i18n.t('Use your invitation to sign in to DHIS2, then open the Modeling App. Put your assigned practice label at the start of each name you enter. After each task, this workbook finds your work by it. Everyone shares the training instance. Work only on your own setup.')}</p>
+                        <Card title={i18n.t('Signing in')}>
+                            <p>{i18n.t('Sign in to the training DHIS2 with the login in your invitation, then open the Modeling App. Everyone uses the same login, so work only in the decision support setup that starts with your label.')}</p>
                         </Card>
                         <Card title={i18n.t('Your feedback')}>
                             <p>{i18n.t('Try each task before opening its hint. On the next slide, tell us how it went, even if you stopped. The team receives the answers you send with a random browser ID. Leave personal details out of comments.')}</p>
@@ -83,29 +98,53 @@ export const presentation: Presentation = {
             ),
         },
         {
+            title: N_('Your label'),
+            content: () => (
+                <>
+                    <Heading title={i18n.t('Your label')}
+                        lede={i18n.t('Start what you type in “Decision to support” with this word. It keeps your work apart from everyone else’s, and lets this workbook find it after each task.')} />
+                    <LabelPicker />
+                </>
+            ),
+        },
+        ...takeSlides(session2, ['The model terms in one picture'], 0),
+        ...takeSlides(session1, ['How a backtest works', 'Four baseline models'], 0),
+        ...conceptQuiz(CONCEPT_QUESTIONS),
+        {
             title: N_('Bring in the data for your decision'),
-            part: 0,
+            part: 1,
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 1 · In the Modeling App')} title={i18n.t('Bring in the data for your decision')}
-                        lede={i18n.t('Start a decision support setup for deciding when to prepare extra staff for dengue. Give the decision a name you will recognise alongside other people’s work.')} />
+                        lede={rich(i18n.t('Start a decision support setup for deciding when to prepare extra staff for dengue. Start what you type in “Decision to support” with your label, for example <name/>.'), { name: <DecisionName /> })} />
                     <Goals items={[
                         i18n.t('Use monthly dengue case counts for Lao provinces, January 2020 to December 2024. Include rainfall and air temperature.'),
                         i18n.t('Import the training data. Check which places and months made it into your dataset.'),
                     ]} />
                     <Hint title={i18n.t('Hint for finding and importing the data')}>
-                        <p>{i18n.t('Look for “Decision support setup (experimental)” and start a new setup. For example, if your label were W17, you might call it “W17 dengue staffing”.')}</p>
+                        <p>{i18n.t('Look for “Decision support setup (experimental)” and start a new setup.')}</p>
                         <p>{i18n.t('Choose the Province level. Match disease_cases to Dengue cases (any), rainfall to Precipitation (CHIRPS), and mean_temperature to Air temperature (ERA5-Land). Remove the unused population column.')}</p>
                     </Hint>
                 </>
             ),
         },
-        checkSlide(0, 'data', N_('Check your data'),
-            N_('Type your practice label to see what Chap saved from your import. Fix what is marked in the Modeling App, then check again.')),
-        feedbackSlide(0, N_('How did the data import go?'), DATA_FEEDBACK),
+        checkSlide(1, 'data', N_('Check your data'),
+            N_('This is what Chap saved from your import. Fix what is marked in the Modeling App, then check again.')),
+        feedbackSlide(1, N_('How did the data import go?'), DATA_FEEDBACK),
+        {
+            title: N_('Your guess before evaluating'),
+            part: 2,
+            content: () => (
+                <>
+                    <Heading kicker={i18n.t('Before Task 2')} title={i18n.t('Your guess before evaluating')}
+                        lede={i18n.t('You will compare a configured model with a baseline model on past data. Guess first: after the task, this workbook shows your guess next to what Chap found.')} />
+                    <TaskFeedback {...GUESS} />
+                </>
+            ),
+        },
         {
             title: N_('Compare a model with a baseline'),
-            part: 1,
+            part: 2,
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 2 · In the Modeling App')} title={i18n.t('Compare a model with a baseline')}
@@ -121,19 +160,19 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        checkSlide(1, 'evaluate', N_('Check your evaluation'),
-            N_('An evaluation shows here once it has finished. The check repeats every 30 seconds while this slide is open.')),
-        feedbackSlide(1, N_('How did the comparison go?'), EVALUATION_FEEDBACK),
+        checkSlide(2, 'evaluate', N_('Check your evaluation'),
+            N_('An evaluation shows here once it has finished, with the comparison and your guess. The check repeats every 30 seconds while this slide is open.')),
+        feedbackSlide(2, N_('How did the comparison go?'), EVALUATION_FEEDBACK),
         {
             title: N_('Decide whether to use the model'),
-            part: 2,
+            part: 3,
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 3 · In the Modeling App')} title={i18n.t('Decide whether to use the model')}
                         lede={i18n.t('Look at a past forecast alongside the cases reported in one province. Did the model beat the baseline, and were its past forecasts useful enough for planning extra staff in that province?')} />
                     <Cards columns={2}>
                         <Card title={i18n.t('If you would use it')}>
-                            <p>{i18n.t('If it beat the baseline and its past forecasts look useful for that province, create a prediction setup for the configured model you chose. Keep your practice label in the name. Find your new prediction setup and check which model it uses.')}</p>
+                            <p>{i18n.t('If it beat the baseline and its past forecasts look useful for that province, create a prediction setup for the configured model you chose. Its name starts as your decision, so keep your label at the start. Find your new prediction setup and check which model it uses.')}</p>
                         </Card>
                         <Card title={i18n.t('If you would hold off')}>
                             <p>{i18n.t('Do not create a prediction setup. Pick one reason from the baseline comparison or the forecast plot that you would give your team.')}</p>
@@ -145,12 +184,12 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        checkSlide(2, 'setup', N_('Check your prediction setup'),
+        checkSlide(3, 'setup', N_('Check your prediction setup'),
             N_('If you created a prediction setup, check that it uses the model you chose. If you held off, nothing shows here.')),
-        feedbackSlide(2, N_('What did you decide?'), SETUP_FEEDBACK),
+        feedbackSlide(3, N_('What did you decide?'), SETUP_FEEDBACK),
         {
             title: N_('After the exercise'),
-            part: 2,
+            part: 3,
             content: () => (
                 <>
                     <Heading title={i18n.t('After the exercise')} lede={i18n.t('You can stop here. Leave your training setup in place so you can find it again.')} />
@@ -161,7 +200,7 @@ export const presentation: Presentation = {
         },
         {
             title: EXAMPLE,
-            part: 3,
+            part: 4,
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Optional · No training account needed')} title={i18n.t(EXAMPLE)}
@@ -181,6 +220,6 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        ...reuseSlides([modelsByCrps], 3),
+        ...reuseSlides([modelsByCrps], 4),
     ],
 };

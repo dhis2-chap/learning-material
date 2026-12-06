@@ -16,6 +16,9 @@
   "dependencies": {
     "@learning-material/data": "workspace:*",
     "@learning-material/deck": "workspace:*",
+    "@learning-material/session-1": "workspace:*",
+    "@learning-material/session-1-practice": "workspace:*",
+    "@learning-material/session-2": "workspace:*",
     "@learning-material/slides": "workspace:*",
     "@tanstack/react-query": "^4.42.0",
     "react": "^18.3.1",
