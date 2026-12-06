@@ -21,7 +21,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `server/quiz-api` | The answers service behind `/quiz-api`: saved `Quiz` picks (a `Quiz` with an `id`), read on `for-trainers/quiz-results`, the thumbs and comments readers leave under each slide (read there too), and live answers from phones (`LivePoll`, codes `LIVE-…`) with the live quiz leaderboard. Node + SQLite, insert-only, deployed next to the site |
 | `vendor/chap-blocks` | Git submodule, pinned. Its `packages/*` are workspace packages (`@chap-blocks/ui`, `api`, `core`, `runtime`, `modeling`) |
 | `templates/presentation` | What `pnpm new` copies |
-| `<presentation or package>/i18n/` | `en.pot`, the text to translate (written by `pnpm i18n`), and `<lang>.po`, the translations Transifex sends back. `.tx/config` lists them; see "Translations" |
+| `i18n/` | `en.pot`, the text to translate of all learning material (written by `pnpm i18n`), and `<lang>.po`, the translations Transifex sends back; see "Translations" |
 | `templates/topic` | What `pnpm new:topic` copies |
 | `.claude/skills/new-presentation` | The skill for writing a tailored presentation |
 | `.claude/skills/live-responses` | The skill for live quizzes, polls and feedback answered from phones through a QR code |
@@ -185,11 +185,12 @@ shows a synced copy of it, `src/data/terminology.json`; its `src/terms.ts` only 
 ## Translations
 
 Slide text is translated as in the modeling app and Chap Core: in the Transifex project `modeling-app` of `hisp-uio`,
-one resource per presentation and shared package (`learning-material-<slug>-en-pot`). The English text is the key
-(`@dhis2/d2-i18n`, shared with chap-blocks), and a missing translation shows the English. `?lang=fr` shows a
-presentation in French, and the top bar offers the languages it has; export, `pnpm export --lang fr` and live QR codes
-keep the language. A deck loads the language from every catalog, so slides and questions it takes from other
-presentations come translated with it.
+one resource for all learning material, `learning-material-en-pot` (`i18n/en.pot`, `.tx/config`), so text used in
+several presentations is translated once. Its texts come in the order of the site, each with the files it is in (`#:`),
+so translators can work presentation by presentation. The English text is the key (`@dhis2/d2-i18n`, shared with
+chap-blocks), and a missing translation shows the English. `?lang=fr` shows a presentation in French and the top bar
+offers every language in `i18n/`, so pull only the languages in use (`tx pull --branch main -l fr`); export,
+`pnpm export --lang fr` and live QR codes keep the language.
 
 - Mark all text that is shown, also in new material: `i18n.t('…')` where it is rendered, `N_('…')` where it is set
   when the module loads (slide `title:`, parts, constants, `questions.ts`), and `i18n.t(value)` where such a value is
@@ -200,8 +201,7 @@ presentations come translated with it.
   see <link>the guide</link>.'), { link: <a href={GUIDE} /> })`, values with `{{name}}`, plurals with `count` and
   `defaultValue_plural` as in the modeling app. Only a plain string literal in `i18n.t` and `N_` is extracted. Text that is
   the same in every language (a product name alone, code) is written `{'DHIS2'}`.
-- `pnpm i18n` writes each `i18n/en.pot` and `.tx/config`; commit them with the change. `pnpm check` fails when they
-  are behind the code or when text is written straight into JSX. `?lang=pseudo` (development only) puts ⟦ ⟧ around
+- `pnpm i18n` writes `i18n/en.pot`; commit it with the change. `pnpm check` fails when it is behind the code or when text is written straight into JSX. `?lang=pseudo` (development only) puts ⟦ ⟧ around
   every translated text, so text that was missed stands out.
 - Never edit `en.pot` or a `.po` file by hand: translations are made in Transifex. Until the DHIS2 apps team sets up
   its sync for this repository (as dhis2-bot does for chap-frontend), a maintainer runs `tx push -s --branch main` and
@@ -240,8 +240,8 @@ pnpm export <slug>|<collection>|--all [--pdf] [--pptx] [--every-step] [--lang fr
                              # the same in the browser)
 pnpm sync:terminology        # bring in the team's terms from dhis2-chap/user-stories for the glossary page
                              # (--check: fail if the saved copy is behind; a workflow runs the sync on a schedule)
-pnpm i18n [--check] [<folder>]  # extract the text to translate to i18n/en.pot and write .tx/config
-                             # (--check: fail if they are behind, or if text is not marked)
+pnpm i18n [--check] [<folder>]  # extract the text to translate to i18n/en.pot
+                             # (--check: fail if it is behind, or if text is not marked)
 pnpm check                   # typecheck, lint, tests, translations, build every presentation and the site
 pnpm blocks:update           # move chap-blocks to the tip of its tracked branch, then check
                              # a push to main deploys the site to chap-sandbox (.github/workflows/deploy.yml)

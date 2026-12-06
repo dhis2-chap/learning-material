@@ -20,30 +20,20 @@ export { i18n };
 export const N_ = (text: string) => text;
 
 /**
- * The translations: the shared packages' and every presentation's, since a deck shows slides and questions taken
- * from other presentations (takeSlides, imported questions) and their text is in those catalogs. Each `.po` is its own
- * chunk, loaded only for the language asked for.
+ * The translations, `i18n/<lang>.po` at the root of the repository: one file a language for all learning material,
+ * so slides and questions taken from other presentations come translated too. Each is its own chunk, loaded only for
+ * the language asked for.
  */
-const CATALOGS = Object.entries({
-    ...import.meta.glob('../../*/i18n/*.po'),
-    ...import.meta.glob('../../../material/*/*/i18n/*.po'),
-} as Record<string, () => Promise<{ default: Record<string, string> }>>);
+const CATALOGS = Object.entries(import.meta.glob('../../../i18n/*.po') as Record<string, () => Promise<{ default: Record<string, string> }>>);
 
-/** English: only the plurals of each `en.pot` (config/translations.ts), small enough to come with the deck. */
-const ENGLISH = Object.values({
-    ...import.meta.glob('../../*/i18n/en.pot', { eager: true, import: 'default' }),
-    ...import.meta.glob('../../../material/*/*/i18n/en.pot', { eager: true, import: 'default' }),
-} as Record<string, Record<string, string>>);
+/** English: only the plurals of `en.pot` (config/translations.ts), small enough to come with the deck. */
+const ENGLISH = Object.values(import.meta.glob('../../../i18n/en.pot', { eager: true, import: 'default' }) as Record<string, Record<string, string>>);
 for (const bundle of ENGLISH) i18n.addResourceBundle('en', 'translation', bundle, true, false);
 
 const codeOf = (path: string) => path.replace(/^.*\//, '').replace(/\.po$/, '');
 
-/**
- * The languages, `fr` or `pt_BR`, that the presentation `slug` itself is translated to, English first: the text of
- * the packages (buttons, shared views) or of slides it takes from others is not worth a switch on its own.
- */
-export const languages = (slug: string) =>
-    ['en', ...new Set(CATALOGS.map(([path]) => path).filter(path => path.includes(`/${slug}/i18n/`)).map(codeOf).sort())];
+/** The languages there are translations for, `fr` or `pt_BR`, English first. Pull only those in use (AGENTS.md). */
+export const languages = () => ['en', ...CATALOGS.map(([path]) => codeOf(path)).sort()];
 
 /** `?lang=` of the page, as Transifex names languages (`pt_BR`; `pt-BR` works too). */
 export const languageFromUrl = (search = window.location.search) => new URLSearchParams(search).get('lang')?.replace(/-/g, '_') || 'en';

@@ -1,12 +1,12 @@
-// Extraction of the text to translate, for `pnpm i18n` (scripts/i18n.mjs). The same libraries and options as
-// `d2-app-scripts i18n` in the modeling app, so en.pot and the .po files Transifex sends back stay compatible.
-import { readdirSync, readFileSync } from 'node:fs';
+// Extraction of the text to translate, for `pnpm i18n` (scripts/i18n.mjs): one en.pot for all learning material. The
+// same scanner and options as `d2-app-scripts i18n` in the modeling app, so the .po files Transifex sends back fit.
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { gettextToI18next, i18nextToPot } from 'i18next-conv';
+import gettextParser from 'gettext-parser';
 import scanner from 'i18next-scanner';
 import ts from 'typescript';
 
-/** The shared packages with text of their own; each presentation is a translation unit too. */
+/** The shared packages with text of their own, first in en.pot; the presentations follow in the order of the site. */
 export const PACKAGES = ['deck', 'data', 'teaching', 'slides'];
 
 export const sourceFiles = dir => readdirSync(dir, { recursive: true })
@@ -14,53 +14,62 @@ export const sourceFiles = dir => readdirSync(dir, { recursive: true })
     .sort()
     .map(file => join(dir, file));
 
-/** The text marked with `i18n.t('…')` or `N_('…')` in these sources: `{ English: English }`, plurals as `key_plural`. */
-export const extract = sources => {
+/** The text marked with `i18n.t('…')` or `N_('…')` in one source, in order: `{ English: English }`, plurals as `key_plural`. */
+export const extract = source => {
     const parser = new scanner.Parser({
         keepRemoved: false,
         keySeparator: false,
         nsSeparator: false,
-        sort: true,
+        sort: false,
         func: { list: ['i18n.t', 'N_'], extensions: ['.ts', '.tsx'] },
         defaultValue: (lng, ns, key, options) => options.defaultValue || key,
     });
-    for (const source of sources) parser.parseFuncFromString(source);
+    parser.parseFuncFromString(source);
     return parser.get().en?.translation ?? {};
 };
 
 /**
- * i18next-conv reads a `_` in a key as the start of a context (`msgctxt`), which would cut `n_lags` or a model id
- * such as `configurable_baseline_model` out of the text translators see. Text here has no context, so the separator
- * is one that text never has (gettext's own).
+ * The entries of en.pot from `files` (`{ path, source }`, in the order translators should meet them): each text once,
+ * where it first appears, with the files that use it. A plural is one entry with `msgid_plural`.
  */
-export const NO_CONTEXT = { ctxSeparator: '\u0004' };
+export const entriesOf = files => {
+    const entries = new Map();
+    for (const { path, source } of files) {
+        const strings = extract(source);
+        for (const [key, value] of Object.entries(strings)) {
+            if (key.endsWith('_plural') && `${key.slice(0, -'_plural'.length)}` in strings) continue;
+            const plural = strings[`${key}_plural`];
+            const entry = entries.get(key) ?? { msgid: key, ...(plural === undefined ? { msgstr: [value] } : { msgid_plural: key, msgstr: [value, plural] }), files: [] };
+            if (!entry.files.includes(path)) entry.files.push(path);
+            entries.set(key, entry);
+        }
+    }
+    return [...entries.values()];
+};
 
-export const potOf = async strings => `${await i18nextToPot('en', JSON.stringify(strings), NO_CONTEXT)}\n`;
+/**
+ * en.pot: the English as the translation too (as the modeling app's), which also gives English its plurals; `#:` names
+ * the files a text is in, so translators see which presentation it belongs to.
+ */
+export const potOf = (entries, created = new Date().toISOString()) => `${gettextParser.po.compile({
+    charset: 'utf-8',
+    // Lower case: gettext-parser writes the names in their usual form, and loses the charset otherwise.
+    headers: {
+        'project-id-version': 'learning-material',
+        'mime-version': '1.0',
+        'content-type': 'text/plain; charset=utf-8',
+        'content-transfer-encoding': '8bit',
+        'plural-forms': 'nplurals=2; plural=(n != 1)',
+        'pot-creation-date': created,
+    },
+    translations: { '': Object.fromEntries(entries.map(({ files, ...entry }) => [entry.msgid, { ...entry, comments: { reference: files.join('\n') } }])) },
+}).toString()}\n`;
 
-/** The text an en.pot holds, to compare with what the sources mark now. */
-export const potStrings = async pot => JSON.parse(await gettextToI18next('en', pot, NO_CONTEXT));
+/** The pot without its header, to compare what it says, not when it was made. */
+export const potBody = pot => pot.slice(pot.indexOf('\n\n') + 2);
 
-export const sameStrings = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
-
-/** The Transifex resource of a unit: `learning-material-session-1-en-pot`, `learning-material-deck-en-pot`. */
-export const resourceOf = unit => `learning-material-${unit.name}-en-pot`;
-
-/** `.tx/config`: one resource per unit in the modeling app's Transifex project, as chap-frontend and chap-core have. */
-export const txConfig = units => [
-    '[main]',
-    'host = https://www.transifex.com',
-    'lang_map = fa_AF: prs, uz@Cyrl: uz_UZ_Cyrl, uz@Latn: uz_UZ_Latn',
-    ...units.flatMap(unit => [
-        '',
-        `[o:hisp-uio:p:modeling-app:r:${resourceOf(unit)}]`,
-        `file_filter  = ${unit.dir}/i18n/<lang>.po`,
-        `source_file  = ${unit.dir}/i18n/en.pot`,
-        'source_lang  = en',
-        'type         = PO',
-        'minimum_perc = 0',
-    ]),
-    '',
-].join('\n');
+/** The creation date in a pot's header, kept when the pot is written again with the same text. */
+export const potCreated = pot => /"POT-Creation-Date: ([^\\"]+)/.exec(pot)?.[1];
 
 /** Props whose text is shown, so a plain string there is text left unmarked. */
 const TEXT_PROPS = new Set([

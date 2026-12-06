@@ -108,7 +108,7 @@ const useRoomInBar = () => {
     return { bar, item, fits, compactParts };
 };
 
-/** Shows the slides in another language; only when the presentation has a translation. */
+/** Shows the slides in another language; only when there is a translation. */
 const LanguageSwitch = ({ codes }: { codes: string[] }) => {
     if (codes.length < 2) return null;
     const choose = (code: string) => {
@@ -361,5 +361,5 @@ const showPresentation = (
     // A participant who scanned a live QR code gets the phone page with the questions, not the slides; with
     // `&view=deck` they get the slides and answer on the question slides.
     const liveCode = selfPacedCodeFromUrl() ? null : liveCodeFromUrl();
-    render(liveCode ? <LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} codes={languages(presentation.slug)} />));
+    render(liveCode ? <LiveRespond presentation={presentation} code={liveCode} /> : wrap(<Routed presentation={presentation} actions={actions} codes={languages()} />));
 };

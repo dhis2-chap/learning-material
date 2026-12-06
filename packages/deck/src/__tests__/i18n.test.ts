@@ -15,8 +15,7 @@ describe('i18n', () => {
         expect(N_('Take home')).toBe('Take home');
     });
 
-    it('offers English, and only the languages the presentation itself has', () => {
-        expect(languages('session-1')[0]).toBe('en');
-        expect(languages('no-such-presentation')).toEqual(['en']);
+    it('offers English first', () => {
+        expect(languages()[0]).toBe('en');
     });
 });
