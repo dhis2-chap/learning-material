@@ -190,8 +190,9 @@ one resource for all learning material, `learning-material-en-pot` (`i18n/en.pot
 several presentations is translated once. Its texts come in the order of the site, each with the files it is in (`#:`),
 so translators can work presentation by presentation. The English text is the key (`@dhis2/d2-i18n`, shared with
 chap-blocks), and a missing translation shows the English. `?lang=fr` shows a presentation in French and the top bar
-offers every language in `i18n/`, so pull only the languages in use (`tx pull --branch main -l fr`); export,
-`pnpm export --lang fr` and live QR codes keep the language.
+offers every language in `i18n/`, so add only the languages in use; export, `pnpm export --lang fr` and live QR codes
+keep the language. Bring translations in with `pnpm translations:sync`, never a plain `tx pull`: that replaces
+`i18n/<lang>.po` with Transifex's copy and drops the translations made here that are not uploaded yet.
 
 - Mark all text that is shown, also in new material: `i18n.t('…')` where it is rendered, `N_('…')` where it is set
   when the module loads (slide `title:`, parts, constants, `questions.ts`), and `i18n.t(value)` where such a value is
