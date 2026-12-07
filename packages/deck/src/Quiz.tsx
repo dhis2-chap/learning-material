@@ -6,6 +6,8 @@ import { recordPick, useMyAnswers } from './responses';
 export interface QuizOption {
     label: string;
     correct?: boolean;
+    /** An "I don't know" option: when picked it is neither right nor wrong, and only its explanation is shown. */
+    unsure?: boolean;
     /** Shown once the option is picked. */
     explanation: string;
 }
@@ -47,7 +49,7 @@ export const Quiz = ({ id, question, options, prompt }: { id?: string; question:
             <p className="quiz-question">{i18n.t(question)}</p>
             <div className="quiz-options">
                 {options.map((option, index) => {
-                    const state = picked === index ? (option.correct ? 'right' : 'wrong') : '';
+                    const state = picked === index ? (option.unsure ? 'unsure' : option.correct ? 'right' : 'wrong') : '';
                     return (
                         <button
                             key={option.label}
@@ -62,8 +64,10 @@ export const Quiz = ({ id, question, options, prompt }: { id?: string; question:
                     );
                 })}
             </div>
-            <p className={`quiz-feedback ${answer ? (answer.correct ? 'right' : 'wrong') : ''}`} aria-live="polite">
-                {answer
+            <p className={`quiz-feedback ${answer && !answer.unsure ? (answer.correct ? 'right' : 'wrong') : ''}`} aria-live="polite">
+                {answer?.unsure
+                    ? i18n.t(answer.explanation)
+                    : answer
                     ? `${answer.correct ? i18n.t('Yes.') : i18n.t('Not quite. Try another.')} ${answer.explanation && i18n.t(answer.explanation)}`
                     : i18n.t(prompt ?? (saving ? SAVED_PROMPT : ROOM_PROMPT))}
             </p>

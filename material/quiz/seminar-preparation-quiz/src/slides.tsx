@@ -1,8 +1,8 @@
-import { Card, Cards, Heading, i18n, N_, Quiz, SectionSlide, TitleSlide, type Presentation } from '@learning-material/deck';
-import { ALL_QUESTIONS, SECTIONS } from './questions';
+import { Card, Cards, Heading, i18n, N_, OpenQuestion, Quiz, SectionSlide, TitleSlide, type Presentation } from '@learning-material/deck';
+import { ALL_QUESTIONS, OPEN_QUESTIONS, SECTIONS } from './questions';
 
-// A quiz taken before the preparation sessions of the seminar on models and evaluation: a title, what is saved, then
-// each part with one slide per question (questions.ts). A question slide has its question as its title.
+// A quiz taken before the preparation sessions of the seminar on models and evaluation: a title, what is saved, two questions to
+// write an answer to, then each part with one slide per question (questions.ts). A question slide has its question as its title.
 
 const TITLE = N_('Quiz before the preparation sessions');
 const LABEL = N_('Preparation · Quiz');
@@ -33,12 +33,21 @@ export const presentation: Presentation = {
                             <p>{i18n.t('The questions are about ideas the preparation sessions build on. Your answers show us what to spend more time on. Wrong answers are the most useful to us, so do not look the answers up first.')}</p>
                         </Card>
                         <Card title={i18n.t('What we save')}>
-                            <p>{i18n.t('Each answer you pick, including wrong ones. Nothing about you: no name, no email. Your browser gets a random number, so we can tell answers apart.')}</p>
+                            <p>{i18n.t('Each answer you pick, including wrong ones, and what you write in the first two questions. No name, no email. Your browser gets a random number, so we can tell answers apart.')}</p>
                         </Card>
                     </Cards>
                 </>
             ),
         },
+        ...OPEN_QUESTIONS.map(({ id, question, heading, help }) => ({
+            title: question,
+            content: () => (
+                <>
+                    <Heading kicker={i18n.t('About you')} title={i18n.t(heading)} />
+                    <OpenQuestion id={id} question={question} help={help} />
+                </>
+            ),
+        })),
         ...SECTIONS.flatMap((section, part) => [
             {
                 title: section.title,

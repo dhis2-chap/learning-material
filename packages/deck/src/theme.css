@@ -795,6 +795,10 @@ td.off {
     border-color: var(--good);
     background: var(--good-soft);
 }
+.quiz-option.unsure {
+    border-color: var(--accent);
+    background: var(--soft);
+}
 .quiz-option.wrong {
     border-color: var(--bad);
     background: var(--bad-soft);

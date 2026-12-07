@@ -1,4 +1,4 @@
-import type { QuizQuestion } from '@learning-material/deck';
+import type { QuizOption, QuizQuestion } from '@learning-material/deck';
 import { N_ } from '@learning-material/deck/i18n';
 
 /** A question of the quiz. With `many`, more than one option is right and the participant tries each of them. */
@@ -16,7 +16,7 @@ export interface QuizSection {
  * give a rewritten question a new id. The results page (for-trainers/quiz-results) reads them to show the
  * question text next to the totals.
  */
-export const SECTIONS: QuizSection[] = [
+const PARTS: QuizSection[] = [
     {
         title: N_('Statistics and machine learning'),
         questions: [
@@ -143,12 +143,10 @@ export const SECTIONS: QuizSection[] = [
                 ],
             },
             {
-                id: 'autocorrelation-in-evaluation',
-                many: true,
-                question: N_('Which of these are ways to deal with autocorrelation when evaluating a model?'),
+                id: 'autocorrelation-when-evaluating',
+                question: N_('Which of these is a way to deal with autocorrelation when evaluating a model?'),
                 options: [
                     { label: N_('Splitting the observations at random into training and test data'), explanation: N_('A test point then has neighbours in time in the training data, which makes the model look better than it is.') },
-                    { label: N_('Blocked cross-validation: holding out whole blocks of time, not single points'), correct: true, explanation: N_('Most of the points held out then have no neighbours in time in the training data. The model still trains on data from after the block, which backtesting avoids.') },
                     { label: N_('Backtesting: forecasting from several dates in the past, using only what came before each date'), correct: true, explanation: N_('This is how the model is used: it knows the past and forecasts the future.') },
                     { label: N_('Evaluating the model on the data it was trained on'), explanation: N_('That says how well the model fits, not how well it forecasts.') },
                 ],
@@ -199,6 +197,37 @@ export const SECTIONS: QuizSection[] = [
                 ],
             },
         ],
+    },
+];
+
+/** The last option of every question, so that nobody has to guess. */
+const DO_NOT_KNOW: QuizOption = {
+    label: N_('I don’t know'),
+    unsure: true,
+    explanation: N_('Thank you, that is useful for us to know. Go on to the next question.'),
+};
+
+export const SECTIONS: QuizSection[] = PARTS.map(section => ({
+    ...section,
+    questions: section.questions.map(question => ({ ...question, options: [...question.options, DO_NOT_KNOW] })),
+}));
+
+/**
+ * Two questions to write an answer to, asked before the quiz. The results page lists what was written; `help` is the
+ * line under the question.
+ */
+export const OPEN_QUESTIONS = [
+    {
+        id: 'use-of-forecasts',
+        question: N_('How will you use forecasts in your work?'),
+        heading: N_('Your work'),
+        help: N_('Optional. A word or a sentence is enough. Do not write names or private details.'),
+    },
+    {
+        id: 'background',
+        question: N_('What is your background?'),
+        heading: N_('Your background'),
+        help: N_('For example your role and what you studied. Do not write names or private details.'),
     },
 ];
 

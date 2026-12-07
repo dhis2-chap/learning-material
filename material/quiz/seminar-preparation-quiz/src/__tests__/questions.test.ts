@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_QUESTIONS } from '../questions';
+import { ALL_QUESTIONS, OPEN_QUESTIONS } from '../questions';
 
 describe('the quiz before the preparation sessions', () => {
     it('has unique ids the answers service accepts', () => {
-        const ids = ALL_QUESTIONS.map(question => question.id);
+        const ids = [...ALL_QUESTIONS, ...OPEN_QUESTIONS].map(question => question.id);
         expect(new Set(ids).size).toBe(ids.length);
         for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     });
