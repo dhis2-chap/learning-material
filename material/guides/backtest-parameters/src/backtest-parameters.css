@@ -125,7 +125,25 @@
 .bp-table td:first-child {
     text-align: left;
 }
+.bp-table-across th {
+    text-align: left;
+    padding-left: 0;
+}
+.bp-table-across tr:first-child th,
+.bp-table-across tr:first-child td {
+    font-weight: 700;
+}
 @media (max-width: 760px) {
+    .bp-table-across {
+        font-size: 16px;
+    }
+    .bp-table-across th,
+    .bp-table-across td {
+        padding: 8px 5px;
+    }
+    .bp-table-across th {
+        padding-left: 0;
+    }
     .bp-grid {
         gap: 1px;
     }

@@ -10,6 +10,11 @@ import { SPLITS_FOR_SELECTION_BIAS } from './splits';
 const TITLE = N_('Backtest parameters');
 const LABEL = N_('Guide');
 const PARTS = [N_('What each parameter changes'), N_('Try them')];
+/** The rows of the selection bias table, one column for each number of forecast periods. */
+const SELECTION_BIAS_ROWS: [string, (periods: number, splits: number) => number][] = [
+    [N_('Forecast periods'), periods => periods],
+    [N_('Splits needed, at least'), (_, splits) => splits],
+];
 const SUMMARY = N_('What each backtest parameter in the Modeling App changes, with a timeline to try them on: forecast periods, splits, step, training runs and future weather.');
 
 export const presentation: Presentation = {
@@ -97,12 +102,14 @@ export const presentation: Presentation = {
                 <>
                     <Heading title={i18n.t('Enough splits to estimate selection bias')}
                         lede={i18n.t('When you pick the best of several models, part of its lead can be luck. Chap estimates how much, when at least two models were evaluated with the same settings and there are enough splits.')} />
-                    <table className="bp-table">
-                        <thead>
-                            <tr><th>{i18n.t('Forecast periods')}</th><th>{i18n.t('Splits needed, at least')}</th></tr>
-                        </thead>
+                    <table className="bp-table bp-table-across">
                         <tbody>
-                            {SPLITS_FOR_SELECTION_BIAS.map(([periods, splits]) => <tr key={periods}><td>{periods}</td><td>{splits}</td></tr>)}
+                            {SELECTION_BIAS_ROWS.map(([label, value]) => (
+                                <tr key={label}>
+                                    <th scope="row">{i18n.t(label)}</th>
+                                    {SPLITS_FOR_SELECTION_BIAS.map(([periods, splits]) => <td key={periods}>{value(periods, splits)}</td>)}
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
                     <Note>{rich(i18n.t('The further ahead each split forecasts, the more splits Chap needs. Use a step of 1 and a few more splits than the table says. The estimate shows as <strong>Selection bias</strong> under the evaluation table.'))}</Note>
