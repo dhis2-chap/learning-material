@@ -15,6 +15,7 @@
   "dependencies": {
     "@learning-material/deck": "workspace:*",
     "@learning-material/guided-setup": "workspace:*",
+    "@learning-material/seminar-preparation-quiz": "workspace:*",
     "@learning-material/session-1": "workspace:*",
     "@learning-material/session-1-practice": "workspace:*",
     "@learning-material/session-2": "workspace:*",

@@ -296,6 +296,14 @@ English terms the team keeps apart stay apart in French:
 | split point | point de coupure | new |
 | round | tour | new |
 | cross-validation | validation croisée | new; nested → imbriquée; bootstrapping → par bootstrap |
+| blocked cross-validation | validation croisée par blocs | new |
+| autocorrelation, autocorrelated | autocorrélation, autocorrélé | new |
+| lagged cases | cas retardés | new; climate lags stay *effet différé* |
+| random effect, latent Gaussian process, random walk | effet aléatoire, processus gaussien latent, marche aléatoire | new |
+| classification (supervised); clustering | classification; regroupement (clustering) | new |
+| underfitting | sous-apprentissage | new |
+| season (part of a model) | saisonnalité | new |
+| to log-transform | prendre le logarithme | new |
 | leave-one-out | leave-one-out | new; kept, as in French statistics; explain once: « en laissant une année de côté » |
 | test set, test year | jeu de test, année de test | new |
 | validation year | année de validation | new |

@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-06T19:48:37.429Z\n"
+"POT-Creation-Date: 2026-12-07T08:39:30.320Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -6801,6 +6801,7 @@ msgstr ""
 #: material/presentations/session-2-practice/src/slides.tsx
 #: material/presentations/session-3-practice/src/slides.tsx
 #: material/presentations/session-5/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Before you start"
 msgstr "Before you start"
 
@@ -6813,6 +6814,7 @@ msgstr "Your answers help us teach better"
 #: material/presentations/session-1-practice/src/slides.tsx
 #: material/presentations/session-2-practice/src/slides.tsx
 #: material/presentations/session-3-practice/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "What we save"
 msgstr "What we save"
 
@@ -6828,6 +6830,7 @@ msgstr ""
 "number, so we can tell answers apart."
 
 #: material/presentations/session-1-practice/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Why"
 msgstr "Why"
 
@@ -12879,6 +12882,7 @@ msgstr ""
 "table of models to what you report."
 
 #: material/presentations/session-3-practice/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid ""
 "Each answer you pick, including wrong ones. Nothing about you: no name, no "
 "email. Your browser gets a random number, so we can tell answers apart."
@@ -14614,6 +14618,7 @@ msgid "Check the ideas"
 msgstr "Check the ideas"
 
 #: material/presentations/session-5/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Question {{number}} of {{total}}"
 msgstr "Question {{number}} of {{total}}"
 
@@ -17225,6 +17230,757 @@ msgstr "{{file}}: GitHub answered {{status}}"
 #: material/guides/user-stories/src/useStories.ts
 msgid "No story files found."
 msgstr "No story files found."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Statistics and machine learning"
+msgstr "Statistics and machine learning"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What defines a regression task?"
+msgstr "What defines a regression task?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Predicting a category, such as “outbreak” or “no outbreak”, from some "
+"covariates"
+msgstr ""
+"Predicting a category, such as “outbreak” or “no outbreak”, from some "
+"covariates"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Predicting a category is classification."
+msgstr "Predicting a category is classification."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Predicting a number, such as the number of cases, from some covariates"
+msgstr "Predicting a number, such as the number of cases, from some covariates"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"The outcome is a number, and the covariates are what the model predicts it "
+"from."
+msgstr ""
+"The outcome is a number, and the covariates are what the model predicts it "
+"from."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Sorting observations into groups without knowing the outcome"
+msgstr "Sorting observations into groups without knowing the outcome"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is clustering. In regression the outcome is known in the training data."
+msgstr "That is clustering. In regression the outcome is known in the training data."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Describing a dataset by its mean and standard deviation"
+msgstr "Describing a dataset by its mean and standard deviation"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That describes the data. Regression predicts an outcome from covariates."
+msgstr "That describes the data. Regression predicts an outcome from covariates."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What defines a classification task?"
+msgstr "What defines a classification task?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Predicting a number from some covariates"
+msgstr "Predicting a number from some covariates"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Predicting a number is regression."
+msgstr "Predicting a number is regression."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Finding which covariates are most correlated with each other"
+msgstr "Finding which covariates are most correlated with each other"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That looks at the covariates only. Classification predicts an outcome."
+msgstr "That looks at the covariates only. Classification predicts an outcome."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Predicting a category (sometimes one of only two) from some covariates"
+msgstr "Predicting a category (sometimes one of only two) from some covariates"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The outcome is a category, such as “outbreak” or “no outbreak”."
+msgstr "The outcome is a category, such as “outbreak” or “no outbreak”."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Putting the observations in order from smallest to largest"
+msgstr "Putting the observations in order from smallest to largest"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"That is sorting. Classification predicts which category an observation "
+"belongs to."
+msgstr ""
+"That is sorting. Classification predicts which category an observation "
+"belongs to."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What do we mean by training a model?"
+msgstr "What do we mean by training a model?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Adjusting the model’s parameters to a dataset, so that the model learns "
+"from it"
+msgstr ""
+"Adjusting the model’s parameters to a dataset, so that the model learns "
+"from it"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Training finds the parameter values that fit the data best."
+msgstr "Training finds the parameter values that fit the data best."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Using the model to predict the outcome for new data"
+msgstr "Using the model to predict the outcome for new data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is predicting. It comes after training."
+msgstr "That is predicting. It comes after training."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Measuring how wrong the model’s predictions are"
+msgstr "Measuring how wrong the model’s predictions are"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is evaluating the model."
+msgstr "That is evaluating the model."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Removing errors and missing values from the data"
+msgstr "Removing errors and missing values from the data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is cleaning the data, which is done before training."
+msgstr "That is cleaning the data, which is done before training."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What do we mean by predicting with a model?"
+msgstr "What do we mean by predicting with a model?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Adjusting the model’s parameters to a dataset"
+msgstr "Adjusting the model’s parameters to a dataset"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is training."
+msgstr "That is training."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Comparing two models to see which is better"
+msgstr "Comparing two models to see which is better"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is comparing models. Each of them has to predict first."
+msgstr "That is comparing models. Each of them has to predict first."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Checking that the dataset has no missing values"
+msgstr "Checking that the dataset has no missing values"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is checking the data."
+msgstr "That is checking the data."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Letting the trained model give its prediction of the outcome (y) for an "
+"input (X)"
+msgstr ""
+"Letting the trained model give its prediction of the outcome (y) for an "
+"input (X)"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The model takes the covariates X and gives its prediction of the outcome y."
+msgstr "The model takes the covariates X and gives its prediction of the outcome y."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "How do we see how well a model works?"
+msgstr "How do we see how well a model works?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "We look at how well it fits the data it was trained on"
+msgstr "We look at how well it fits the data it was trained on"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "A model can fit its training data closely and still predict new data badly."
+msgstr "A model can fit its training data closely and still predict new data badly."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"We compare its predictions with the outcomes in data it has not seen during "
+"training"
+msgstr ""
+"We compare its predictions with the outcomes in data it has not seen during "
+"training"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "When the model is used, it predicts for data it has never seen."
+msgstr "When the model is used, it predicts for data it has never seen."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "We count how many parameters it has"
+msgstr "We count how many parameters it has"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "More parameters make a model more flexible, not better."
+msgstr "More parameters make a model more flexible, not better."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "We measure how long it took to train"
+msgstr "We measure how long it took to train"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The training time says nothing about how good the predictions are."
+msgstr "The training time says nothing about how good the predictions are."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What is overfitting?"
+msgstr "What is overfitting?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The model is too simple to capture the pattern in the data"
+msgstr "The model is too simple to capture the pattern in the data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is the opposite, underfitting."
+msgstr "That is the opposite, underfitting."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The model is trained on more data than it needs"
+msgstr "The model is trained on more data than it needs"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "More data usually makes overfitting less likely."
+msgstr "More data usually makes overfitting less likely."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"The model learns random patterns in the training data that do not carry "
+"over to new data"
+msgstr ""
+"The model learns random patterns in the training data that do not carry "
+"over to new data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The model then fits its training data well and predicts new data worse."
+msgstr "The model then fits its training data well and predicts new data worse."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The model takes too long to train"
+msgstr "The model takes too long to train"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Overfitting is about what the model learns, not how long it takes."
+msgstr "Overfitting is about what the model learns, not how long it takes."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Mathematics"
+msgstr "Mathematics"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What happens when we log-transform a variable?"
+msgstr "What happens when we log-transform a variable?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Equal ratios become equal steps: 10 to 20 is the same step as 1,000 to 2,000"
+msgstr "Equal ratios become equal steps: 10 to 20 is the same step as 1,000 to 2,000"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Multiplication becomes addition: the log of a product is the sum of the "
+"logs."
+msgstr ""
+"Multiplication becomes addition: the log of a product is the sum of the "
+"logs."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The order of the values is reversed"
+msgstr "The order of the values is reversed"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The order stays the same: a larger value has a larger logarithm."
+msgstr "The order stays the same: a larger value has a larger logarithm."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "All values become whole numbers"
+msgstr "All values become whole numbers"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Most logarithms are not whole numbers."
+msgstr "Most logarithms are not whole numbers."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Negative values become positive"
+msgstr "Negative values become positive"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The logarithm is only defined for positive values."
+msgstr "The logarithm is only defined for positive values."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What is the difference between the median and the mean?"
+msgstr "What is the difference between the median and the mean?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The mean is always larger than the median"
+msgstr "The mean is always larger than the median"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "It can be larger, smaller or the same."
+msgstr "It can be larger, smaller or the same."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The median can only be found for whole numbers"
+msgstr "The median can only be found for whole numbers"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The median is the middle value of any set of numbers."
+msgstr "The median is the middle value of any set of numbers."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The median changes with the unit of measurement, the mean does not"
+msgstr "The median changes with the unit of measurement, the mean does not"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Both change with the unit in the same way."
+msgstr "Both change with the unit in the same way."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "A few extreme values can move the mean a lot, but hardly move the median"
+msgstr "A few extreme values can move the mean a lot, but hardly move the median"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"The median is the middle value, so it does not matter how far away the "
+"largest values are."
+msgstr ""
+"The median is the middle value, so it does not matter how far away the "
+"largest values are."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Time series"
+msgstr "Time series"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"What is the main difference between time series modeling and classical "
+"regression or classification?"
+msgstr ""
+"What is the main difference between time series modeling and classical "
+"regression or classification?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "A time series always has more data"
+msgstr "A time series always has more data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "A time series can be short or long."
+msgstr "A time series can be short or long."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Values close in time are alike (they are autocorrelated), so the "
+"observations are not independent"
+msgstr ""
+"Values close in time are alike (they are autocorrelated), so the "
+"observations are not independent"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Classical regression and classification treat each observation as "
+"independent of the others."
+msgstr ""
+"Classical regression and classification treat each observation as "
+"independent of the others."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "A time series has no covariates"
+msgstr "A time series has no covariates"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "A time series can have covariates, such as rainfall and temperature."
+msgstr "A time series can have covariates, such as rainfall and temperature."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The outcome of a time series is always a count"
+msgstr "The outcome of a time series is always a count"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "It can be any number, such as a temperature."
+msgstr "It can be any number, such as a temperature."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Which of these are ways to deal with autocorrelation when training a model?"
+msgstr "Which of these are ways to deal with autocorrelation when training a model?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Using a model made for time series"
+msgstr "Using a model made for time series"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Such a model describes how a value depends on the values before it."
+msgstr "Such a model describes how a value depends on the values before it."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Adding a random effect over time (a latent Gaussian process, such as a "
+"random walk): a hidden effect that changes gradually"
+msgstr ""
+"Adding a random effect over time (a latent Gaussian process, such as a "
+"random walk): a hidden effect that changes gradually"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The hidden effect carries what periods close to each other have in common."
+msgstr "The hidden effect carries what periods close to each other have in common."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Adding lagged cases: earlier values of the outcome used as inputs"
+msgstr "Adding lagged cases: earlier values of the outcome used as inputs"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The model can then learn how the outcome depends on its own past."
+msgstr "The model can then learn how the outcome depends on its own past."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Shuffling the rows before training"
+msgstr "Shuffling the rows before training"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"A model that treats the rows as independent gives the same result in any "
+"order. The dependence is still there."
+msgstr ""
+"A model that treats the rows as independent gives the same result in any "
+"order. The dependence is still there."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Which of these are classical time series models?"
+msgstr "Which of these are classical time series models?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "ETS"
+msgstr "ETS"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"ETS forecasts from a level, a trend and a season, and gives recent values "
+"the most weight."
+msgstr ""
+"ETS forecasts from a level, a trend and a season, and gives recent values "
+"the most weight."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+#: material/moh-seminar/seminar-statistics/src/more.ts
+msgid "Random forest"
+msgstr "Random forest"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"A random forest is a machine learning model for regression and "
+"classification in general."
+msgstr ""
+"A random forest is a machine learning model for regression and "
+"classification in general."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "ARIMA"
+msgstr "ARIMA"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "ARIMA forecasts a value from earlier values and earlier errors."
+msgstr "ARIMA forecasts a value from earlier values and earlier errors."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "SARIMAX"
+msgstr "SARIMAX"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "SARIMAX is ARIMA with a season and covariates."
+msgstr "SARIMAX is ARIMA with a season and covariates."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Which of these are ways to deal with autocorrelation when evaluating a "
+"model?"
+msgstr ""
+"Which of these are ways to deal with autocorrelation when evaluating a "
+"model?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Splitting the observations at random into training and test data"
+msgstr "Splitting the observations at random into training and test data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"A test point then has neighbours in time in the training data, which makes "
+"the model look better than it is."
+msgstr ""
+"A test point then has neighbours in time in the training data, which makes "
+"the model look better than it is."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Blocked cross-validation: holding out whole blocks of time, not single "
+"points"
+msgstr ""
+"Blocked cross-validation: holding out whole blocks of time, not single "
+"points"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Most of the points held out then have no neighbours in time in the training "
+"data. The model still trains on data from after the block, which "
+"backtesting avoids."
+msgstr ""
+"Most of the points held out then have no neighbours in time in the training "
+"data. The model still trains on data from after the block, which "
+"backtesting avoids."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Backtesting: forecasting from several dates in the past, using only what "
+"came before each date"
+msgstr ""
+"Backtesting: forecasting from several dates in the past, using only what "
+"came before each date"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "This is how the model is used: it knows the past and forecasts the future."
+msgstr "This is how the model is used: it knows the past and forecasts the future."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Evaluating the model on the data it was trained on"
+msgstr "Evaluating the model on the data it was trained on"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That says how well the model fits, not how well it forecasts."
+msgstr "That says how well the model fits, not how well it forecasts."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Computer science"
+msgstr "Computer science"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What does “interface” mean in computer science?"
+msgstr "What does “interface” mean in computer science?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Only the screens and buttons that a user sees"
+msgstr "Only the screens and buttons that a user sees"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"That is a user interface, which is one kind of interface. Programs have "
+"interfaces to each other too."
+msgstr ""
+"That is a user interface, which is one kind of interface. Programs have "
+"interfaces to each other too."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"An agreed way for two parts of a system to work together: what one can ask "
+"for, and what it gets back"
+msgstr ""
+"An agreed way for two parts of a system to work together: what one can ask "
+"for, and what it gets back"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"The two parts only need to agree on the interface, not on how each works "
+"inside."
+msgstr ""
+"The two parts only need to agree on the interface, not on how each works "
+"inside."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The programming language a program is written in"
+msgstr "The programming language a program is written in"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Two programs in different languages can use the same interface."
+msgstr "Two programs in different languages can use the same interface."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The computer that a program runs on"
+msgstr "The computer that a program runs on"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is the hardware."
+msgstr "That is the hardware."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What is the main role of an interface?"
+msgstr "What is the main role of an interface?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "To make the code run faster"
+msgstr "To make the code run faster"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "An interface does not change the speed."
+msgstr "An interface does not change the speed."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "To store the data"
+msgstr "To store the data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is the role of a database or a file."
+msgstr "That is the role of a database or a file."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"To hide how something works inside, so it can be used without knowing the "
+"details"
+msgstr ""
+"To hide how something works inside, so it can be used without knowing the "
+"details"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "You only need to know what to ask for and what comes back."
+msgstr "You only need to know what to ask for and what comes back."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "To keep the data secret"
+msgstr "To keep the data secret"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is the role of access control and encryption."
+msgstr "That is the role of access control and encryption."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Which of these describes the classical machine learning interface, as in "
+"scikit-learn (sklearn)?"
+msgstr ""
+"Which of these describes the classical machine learning interface, as in "
+"scikit-learn (sklearn)?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "SELECT … FROM … WHERE …"
+msgstr "SELECT … FROM … WHERE …"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is SQL, the interface to a database."
+msgstr "That is SQL, the interface to a database."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "GET and POST"
+msgstr "GET and POST"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Those are requests to a web server."
+msgstr "Those are requests to a web server."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "open(), read(), close()"
+msgstr "open(), read(), close()"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "That is the interface to a file."
+msgstr "That is the interface to a file."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "fit(X, y) to train, then predict(X) to predict"
+msgstr "fit(X, y) to train, then predict(X) to predict"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"The regression and classification models in scikit-learn are all trained "
+"with fit and predict with predict."
+msgstr ""
+"The regression and classification models in scikit-learn are all trained "
+"with fit and predict with predict."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Why is it useful that all models have the same interface?"
+msgstr "Why is it useful that all models have the same interface?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "One model can be replaced by another without changing the code around it"
+msgstr "One model can be replaced by another without changing the code around it"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"The code that trains, predicts and evaluates is then the same for every "
+"model."
+msgstr ""
+"The code that trains, predicts and evaluates is then the same for every "
+"model."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "All models then give the same predictions"
+msgstr "All models then give the same predictions"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The models are called in the same way, but each predicts in its own way."
+msgstr "The models are called in the same way, but each predicts in its own way."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The models no longer need to be trained"
+msgstr "The models no longer need to be trained"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid ""
+"Each model still has to be trained. The interface only says how to start "
+"the training."
+msgstr ""
+"Each model still has to be trained. The interface only says how to start "
+"the training."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The models then need less data"
+msgstr "The models then need less data"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "The interface does not change how much data a model needs."
+msgstr "The interface does not change how much data a model needs."
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Quiz before the preparation sessions"
+msgstr "Quiz before the preparation sessions"
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Preparation · Quiz"
+msgstr "Preparation · Quiz"
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid ""
+"Sixteen multiple choice questions on statistics and machine learning, "
+"mathematics, time series and computer science, to see what you know before "
+"the preparation sessions of the seminar."
+msgstr ""
+"Sixteen multiple choice questions on statistics and machine learning, "
+"mathematics, time series and computer science, to see what you know before "
+"the preparation sessions of the seminar."
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "More than one answer is right. Pick one, then try the others."
+msgstr "More than one answer is right. Pick one, then try the others."
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Seminar on models and evaluation · Preparation · Quiz"
+msgstr "Seminar on models and evaluation · Preparation · Quiz"
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Your answers help us prepare the sessions"
+msgstr "Your answers help us prepare the sessions"
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid ""
+"The questions are about ideas the preparation sessions build on. Your "
+"answers show us what to spend more time on. Wrong answers are the most "
+"useful to us, so do not look the answers up first."
+msgstr ""
+"The questions are about ideas the preparation sessions build on. Your "
+"answers show us what to spend more time on. Wrong answers are the most "
+"useful to us, so do not look the answers up first."
 
 #: material/releases/release-2026-11-17/src/slides.tsx
 msgid "What is new in the Modeling app 7.6 and chap-core 2.8"
@@ -21409,10 +22165,6 @@ msgid "Regression tree"
 msgstr "Regression tree"
 
 #: material/moh-seminar/seminar-statistics/src/more.ts
-msgid "Random forest"
-msgstr "Random forest"
-
-#: material/moh-seminar/seminar-statistics/src/more.ts
 #: material/moh-seminar/seminar-statistics/src/slides.tsx
 msgid "A straight line"
 msgstr "A straight line"
@@ -24760,6 +25512,10 @@ msgstr "Not checked"
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Session 5 · Decision support setup"
 msgstr "Session 5 · Decision support setup"
+
+#: material/for-trainers/quiz-results/src/ResultsView.tsx
+msgid "Seminar · Quiz before the preparation sessions"
+msgstr "Seminar · Quiz before the preparation sessions"
 
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Session 1 · Live"

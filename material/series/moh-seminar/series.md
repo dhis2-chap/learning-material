@@ -1,5 +1,10 @@
 ## Preparation
 
+**Quiz before the preparation sessions** Sixteen multiple choice questions on statistics and machine learning,
+mathematics, time series and computer science. Take it before the preparation sessions.
+
+{{material seminar-preparation-quiz}}
+
 **From linear regression to the models in Chap** Training, predicting and validating, for one kind of model after
 another on real malaria data: from a straight line to machine learning, and how the choices between them are tested. For those who want to connect the
 statistics they know to the rest of the seminar.
