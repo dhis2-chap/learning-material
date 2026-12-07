@@ -6,7 +6,7 @@ import { recordPick, useMyAnswers } from './responses';
 export interface QuizOption {
     label: string;
     correct?: boolean;
-    /** An "I don't know" option: when picked it is neither right nor wrong, and only its explanation is shown. */
+    /** Neither right nor wrong when picked, and only its explanation is shown: "I don't know", or an answer to a question with no right answer. */
     unsure?: boolean;
     /** Shown once the option is picked. */
     explanation: string;

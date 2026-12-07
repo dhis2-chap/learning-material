@@ -25841,3 +25841,44 @@ msgstr "Je ne sais pas"
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 msgid "Thank you, that is useful for us to know. Go on to the next question."
 msgstr "Merci, c’est utile pour nous de le savoir. Passez à la question suivante."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Thank you."
+msgstr "Merci."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Do you know what an AI model is?"
+msgstr "Savez-vous ce qu’est un modèle d’IA ?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "AI models"
+msgstr "Modèles d’IA"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Have you heard about Chap before?"
+msgstr "Avez-vous déjà entendu parler de Chap ?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Chap before the seminar"
+msgstr "Chap avant le séminaire"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What is your goal for this seminar?"
+msgstr "Quel est votre objectif pour ce séminaire ?"
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid ""
+"Each answer you pick, including wrong ones, and what you write. No name, no "
+"email. Your browser gets a random number, so we can tell answers apart."
+msgstr ""
+"Chaque réponse que vous choisissez, y compris les fausses, et ce que vous "
+"écrivez. Ni nom, ni adresse e-mail. Votre navigateur reçoit un numéro "
+"aléatoire, pour que nous puissions distinguer les réponses."
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Pick an answer."
+msgstr "Choisissez une réponse."
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Your goal"
+msgstr "Votre objectif"

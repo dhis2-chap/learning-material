@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-07T10:14:27.111Z\n"
+"POT-Creation-Date: 2026-12-07T10:19:57.169Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -7009,6 +7009,7 @@ msgstr "What was unclear?"
 
 #: material/presentations/session-1-practice/src/slides.tsx
 #: material/presentations/session-2-practice/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Last question"
 msgstr "Last question"
 
@@ -11074,6 +11075,7 @@ msgstr ""
 "in that score?"
 
 #: material/presentations/session-3/src/questions.ts
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 msgid "No"
 msgstr "No"
@@ -11089,6 +11091,7 @@ msgstr ""
 "not selection bias."
 
 #: material/presentations/session-3/src/questions.ts
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
 msgid "Yes"
@@ -18241,6 +18244,30 @@ msgstr ""
 "For example your role and what you studied. Do not write names or private "
 "details."
 
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Thank you."
+msgstr "Thank you."
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Do you know what an AI model is?"
+msgstr "Do you know what an AI model is?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "AI models"
+msgstr "AI models"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Have you heard about Chap before?"
+msgstr "Have you heard about Chap before?"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "Chap before the seminar"
+msgstr "Chap before the seminar"
+
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "What is your goal for this seminar?"
+msgstr "What is your goal for this seminar?"
+
 #: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Quiz before the preparation sessions"
 msgstr "Quiz before the preparation sessions"
@@ -18283,17 +18310,23 @@ msgstr ""
 
 #: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid ""
-"Each answer you pick, including wrong ones, and what you write in the first "
-"two questions. No name, no email. Your browser gets a random number, so we "
-"can tell answers apart."
+"Each answer you pick, including wrong ones, and what you write. No name, no "
+"email. Your browser gets a random number, so we can tell answers apart."
 msgstr ""
-"Each answer you pick, including wrong ones, and what you write in the first "
-"two questions. No name, no email. Your browser gets a random number, so we "
-"can tell answers apart."
+"Each answer you pick, including wrong ones, and what you write. No name, no "
+"email. Your browser gets a random number, so we can tell answers apart."
 
 #: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "About you"
 msgstr "About you"
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Pick an answer."
+msgstr "Pick an answer."
+
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Your goal"
+msgstr "Your goal"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
 msgid "What is new in the Modeling app 7.6 and chap-core 2.8"

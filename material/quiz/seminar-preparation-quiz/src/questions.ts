@@ -213,8 +213,8 @@ export const SECTIONS: QuizSection[] = PARTS.map(section => ({
 }));
 
 /**
- * Two questions to write an answer to, asked before the quiz. The results page lists what was written; `help` is the
- * line under the question.
+ * Two questions to write an answer to, asked before the quiz. The results page lists what was written, with that of
+ * `CLOSING_QUESTION`; `help` is the line under the question.
  */
 export const OPEN_QUESTIONS = [
     {
@@ -230,5 +230,27 @@ export const OPEN_QUESTIONS = [
         help: N_('For example your role and what you studied. Do not write names or private details.'),
     },
 ];
+
+/** Asked after the two questions above. They have no right answer: the results page shows them as polls. */
+const yesOrNo = (id: string, question: string, heading: string): QuizQuestion & { heading: string } => ({
+    id,
+    question,
+    heading,
+    options: [
+        { label: N_('Yes'), unsure: true, explanation: N_('Thank you.') },
+        { label: N_('No'), unsure: true, explanation: N_('Thank you.') },
+    ],
+});
+export const POLL_QUESTIONS = [
+    yesOrNo('knows-ai-model', N_('Do you know what an AI model is?'), N_('AI models')),
+    yesOrNo('heard-of-chap', N_('Have you heard about Chap before?'), N_('Chap before the seminar')),
+];
+
+/** The last slide, after the quiz. */
+export const CLOSING_QUESTION = {
+    id: 'goal',
+    question: N_('What is your goal for this seminar?'),
+    help: N_('Optional. A word or a sentence is enough. Do not write names or private details.'),
+};
 
 export const ALL_QUESTIONS: PreparationQuestion[] = SECTIONS.flatMap(section => section.questions);
