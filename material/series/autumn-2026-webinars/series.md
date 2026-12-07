@@ -45,10 +45,10 @@ Service.
 
 ## Session 5, 10 December 2026
 
-**Trying the decision support setup** is a self-paced exercise, open 10–15 December. Use the shared login
-in your invitation to bring dengue and climate data into the Modeling App, compare a model with a baseline
-and decide whether you would use it for staffing. Tell us how each task went. Allow about 30 minutes plus the
-time your evaluation takes to run. If you are waiting for access, the workbook includes a saved Chap example.
+**Trying the decision support setup** is a self-paced exercise, open 10–15 December. Open the workbook below:
+it signs you in to a training DHIS2, where you bring weekly dengue and climate data into the Modeling App,
+compare two models with a baseline and decide whether you would use one for staffing. Tell us how each task
+went. Allow about 45 minutes plus the time your evaluation takes to run.
 
 {{material session-5}}
 

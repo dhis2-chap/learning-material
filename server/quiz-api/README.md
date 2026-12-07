@@ -31,10 +31,10 @@ first shown; see `pointsFor` in `app.ts`). Nobody types a name: the service give
 whether a pick was right, so someone who wants to can cheat; this is a game, not a test.
 
 The Session 5 workbook checks a participant's progress in a training Chap Core. Everyone signs in with the same
-login, so each participant starts their decision name with a label of their own: one word, such as `Heron42` (the
-workbook suggests one) or a nickname, in any script. The service reads the datasets, backtests and prediction setups
-from Chap Core with a `viewer` token, and returns what has that label: the data (org units, months, covariates), the
-evaluations (model, horizon, CRPS, and the CRPS of the baseline the Modeling App compares with, from the backtest
+login, so the workbook makes each participant a label, a word and four digits such as `Pepper9168`, and the Task 1
+button puts it at the start of their decision name. The service reads the datasets, backtests and prediction setups
+from Chap Core with a `viewer` token, and returns what has that label: the data (org units, weeks, covariates), the
+evaluations (model, horizon, and the comparison with the baseline the Modeling App shows, from the backtest
 specification) and the prediction setups, found through their evaluation. Anyone on the training
 instance already sees these in the Modeling App. The token stays on the server. Each time the stage found for a browser
 and label changes (`none`, `imported`, `evaluated`, `setup`), a row goes into `progress`, so trainers see when people

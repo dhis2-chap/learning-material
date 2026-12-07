@@ -15,9 +15,8 @@ export const LabelPicker = () => {
         <div className="label-picker">
             <p className="label-current"><span className="label-value">{shown}</span></p>
             <ol className="label-steps">
-                <li>{rich(i18n.t('The Task 1 button opens the Modeling App with “Decision to support” filled in as <name/>. Keep it as it is.'), { name: <strong>{decisionName(shown)}</strong> })}</li>
-                <li>{i18n.t('Your evaluations and your prediction setup belong to that setup, so they are found through it. You never type the label.')}</li>
-                <li>{i18n.t('After each task, this workbook asks the training Chap what it has under your label and shows it here.')}</li>
+                <li>{rich(i18n.t('The Task 1 button opens the Modeling App with “Decision to support” filled in as <name/>. Keep it as it is: you never type the label.'), { name: <strong>{decisionName(shown)}</strong> })}</li>
+                <li>{i18n.t('After each task, a check slide shows what the training Chap has under your label.')}</li>
             </ol>
             {!exporting && (
                 <details className="label-restore">
@@ -30,7 +29,7 @@ export const LabelPicker = () => {
                         }
                     }}>
                         <label className="field">
-                            <span className="field-help">{i18n.t('This browser keeps your label. If you began the exercise in another browser, type the label you had there to find your work again.')}</span>
+                            <span className="field-help">{i18n.t('This browser keeps your label. If you began in another browser, type the label you had there: it starts the name of your setup in the Modeling App.')}</span>
                             <span className="session-code-row">
                                 <input type="text" value={draft} maxLength={24} placeholder={i18n.t('e.g. Heron4271')}
                                     onChange={event => setDraft(event.target.value)} />

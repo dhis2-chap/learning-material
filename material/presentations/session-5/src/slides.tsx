@@ -35,7 +35,7 @@ const PARTS = [N_('Recap'), N_('The data'), N_('Two models'), N_('The decision')
 
 function Hint({ title, children }: { title: string; children: ReactNode }) {
     const exporting = useExporting();
-    return <details open={exporting || undefined}><summary>{title}</summary>{children}</details>;
+    return <details className="task-hint" open={exporting || undefined}><summary>{title}</summary><div className="task-hint-body">{children}</div></details>;
 }
 
 
@@ -57,13 +57,13 @@ function feedbackSlide(part: number, title: string, feedback: typeof DATA_FEEDBA
  * imported and its evaluation finished. Each task depends on the one before, so nobody stays stuck.
  */
 const STUCK: Record<Task, string> = {
-    data: N_('In the Modeling App, open another setup and choose “Example dengue staffing” with 4 weeks and 35 splits, the trainer’s setup. Its data is imported and its evaluation has finished, so you can do Tasks 2 and 3 by reading it. Do not change it. In the feedback, choose “Continued with the Example”.'),
-    evaluate: N_('If your evaluation failed or is still running, open “Example dengue staffing” with 4 weeks and 35 splits, the trainer’s setup, and read its comparison with a baseline instead. Yours may finish while you do. In the feedback, choose “Continued with the Example”.'),
-    setup: N_('Decide from the evaluation of “Example dengue staffing” with 4 weeks and 35 splits, the trainer’s setup, without creating a prediction setup for it. In the feedback, choose “Decided using the Example”.'),
+    data: N_('Open the trainer’s setup, “Example dengue staffing”, with the button below. Its data is imported and its evaluation has finished, so you can do Tasks 2 and 3 by reading it. Do not change it. In the feedback, choose “Continued with the Example”.'),
+    evaluate: N_('If your evaluation failed or is still running, open the trainer’s setup with the button below and read its comparison with a baseline instead, for the two models of the task. Yours may finish while you do. In the feedback, choose “Continued with the Example”.'),
+    setup: N_('Decide from the trainer’s setup, which the button below opens, looking at the two models of the task. Do not create a prediction setup in it: others use it too.'),
 };
 
 const Stuck = ({ task }: { task: Task }) => (
-    <Hint title={i18n.t('Didn’t manage?')}><p>{i18n.t(STUCK[task])}</p></Hint>
+    <Hint title={i18n.t('Didn’t manage?')}><p>{i18n.t(STUCK[task])}</p><OpenModelingApp target="example" /></Hint>
 );
 
 function checkSlide(part: number, task: Task, title: string, lede: string): Slide {
@@ -128,7 +128,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading title={i18n.t('How this session works')}
-                        lede={i18n.t('We have set up everything for this session. You need only a web browser. You do not need to have taken earlier sessions: a short recap covers what the tasks build on.')} />
+                        lede={i18n.t('We have set up everything for this session. You need only a web browser, and no earlier sessions.')} />
                     <div className="flow">
                         {SETUP.map(([name, text], index) => (
                             <Fragment key={name}>
@@ -146,7 +146,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading title={i18n.t('This session step by step')}
-                        lede={i18n.t('About 30 minutes, plus waiting while Chap runs your evaluation. After each task, tell us how it went, even if you stopped. Your answers reach the team without your name.')} />
+                        lede={i18n.t('About 45 minutes, plus waiting while Chap runs your evaluation. After each task, tell us how it went, even if you stopped. Your answers reach the team without your name.')} />
                     <Goals items={[
                         rich(i18n.t('<strong>Recap.</strong> Three ideas from earlier sessions, and three questions to check them.')),
                         rich(i18n.t('<strong>Task 1, the data.</strong> Bring in the weekly dengue cases of every province, with what the models need.')),
@@ -161,7 +161,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading title={i18n.t('What is already in the training DHIS2')}
-                        lede={i18n.t('You do not need to prepare any data. The training DHIS2 already has what the tasks need, in three data elements. With your own DHIS2, you would first bring in the climate data, as Session 4 showed.')} />
+                        lede={i18n.t('You do not need to prepare any data. The training DHIS2 already has what the tasks need, in three data elements.')} />
                     <table className="progress-table data-elements">
                         <thead>
                             <tr><th>{i18n.t('What')}</th><th>{i18n.t('Data element')}</th></tr>
@@ -189,7 +189,7 @@ export const presentation: Presentation = {
             kind: 'section',
             part: 0,
             content: () => <SectionSlide part={0} of={PARTS.length} title={i18n.t('Recap')}
-                question={i18n.t('First, a recap of three ideas from earlier sessions that you need for the tasks: the model terms, what a backtest does, and the four baseline models. Then three questions to check them.')} />,
+                question={i18n.t('Three ideas the tasks build on: the model terms, what a backtest does, and the four baseline models. Then three questions to check them.')} />,
         },
         ...takeSlides(session2, ['The model terms in one picture'], 0),
         ...takeSlides(backtestParameters, ['What a backtest does'], 0),
@@ -203,19 +203,17 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 1 of 3 · In the Modeling App')} title={i18n.t('Bring in the data for your decision')}
-                        lede={i18n.t('To see when dengue season starts, you need the cases of every province, week by week, over as many years as the training data has. The two models you want to try also use air temperature, and one of them uses population.')} />
+                        lede={i18n.t('To see when dengue season starts, you need every province’s cases, week by week. The two models you want to try also use air temperature and population.')} />
                     <Goals items={[
-                        i18n.t('Weekly dengue cases for every province, from the first week of the training data to the latest.'),
+                        i18n.t('Weekly dengue cases for every province, from week 1 of 2018 to week 46 of 2026.'),
                         i18n.t('Air temperature and population for the same weeks and provinces.'),
                         rich(i18n.t('A setup of your own, named <name/>. The button below fills in this name: keep it as it is.'), { name: <DecisionName /> }),
                     ]} />
                     <p>{i18n.t('Start a new decision support setup, bring in this data and import it.')}</p>
                     <OpenModelingApp target="new" />
-                    <Note>{i18n.t('The training data has weekly dengue cases for the 18 provinces of Lao PDR. The case numbers are simulated: they are not real dengue cases.')}</Note>
                     <Hint title={i18n.t('Hint for finding the data')}>
-                        <p>{i18n.t('The training data elements start with “Training -”. It runs from week 1 of 2018 to week 46 of 2026. Columns for more models, such as air temperature and population, are added on the right before you import.')}</p>
+                        <p>{i18n.t('The training data elements start with “Training -”. Columns for more models, such as air temperature and population, are added on the right before you import.')}</p>
                     </Hint>
-                    <Stuck task="data" />
                 </>
             ),
         },
@@ -223,7 +221,7 @@ export const presentation: Presentation = {
             N_('This is what Chap saved from your import. Fix what is marked in the Modeling App, then check again.')),
         feedbackSlide(1, N_('How did the data import go?'), DATA_FEEDBACK),
         taskStart(2, 2, N_('Start of Task 2'), N_('Compare two models with a baseline'),
-            N_('Your data is in. First, the settings Chap needs to test a model on past data. Then your guess, and the task.')),
+            N_('Your data is in. First, the settings Chap needs to test a model on past data: the pictures use months, so read each month as a week. Then your guess, and the task.')),
         ...takeSlides(backtestParameters, ['Forecast periods', 'Number of splits', 'Step between splits', 'Number of training runs', 'Enough splits to estimate selection bias'], 2),
         {
             title: N_('Your guess before evaluating'),
@@ -231,7 +229,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Before Task 2')} title={i18n.t('Your guess before evaluating')}
-                        lede={i18n.t('Your data is in. Next you see how two models would have forecast it, compared with a simple baseline model. Guess first: after the task, this workbook shows your guess next to what Chap found.')} />
+                        lede={i18n.t('Next you see how two models would have forecast the data, compared with a simple baseline model. Guess first: after the task, this workbook shows your guess next to what Chap found.')} />
                     <TaskFeedback {...GUESS} />
                 </>
             ),
@@ -242,47 +240,42 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 2 of 3 · In the Modeling App')} title={i18n.t('See how two models would have done')}
-                        lede={rich(i18n.t('Two modeling packages could suit dengue in your provinces: <strong>MSTL + ARIMA + RF residual</strong> and <strong>CHAP-EWARS Model</strong>. Before you plan staff with either of them, you want to know how they would have forecast the data you brought in.'))} />
+                        lede={rich(i18n.t('Two models could suit dengue in your provinces: <strong>MSTL + ARIMA + RF residual</strong> and <strong>CHAP-EWARS Model</strong>. How would they have forecast the data you brought in?'))} />
                     <Goals items={[
-                        i18n.t('Would they have warned you early enough? You need four weeks to get extra staff ready.'),
+                        i18n.t('How well did they forecast four weeks ahead, the notice you need to get staff ready?'),
                         i18n.t('Did they forecast better than a simple baseline model?'),
                         i18n.t('Is the better model really better, or could its lead be luck?'),
                     ]} />
-                    <p>{i18n.t('Evaluate them in your setup the way you think fits. Chap may need some time: you can leave the page and come back.')}</p>
+                    <p>{rich(i18n.t('Evaluate them in your setup, <name/>, the way you think fits. Chap may need some time: you can leave the page and come back.'), { name: <DecisionName /> })}</p>
                     <OpenModelingApp target="setups" />
                     <Hint title={i18n.t('Hint for setting up the evaluation')}>
-                        <p>{i18n.t('Forecast 4 weeks ahead. Chap needs at least 31 splits to estimate selection bias for 4 weeks, and each split takes time: 35 splits with a step of 1 take about 8 minutes. Evaluate both packages together with the same settings.')}</p>
+                        <p>{i18n.t('Forecast 4 periods ahead: with weekly data, that is 4 weeks. Chap needs at least 31 splits to estimate selection bias for 4 periods. 35 splits with a step of 1 take about 10 minutes, longer when others are evaluating at the same time.')}</p>
                     </Hint>
-                    <Hint title={i18n.t('Hint for reading the scores')}>
-                        <p>{i18n.t('In the evaluation table, look for “Compare with baseline”. When it is on, a positive value means your model did better on that metric, a negative value means it did worse, and zero means a tie.')}</p>
-                    </Hint>
-                    <Stuck task="evaluate" />
                 </>
             ),
         },
         checkSlide(2, 'evaluate', N_('Check your evaluation'),
-            N_('An evaluation shows here once it has finished, with the comparison and your guess. The check repeats every 30 seconds while this slide is open.')),
+            N_('An evaluation shows here once it has finished, with the comparison and your guess if you made one. The check repeats every 30 seconds while this slide is open.')),
         feedbackSlide(2, N_('How did the comparison go?'), EVALUATION_FEEDBACK),
         taskStart(3, 3, N_('Start of Task 3'), N_('Decide whether to use a model'),
-            N_('You have seen how the two models did. Now decide whether you would trust one of them to plan staff.')),
+            N_('You have seen how the two models did. Now the decision.')),
         {
             title: N_('Decide whether to use a model'),
             part: 3,
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 3 of 3 · In the Modeling App')} title={i18n.t('Decide whether to use a model')}
-                        lede={i18n.t('You know how the two models would have done. Would you trust one of them to tell you when to get extra staff ready? Weigh it up before you choose.')} />
+                        lede={i18n.t('Would you trust one of the two models to tell you when to get extra staff ready?')} />
                     <Goals items={[
-                        i18n.t('Did it beat the baseline, and by enough to matter?'),
-                        i18n.t('In a province you pick, did its past forecasts follow the reported cases better than the baseline’s?'),
+                        i18n.t('Does it beat the baseline, and by enough to matter for staffing?'),
+                        i18n.t('In a province you pick, did its past forecasts follow the reported cases?'),
                         i18n.t('Would its forecasts have given you four weeks’ notice?'),
                     ]} />
-                    <p>{i18n.t('If you would use one, create a prediction setup with it, named with your label. If not, hold off: that is a decision too, and the feedback asks why.')}</p>
+                    <p>{rich(i18n.t('If you would use one, create a prediction setup with it in <name/>. You do not need to run a prediction. If you would use neither, hold off: that is a decision too.'), { name: <DecisionName /> })}</p>
                     <OpenModelingApp target="setups" />
                     <Hint title={i18n.t('Hint for creating a prediction setup')}>
-                        <p>{i18n.t('In your setup, continue to create a prediction setup. There you can compare a model’s past forecasts with the reported cases. Leave signals and DHIS2 output empty.')}</p>
+                        <p>{i18n.t('In your setup, continue to create a prediction setup. There you can see a model’s past forecasts next to the reported cases. Leave signals and DHIS2 output empty.')}</p>
                     </Hint>
-                    <Stuck task="setup" />
                 </>
             ),
         },
@@ -317,7 +310,7 @@ export const presentation: Presentation = {
             part: 3,
             content: () => (
                 <Heading title={i18n.t('Thank you')}
-                    lede={i18n.t('Thank you for trying the decision support setup and for telling us how it went. We will review your feedback and try to make improvements where appropriate.')} />
+                    lede={i18n.t('You checked whether a forecast could tell your province when to get extra staff ready. Thank you for telling us how it went: in Session 6, on 17 December, we go through what you told us.')} />
             ),
         },
     ],

@@ -3,7 +3,7 @@ import { cleanLabel, isLabel, sameLabel, suggestLabel } from '../label';
 import { comparisonText, modelName, type ProgressReport, taskChecks, verdict, week } from '../progress';
 
 const dataset = {
-    name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 17,
+    name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 18,
     firstPeriod: '2018W01', lastPeriod: '2026W46', periodType: 'week', covariates: ['mean_temperature', 'population'],
 };
 const report = (overrides: Partial<ProgressReport> = {}): ProgressReport => ({
@@ -50,6 +50,7 @@ describe('task checks', () => {
         expect(oks('data', report({ datasets: [{ ...dataset, lastPeriod: '2026W40', covariates: ['mean_temperature'] }] }))).toEqual([true, false, false]);
         expect(oks('data', report({ datasets: [{ ...dataset, firstPeriod: '2018-01', lastPeriod: '2026-11' }] }))).toEqual([true, false, true]);
         expect(oks('data', report({ datasets: [] }))).toEqual([false]);
+        expect(oks('data', report({ datasets: [{ ...dataset, orgUnits: 17 }] }))).toEqual([false, true, true]);
     });
 
     it('checks the evaluation horizon and says when nothing has finished', () => {
@@ -69,6 +70,8 @@ describe('task checks', () => {
         expect(oks('setup', report())).toEqual([false]);
         expect(taskChecks(report(), 'setup')[0].text).toContain('valid outcome');
         expect(oks('setup', report({ setups: [{ name: 'W17 dengue staffing', model: 'mstl_multistep_model:lao_weekly', created: null }] }))).toEqual([true]);
+        // A prediction setup made in the trainer's Example counts, though the label has no data of its own.
+        expect(oks('setup', report({ datasets: [], setups: [{ name: 'W17 dengue staffing', model: 'mstl_multistep_model:lao_weekly', created: null }] }))).toEqual([true]);
     });
 });
 
@@ -78,6 +81,7 @@ describe('opening the Modeling App', () => {
         expect(appLink('https://dhis2.example/training', 'new', 'Heron42 dengue staffing'))
             .toBe('https://dhis2.example/training/apps/dhis2-chapmodeling-app#/guided/data?import=true&name=Heron42%20dengue%20staffing');
         expect(appLink('https://dhis2.example/training', 'setups')).toBe('https://dhis2.example/training/apps/dhis2-chapmodeling-app#/guided');
+        expect(appLink('https://dhis2.example/training', 'example')).toBe('https://dhis2.example/training/apps/dhis2-chapmodeling-app#/guided/model?datasetId=4&specificationId=5');
         expect(sameSite('chap-sandbox.dhis2.org', 'climate.im.dhis2.org')).toBe(true);
         expect(sameSite('chap-learning-materials.edvinas.no', 'climate.im.dhis2.org')).toBe(false);
     });

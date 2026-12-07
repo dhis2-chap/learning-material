@@ -82,12 +82,12 @@ export const OpenModelingApp = ({ target }: { target: AppTarget }) => {
     };
 
     if (exporting) {
-        return <p className="open-app"><span className="button button-primary">{i18n.t('Open the Modeling App')}</span></p>;
+        return <p className="open-app"><span className="button button-primary">{target === 'example' ? i18n.t('Open the trainer’s setup') : i18n.t('Open the Modeling App')}</span></p>;
     }
     return (
         <p className="open-app">
             <button type="button" className="button button-primary" disabled={busy} onClick={() => void open()}>
-                {target === 'new' ? i18n.t('Open the Modeling App: new setup') : i18n.t('Open the Modeling App')}
+                {target === 'new' ? i18n.t('Open the Modeling App: new setup') : target === 'example' ? i18n.t('Open the trainer’s setup') : i18n.t('Open the Modeling App')}
             </button>
             <span className="open-app-status" aria-live="polite">{status}</span>
         </p>

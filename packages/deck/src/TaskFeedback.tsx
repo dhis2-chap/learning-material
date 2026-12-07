@@ -29,6 +29,23 @@ const receipt = (key: string) => {
     }
 };
 
+/** Picks not sent yet, kept for this tab so they survive moving to another slide and back. */
+const readDraft = (key: string): Answers => {
+    try {
+        const value: unknown = JSON.parse(window.sessionStorage.getItem(key) ?? 'null');
+        return value && typeof value === 'object' ? value as Answers : {};
+    } catch {
+        return {};
+    }
+};
+const keepDraft = (key: string, answers: Answers) => {
+    try {
+        window.sessionStorage.setItem(key, JSON.stringify(answers));
+    } catch {
+        // The picks stay while the slide is open.
+    }
+};
+
 /** A participant can send any of the questions on this form. Their first submitted response to each is final. */
 export const TaskFeedback = (props: Props) => {
     const presentation = usePresentationSlug();
@@ -55,11 +72,24 @@ const FeedbackForm = ({ choices, comment, presentation, session, receiptPrefix }
         }
         return answers;
     });
-    const [draft, setDraft] = useState<Answers>(saved);
+    const draftKey = receiptPrefix && `${receiptPrefix}:draft:${comment.id}`;
+    const [draft, setDraft] = useState<Answers>(() => {
+        const kept = draftKey ? readDraft(draftKey) : {};
+        // Only picks that still fit the form: an option index it has, or text for the comment.
+        const fits = (question: Prompt) => question.options
+            ? Number.isInteger(kept[question.id]) && (kept[question.id] as number) < question.options.length
+            : typeof kept[question.id] === 'string';
+        const usable = Object.fromEntries([...choices, comment].filter(fits).map(({ id }) => [id, kept[id]]));
+        return { ...usable, ...saved };
+    });
     const [status, setStatus] = useState<'idle' | 'sending' | 'failed' | 'conflict'>('idle');
     const pending = [...choices, comment].filter(({ id }) => draft[id] != null && String(draft[id]).trim() && saved[id] == null);
     const update = (id: string, value: string | number) => {
-        setDraft(previous => ({ ...previous, [id]: value }));
+        setDraft(previous => {
+            const next = { ...previous, [id]: value };
+            if (draftKey) keepDraft(draftKey, next);
+            return next;
+        });
         setStatus('idle');
     };
     const sending = status === 'sending';

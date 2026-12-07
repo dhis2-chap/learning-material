@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { i18n, participantId, QUIZ_API, rich, useExporting, usePresentationSlug, useSessionCode } from '@learning-material/deck';
+import { i18n, isLiveCode, participantId, QUIZ_API, rich, useExporting, usePresentationSlug, useSessionCode } from '@learning-material/deck';
 import { sameLabel, usePracticeLabel } from './label';
 import { comparisonText, EXPECTED, GUESS_VERDICTS, modelName, type ProgressReport, STAGE_TEXT, type Task, taskChecks, verdict, VERDICT_TEXT } from './progress';
 import { GUESS } from './questions';
@@ -32,7 +32,7 @@ const useGuess = (session: string) => {
     const presentation = usePresentationSlug();
     try {
         const value: unknown = JSON.parse(window.localStorage.getItem(
-            `chap-learning:task:${presentation}:${session.startsWith('LIVE-') ? '' : session}:${participantId()}:${GUESS.choices[0].id}`) ?? 'null');
+            `chap-learning:task:${presentation}:${isLiveCode(session) ? '' : session}:${participantId()}:${GUESS.choices[0].id}`) ?? 'null');
         return typeof value === 'number' ? value : null;
     } catch {
         return null;

@@ -4,13 +4,13 @@
 title: "Trying the decision support setup"
 label: "Session 5"
 kind: practice
-summary: "Try the experimental Modeling App flow with dengue training data. Compare a model with a baseline, decide whether you would use it, and tell us where you got stuck."
+summary: "Try the Modeling App's decision support setup with weekly dengue training data. Compare two models with a baseline, decide whether you would use one, and tell us where you got stuck."
 audience: [district-health-officer, hmis-staff, epidemiologist, implementer]
 level: intermediate
-duration: 30
+duration: 45
 delivery: [self-paced]
 data: chap
-builds-on: [session-2, session-4]
+builds-on: [session-1, session-2, session-4]
 tags: [webinar, modeling-app, evaluation, dengue]
 topics: [modeling-app-user-flow]
 port: 5329

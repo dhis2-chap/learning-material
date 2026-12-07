@@ -31,7 +31,7 @@ export interface ProgressReport {
 }
 
 /** The data the exercise asks for: weekly, every week of the training data, with its two covariates. */
-export const EXPECTED = { first: '2018W01', last: '2026W46', covariates: ['mean_temperature', 'population'], horizon: 4 };
+export const EXPECTED = { first: '2018W01', last: '2026W46', covariates: ['mean_temperature', 'population'], horizon: 4, provinces: 18 };
 
 /** A week as YYYYWww, from "2018W01" or "2018W1" (Chap and DHIS2 write both). Months and other periods give null. */
 export const week = (period: string | null) => {
@@ -73,7 +73,7 @@ const MODEL_NAMES: Record<string, string> = {
 export const modelName = (id: string) => MODEL_NAMES[id] ?? id;
 
 /** The guess options, in the order of the question (questions.ts, GUESS), as verdicts; the last is "no idea". */
-export const GUESS_VERDICTS: (Verdict | null)[] = ['better', 'same', 'worse', null];
+export const GUESS_VERDICTS: (Verdict | null)[] = ['better', 'worse', null];
 
 export interface Check {
     ok: boolean;
@@ -84,6 +84,9 @@ export interface Check {
 export const taskChecks = (report: ProgressReport, task: Task): Check[] => {
     const label = report.label;
     const dataset = report.datasets.at(-1);
+    if (task === 'setup' && report.setups.length) {
+        return report.setups.map(setup => ({ ok: true, text: i18n.t('Prediction setup “{{name}}” uses {{model}}.', { name: setup.name, model: modelName(setup.model) }) }));
+    }
     if (!dataset) {
         return [{ ok: false, text: i18n.t('Nothing under {{label}} yet. Finish the import in the setup the Task 1 button opened, and keep {{label}} at the start of “Decision to support”.', { label }) }];
     }
@@ -93,12 +96,12 @@ export const taskChecks = (report: ProgressReport, task: Task): Check[] => {
         const missing = EXPECTED.covariates.filter(name => !dataset.covariates.includes(name));
         const names = { mean_temperature: i18n.t('air temperature'), population: i18n.t('population') } as Record<string, string>;
         return [
-            { ok: true, text: i18n.t('Found “{{name}}” with {{count}} organisation units.', { name: dataset.name, count: dataset.orgUnits }) },
+            { ok: dataset.orgUnits >= EXPECTED.provinces, text: i18n.t('Found “{{name}}” with {{count}} of the {{total}} provinces.', { name: dataset.name, count: dataset.orgUnits, total: EXPECTED.provinces }) },
             first && last && first <= EXPECTED.first && last >= EXPECTED.last
                 ? { ok: true, text: i18n.t('Weeks {{first}} to {{last}}.', { first: dataset.firstPeriod, last: dataset.lastPeriod }) }
                 : { ok: false, text: i18n.t('Periods {{first}} to {{last}}. The exercise uses weekly data from week 1 of 2018 to week 46 of 2026.', { first: dataset.firstPeriod ?? '?', last: dataset.lastPeriod ?? '?' }) },
             missing.length
-                ? { ok: false, text: i18n.t('Missing {{names}}. Add the columns population and mean_temperature when you import.', { names: missing.map(name => names[name]).join(', ') }) }
+                ? { ok: false, text: i18n.t('Missing {{names}}. Start a new setup with the Task 1 button and add those columns before you import.', { names: missing.map(name => names[name]).join(', ') }) }
                 : { ok: true, text: i18n.t('Has air temperature and population.') },
         ];
     }
@@ -111,14 +114,11 @@ export const taskChecks = (report: ProgressReport, task: Task): Check[] => {
                 ? { ok: true, text: i18n.t('{{model}} forecast {{count}} weeks ahead in the evaluation.', { model: modelName(evaluation.model), count: EXPECTED.horizon }) }
                 : { ok: false, text: i18n.t('{{model}} forecast {{count}} periods ahead in the evaluation. The exercise uses {{weeks}} weeks.', { model: modelName(evaluation.model), count: evaluation.horizon ?? '?', weeks: EXPECTED.horizon }) },
             evaluation.comparison
-                ? { ok: true, text: i18n.t('Compared with a simple baseline on {{metric}}, as in the Modeling App’s “Does it beat a simple baseline?”.', { metric: evaluation.comparison.metric }) }
-                : { ok: false, text: i18n.t('The comparison with a simple baseline is not ready yet. Chap scores the baselines after your evaluation.') },
+                ? { ok: true, text: i18n.t('Compared with a simple baseline on {{metric}}.', { metric: evaluation.comparison.metric }) }
+                : { ok: false, text: i18n.t('The comparison with a simple baseline is not ready yet. Chap evaluates the baseline models in the background: check again in a minute.') },
         ]);
     }
-    if (!report.setups.length) {
-        return [{ ok: false, text: i18n.t('No prediction setup yet. If you decided to hold off, that is a valid outcome: say why in the feedback.') }];
-    }
-    return report.setups.map(setup => ({ ok: true, text: i18n.t('Prediction setup “{{name}}” uses {{model}}.', { name: setup.name, model: modelName(setup.model) }) }));
+    return [{ ok: false, text: i18n.t('No prediction setup yet. If you decided to hold off, that is a valid outcome: say why in the feedback.') }];
 };
 
 /** Where the participant is, in words. */

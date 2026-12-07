@@ -137,3 +137,14 @@
     margin: 8px 0 18px;
     font-size: 24px;
 }
+/* The hints and "Didn't manage?" on the task and check slides: plainly something to open. */
+.task-hint summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+}
+.task-hint-body {
+    margin: 6px 0 12px;
+    padding-left: 14px;
+    border-left: 3px solid var(--line);
+}

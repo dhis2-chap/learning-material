@@ -1,5 +1,5 @@
 // How far a participant has got in the Modeling App, read from a training Chap Core. The participant starts the
-// decision name with a label of their own (such as Heron42 or their first name); the decision name becomes the
+// decision name with a label the workbook made for them (such as Pepper9168); the decision name becomes the
 // dataset's name, the guided setup names its evaluation after it, and the prediction setup is found through its
 // evaluation, so the decision name is the only name that has to carry the label. Read with a `viewer` token held by this service:
 // it can list datasets, backtests and prediction setups, and change nothing.
