@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, openDatabase, parseAnswer, pointsFor, readFeedback, readLive, readResults } from '../app.ts';
+import { createApp, openDatabase, parseAnswer, parseForm, pointsFor, readFeedback, readLive, readResults } from '../app.ts';
 import { assignNames, NAME_COUNT } from '../names.ts';
 
 const answer = (overrides: Record<string, unknown> = {}) => ({
@@ -48,6 +48,14 @@ describe('parseAnswer', () => {
         expect(parseAnswer(answer({ choice: -1 }))).toBeTypeOf('string');
         expect(parseAnswer(answer({ choice: undefined }))).toBeTypeOf('string');
         expect(parseAnswer(null)).toBeTypeOf('string');
+    });
+});
+
+describe('parseForm', () => {
+    it('needs a form slug, a participant and some answers', () => {
+        expect(parseForm({ form: 'setup-survey', participant: 'p-00000001', answers: { country: 'Laos' } })).toMatchObject({ form: 'setup-survey' });
+        expect(parseForm({ form: 'setup-survey', participant: 'p-00000001', answers: [] })).toBe('answers must be an object');
+        expect(parseForm({ form: 'setup-survey', participant: 'x', answers: { a: 1 } })).toMatch(/participant/);
     });
 });
 
@@ -160,6 +168,22 @@ describe('the service', () => {
         expect((await live.json()).picks).toEqual([{ choice: 1, count: 1 }]);
         expect((await fetch(`${base}/live?presentation=session-1-practice&session=MW-2026-11&question=q`)).status).toBe(400);
         expect((await fetch(`${base}/live?presentation=demo&session=LIVE-ABC123&question=../x`)).status).toBe(400);
+    });
+
+    it('stores a sent form and serves it only with the key', async () => {
+        const { base } = await start('secret');
+        const send = (body: unknown) => fetch(`${base}/forms`, { method: 'POST', body: JSON.stringify(body) });
+        const survey = { form: 'setup-survey', participant: 'p-00000001', answers: { country: 'Laos', instances: [{ dhis2Version: '2.41.3' }] } };
+        expect((await send(survey)).status).toBe(201);
+        expect((await send({ ...survey, answers: {} })).status).toBe(400);
+        expect((await send({ ...survey, form: '../x' })).status).toBe(400);
+        expect((await send({ ...survey, answers: { notes: 'x'.repeat(70 * 1024) } })).status).toBe(413);
+        expect((await fetch(`${base}/forms?form=setup-survey`)).status).toBe(401);
+        const read = await fetch(`${base}/forms?form=setup-survey`, { headers: { authorization: 'Bearer secret' } });
+        expect(read.status).toBe(200);
+        const { submissions } = await read.json();
+        expect(submissions).toHaveLength(1);
+        expect(submissions[0]).toMatchObject({ participant: 'p-00000001', answers: survey.answers });
     });
 
     it('stores answers and serves results only with the key', async () => {

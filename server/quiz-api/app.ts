@@ -13,6 +13,8 @@ const SESSION = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
 export const LIVE_SESSION = /^LIVE-[A-Z0-9]{6,12}$/;
 const PARTICIPANT = /^[A-Za-z0-9-]{8,64}$/;
 const MAX_BODY = 8 * 1024;
+/** A filled-in form, such as the setup survey with a card for each DHIS2 instance, is larger than one answer. */
+const MAX_FORM = 64 * 1024;
 
 export interface Answer {
     presentation: string;
@@ -85,6 +87,16 @@ export const openDatabase = (path: string) => {
             stage TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS progress_by_label ON progress (presentation, label, participant, id);
+        -- Forms (material/forms/): one row each time someone sends a form, its answers as JSON. Sending again adds a
+        -- row; the team reads them behind the results key.
+        CREATE TABLE IF NOT EXISTS forms (
+            id INTEGER PRIMARY KEY,
+            received_at TEXT NOT NULL,
+            form TEXT NOT NULL,
+            participant TEXT NOT NULL,
+            answers TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS forms_by_form ON forms (form, id);
     `);
     return db;
 };
@@ -124,6 +136,33 @@ export const parseAnswer = (body: unknown): Answer | string => {
         text: null,
     };
 };
+
+export interface FormSubmission {
+    form: string;
+    participant: string;
+    /** What the form sent, kept as it came: the form's page knows how to read it. */
+    answers: Record<string, unknown>;
+}
+
+/** Checks a sent form; returns it cleaned, or a reason it was refused. */
+export const parseForm = (body: unknown): FormSubmission | string => {
+    if (!body || typeof body !== 'object') return 'expected a JSON object';
+    const input = body as Record<string, unknown>;
+    const form = text(input.form, 64);
+    const participant = text(input.participant, 64);
+    if (!form || !SLUG.test(form)) return 'form must be a slug';
+    if (!participant || !PARTICIPANT.test(participant)) return 'participant must be 8-64 letters, digits or hyphens';
+    const answers = input.answers;
+    if (!answers || typeof answers !== 'object' || Array.isArray(answers)) return 'answers must be an object';
+    if (!Object.keys(answers).length) return 'empty form';
+    return { form, participant, answers: answers as Record<string, unknown> };
+};
+
+/** Every submission of a form, newest first. */
+export const readForms = (db: DatabaseSync, form: string) =>
+    (db.prepare('SELECT received_at AS receivedAt, participant, answers FROM forms WHERE form = ? ORDER BY id DESC').all(form) as
+        { receivedAt: string; participant: string; answers: string }[])
+        .map(row => ({ ...row, answers: JSON.parse(row.answers) as Record<string, unknown> }));
 
 export interface QuestionResult {
     question: string;
@@ -402,16 +441,16 @@ const send = (res: ServerResponse, status: number, body: unknown) => {
     res.end(JSON.stringify(body));
 };
 
-/** The body as text, or null when it is over MAX_BODY (read to the end anyway, so the reply still arrives). */
-const readBody = (req: IncomingMessage) =>
+/** The body as text, or null when it is over `max` (read to the end anyway, so the reply still arrives). */
+const readBody = (req: IncomingMessage, max = MAX_BODY) =>
     new Promise<string | null>((resolve, reject) => {
         let size = 0;
         const chunks: Buffer[] = [];
         req.on('data', (chunk: Buffer) => {
             size += chunk.length;
-            if (size <= MAX_BODY) chunks.push(chunk);
+            if (size <= max) chunks.push(chunk);
         });
-        req.on('end', () => resolve(size > MAX_BODY ? null : Buffer.concat(chunks).toString('utf8')));
+        req.on('end', () => resolve(size > max ? null : Buffer.concat(chunks).toString('utf8')));
         req.on('error', reject);
     });
 
@@ -470,6 +509,7 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, traini
     const checks = db.prepare(`SELECT label, COUNT(DISTINCT participant) AS browsers, MAX(received_at) AS lastCheck,
         GROUP_CONCAT(DISTINCT session) AS sessions FROM progress WHERE presentation = ? GROUP BY label`);
     const allowCheck = rateLimiter(answersPerMinute, now);
+    const insertForm = db.prepare('INSERT INTO forms (received_at, form, participant, answers) VALUES (?, ?, ?, ?)');
 
     return async (req: IncomingMessage, res: ServerResponse) => {
         const url = new URL(req.url ?? '/', 'http://localhost');
@@ -505,6 +545,33 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, traini
                     insert.run(...values);
                 }
                 return send(res, 201, { ok: true });
+            }
+
+            // A filled-in form from material/forms/. Anyone may send one; only the team reads them (GET /forms).
+            if (path === '/forms' && req.method === 'POST') {
+                const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
+                if (!allow(address)) return send(res, 429, { error: 'too many requests, wait a minute' });
+                const raw = await readBody(req, MAX_FORM);
+                if (raw === null) return send(res, 413, { error: 'a form must be under 64 KB' });
+                let body: unknown;
+                try {
+                    body = JSON.parse(raw);
+                } catch {
+                    return send(res, 400, { error: 'expected a JSON body' });
+                }
+                const submission = parseForm(body);
+                if (typeof submission === 'string') return send(res, 400, { error: submission });
+                insertForm.run(new Date(now()).toISOString(), submission.form, submission.participant, JSON.stringify(submission.answers));
+                return send(res, 201, { ok: true });
+            }
+
+            if (path === '/forms' && req.method === 'GET') {
+                if (!resultsKey) return send(res, 503, { error: 'results are switched off: set RESULTS_KEY on the server' });
+                const given = (req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
+                if (!given || !sameKey(given, resultsKey)) return send(res, 401, { error: 'wrong results key' });
+                const form = url.searchParams.get('form') ?? '';
+                if (!SLUG.test(form)) return send(res, 400, { error: 'form must be a slug' });
+                return send(res, 200, { form, submissions: readForms(db, form) });
             }
 
             // Open to anyone with the live code: the room sees these totals on the screen anyway. Practice sessions

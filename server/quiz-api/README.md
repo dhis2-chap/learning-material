@@ -1,5 +1,9 @@
 # quiz-api: saved answers for practice presentations
 
+Forms (`material/forms/`, such as the setup survey) are saved whole, as JSON, one row each time someone sends one, in
+the table `forms`; they are read behind the results key too. What is in them is what people typed, such as their
+country and who uses Chap there, so keep the results key to the team.
+
 Practice presentations (for example `presentations/session-1-practice`) send every answer to `/quiz-api/answers`
 on the same host. Trainers read the totals on `for-trainers/quiz-results`, which calls `/quiz-api/results` with a
 results key. This folder is the service behind those paths: plain Node 24, the built-in SQLite, no packages.
@@ -110,6 +114,10 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
 - `GET /quiz-api/training-login`: no key. `{ url, username, password }` of the training DHIS2's shared login, `503`
   when the server has none. The workbook signs in with it from the same site (dhis2.org, on the DHIS2 CORS allowlist),
   as chap.dhis2.org's "Try the demo" does.
+- `POST /quiz-api/forms`: `{ form: <slug>, participant, answers: {…} }`, a filled-in form from `material/forms/` (such
+  as `forms/setup-survey`), under 64 KB. `201` when saved. Sending again adds a row.
+- `GET /quiz-api/forms?form=<slug>` with `Authorization: Bearer <RESULTS_KEY>`: `{ form, submissions: [{ receivedAt,
+  participant, answers }] }`, newest first. Read on `for-trainers/quiz-results`, "Survey answers".
 - `GET /quiz-api/health`.
 
 To export everything: `sqlite3 answers.db -csv -header "SELECT * FROM answers" > answers.csv`.
