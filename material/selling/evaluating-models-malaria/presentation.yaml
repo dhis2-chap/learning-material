@@ -1,0 +1,20 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Evaluating forecasting models for a malaria programme"
+label: "Why Chap"
+# kind: practice # or guide, tool; leave out for slides
+summary: "Why every forecasting model should be evaluated the same way before it is used, and how Chap does that and puts the evaluated model into routine use in DHIS2."
+audience: [ministry-lead, hmis-staff, partner]
+level: intro
+duration: 20 # minutes
+delivery: [live]
+data: chap
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+custom-data: "The slide Models compared with the baseline in the Modeling App is Session 3's evaluation slide (its table and selection bias) with its own title and text, with unpublished results of the team's validation-evaluation research: six models and seasonal shift persistence on monthly dengue cases per province in Thailand, 2017 and 2018 (see custom-data in Session 3); the user asked for it on 2026-12-08. All other slides use Chap data, the snapshot of this deck or of seminar-decisions (simulated weekly dengue)."
+builds-on: []
+tags: [malaria, evaluation, backtesting, scenarios]
+topics: []
+port: 5334

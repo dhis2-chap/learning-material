@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     "./slides": "./src/slides.tsx",
-    "./questions": "./src/questions.ts"
+    "./questions": "./src/questions.ts",
+    "./selection-bias": "./src/slides/selectionBias.tsx"
   },
   "scripts": {
     "dev": "vite",

@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-08T11:43:00.543Z\n"
+"POT-Creation-Date: 2026-12-08T12:27:31.424Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -1693,6 +1693,7 @@ msgstr "Quick question"
 #: material/presentations/session-1/src/slides.tsx
 #: material/presentations/session-4/src/slides.tsx
 #: material/metrics/metrics-together/src/slides.tsx
+#: material/selling/evaluating-models-malaria/src/slides.tsx
 #: material/moh-seminar/seminar-comparing-models/src/slides.tsx
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
@@ -1707,6 +1708,7 @@ msgstr "Take home"
 #: material/presentations/session-3/src/slides/summary.tsx
 #: material/presentations/session-4/src/slides.tsx
 #: material/metrics/metrics-together/src/slides.tsx
+#: material/selling/evaluating-models-malaria/src/slides.tsx
 #: material/moh-seminar/seminar-comparing-models/src/slides.tsx
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
@@ -6013,6 +6015,7 @@ msgstr ""
 "Compare the baselines."
 
 #: material/presentations/session-1/src/slides.tsx
+#: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "Ranking org units"
 msgstr "Ranking org units"
 
@@ -10610,6 +10613,7 @@ msgid "{{share}} worse"
 msgstr "{{share}} worse"
 
 #: material/presentations/session-2-practice/src/slides.tsx
+#: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "The model"
 msgstr "The model"
 
@@ -11920,6 +11924,7 @@ msgstr ""
 "split points. Lower CRPS is better."
 
 #: material/presentations/session-3/src/slides/selectionBias.tsx
+#: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid ""
 "Compared with the baseline model: green is better, red is worse. The best "
 "is {{gain}} better."
@@ -18387,6 +18392,439 @@ msgstr "Pick an answer."
 msgid "Your goal"
 msgstr "Your goal"
 
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Evaluating forecasting models for a malaria programme"
+msgstr "Evaluating forecasting models for a malaria programme"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why Chap"
+msgstr "Why Chap"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap evaluates every forecasting model in the same way, and puts the "
+"evaluated model into routine use in DHIS2."
+msgstr ""
+"Chap evaluates every forecasting model in the same way, and puts the "
+"evaluated model into routine use in DHIS2."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why a model must be checked"
+msgstr "Why a model must be checked"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Evaluating any model in the same way"
+msgstr "Evaluating any model in the same way"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Metrics, scenarios and routine use"
+msgstr "Metrics, scenarios and routine use"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>Where</strong> will cases rise in the coming months?"
+msgstr "<strong>Where</strong> will cases rise in the coming months?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>When</strong> should we act: spray, stock medicines, send staff?"
+msgstr "<strong>When</strong> should we act: spray, stock medicines, send staff?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Which districts</strong> should come first when resources are "
+"limited?"
+msgstr ""
+"<strong>Which districts</strong> should come first when resources are "
+"limited?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>What if</strong> rainfall, or an intervention, changes?"
+msgstr "<strong>What if</strong> rainfall, or an intervention, changes?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Simple rules</strong>, such as the median of the cases in the same "
+"season of earlier years"
+msgstr ""
+"<strong>Simple rules</strong>, such as the median of the cases in the same "
+"season of earlier years"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Bayesian regression</strong>, such as hierarchical models fitted "
+"with INLA"
+msgstr ""
+"<strong>Bayesian regression</strong>, such as hierarchical models fitted "
+"with INLA"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>Machine learning</strong>, such as random forests or deep learning"
+msgstr "<strong>Machine learning</strong>, such as random forests or deep learning"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>Mechanistic or simulation models</strong>, fitted to the data"
+msgstr "<strong>Mechanistic or simulation models</strong>, fitted to the data"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Models that are not fitted at all</strong>, run with parameters "
+"from the literature"
+msgstr ""
+"<strong>Models that are not fitted at all</strong>, run with parameters "
+"from the literature"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Automatic model selection</strong>, such as hyperparameter "
+"optimization or Bayesian model selection"
+msgstr ""
+"<strong>Automatic model selection</strong>, such as hyperparameter "
+"optimization or Bayesian model selection"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why must a model be checked before we trust what it says about the future?"
+msgstr "Why must a model be checked before we trust what it says about the future?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Questions a malaria programme asks about the future"
+msgstr "Questions a malaria programme asks about the future"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Each answer comes from a model, so we need to know how good that model is."
+msgstr "Each answer comes from a model, so we need to know how good that model is."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Judging a model on HMIS data is hard"
+msgstr "Judging a model on HMIS data is hard"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "It is easy to get it wrong, and to believe a model is better than it is."
+msgstr "It is easy to get it wrong, and to believe a model is better than it is."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Short series:</strong> a few years of monthly or weekly data, so "
+"only a few seasons to learn from and to test on."
+msgstr ""
+"<strong>Short series:</strong> a few years of monthly or weekly data, so "
+"only a few seasons to learn from and to test on."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Changing data:</strong> reporting, testing and interventions change "
+"over the years."
+msgstr ""
+"<strong>Changing data:</strong> reporting, testing and interventions change "
+"over the years."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Looking ahead by mistake:</strong> a test that lets the model see "
+"data from after the time it forecasts from makes it look better than it is."
+msgstr ""
+"<strong>Looking ahead by mistake:</strong> a test that lets the model see "
+"data from after the time it forecasts from makes it look better than it is."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Picking the best of many:</strong> try enough models and one will "
+"score well by chance."
+msgstr ""
+"<strong>Picking the best of many:</strong> try enough models and one will "
+"score well by chance."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "How can very different models be judged in the same way?"
+msgstr "How can very different models be judged in the same way?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "What a model is here"
+msgstr "What a model is here"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap asks two things of a model: that it runs automatically, and that it "
+"gives probabilistic forecasts."
+msgstr ""
+"Chap asks two things of a model: that it runs automatically, and that it "
+"gives probabilistic forecasts."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Historical data"
+msgstr "Historical data"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Cases, and covariates such as rainfall and temperature"
+msgstr "Cases, and covariates such as rainfall and temperature"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Runs with no person in the loop"
+msgstr "Runs with no person in the loop"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+#: material/moh-seminar/seminar-models/src/slides.tsx
+msgid "Probabilistic forecasts"
+msgstr "Probabilistic forecasts"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "A range of possible case numbers for each period ahead"
+msgstr "A range of possible case numbers for each period ahead"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The forecasts in this presentation come from Chap’s demo server: simulated "
+"weekly dengue cases in provinces of Laos, not malaria data."
+msgstr ""
+"The forecasts in this presentation come from Chap’s demo server: simulated "
+"weekly dengue cases in provinces of Laos, not malaria data."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Many methods fit that definition"
+msgstr "Many methods fit that definition"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "All of them can, and should, be evaluated in the same way."
+msgstr "All of them can, and should, be evaluated in the same way."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Models in any language, through one interface"
+msgstr "Models in any language, through one interface"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Each model runs in its own environment, usually a Docker container, and "
+"Chap talks to all of them in the same way."
+msgstr ""
+"Each model runs in its own environment, usually a Docker container, and "
+"Chap talks to all of them in the same way."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A model written in R, Python or another language is trained, makes "
+"forecasts and is scored in exactly the same way."
+msgstr ""
+"A model written in R, Python or another language is trained, makes "
+"forecasts and is scored in exactly the same way."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "So the results of very different methods can be put side by side."
+msgstr "So the results of very different methods can be put side by side."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Scores are read against baseline models"
+msgstr "Scores are read against baseline models"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A baseline model follows a simple rule and uses only past cases. Chap runs "
+"the baselines with no setup, so there is always something to compare with. "
+"A model that does not beat them should not be used for forecasts."
+msgstr ""
+"A baseline model follows a simple rule and uses only past cases. Chap runs "
+"the baselines with no setup, so there is always something to compare with. "
+"A model that does not beat them should not be used for forecasts."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Models compared with the baseline in the Modeling App"
+msgstr "Models compared with the baseline in the Modeling App"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "An evaluation from the team’s research, as the Modeling App shows it."
+msgstr "An evaluation from the team’s research, as the Modeling App shows it."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"One row per model, scored on the same {{splits}} split points. Lower CRPS "
+"is better."
+msgstr ""
+"One row per model, scored on the same {{splits}} split points. Lower CRPS "
+"is better."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The selection bias: how much of the best model’s lead is expected to be "
+"luck. <strong>Report the expected number.</strong>"
+msgstr ""
+"The selection bias: how much of the best model’s lead is expected to be "
+"luck. <strong>Report the expected number.</strong>"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Does the model work for the decision we will use it for?"
+msgstr "Does the model work for the decision we will use it for?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Metrics chosen for the decision"
+msgstr "Metrics chosen for the decision"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Metrics in Chap are plugins, so a model can be scored for the use it will "
+"be put to. Two examples:"
+msgstr ""
+"Metrics in Chap are plugins, so a model can be scored for the use it will "
+"be put to. Two examples:"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Do the districts or facilities with the most cases per person come first in "
+"the forecast too? For deciding where limited resources go. Needs population "
+"data."
+msgstr ""
+"Do the districts or facilities with the most cases per person come first in "
+"the forecast too? For deciding where limited resources go. Needs population "
+"data."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Signals against a threshold"
+msgstr "Signals against a threshold"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"When cases went above the outbreak threshold, was there a signal? And how "
+"many signals were false alarms?"
+msgstr ""
+"When cases went above the outbreak threshold, was there a signal? And how "
+"many signals were false alarms?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Exploring scenarios with a model"
+msgstr "Exploring scenarios with a model"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "What if rainfall, or an intervention, changes?"
+msgstr "What if rainfall, or an intervention, changes?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The model is trained once, then forecasts twice: with the real covariates "
+"and with a changed copy of them."
+msgstr ""
+"The model is trained once, then forecasts twice: with the real covariates "
+"and with a changed copy of them."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The difference between the two forecasts is the effect of the scenario, as "
+"the model sees it."
+msgstr ""
+"The difference between the two forecasts is the effect of the scenario, as "
+"the model sees it."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"An intervention can only be part of a scenario if the model takes it as a "
+"covariate."
+msgstr ""
+"An intervention can only be part of a scenario if the model takes it as a "
+"covariate."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Take extra care:</strong> a backtest checks that forecasts match "
+"what happened. It does not check that the model gets the effect of a change "
+"right. A model can forecast well and still respond to a change in the wrong "
+"way."
+msgstr ""
+"<strong>Take extra care:</strong> a backtest checks that forecasts match "
+"what happened. It does not check that the model gets the effect of a change "
+"right. A model can forecast well and still respond to a change in the wrong "
+"way."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Today this runs from Chap’s command line, not in the Modeling App."
+msgstr "Today this runs from Chap’s command line, not in the Modeling App."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "From an evaluation to routine use in DHIS2"
+msgstr "From an evaluation to routine use in DHIS2"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "The forecasts come from the same configured model that was evaluated."
+msgstr "The forecasts come from the same configured model that was evaluated."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A <strong>prediction setup</strong> is made from an evaluation and keeps "
+"its configured model, org units and data sources."
+msgstr ""
+"A <strong>prediction setup</strong> is made from an evaluation and keeps "
+"its configured model, org units and data sources."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"It makes new forecasts from the latest data in DHIS2, by hand or on a "
+"schedule. A schedule needs a separate scheduler to be running."
+msgstr ""
+"It makes new forecasts from the latest data in DHIS2, by hand or on a "
+"schedule. A schedule needs a separate scheduler to be running."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The forecasts can be written to DHIS2 data elements and shown on dashboards "
+"next to the reported cases."
+msgstr ""
+"The forecasts can be written to DHIS2 data elements and shown on dashboards "
+"next to the reported cases."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Learn one evaluation framework"
+msgstr "Learn one evaluation framework"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Because every model is evaluated in the same way, you only need to learn "
+"how that evaluation works, what it shows and where it can mislead you. Then "
+"you can judge the forecasts of any model."
+msgstr ""
+"Because every model is evaluated in the same way, you only need to learn "
+"how that evaluation works, what it shows and where it can mislead you. Then "
+"you can judge the forecasts of any model."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "A forecast is only useful if the model behind it has been shown to work."
+msgstr "A forecast is only useful if the model behind it has been shown to work."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap backtests every model in the same way, and reads the scores against "
+"baseline models."
+msgstr ""
+"Chap backtests every model in the same way, and reads the scores against "
+"baseline models."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Metrics can match the decision: ranking org units, or signals against a "
+"threshold."
+msgstr ""
+"Metrics can match the decision: ranking org units, or signals against a "
+"threshold."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Scenario results need extra care: a backtest does not check them."
+msgstr "Scenario results need extra care: a backtest does not check them."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A prediction setup puts the evaluated configured model into routine use in "
+"DHIS2."
+msgstr ""
+"A prediction setup puts the evaluated configured model into routine use in "
+"DHIS2."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Next step"
+msgstr "Next step"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Evaluate models on your own malaria data in the Modeling App, with the "
+"baselines next to them, and look at the metrics for the decision you want "
+"to support."
+msgstr ""
+"Evaluate models on your own malaria data in the Modeling App, with the "
+"baselines next to them, and look at the metrics for the decision you want "
+"to support."
+
 #: material/releases/release-2026-11-17/src/slides.tsx
 msgid "What is new in the Modeling app 7.6 and chap-core 2.8"
 msgstr "What is new in the Modeling app 7.6 and chap-core 2.8"
@@ -21645,10 +22083,6 @@ msgstr ""
 #: material/moh-seminar/seminar-models/src/slides.tsx
 msgid "What a model is"
 msgstr "What a model is"
-
-#: material/moh-seminar/seminar-models/src/slides.tsx
-msgid "Probabilistic forecasts"
-msgstr "Probabilistic forecasts"
 
 #: material/moh-seminar/seminar-models/src/slides.tsx
 msgid "Forecasting several periods ahead"

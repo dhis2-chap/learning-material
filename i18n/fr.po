@@ -25882,3 +25882,475 @@ msgstr "Choisissez une réponse."
 #: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Your goal"
 msgstr "Votre objectif"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "What a backtest does"
+msgstr "Ce que fait un test rétrospectif"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"Chap pretends it is an earlier month and hides what came after. The model "
+"forecasts the hidden months, and Chap compares the forecast with what was "
+"reported. Each such row is a split."
+msgstr ""
+"Chap fait comme si l’on était à un mois antérieur et cache ce qui a suivi. "
+"Le modèle prévoit les mois cachés, et Chap compare la prévision avec ce qui "
+"a été notifié. Chaque ligne de ce type est un découpage."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "A period is a month or a week, as in your data. These pictures use months."
+msgstr ""
+"Une période est un mois ou une semaine, comme dans vos données. Ces "
+"illustrations utilisent des mois."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Evaluating forecasting models for a malaria programme"
+msgstr "Évaluer des modèles de prévision pour la lutte contre le paludisme"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why Chap"
+msgstr "Pourquoi Chap"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap evaluates every forecasting model in the same way, and puts the "
+"evaluated model into routine use in DHIS2."
+msgstr ""
+"Chap évalue chaque modèle de prévision de la même façon, puis fait passer "
+"le modèle évalué à l’usage de routine dans DHIS2."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why a model must be checked"
+msgstr "Pourquoi un modèle doit être vérifié"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Evaluating any model in the same way"
+msgstr "Évaluer tout modèle de la même façon"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Metrics, scenarios and routine use"
+msgstr "Métriques, scénarios et usage de routine"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>Where</strong> will cases rise in the coming months?"
+msgstr "<strong>Où</strong> les cas vont-ils augmenter dans les mois à venir ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>When</strong> should we act: spray, stock medicines, send staff?"
+msgstr ""
+"<strong>Quand</strong> agir : pulvériser, stocker des médicaments, envoyer "
+"du personnel ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Which districts</strong> should come first when resources are "
+"limited?"
+msgstr ""
+"<strong>Quels districts</strong> privilégier quand les ressources sont "
+"limitées ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>What if</strong> rainfall, or an intervention, changes?"
+msgstr "<strong>Et si</strong> les précipitations, ou une intervention, changent ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Simple rules</strong>, such as the median of the cases in the same "
+"season of earlier years"
+msgstr ""
+"<strong>Règles simples</strong>, comme la médiane des cas à la même saison "
+"les années précédentes"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Bayesian regression</strong>, such as hierarchical models fitted "
+"with INLA"
+msgstr ""
+"<strong>Régression bayésienne</strong>, comme les modèles hiérarchiques "
+"ajustés avec INLA"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>Machine learning</strong>, such as random forests or deep learning"
+msgstr ""
+"<strong>Apprentissage automatique</strong>, comme les forêts aléatoires ou "
+"l’apprentissage profond"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "<strong>Mechanistic or simulation models</strong>, fitted to the data"
+msgstr "<strong>Modèles mécanistes ou de simulation</strong>, ajustés aux données"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Models that are not fitted at all</strong>, run with parameters "
+"from the literature"
+msgstr ""
+"<strong>Modèles qui ne sont pas ajustés du tout</strong>, exécutés avec des "
+"paramètres tirés de la littérature"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Automatic model selection</strong>, such as hyperparameter "
+"optimization or Bayesian model selection"
+msgstr ""
+"<strong>Sélection automatique de modèles</strong>, comme l’optimisation des "
+"hyperparamètres ou la sélection bayésienne de modèles"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why must a model be checked before we trust what it says about the future?"
+msgstr ""
+"Pourquoi faut-il vérifier un modèle avant de croire ce qu’il dit de "
+"l’avenir ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Questions a malaria programme asks about the future"
+msgstr "Questions qu’un programme de lutte contre le paludisme se pose sur l’avenir"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Each answer comes from a model, so we need to know how good that model is."
+msgstr ""
+"Chaque réponse vient d’un modèle : nous devons donc savoir ce que vaut ce "
+"modèle."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Judging a model on HMIS data is hard"
+msgstr "Juger un modèle sur les données du SNIS est difficile"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "It is easy to get it wrong, and to believe a model is better than it is."
+msgstr ""
+"Il est facile de se tromper, et de croire qu’un modèle est meilleur qu’il "
+"ne l’est."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Short series:</strong> a few years of monthly or weekly data, so "
+"only a few seasons to learn from and to test on."
+msgstr ""
+"<strong>Séries courtes :</strong> quelques années de données mensuelles ou "
+"hebdomadaires, donc peu de saisons pour apprendre et pour tester."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Changing data:</strong> reporting, testing and interventions change "
+"over the years."
+msgstr ""
+"<strong>Données changeantes :</strong> la notification, le dépistage et les "
+"interventions changent au fil des années."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Looking ahead by mistake:</strong> a test that lets the model see "
+"data from after the time it forecasts from makes it look better than it is."
+msgstr ""
+"<strong>Voir l’avenir par erreur :</strong> un test qui laisse le modèle "
+"voir des données postérieures au moment d’où il prévoit le fait paraître "
+"meilleur qu’il ne l’est."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Picking the best of many:</strong> try enough models and one will "
+"score well by chance."
+msgstr ""
+"<strong>Choisir le meilleur parmi de nombreux modèles :</strong> essayez "
+"assez de modèles, et l’un d’eux obtiendra un bon score par chance."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "How can very different models be judged in the same way?"
+msgstr "Comment juger de la même façon des modèles très différents ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "What a model is here"
+msgstr "Ce qu’est un modèle ici"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap asks two things of a model: that it runs automatically, and that it "
+"gives probabilistic forecasts."
+msgstr ""
+"Chap demande deux choses à un modèle : qu’il s’exécute automatiquement, et "
+"qu’il donne des prévisions probabilistes."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Historical data"
+msgstr "Données historiques"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Cases, and covariates such as rainfall and temperature"
+msgstr "Cas, et covariables comme les précipitations et la température"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Runs with no person in the loop"
+msgstr "S’exécute sans intervention humaine"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "A range of possible case numbers for each period ahead"
+msgstr "Un intervalle de nombres de cas possibles pour chaque période à venir"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Many methods fit that definition"
+msgstr "De nombreuses méthodes correspondent à cette définition"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "All of them can, and should, be evaluated in the same way."
+msgstr "Toutes peuvent, et doivent, être évaluées de la même façon."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Models in any language, through one interface"
+msgstr "Des modèles dans n’importe quel langage, via une seule interface"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Each model runs in its own environment, usually a Docker container, and "
+"Chap talks to all of them in the same way."
+msgstr ""
+"Chaque modèle s’exécute dans son propre environnement, en général un "
+"conteneur Docker, et Chap communique avec tous de la même façon."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A model written in R, Python or another language is trained, makes "
+"forecasts and is scored in exactly the same way."
+msgstr ""
+"Un modèle écrit en R, en Python ou dans un autre langage est entraîné, fait "
+"des prévisions et est noté exactement de la même façon."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "So the results of very different methods can be put side by side."
+msgstr "On peut donc mettre côte à côte les résultats de méthodes très différentes."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Scores are read against baseline models"
+msgstr "Les scores se lisent par rapport aux modèles de référence"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A baseline model follows a simple rule and uses only past cases. Chap runs "
+"the baselines with no setup, so there is always something to compare with. "
+"A model that does not beat them should not be used for forecasts."
+msgstr ""
+"Un modèle de référence suit une règle simple et n’utilise que les cas "
+"passés. Chap exécute les modèles de référence sans configuration : il y a "
+"donc toujours de quoi comparer. Un modèle qui ne fait pas mieux qu’eux ne "
+"doit pas servir aux prévisions."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Does the model work for the decision we will use it for?"
+msgstr "Le modèle convient-il à la décision pour laquelle nous l’utiliserons ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Metrics chosen for the decision"
+msgstr "Des métriques choisies pour la décision"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Metrics in Chap are plugins, so a model can be scored for the use it will "
+"be put to. Two examples:"
+msgstr ""
+"Dans Chap, les métriques sont des plugins : un modèle peut donc être noté "
+"selon l’usage qui en sera fait. Deux exemples :"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Do the districts or facilities with the most cases per person come first in "
+"the forecast too? For deciding where limited resources go. Needs population "
+"data."
+msgstr ""
+"Les districts ou formations sanitaires qui ont le plus de cas par personne "
+"arrivent-ils aussi en tête dans la prévision ? Pour décider où vont des "
+"ressources limitées. Nécessite des données de population."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Signals against a threshold"
+msgstr "Signaux par rapport à un seuil"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"When cases went above the outbreak threshold, was there a signal? And how "
+"many signals were false alarms?"
+msgstr ""
+"Quand les cas ont dépassé le seuil de flambée, y a-t-il eu un signal ? Et "
+"combien de signaux étaient de fausses alarmes ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Exploring scenarios with a model"
+msgstr "Explorer des scénarios avec un modèle"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "What if rainfall, or an intervention, changes?"
+msgstr "Et si les précipitations, ou une intervention, changent ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The model is trained once, then forecasts twice: with the real covariates "
+"and with a changed copy of them."
+msgstr ""
+"Le modèle est entraîné une fois, puis prévoit deux fois : avec les "
+"covariables réelles et avec une copie modifiée de celles-ci."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The difference between the two forecasts is the effect of the scenario, as "
+"the model sees it."
+msgstr ""
+"La différence entre les deux prévisions est l’effet du scénario, tel que le "
+"modèle le voit."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"An intervention can only be part of a scenario if the model takes it as a "
+"covariate."
+msgstr ""
+"Une intervention ne peut faire partie d’un scénario que si le modèle la "
+"prend comme covariable."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Take extra care:</strong> a backtest checks that forecasts match "
+"what happened. It does not check that the model gets the effect of a change "
+"right. A model can forecast well and still respond to a change in the wrong "
+"way."
+msgstr ""
+"<strong>Redoublez de prudence :</strong> un test rétrospectif vérifie que "
+"les prévisions correspondent à ce qui s’est passé. Il ne vérifie pas que le "
+"modèle estime correctement l’effet d’un changement. Un modèle peut bien "
+"prévoir et pourtant réagir à un changement de la mauvaise façon."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Today this runs from Chap’s command line, not in the Modeling App."
+msgstr ""
+"Pour l’instant, cela se fait depuis la ligne de commande de Chap, pas dans "
+"l’application Modeling."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "From an evaluation to routine use in DHIS2"
+msgstr "D’une évaluation à l’usage de routine dans DHIS2"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "The forecasts come from the same configured model that was evaluated."
+msgstr "Les prévisions viennent du même modèle configuré que celui qui a été évalué."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A <strong>prediction setup</strong> is made from an evaluation and keeps "
+"its configured model, org units and data sources."
+msgstr ""
+"Une <strong>configuration de prédiction</strong> est créée à partir d’une "
+"évaluation et conserve son modèle configuré, ses unités d’organisation et "
+"ses sources de données."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"It makes new forecasts from the latest data in DHIS2, by hand or on a "
+"schedule. A schedule needs a separate scheduler to be running."
+msgstr ""
+"Elle produit de nouvelles prévisions à partir des dernières données de "
+"DHIS2, manuellement ou selon une planification. Une planification nécessite "
+"qu’un planificateur distinct soit en marche."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The forecasts can be written to DHIS2 data elements and shown on dashboards "
+"next to the reported cases."
+msgstr ""
+"Les prévisions peuvent être écrites dans des éléments de données DHIS2 et "
+"affichées sur des tableaux de bord à côté des cas notifiés."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Learn one evaluation framework"
+msgstr "Apprendre un seul cadre d’évaluation"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Because every model is evaluated in the same way, you only need to learn "
+"how that evaluation works, what it shows and where it can mislead you. Then "
+"you can judge the forecasts of any model."
+msgstr ""
+"Comme chaque modèle est évalué de la même façon, il suffit d’apprendre "
+"comment fonctionne cette évaluation, ce qu’elle montre et où elle peut vous "
+"induire en erreur. Vous pouvez alors juger les prévisions de n’importe quel "
+"modèle."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "A forecast is only useful if the model behind it has been shown to work."
+msgstr ""
+"Une prévision n’est utile que si le modèle qui la produit a fait ses "
+"preuves."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap backtests every model in the same way, and reads the scores against "
+"baseline models."
+msgstr ""
+"Chap soumet chaque modèle au même test rétrospectif, et lit les scores par "
+"rapport aux modèles de référence."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Metrics can match the decision: ranking org units, or signals against a "
+"threshold."
+msgstr ""
+"Les métriques peuvent correspondre à la décision : classement des unités "
+"d’organisation, ou signaux par rapport à un seuil."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Scenario results need extra care: a backtest does not check them."
+msgstr ""
+"Les résultats de scénarios demandent une prudence particulière : un test "
+"rétrospectif ne les vérifie pas."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A prediction setup puts the evaluated configured model into routine use in "
+"DHIS2."
+msgstr ""
+"Une configuration de prédiction fait passer le modèle configuré évalué à "
+"l’usage de routine dans DHIS2."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Next step"
+msgstr "Prochaine étape"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Evaluate models on your own malaria data in the Modeling App, with the "
+"baselines next to them, and look at the metrics for the decision you want "
+"to support."
+msgstr ""
+"Évaluez des modèles sur vos propres données de paludisme dans l’application "
+"Modeling, avec les modèles de référence à côté, et regardez les métriques "
+"adaptées à la décision que vous voulez appuyer."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The forecasts in this presentation come from Chap’s demo server: simulated "
+"weekly dengue cases in provinces of Laos, not malaria data."
+msgstr ""
+"Les prévisions de cette présentation viennent du serveur de démonstration "
+"de Chap : des cas de dengue hebdomadaires simulés dans des provinces du "
+"Laos, pas des données de paludisme."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Models compared with the baseline in the Modeling App"
+msgstr "Des modèles comparés au modèle de référence dans l’application Modeling"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "An evaluation from the team’s research, as the Modeling App shows it."
+msgstr ""
+"Une évaluation tirée des recherches de l’équipe, telle que l’application "
+"Modeling l’affiche."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"One row per model, scored on the same {{splits}} split points. Lower CRPS "
+"is better."
+msgstr ""
+"Une ligne par modèle, notée sur les mêmes {{splits}} points de coupure. "
+"Plus le CRPS est bas, mieux c’est."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The selection bias: how much of the best model’s lead is expected to be "
+"luck. <strong>Report the expected number.</strong>"
+msgstr ""
+"Le biais de sélection : quelle part de l’avance du meilleur modèle devrait "
+"venir de la chance. <strong>Communiquez le nombre attendu.</strong>"

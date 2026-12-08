@@ -4,6 +4,7 @@ import { Callout, Heading, i18n, N_, Points, rich, type Slide } from '@learning-
 import { metricName } from '@learning-material/teaching';
 import { BenchmarkSelectionBias, BenchmarkTable, SelectionBiasSummary, type BenchmarkTableRun } from '@chap-blocks/ui/tables';
 import { OptimizationDirection, type MetricInfo, type SelectionBias } from '@chap-blocks/api';
+export { EXAMPLE, percent } from './selectionBias.data';
 import { estimateOf, EXAMPLE, percent, percent1, settlesFrom, SHIFTS_EXAMPLE, SHIFTS_ONLY_EXAMPLE } from './selectionBias.data';
 
 // Part 2, after the experiments from Session 2: Chap can estimate how much the score of the picked model flatters it.
@@ -32,7 +33,7 @@ const MODEL_NAMES: Record<string, string> = {
     timestral_malaria: N_('Timestral (malaria)'),
 };
 /** A model's name on the slide, in the language shown; a model the slides have no name for by its id. */
-const modelName = (model: string) => (MODEL_NAMES[model] ? i18n.t(MODEL_NAMES[model]) : model);
+export const modelName = (model: string) => (MODEL_NAMES[model] ? i18n.t(MODEL_NAMES[model]) : model);
 const hide = (hidden: boolean) => (hidden ? ' reveal-hidden' : '');
 /** A comparison with the baseline model with three digits, as the table writes it: 17.9%, 1.15%. */
 const threeDigits = (value: number) => `${Number((value * 100).toPrecision(3))}%`;
@@ -121,7 +122,7 @@ const evaluationIn = (...args: Parameters<typeof evaluationOf>) => {
  * are shown as they are, with the estimate from `estimateOf`. `title` is marked with N_; `lede`, `steps` and `note`
  * are called when the slide is drawn, so they are in the language shown.
  */
-const evaluationSlide = ({ title, lede, example, nameOf, rowsShown, steps, note, plots = true }: {
+export const evaluationSlide = ({ title, lede, example, nameOf, rowsShown, steps, note, plots = true }: {
     title: string; lede: () => string; example: Example; nameOf: (model: string) => string; rowsShown?: number; steps: (() => ReactNode)[]; note: () => string; plots?: boolean;
 }): Slide => {
     const evaluation = evaluationIn(example, nameOf, rowsShown);
@@ -190,7 +191,7 @@ const EVALUATION_STEPS = [
 ];
 /** The third step in one line, for the slide without plots. */
 const EVALUATION_NEW = () => rich(i18n.t('New: how much of the lead is luck, and what to expect instead. <strong>Report the expected number.</strong>'));
-const THAILAND_NOTE = N_('Numbers from the team’s research: monthly dengue cases per province in Thailand, 2017 and 2018.');
+export const THAILAND_NOTE = N_('Numbers from the team’s research: monthly dengue cases per province in Thailand, 2017 and 2018.');
 
 export const selectionBiasEvaluation = evaluationSlide({
     title: EVALUATION_TITLE,
