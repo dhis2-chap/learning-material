@@ -40,8 +40,8 @@ describe('progress in Chap Core', () => {
         const report = summarizeProgress('w17', LISTS);
         expect(report.label).toBe('W17');
         expect(report.stage).toBe('setup');
-        expect(report.datasets).toEqual([{ name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 2, firstPeriod: '2020-01', lastPeriod: '2024-12', periodType: 'month', covariates: ['rainfall', 'mean_temperature'] }]);
-        expect(report.evaluations).toEqual([{ name: 'W17 dengue staffing', dataset: 'W17 dengue staffing', model: 'monthly_webinar', horizon: 2, created: '2026-12-10T09:20:00', comparison: null }]);
+        expect(report.datasets).toEqual([{ id: 1, name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 2, firstPeriod: '2020-01', lastPeriod: '2024-12', periodType: 'month', covariates: ['rainfall', 'mean_temperature'] }]);
+        expect(report.evaluations).toEqual([{ name: 'W17 dengue staffing', dataset: 'W17 dengue staffing', datasetId: 1, specificationId: 7, model: 'monthly_webinar', horizon: 2, created: '2026-12-10T09:20:00', comparison: null }]);
         // Found through its backtest, although its name lost the label.
         expect(report.setups).toEqual([{ name: 'Dengue staffing', model: 'monthly_webinar', created: '2026-12-10T10:00:00' }]);
         expect(summarizeProgress('W4', LISTS).stage).toBe('evaluated');

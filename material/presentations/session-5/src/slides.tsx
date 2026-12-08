@@ -245,7 +245,7 @@ export const presentation: Presentation = {
                         i18n.t('Is the better model really better, or could its lead be luck?'),
                     ]} />
                     <p>{i18n.t('Chap may need some time: you can leave the page and come back.')}</p>
-                    <OpenModelingApp target="setups" />
+                    <OpenModelingApp target="evaluate" />
                     <Hint title={i18n.t('Hint for setting up the evaluation')}>
                         <p>{i18n.t('Forecast 4 periods ahead: with weekly data, that is 4 weeks. Chap needs at least 31 splits to estimate selection bias for 4 periods. 35 splits with a step of 1 take about 10 minutes, longer when others are evaluating at the same time.')}</p>
                     </Hint>
@@ -292,7 +292,7 @@ export const presentation: Presentation = {
                         i18n.t('Does it seem good enough to be a candidate for actual predictions?'),
                     ]} />
                     <p>{rich(i18n.t('Would you make a prediction setup with it? If so, create one in <name/>. You do not need to run a prediction. If not, hold off: that is a decision too.'), { name: <DecisionName /> })}</p>
-                    <OpenModelingApp target="setups" />
+                    <OpenModelingApp target="model" />
                     <Hint title={i18n.t('Hint for creating a prediction setup')}>
                         <p>{i18n.t('In your setup, continue to create a prediction setup. There you can see a model’s past forecasts next to the reported cases. Leave signals and DHIS2 output empty.')}</p>
                     </Hint>

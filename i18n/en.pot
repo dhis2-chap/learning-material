@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-08T17:05:04.468Z\n"
+"POT-Creation-Date: 2026-12-08T19:18:05.986Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -14373,6 +14373,22 @@ msgid "Use this label"
 msgstr "Use this label"
 
 #: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open the Modeling App: new setup"
+msgstr "Open the Modeling App: new setup"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open your setup: Evaluate"
+msgstr "Open your setup: Evaluate"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open your setup: Create prediction setup"
+msgstr "Open your setup: Create prediction setup"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open the trainer’s setup"
+msgstr "Open the trainer’s setup"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
 msgid "Opening the Modeling App…"
 msgstr "Opening the Modeling App…"
 
@@ -14393,6 +14409,14 @@ msgid "Opened in a new tab, with “Decision to support” filled in as “{{dec
 msgstr "Opened in a new tab, with “Decision to support” filled in as “{{decision}}”."
 
 #: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"Nothing under {{label}} yet, so the list of setups opened in a new tab. "
+"Start with Task 1."
+msgstr ""
+"Nothing under {{label}} yet, so the list of setups opened in a new tab. "
+"Start with Task 1."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
 msgid "Opened in a new tab."
 msgstr "Opened in a new tab."
 
@@ -14411,18 +14435,6 @@ msgid ""
 msgstr ""
 "Sign in there with the login in your invitation, then press this button "
 "again."
-
-#: material/presentations/session-5/src/OpenModelingApp.tsx
-msgid "Open the trainer’s setup"
-msgstr "Open the trainer’s setup"
-
-#: material/presentations/session-5/src/OpenModelingApp.tsx
-msgid "Open the Modeling App"
-msgstr "Open the Modeling App"
-
-#: material/presentations/session-5/src/OpenModelingApp.tsx
-msgid "Open the Modeling App: new setup"
-msgstr "Open the Modeling App: new setup"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid ""

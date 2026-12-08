@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { i18n, QUIZ_API, useExporting } from '@learning-material/deck';
-import { type AppTarget, appLink, decisionName, sameSite, TRAINING_DHIS2 } from './appLink';
+import { type AppTarget, appLink, decisionName, findSetup, sameSite, type Setup, TRAINING_DHIS2 } from './appLink';
 import { usePracticeLabel } from './label';
+import type { ProgressReport } from './progress';
 import './progress.css';
 
 interface Login { url: string; username: string; password: string }
@@ -14,6 +15,29 @@ const fetchLogin = async (): Promise<Login | null> => {
         return null;
     }
 };
+
+/**
+ * The participant's setup for a step, found by their label in the training Chap: 'none' when the label has no data
+ * yet, undefined when the check could not tell (then the button opens the list of setups).
+ */
+const fetchSetup = async (label: string, step: 'evaluate' | 'model'): Promise<Setup | 'none' | undefined> => {
+    try {
+        const response = await fetch(`${QUIZ_API}/progress?${new URLSearchParams({ label })}`, { cache: 'no-store' });
+        if (!response.ok) return undefined;
+        const report = await response.json() as ProgressReport;
+        return report.datasets.length ? findSetup(report, step) : 'none';
+    } catch {
+        return undefined;
+    }
+};
+
+/** What a button says. */
+const buttonText = (target: AppTarget) => ({
+    new: i18n.t('Open the Modeling App: new setup'),
+    evaluate: i18n.t('Open your setup: Evaluate'),
+    model: i18n.t('Open your setup: Create prediction setup'),
+    example: i18n.t('Open the trainer’s setup'),
+})[target];
 
 /** Signs in to DHIS2 from this page, as chap.dhis2.org's "Try the demo" does. Needs this site on DHIS2's CORS allowlist. */
 const signIn = async ({ url, username, password }: Login) => {
@@ -69,25 +93,31 @@ export const OpenModelingApp = ({ target }: { target: AppTarget }) => {
         if (target === 'new') void navigator.clipboard?.writeText(decision).catch(() => undefined);
         setBusy(true);
         setStatus(i18n.t('Signing you in…'));
-        const login = await fetchLogin();
+        const step = target === 'evaluate' || target === 'model' ? target : undefined;
+        const [login, setup] = await Promise.all([fetchLogin(), step ? fetchSetup(label, step) : undefined]);
         const base = login?.url ?? TRAINING_DHIS2;
         const signedIn = login && sameSite(window.location.hostname, new URL(base).hostname) ? await signIn(login) : false;
+        const opened = target === 'new'
+            ? i18n.t('Opened in a new tab, with “Decision to support” filled in as “{{decision}}”.', { decision })
+            : setup === 'none'
+                ? i18n.t('Nothing under {{label}} yet, so the list of setups opened in a new tab. Start with Task 1.', { label })
+                : i18n.t('Opened in a new tab.');
         setStatus(signedIn
-            ? (target === 'new' ? i18n.t('Opened in a new tab, with “Decision to support” filled in as “{{decision}}”.', { decision }) : i18n.t('Opened in a new tab.'))
+            ? opened
             : login
                 ? i18n.t('Sign in there with username {{username}} and password {{password}}, then press this button again.', { username: login.username, password: login.password })
                 : i18n.t('Sign in there with the login in your invitation, then press this button again.'));
-        tab.location.href = appLink(base, target, decision);
+        tab.location.href = appLink(base, target, decision, setup === 'none' ? undefined : setup);
         setBusy(false);
     };
 
     if (exporting) {
-        return <p className="open-app"><span className="button button-primary">{target === 'example' ? i18n.t('Open the trainer’s setup') : i18n.t('Open the Modeling App')}</span></p>;
+        return <p className="open-app"><span className="button button-primary">{buttonText(target)}</span></p>;
     }
     return (
         <p className="open-app">
             <button type="button" className="button button-primary" disabled={busy} onClick={() => void open()}>
-                {target === 'new' ? i18n.t('Open the Modeling App: new setup') : target === 'example' ? i18n.t('Open the trainer’s setup') : i18n.t('Open the Modeling App')}
+                {buttonText(target)}
             </button>
             <span className="open-app-status" aria-live="polite">{status}</span>
         </p>

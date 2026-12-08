@@ -72,6 +72,8 @@ export interface ProgressReport {
     label: string;
     stage: Stage;
     datasets: {
+        /** Chap Core's id, which the Modeling App's guided setup names in its address. */
+        id: number | null;
         name: string;
         created: string | null;
         orgUnits: number;
@@ -83,6 +85,9 @@ export interface ProgressReport {
     evaluations: {
         name: string;
         dataset: string;
+        /** The data and the backtest specification it was run in: in the Modeling App's guided setup, the setup. */
+        datasetId: number;
+        specificationId: number | null;
         model: string;
         horizon: number | null;
         created: string | null;
@@ -172,6 +177,7 @@ export const summarizeProgress = (label: string, lists: ChapLists, specification
         label: label.toUpperCase(),
         stage,
         datasets: datasets.map(dataset => ({
+            id: dataset.id ?? null,
             name: dataset.name,
             created: dataset.created ?? null,
             orgUnits: dataset.orgUnits?.length ?? 0,
@@ -183,6 +189,8 @@ export const summarizeProgress = (label: string, lists: ChapLists, specification
         evaluations: backtests.map(backtest => ({
             name: backtest.name ?? '',
             dataset: datasetName.get(backtest.datasetId) ?? '',
+            datasetId: backtest.datasetId,
+            specificationId: backtest.specificationId ?? null,
             model: backtest.configuredModel?.name ?? backtest.modelId,
             horizon: backtest.nPeriods ?? null,
             created: backtest.created ?? null,

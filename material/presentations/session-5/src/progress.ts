@@ -10,6 +10,8 @@ export interface ProgressReport {
     label: string;
     stage: Stage;
     datasets: {
+        /** Chap Core's id; missing from a server older than the "Open your setup" buttons. */
+        id?: number | null;
         name: string;
         created: string | null;
         orgUnits: number;
@@ -21,6 +23,8 @@ export interface ProgressReport {
     evaluations: {
         name: string;
         dataset: string;
+        datasetId?: number;
+        specificationId?: number | null;
         model: string;
         horizon: number | null;
         created: string | null;
