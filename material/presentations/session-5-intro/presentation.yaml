@@ -7,7 +7,7 @@ label: "Session 5 · Introduction"
 summary: "A live introduction to the self-paced Session 5: a recap, how the session works, and what we want your feedback on."
 audience: [district-health-officer, hmis-staff, epidemiologist, implementer]
 level: intro
-duration: 50 # minutes
+duration: 15 # minutes
 delivery: [live]
 data: chap
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
