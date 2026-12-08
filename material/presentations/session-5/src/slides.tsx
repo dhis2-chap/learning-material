@@ -9,6 +9,7 @@ import { presentation as backtestParameters } from '@learning-material/backtest-
 import { CONCEPT_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, FORMAT_FEEDBACK, REQUESTS, RESULTS, SETUP_FEEDBACK } from './questions';
 import { DecisionName, LabelPicker } from './LabelPicker';
 import { OpenModelingApp } from './OpenModelingApp';
+import { EvaluationPlot } from './EvaluationPlot';
 import { ProgressCheck } from './ProgressCheck';
 import type { Task } from './progress';
 
@@ -252,14 +253,25 @@ export const presentation: Presentation = {
             ),
         },
         checkSlide(2, 'evaluate', N_('Check your evaluation'),
-            N_('An evaluation shows here once it has finished, with the comparison. The check repeats every 30 seconds while this slide is open.')),
+            N_('An evaluation shows here once it has finished. The check repeats every 30 seconds while this slide is open.')),
+        {
+            title: N_('Look through your evaluation'),
+            part: 2,
+            content: () => (
+                <>
+                    <Heading kicker={i18n.t('After Task 2')} title={i18n.t('Look through your evaluation')}
+                        lede={i18n.t('What each model forecast in your evaluation, against the cases that were reported. Look at a few provinces, and at less notice, before you answer the questions on the next slide.')} />
+                    <EvaluationPlot />
+                </>
+            ),
+        },
         {
             title: N_('What you found in the evaluation'),
             part: 2,
             content: () => (
                 <>
                     <Heading kicker={i18n.t('After Task 2')} title={i18n.t('What you found in the evaluation')}
-                        lede={i18n.t('Answer from what the Modeling App showed you. This is not a test: we want to know how you read the results.')} />
+                        lede={i18n.t('Answer from what you saw in your evaluation. This is not a test: we want to know how you read the results.')} />
                     <TaskFeedback {...RESULTS} />
                 </>
             ),

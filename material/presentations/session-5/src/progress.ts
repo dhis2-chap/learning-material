@@ -39,18 +39,6 @@ export const week = (period: string | null) => {
     return match ? `${match[1]}W${match[2].padStart(2, '0')}` : null;
 };
 
-/** The comparison in the Modeling App's words: "Yes, 12% better than seasonal shift persistence". */
-export const comparisonText = ({ baseline, value, ratio }: NonNullable<ProgressReport['evaluations'][number]['comparison']>) => {
-    const amount = (part: number) => ratio
-        ? part.toLocaleString(undefined, { style: 'percent', maximumFractionDigits: 0 })
-        : part.toLocaleString(undefined, { maximumSignificantDigits: 3 });
-    return value > 0
-        ? i18n.t('Yes, {{amount}} better than {{baseline}}', { amount: amount(value), baseline })
-        : value === 0
-            ? i18n.t('No, the same as {{baseline}}', { baseline })
-            : i18n.t('No, {{amount}} worse than {{baseline}}', { amount: amount(-value), baseline });
-};
-
 /** The names the Modeling App shows for the training Chap's configured models; other names are shown as Chap gives them. */
 const MODEL_NAMES: Record<string, string> = {
     'mstl_multistep_model:lao_weekly': 'MSTL + ARIMA + RF residual',

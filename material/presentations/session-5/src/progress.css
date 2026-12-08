@@ -148,3 +148,61 @@
     padding-left: 14px;
     border-left: 3px solid var(--line);
 }
+
+/* The participant's evaluation, as the Modeling App draws it. */
+.evaluation-plot {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+.evaluation-plot-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+}
+.evaluation-plot-province,
+.evaluation-plot-ahead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.evaluation-plot-province select {
+    padding: 7px 10px;
+    border: 1px solid #a0adba;
+    border-radius: 6px;
+    background: white;
+    font-size: 17px;
+}
+.evaluation-plot-chart > div {
+    margin: 0;
+}
+.evaluation-plot-chart [data-highcharts-chart] {
+    height: 290px;
+}
+.evaluation-plot-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0;
+    color: var(--muted);
+}
+.evaluation-plot-legend .swatch {
+    display: inline-block;
+    width: 22px;
+    height: 12px;
+    margin: 0 0 0 12px;
+}
+.evaluation-plot-legend .swatch:first-child {
+    margin-left: 0;
+}
+.evaluation-plot-legend .swatch-observed { height: 4px; background: #f68000; }
+.evaluation-plot-legend .swatch-median { height: 4px; background: #004bbd; }
+.evaluation-plot-legend .swatch-mid { background: #9bbdff; }
+.evaluation-plot-legend .swatch-wide { background: #c4dcf2; }
+.evaluation-plot-empty {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+}

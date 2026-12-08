@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { i18n, participantId, QUIZ_API, rich, useExporting, useSessionCode } from '@learning-material/deck';
 import { sameLabel, usePracticeLabel } from './label';
-import { comparisonText, EXPECTED, modelName, type ProgressReport, STAGE_TEXT, type Task, taskChecks } from './progress';
+import { EXPECTED, modelName, type ProgressReport, STAGE_TEXT, type Task, taskChecks } from './progress';
 import './progress.css';
 
 const REFRESH = 30_000;
@@ -26,26 +26,24 @@ const fetchProgress = async (label: string, session: string): Promise<ProgressRe
     }
 };
 
-/** Each finished evaluation in a row: the model, how far ahead it forecast, and whether it beat the baseline. */
+/** Each finished evaluation in a row: the model and how far ahead it forecast. How good it is, the next slide plots. */
 const EvaluationTable = ({ report }: { report: ProgressReport }) => (
     <table className="progress-table">
         <thead>
             <tr>
                 <th>{i18n.t('Model')}</th>
                 <th>{i18n.t('Weeks ahead')}</th>
-                <th>{i18n.t('Does it beat a simple baseline?')}</th>
             </tr>
         </thead>
         <tbody>
             {report.evaluations.map(evaluation => {
-                const { comparison, horizon } = evaluation;
+                const { horizon } = evaluation;
                 return (
                     <tr key={`${evaluation.model}-${evaluation.created}`}>
                         <td>{modelName(evaluation.model)}</td>
                         <td className={horizon === EXPECTED.horizon ? undefined : 'progress-wrong'}>
                             {horizon ?? '?'}{horizon !== EXPECTED.horizon && ` · ${i18n.t('use {{count}}', { count: EXPECTED.horizon })}`}
                         </td>
-                        <td>{comparison ? comparisonText(comparison) : <span className="muted">{i18n.t('Not compared yet')}</span>}</td>
                     </tr>
                 );
             })}

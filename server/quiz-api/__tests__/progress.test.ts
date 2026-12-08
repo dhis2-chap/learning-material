@@ -2,7 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createApp, openDatabase } from '../app.ts';
-import { chapReader, type ChapLists, type ChapSpecification, compareWithBaseline, leadingLabel, overview, startsWithLabel, summarizeProgress } from '../progress.ts';
+import { chapReader, type ChapEvaluationEntry, type ChapLists, type ChapReader, type ChapSpecification, compareWithBaseline, latestPerModel, leadingLabel, overview, startsWithLabel, summarizeProgress, toForecastRows } from '../progress.ts';
 
 const LISTS: ChapLists = {
     datasets: [
@@ -108,12 +108,58 @@ describe('progress in Chap Core', () => {
     });
 });
 
+const entry = (period: string, splitPeriod: string, quantile: number, value: number, orgUnit = 'a'): ChapEvaluationEntry =>
+    ({ orgUnit, period, splitPeriod, quantile, value });
+const forecast = (period: string, split: string, median: number) =>
+    [0.1, 0.25, 0.5, 0.75, 0.9].map(quantile => entry(period, split, quantile, median + (quantile - 0.5) * 10));
+
+describe('the evaluation plot', () => {
+    it('puts the quantiles of each forecast in one row, by split and week, and leaves out incomplete ones', () => {
+        const entries = [...forecast('2026W10', '2026W09', 20), ...forecast('2026W09', '2026W09', 10), entry('2026W11', '2026W09', 0.5, 3)];
+        expect(toForecastRows(entries)).toEqual([
+            ['2026W09', '2026W09', 6, 7.5, 10, 12.5, 14],
+            ['2026W10', '2026W09', 16, 17.5, 20, 22.5, 24],
+        ]);
+    });
+
+    it('keeps the latest evaluation of each model', () => {
+        const backtests = [
+            { id: 1, datasetId: 1, modelId: 'a', created: '2026-12-10T09:00:00' },
+            { id: 2, datasetId: 1, modelId: 'b', created: '2026-12-10T09:10:00' },
+            { id: 3, datasetId: 1, modelId: 'a', created: '2026-12-10T09:20:00' },
+        ];
+        expect(latestPerModel(backtests).map(backtest => backtest.id)).toEqual([2, 3]);
+    });
+
+    it('serves the forecasts of a label in one province, named from DHIS2, with what was reported', async () => {
+        const asked: string[] = [];
+        const { base } = await start({
+            read: async () => LISTS,
+            entries: async (id, orgUnit) => {
+                asked.push(`${id} ${orgUnit}`);
+                return forecast('2024W10', '2024W09', 5, orgUnit);
+            },
+            reported: async () => [['2024W09', 4], ['2024W10', 6]],
+        }, async ids => new Map(ids.map(id => [id, id === 'a' ? 'Zeta' : 'Alpha'])));
+        const plot = await (await fetch(`${base}/progress/evaluation?label=w17`)).json();
+        expect(plot.orgUnits).toEqual([{ id: 'b', name: 'Alpha' }, { id: 'a', name: 'Zeta' }]);
+        expect(plot.orgUnit).toBe('b');
+        expect(plot.evaluations).toEqual([{ name: 'W17 dengue staffing', model: 'monthly_webinar', horizon: 2, forecasts: [['2024W10', '2024W09', 1, 2.5, 5, 7.5, 9]] }]);
+        expect(plot.reported).toEqual([['2024W09', 4], ['2024W10', 6]]);
+        expect((await (await fetch(`${base}/progress/evaluation?label=W17&orgUnit=a`)).json()).orgUnit).toBe('a');
+        expect((await (await fetch(`${base}/progress/evaluation?label=W17&orgUnit=zzz`)).json()).orgUnit).toBe('b');
+        expect(asked).toEqual(['10 b', '10 a', '10 b']);
+        expect((await (await fetch(`${base}/progress/evaluation?label=W99`)).json()).evaluations).toEqual([]);
+        expect((await fetch(`${base}/progress/evaluation?label=W17&orgUnit=a%20b`)).status).toBe(400);
+    });
+});
+
 let server: Server | undefined;
 afterEach(() => server?.close());
 
-const start = async (chap?: { read: () => Promise<ChapLists>; specification?: (id: number) => Promise<ChapSpecification> }) => {
+const start = async (chap?: ChapReader, orgUnitNames?: (ids: string[]) => Promise<Map<string, string>>) => {
     const db = openDatabase(':memory:');
-    server = createServer(createApp({ db, resultsKey: 'secret', answersPerMinute: 20, chap }));
+    server = createServer(createApp({ db, resultsKey: 'secret', answersPerMinute: 20, chap, orgUnitNames }));
     await new Promise<void>(resolve => server!.listen(0, '127.0.0.1', resolve));
     return { db, base: `http://127.0.0.1:${(server.address() as AddressInfo).port}/quiz-api` };
 };

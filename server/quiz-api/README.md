@@ -108,6 +108,10 @@ Check it with `curl https://<host>/quiz-api/health` → `{"ok":true}`.
   `{ label, stage, datasets, evaluations, setups }` for names starting with the label (see `progress.ts`). Records the
   stage when the presentation, session and participant are given. `503` when Chap Core is not set up, `502` when it does
   not answer.
+- `GET /quiz-api/progress/evaluation?label=<Heron42>[&orgUnit=<id>]`: no key. `{ label, orgUnits, orgUnit,
+  evaluations, reported }` for the workbook's evaluation plot: the latest evaluation of each model under the label, its
+  forecasts at the 10, 25, 50, 75 and 90% quantiles in one org unit, and what was reported there. Org units are named
+  from the training DHIS2 with its shared login, when set. Finished evaluations do not change, so their reads are kept.
 - `GET /quiz-api/progress/all?presentation=<slug>` with `Authorization: Bearer <RESULTS_KEY>`: every label found in
   Chap Core or checked from the workbook, with when it was imported, evaluated and made a prediction setup, and how
   many browsers checked it.

@@ -225,11 +225,61 @@ export const overview = (lists: ChapLists) => {
     });
 };
 
+/** One quantile of one forecast in an evaluation, as Chap Core's /v1/analytics/evaluation-entry returns it. */
+export interface ChapEvaluationEntry {
+    orgUnit: string;
+    period: string;
+    quantile: number;
+    value: number;
+    splitPeriod: string;
+}
+
+/** The quantiles the evaluation plot draws: the 80% and 50% bands and the median, as in the Modeling App. */
+export const PLOT_QUANTILES = [0.1, 0.25, 0.5, 0.75, 0.9];
+
+/** One forecast: the week it is for, the week its split started, and its 10, 25, 50, 75 and 90% quantiles. */
+export type ForecastRow = [period: string, split: string, q10: number, q25: number, q50: number, q75: number, q90: number];
+
+/** What the workbook plots for one label and one province: each evaluation's forecasts, and what was reported. */
+export interface EvaluationPlot {
+    label: string;
+    orgUnits: { id: string; name: string }[];
+    orgUnit: string | null;
+    evaluations: { name: string; model: string; horizon: number | null; forecasts: ForecastRow[] }[];
+    reported: [period: string, value: number | null][];
+}
+
+/** Chap's entries, one quantile a row, as one row a forecast with every quantile of the plot. Incomplete ones are left out. */
+export const toForecastRows = (entries: ChapEvaluationEntry[]): ForecastRow[] => {
+    const forecasts = new Map<string, { period: string; split: string; values: Map<number, number> }>();
+    for (const entry of entries) {
+        const key = `${entry.splitPeriod}|${entry.period}`;
+        const forecast = forecasts.get(key) ?? { period: entry.period, split: entry.splitPeriod, values: new Map() };
+        forecast.values.set(Math.round(entry.quantile * 100), entry.value);
+        forecasts.set(key, forecast);
+    }
+    return [...forecasts.values()]
+        .filter(({ values }) => PLOT_QUANTILES.every(quantile => values.has(Math.round(quantile * 100))))
+        .map(({ period, split, values }) => [period, split, ...PLOT_QUANTILES.map(quantile => values.get(Math.round(quantile * 100))!)] as ForecastRow)
+        .sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0]));
+};
+
+/** The latest evaluation of each model under a label, at most four: a model evaluated again shows its last run. */
+export const latestPerModel = (backtests: ChapBacktest[]) => {
+    const latest = new Map<string, ChapBacktest>();
+    for (const backtest of [...backtests].sort(byCreated)) latest.set(backtest.configuredModel?.name ?? backtest.modelId, backtest);
+    return [...latest.values()].sort(byCreated).slice(-4);
+};
+
 export interface ChapReader {
     /** The three lists, read at most once every `ttl` milliseconds however many people check at once. */
     read: () => Promise<ChapLists>;
     /** One backtest specification, with its evaluations' comparisons with the baselines; cached the same way. */
     specification?: (id: number) => Promise<ChapSpecification>;
+    /** A finished evaluation's forecasts for one org unit, at the plot's quantiles. They do not change, so they are kept. */
+    entries?: (backtestId: number, orgUnit: string) => Promise<ChapEvaluationEntry[]>;
+    /** What was reported in one org unit, as the evaluation saw it. Kept the same way. */
+    reported?: (backtestId: number, orgUnit: string) => Promise<[string, number | null][]>;
 }
 
 /** The specifications of a report's backtests. One that cannot be read is left out: the comparison then shows nothing. */
@@ -245,6 +295,41 @@ export const readSpecifications = async (reader: ChapReader, lists: ChapLists, i
         }
     }));
     return found;
+};
+
+/**
+ * What the workbook plots for a label: the latest evaluation of each model, in one org unit of its data (the one asked
+ * for, else the first by name), with the names of the org units when the training DHIS2 gives them.
+ */
+export const readEvaluationPlot = async (reader: ChapReader, label: string, wanted: string | null,
+    names?: (ids: string[]) => Promise<Map<string, string>>): Promise<EvaluationPlot> => {
+    const lists = await reader.read();
+    const backtests = latestPerModel(matchLabel(label, lists).backtests);
+    const datasetIds = new Set(backtests.map(backtest => backtest.datasetId));
+    const ids = [...new Set(lists.datasets.filter(dataset => datasetIds.has(dataset.id ?? NaN)).flatMap(dataset => dataset.orgUnits ?? []))];
+    let found = new Map<string, string>();
+    if (names && ids.length) {
+        try {
+            found = await names(ids);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    const orgUnits = ids.map(id => ({ id, name: found.get(id) ?? id }))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    const orgUnit = orgUnits.find(unit => unit.id === wanted)?.id ?? orgUnits[0]?.id ?? null;
+    const empty: EvaluationPlot = { label: label.toUpperCase(), orgUnits, orgUnit, evaluations: [], reported: [] };
+    if (!orgUnit || !backtests.length || !reader.entries || !reader.reported) return empty;
+    const [evaluations, reported] = await Promise.all([
+        Promise.all(backtests.map(async backtest => ({
+            name: backtest.name ?? '',
+            model: backtest.configuredModel?.name ?? backtest.modelId,
+            horizon: backtest.nPeriods ?? null,
+            forecasts: toForecastRows(await reader.entries!(backtest.id, orgUnit)),
+        }))),
+        reader.reported(backtests.at(-1)!.id, orgUnit),
+    ]);
+    return { ...empty, evaluations, reported };
 };
 
 /** Reads the lists from Chap Core with a read-only token. */
@@ -265,6 +350,17 @@ export const chapReader = ({ url, token, ttl = 15_000, fetchFn = fetch, now = Da
         return await response.json() as T;
     };
     let cached: { at: number; lists: Promise<ChapLists> } | undefined;
+    // A finished evaluation does not change: what was read once is kept, up to a few hundred reads.
+    const kept = new Map<string, Promise<unknown>>();
+    const keep = <T>(key: string, read: () => Promise<T>): Promise<T> => {
+        const hit = kept.get(key);
+        if (hit) return hit as Promise<T>;
+        if (kept.size > 400) kept.clear();
+        const value = read();
+        kept.set(key, value);
+        value.catch(() => { if (kept.get(key) === value) kept.delete(key); });
+        return value;
+    };
     const specifications = new Map<number, { at: number; value: Promise<ChapSpecification> }>();
     return {
         specification: id => {
@@ -277,6 +373,16 @@ export const chapReader = ({ url, token, ttl = 15_000, fetchFn = fetch, now = Da
             value.catch(() => { if (specifications.get(id) === entry) specifications.delete(id); });
             return value;
         },
+        entries: (backtestId, orgUnit) => keep(`entries ${backtestId} ${orgUnit}`, () => {
+            const query = new URLSearchParams({ backtestId: String(backtestId), orgUnits: orgUnit });
+            for (const quantile of PLOT_QUANTILES) query.append('quantiles', String(quantile));
+            return get<ChapEvaluationEntry[]>(`/v1/analytics/evaluation-entry?${query}`);
+        }),
+        reported: (backtestId, orgUnit) => keep(`reported ${backtestId} ${orgUnit}`, async () => {
+            const query = new URLSearchParams({ orgUnits: orgUnit });
+            const found = await get<{ data?: { pe: string; ou: string; value: number | null }[] }>(`/v1/analytics/actual-cases/${backtestId}?${query}`);
+            return (found.data ?? []).filter(row => row.ou === orgUnit).map(row => [row.pe, row.value] as [string, number | null]);
+        }),
         read: () => {
             if (cached && now() - cached.at < ttl) return cached.lists;
             const lists = Promise.all([
@@ -290,5 +396,30 @@ export const chapReader = ({ url, token, ttl = 15_000, fetchFn = fetch, now = Da
             lists.catch(() => { if (cached === entry) cached = undefined; });
             return lists;
         },
+    };
+};
+
+/** The names of org units in the training DHIS2, read with the workbook's shared login and kept. Chap knows only ids. */
+export const dhis2Names = ({ url, username, password, fetchFn = fetch }: {
+    url: string;
+    username: string;
+    password: string;
+    fetchFn?: typeof fetch;
+}) => {
+    const names = new Map<string, string>();
+    const auth = `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
+    return async (ids: string[]): Promise<Map<string, string>> => {
+        const missing = ids.filter(id => !names.has(id) && /^[A-Za-z0-9]{11}$/.test(id));
+        if (missing.length) {
+            const query = new URLSearchParams({ filter: `id:in:[${missing.join(',')}]`, fields: 'id,displayName', paging: 'false' });
+            const response = await fetchFn(`${url}/api/organisationUnits.json?${query}`, {
+                headers: { authorization: auth, accept: 'application/json' },
+                signal: AbortSignal.timeout(10_000),
+            });
+            if (!response.ok) throw new Error(`DHIS2 answered ${response.status} for organisationUnits`);
+            const found = await response.json() as { organisationUnits?: { id: string; displayName: string }[] };
+            for (const unit of found.organisationUnits ?? []) names.set(unit.id, unit.displayName);
+        }
+        return new Map(ids.flatMap(id => names.has(id) ? [[id, names.get(id)!] as const] : []));
     };
 };

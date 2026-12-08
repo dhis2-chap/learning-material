@@ -1157,6 +1157,9 @@ importers:
 
   material/presentations/session-5:
     dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
       '@learning-material/backtest-parameters':
         specifier: workspace:*
         version: link:../../guides/backtest-parameters

@@ -35,7 +35,7 @@ const STEPS: [string, string][] = [
 ];
 
 const SELF_PACED = [
-    N_('You do the tasks yourself, in the Modeling App, when it suits you between 10 and 15 December.'),
+    N_('You do the tasks yourself, in the Modeling App, when it suits you.'),
     N_('The tasks say what to find out, not which buttons to press. We want to see whether the Modeling App leads you there.'),
 ];
 
@@ -48,7 +48,7 @@ const FEEDBACK = [
 const STUCK = [
     N_('<strong>Hints.</strong> Each task has a hint you can open.'),
     N_('<strong>Example dengue staffing.</strong> If a task does not work, a button opens the trainer’s finished setup. Read it, do not change it, and go on with the next task.'),
-    N_('<strong>Ask us.</strong> Here on the call now, or later by email to {{email}} or to Edvin on Slack.'),
+    N_('<strong>Ask us.</strong> Here on the call now, or later in the #climate-general channel on Slack.'),
 ];
 
 const pointsSlide = (title: string, part: number, items: string[], lede?: string, kicker?: string): Slide => ({
@@ -58,7 +58,7 @@ const pointsSlide = (title: string, part: number, items: string[], lede?: string
     content: ({ step }) => (
         <>
             <Heading kicker={kicker && i18n.t(kicker)} title={i18n.t(title)} lede={lede && i18n.t(lede)} />
-            <Points step={step} items={items.map(item => rich(i18n.t(item, { email: 'edvin@dhis2.org' })))} />
+            <Points step={step} items={items.map(item => rich(i18n.t(item)))} />
         </>
     ),
 });

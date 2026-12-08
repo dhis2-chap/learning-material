@@ -5,7 +5,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { assignNames } from './names.ts';
-import { type ChapReader, LABEL, matchLabel, overview, readSpecifications, summarizeProgress } from './progress.ts';
+import { type ChapReader, LABEL, matchLabel, overview, readEvaluationPlot, readSpecifications, summarizeProgress } from './progress.ts';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SESSION = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
@@ -485,11 +485,13 @@ export interface AppOptions {
      * training runs (anyone who opens the workbook can use it), so it must be an account with the Modeling App only.
      */
     trainingLogin?: { url: string; username: string; password: string };
+    /** The names of org units, for the evaluation plot. Without it, the plot names them by id. */
+    orgUnitNames?: (ids: string[]) => Promise<Map<string, string>>;
     now?: () => number;
 }
 
 /** The request handler. Paths are the same with or without the /quiz-api prefix, so a proxy may strip it or not. */
-export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, trainingLogin, now = Date.now }: AppOptions) => {
+export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, trainingLogin, orgUnitNames, now = Date.now }: AppOptions) => {
     const insertAnswer = 'INSERT INTO answers (received_at, presentation, session, participant, question, attempt, choice, label, correct, text)';
     const insert = db.prepare(`${insertAnswer} VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const sameQuestion = 'presentation = ? AND session = ? AND participant = ? AND question = ?';
@@ -676,6 +678,24 @@ export const createApp = ({ db, resultsKey, answersPerMinute = 300, chap, traini
                         report.stage, presentation, report.label, participant, session);
                 }
                 return send(res, 200, report);
+            }
+
+            // What a label's evaluations forecast in one province, against what was reported, for the workbook's plot.
+            // The same as everyone on the training instance sees in the Modeling App.
+            if (path === '/progress/evaluation' && req.method === 'GET') {
+                if (!chap) return send(res, 503, { error: 'progress checks are switched off: set CHAP_PROGRESS_URL and CHAP_PROGRESS_TOKEN on the server' });
+                const address = String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? 'unknown');
+                if (!allowCheck(address)) return send(res, 429, { error: 'too many checks, wait a minute' });
+                const label = url.searchParams.get('label') ?? '';
+                if (!LABEL.test(label)) return send(res, 400, { error: 'a practice label is one word of 2 to 24 letters and digits' });
+                const orgUnit = url.searchParams.get('orgUnit') || null;
+                if (orgUnit !== null && !/^[\w-]{1,64}$/.test(orgUnit)) return send(res, 400, { error: 'bad org unit' });
+                try {
+                    return send(res, 200, await readEvaluationPlot(chap, label, orgUnit, orgUnitNames));
+                } catch (error) {
+                    console.error(error);
+                    return send(res, 502, { error: 'the training Chap Core did not answer' });
+                }
             }
 
             // The training DHIS2's shared login, for the workbook's "Open the Modeling App". Kept out of the public

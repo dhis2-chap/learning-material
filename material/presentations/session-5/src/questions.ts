@@ -85,7 +85,7 @@ export const RESULTS = {
         },
         {
             id: 'results-new-data',
-            question: N_('Do you think that model would forecast as well on new data, the weeks to come?'),
+            question: N_('Do you think that model would forecast well on new data, the weeks to come?'),
             options: options([N_('Yes'), N_('Probably'), N_('Not sure'), N_('Probably not'), N_('No')]),
         },
     ],

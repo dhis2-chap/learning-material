@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-08T15:17:50.792Z\n"
+"POT-Creation-Date: 2026-12-08T17:05:04.468Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -577,6 +577,7 @@ msgid "Synthetic data. Where the numbers on the slides come from"
 msgstr "Synthetic data. Where the numbers on the slides come from"
 
 #: packages/data/src/DataSource.tsx
+#: material/presentations/session-5/src/EvaluationPlot.tsx
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 #: material/for-trainers/quiz-results/src/ProgressTable.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
@@ -14260,6 +14261,81 @@ msgstr "Before you go"
 msgid "Scan the code and answer two short questions."
 msgstr "Scan the code and answer two short questions."
 
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Too many checks. Wait a minute and try again."
+msgstr "Too many checks. Wait a minute and try again."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid ""
+"The plot is not available right now. Look at the evaluation in the Modeling "
+"App instead."
+msgstr ""
+"The plot is not available right now. Look at the evaluation in the Modeling "
+"App instead."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "The training Chap did not answer. Try again in a minute."
+msgstr "The training Chap did not answer. Try again in a minute."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "Could not reach the server. Check your connection and try again."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Your evaluation is drawn here, province by province."
+msgstr "Your evaluation is drawn here, province by province."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Reading your evaluation…"
+msgstr "Reading your evaluation…"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid ""
+"No finished evaluation under {{label}} yet. Go back to the check, or look "
+"at the trainer’s example."
+msgstr ""
+"No finished evaluation under {{label}} yet. Go back to the check, or look "
+"at the trainer’s example."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Show the example evaluation"
+msgstr "Show the example evaluation"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Province"
+msgstr "Province"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Weeks of notice"
+msgstr "Weeks of notice"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "The trainer’s example"
+msgstr "The trainer’s example"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Nothing to draw for this province."
+msgstr "Nothing to draw for this province."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Reported cases"
+msgstr "Reported cases"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Median forecast"
+msgstr "Median forecast"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "50% interval"
+msgstr "50% interval"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "80% interval"
+msgstr "80% interval"
+
 #: material/presentations/session-5/src/LabelPicker.tsx
 msgid ""
 "The Task 1 button opens the Modeling App with “Decision to support” filled "
@@ -14349,10 +14425,6 @@ msgid "Open the Modeling App: new setup"
 msgstr "Open the Modeling App: new setup"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "Too many checks. Wait a minute and try again."
-msgstr "Too many checks. Wait a minute and try again."
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
 msgid ""
 "Checking your progress is not available right now. You can still do the "
 "tasks and send feedback."
@@ -14361,30 +14433,14 @@ msgstr ""
 "tasks and send feedback."
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "The training Chap did not answer. Try again in a minute."
-msgstr "The training Chap did not answer. Try again in a minute."
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "Could not reach the server. Check your connection and try again."
-msgstr "Could not reach the server. Check your connection and try again."
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "Weeks ahead"
 msgstr "Weeks ahead"
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "Does it beat a simple baseline?"
-msgstr "Does it beat a simple baseline?"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "use {{count}}"
 msgid_plural "use {{count}}"
 msgstr[0] "use {{count}}"
 msgstr[1] "use {{count}}"
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "Not compared yet"
-msgstr "Not compared yet"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "What the training Chap saved under your label shows here."
@@ -14409,18 +14465,6 @@ msgstr "To check"
 #: material/presentations/session-5/src/appLink.ts
 msgid "{{label}} dengue staffing"
 msgstr "{{label}} dengue staffing"
-
-#: material/presentations/session-5/src/progress.ts
-msgid "Yes, {{amount}} better than {{baseline}}"
-msgstr "Yes, {{amount}} better than {{baseline}}"
-
-#: material/presentations/session-5/src/progress.ts
-msgid "No, the same as {{baseline}}"
-msgstr "No, the same as {{baseline}}"
-
-#: material/presentations/session-5/src/progress.ts
-msgid "No, {{amount}} worse than {{baseline}}"
-msgstr "No, {{amount}} worse than {{baseline}}"
 
 #: material/presentations/session-5/src/progress.ts
 msgid "Prediction setup “{{name}}” uses {{model}}."
@@ -14695,12 +14739,8 @@ msgid "I could not tell"
 msgstr "I could not tell"
 
 #: material/presentations/session-5/src/questions.ts
-msgid ""
-"Do you think that model would forecast as well on new data, the weeks to "
-"come?"
-msgstr ""
-"Do you think that model would forecast as well on new data, the weeks to "
-"come?"
+msgid "Do you think that model would forecast well on new data, the weeks to come?"
+msgstr "Do you think that model would forecast well on new data, the weeks to come?"
 
 #: material/presentations/session-5/src/questions.ts
 msgid "Probably"
@@ -15168,15 +15208,15 @@ msgstr "Check your evaluation"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"An evaluation shows here once it has finished, with the comparison. The "
-"check repeats every 30 seconds while this slide is open."
+"An evaluation shows here once it has finished. The check repeats every 30 "
+"seconds while this slide is open."
 msgstr ""
-"An evaluation shows here once it has finished, with the comparison. The "
-"check repeats every 30 seconds while this slide is open."
+"An evaluation shows here once it has finished. The check repeats every 30 "
+"seconds while this slide is open."
 
 #: material/presentations/session-5/src/slides.tsx
-msgid "What you found in the evaluation"
-msgstr "What you found in the evaluation"
+msgid "Look through your evaluation"
+msgstr "Look through your evaluation"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "After Task 2"
@@ -15184,11 +15224,25 @@ msgstr "After Task 2"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Answer from what the Modeling App showed you. This is not a test: we want "
-"to know how you read the results."
+"What each model forecast in your evaluation, against the cases that were "
+"reported. Look at a few provinces, and at less notice, before you answer "
+"the questions on the next slide."
 msgstr ""
-"Answer from what the Modeling App showed you. This is not a test: we want "
-"to know how you read the results."
+"What each model forecast in your evaluation, against the cases that were "
+"reported. Look at a few provinces, and at less notice, before you answer "
+"the questions on the next slide."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "What you found in the evaluation"
+msgstr "What you found in the evaluation"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Answer from what you saw in your evaluation. This is not a test: we want to "
+"know how you read the results."
+msgstr ""
+"Answer from what you saw in your evaluation. This is not a test: we want to "
+"know how you read the results."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "How did the evaluation go?"
@@ -15448,12 +15502,8 @@ msgstr ""
 "with it."
 
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid ""
-"You do the tasks yourself, in the Modeling App, when it suits you between "
-"10 and 15 December."
-msgstr ""
-"You do the tasks yourself, in the Modeling App, when it suits you between "
-"10 and 15 December."
+msgid "You do the tasks yourself, in the Modeling App, when it suits you."
+msgstr "You do the tasks yourself, in the Modeling App, when it suits you."
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid ""
@@ -15495,11 +15545,11 @@ msgstr ""
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid ""
-"<strong>Ask us.</strong> Here on the call now, or later by email to "
-"{{email}} or to Edvin on Slack."
+"<strong>Ask us.</strong> Here on the call now, or later in the "
+"#climate-general channel on Slack."
 msgstr ""
-"<strong>Ask us.</strong> Here on the call now, or later by email to "
-"{{email}} or to Edvin on Slack."
+"<strong>Ask us.</strong> Here on the call now, or later in the "
+"#climate-general channel on Slack."
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid "Chap webinar · Session 5"

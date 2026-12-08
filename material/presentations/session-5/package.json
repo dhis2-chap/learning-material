@@ -14,6 +14,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@chap-blocks/ui": "workspace:*",
     "@learning-material/backtest-parameters": "workspace:*",
     "@learning-material/data": "workspace:*",
     "@learning-material/deck": "workspace:*",

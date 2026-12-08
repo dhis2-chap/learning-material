@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cleanLabel, isLabel, sameLabel, suggestLabel } from '../label';
-import { comparisonText, modelName, type ProgressReport, taskChecks, week } from '../progress';
+import { modelName, type ProgressReport, taskChecks, week } from '../progress';
 
 const dataset = {
     name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 18,
@@ -24,13 +24,6 @@ describe('task checks', () => {
         expect(suggestLabel(() => 0)).toBe('Heron1000');
         expect(suggestLabel(() => 0.99999)).toBe('Walnut9999');
         expect(isLabel(suggestLabel())).toBe(true);
-    });
-
-    it('reads the comparison with the baseline as the Modeling App does: any gain is better', () => {
-        const comparison = { metric: 'CRPS (log1p)', baseline: 'seasonal shift persistence', value: 0.12, ratio: true };
-        expect(comparisonText(comparison)).toBe('Yes, 12% better than seasonal shift persistence');
-        expect(comparisonText({ ...comparison, value: -0.3 })).toBe('No, 30% worse than seasonal shift persistence');
-        expect(comparisonText({ ...comparison, value: -2.5, ratio: false })).toBe('No, 2.5 worse than seasonal shift persistence');
     });
 
     it('reads weeks in the forms Chap and DHIS2 write them', () => {
