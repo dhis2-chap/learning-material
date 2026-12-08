@@ -39,17 +39,6 @@ export const week = (period: string | null) => {
     return match ? `${match[1]}W${match[2].padStart(2, '0')}` : null;
 };
 
-export type Verdict = 'better' | 'same' | 'worse';
-
-/** As the Modeling App's check reads a comparison: any gain is better, exactly zero is the same. */
-export const verdict = (value: number): Verdict => (value > 0 ? 'better' : value === 0 ? 'same' : 'worse');
-
-export const VERDICT_TEXT: Record<Verdict, string> = {
-    better: N_('better'),
-    same: N_('about the same'),
-    worse: N_('worse'),
-};
-
 /** The comparison in the Modeling App's words: "Yes, 12% better than seasonal shift persistence". */
 export const comparisonText = ({ baseline, value, ratio }: NonNullable<ProgressReport['evaluations'][number]['comparison']>) => {
     const amount = (part: number) => ratio
@@ -71,9 +60,6 @@ const MODEL_NAMES: Record<string, string> = {
 
 /** A configured model by the name the Modeling App shows. */
 export const modelName = (id: string) => MODEL_NAMES[id] ?? id;
-
-/** The guess options, in the order of the question (questions.ts, GUESS), as verdicts; the last is "no idea". */
-export const GUESS_VERDICTS: (Verdict | null)[] = ['better', 'worse', null];
 
 export interface Check {
     ok: boolean;

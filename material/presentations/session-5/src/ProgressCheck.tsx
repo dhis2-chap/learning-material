@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { i18n, isLiveCode, participantId, QUIZ_API, rich, useExporting, usePresentationSlug, useSessionCode } from '@learning-material/deck';
+import { i18n, participantId, QUIZ_API, rich, useExporting, useSessionCode } from '@learning-material/deck';
 import { sameLabel, usePracticeLabel } from './label';
-import { comparisonText, EXPECTED, GUESS_VERDICTS, modelName, type ProgressReport, STAGE_TEXT, type Task, taskChecks, verdict, VERDICT_TEXT } from './progress';
-import { GUESS } from './questions';
+import { comparisonText, EXPECTED, modelName, type ProgressReport, STAGE_TEXT, type Task, taskChecks } from './progress';
 import './progress.css';
 
 const REFRESH = 30_000;
@@ -27,54 +26,32 @@ const fetchProgress = async (label: string, session: string): Promise<ProgressRe
     }
 };
 
-/** The guess this browser sent before Task 2, from TaskFeedback's receipt (its key: presentation, session, browser, question). */
-const useGuess = (session: string) => {
-    const presentation = usePresentationSlug();
-    try {
-        const value: unknown = JSON.parse(window.localStorage.getItem(
-            `chap-learning:task:${presentation}:${isLiveCode(session) ? '' : session}:${participantId()}:${GUESS.choices[0].id}`) ?? 'null');
-        return typeof value === 'number' ? value : null;
-    } catch {
-        return null;
-    }
-};
-
-/** Each finished evaluation in a row: the model, how far ahead it forecast, whether it beat the baseline, and the guess. */
-const EvaluationTable = ({ report, guess }: { report: ProgressReport; guess: number | null }) => {
-    const guessed = guess == null ? undefined : GUESS_VERDICTS[guess];
-    return (
-        <table className="progress-table">
-            <thead>
-                <tr>
-                    <th>{i18n.t('Model')}</th>
-                    <th>{i18n.t('Weeks ahead')}</th>
-                    <th>{i18n.t('Does it beat a simple baseline?')}</th>
-                    {guessed !== undefined && <th>{i18n.t('Your guess')}</th>}
-                </tr>
-            </thead>
-            <tbody>
-                {report.evaluations.map(evaluation => {
-                    const { comparison, horizon } = evaluation;
-                    const found = comparison ? verdict(comparison.value) : undefined;
-                    return (
-                        <tr key={`${evaluation.model}-${evaluation.created}`}>
-                            <td>{modelName(evaluation.model)}</td>
-                            <td className={horizon === EXPECTED.horizon ? undefined : 'progress-wrong'}>
-                                {horizon ?? '?'}{horizon !== EXPECTED.horizon && ` · ${i18n.t('use {{count}}', { count: EXPECTED.horizon })}`}
-                            </td>
-                            <td>{comparison ? comparisonText(comparison) : <span className="muted">{i18n.t('Not compared yet')}</span>}</td>
-                            {guessed !== undefined && (
-                                <td className="muted">{found === undefined ? '' : guessed === null
-                                    ? i18n.t('no guess')
-                                    : guessed === found ? i18n.t('as you guessed') : i18n.t('you guessed {{guess}}', { guess: i18n.t(VERDICT_TEXT[guessed]) })}</td>
-                            )}
-                        </tr>
-                    );
-                })}
-            </tbody>
-        </table>
-    );
-};
+/** Each finished evaluation in a row: the model, how far ahead it forecast, and whether it beat the baseline. */
+const EvaluationTable = ({ report }: { report: ProgressReport }) => (
+    <table className="progress-table">
+        <thead>
+            <tr>
+                <th>{i18n.t('Model')}</th>
+                <th>{i18n.t('Weeks ahead')}</th>
+                <th>{i18n.t('Does it beat a simple baseline?')}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {report.evaluations.map(evaluation => {
+                const { comparison, horizon } = evaluation;
+                return (
+                    <tr key={`${evaluation.model}-${evaluation.created}`}>
+                        <td>{modelName(evaluation.model)}</td>
+                        <td className={horizon === EXPECTED.horizon ? undefined : 'progress-wrong'}>
+                            {horizon ?? '?'}{horizon !== EXPECTED.horizon && ` · ${i18n.t('use {{count}}', { count: EXPECTED.horizon })}`}
+                        </td>
+                        <td>{comparison ? comparisonText(comparison) : <span className="muted">{i18n.t('Not compared yet')}</span>}</td>
+                    </tr>
+                );
+            })}
+        </tbody>
+    </table>
+);
 
 /** What the training Chap Core has for the participant's practice label, checked against one task. */
 export const ProgressCheck = ({ task }: { task: Task }) => {
@@ -82,7 +59,6 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
     const [label] = usePracticeLabel();
     const [session] = useSessionCode();
     const [state, setState] = useState<State>({ status: 'idle' });
-    const guess = useGuess(session);
     const [asked, setAsked] = useState(0);
 
     useEffect(() => {
@@ -123,7 +99,7 @@ export const ProgressCheck = ({ task }: { task: Task }) => {
             {shown && (
                 <div className="progress-result" aria-live="polite">
                     <p className="progress-stage">{i18n.t(STAGE_TEXT[shown.stage])}</p>
-                    {task === 'evaluate' && shown.evaluations.length ? <EvaluationTable report={shown} guess={guess} /> : (
+                    {task === 'evaluate' && shown.evaluations.length ? <EvaluationTable report={shown} /> : (
                         <ul className="progress-items">
                             {taskChecks({ ...shown, label }, task).map(item => (
                                 <li key={item.text} className={item.ok ? 'progress-ok' : 'progress-todo'}>

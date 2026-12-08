@@ -6,7 +6,7 @@ import {
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
 import { presentation as backtestParameters } from '@learning-material/backtest-parameters/slides';
-import { CONCEPT_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, FORMAT_FEEDBACK, GUESS, REQUESTS, SETUP_FEEDBACK } from './questions';
+import { CONCEPT_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, FORMAT_FEEDBACK, REQUESTS, RESULTS, SETUP_FEEDBACK } from './questions';
 import { DecisionName, LabelPicker } from './LabelPicker';
 import { OpenModelingApp } from './OpenModelingApp';
 import { ProgressCheck } from './ProgressCheck';
@@ -28,6 +28,11 @@ const SETUP: [string, string][] = [
     [N_('Chap'), N_('Runs the models when you evaluate them. The training DHIS2 is connected to a training Chap.')],
 ];
 
+/** The extra climate data elements in the training DHIS2, for the play-around at the end. Names as in DHIS2. */
+const EXTRA_COVARIATES = ['Training - Precipitation (weekly total)', 'Training - Relative humidity (weekly mean)'];
+/** The training Open Geo Service, which made the two extra covariates. Open to read; nothing to sign in to. */
+const OPEN_GEO_SERVICE = 'https://chap-learning.edvinas.no/geoservice/';
+
 /** The user stories guide, which lists what the team works from. */
 const USER_STORIES_PAGE = '../../guides/user-stories/';
 const PARTS = [N_('Recap'), N_('The data'), N_('Two models'), N_('The decision')];
@@ -45,7 +50,8 @@ function feedbackSlide(part: number, title: string, feedback: typeof DATA_FEEDBA
         part,
         content: () => (
             <>
-                <Heading kicker={i18n.t('Your experience in the Modeling App')} title={i18n.t(title)} />
+                <Heading kicker={i18n.t('Your experience in the Modeling App')} title={i18n.t(title)}
+                    lede={i18n.t('Tell us anything about this task, good or bad: what worked, what was unclear, where you got stuck, what you would change.')} />
                 <TaskFeedback {...feedback} />
             </>
         ),
@@ -150,8 +156,9 @@ export const presentation: Presentation = {
                     <Goals items={[
                         rich(i18n.t('<strong>Recap.</strong> Three ideas from earlier sessions, and three questions to check them.')),
                         rich(i18n.t('<strong>Task 1, the data.</strong> Bring in the weekly dengue cases of every province, with what the models need.')),
-                        rich(i18n.t('<strong>Task 2, two models.</strong> See how two models would have forecast those weeks, compared with a simple baseline model.')),
-                        rich(i18n.t('<strong>Task 3, the decision.</strong> Decide whether you would use one of them, and if so, create a prediction setup.')),
+                        rich(i18n.t('<strong>Task 2, two models.</strong> Evaluate two models in the Modeling App, compare them with a simple baseline model, and answer a few questions on the results.')),
+                        rich(i18n.t('<strong>Task 3, the decision.</strong> Decide whether one of them is good enough to use, and if so, create a prediction setup.')),
+                        rich(i18n.t('<strong>If you want, try more on your own.</strong> For example more climate covariates, also from Open Geo Service.')),
                     ]} />
                 </>
             ),
@@ -203,7 +210,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 1 of 3 · In the Modeling App')} title={i18n.t('Bring in the data for your decision')}
-                        lede={i18n.t('To see when dengue season starts, you need every province’s cases, week by week. The two models you want to try also use air temperature and population.')} />
+                        lede={i18n.t('To see when dengue season starts, you need every province’s cases, week by week. One of the two models you want to try, MSTL + ARIMA + RF residual, also uses air temperature and population.')} />
                     <Goals items={[
                         i18n.t('Weekly dengue cases for every province, from week 1 of 2018 to week 46 of 2026.'),
                         i18n.t('Air temperature and population for the same weeks and provinces.'),
@@ -220,33 +227,23 @@ export const presentation: Presentation = {
         checkSlide(1, 'data', N_('Check your data'),
             N_('This is what Chap saved from your import. Fix what is marked in the Modeling App, then check again.')),
         feedbackSlide(1, N_('How did the data import go?'), DATA_FEEDBACK),
-        taskStart(2, 2, N_('Start of Task 2'), N_('Compare two models with a baseline'),
-            N_('Your data is in. First, the settings Chap needs to test a model on past data: the pictures use months, so read each month as a week. Then your guess, and the task.')),
-        ...takeSlides(backtestParameters, ['Forecast periods', 'Number of splits', 'Step between splits', 'Number of training runs', 'Enough splits to estimate selection bias'], 2),
+        taskStart(2, 2, N_('Start of Task 2'), N_('Evaluate two models'),
+            N_('Your data is in. First, the settings Chap needs to test a model on past data: the pictures use months, so read each month as a week. Then the task.')),
+        ...takeSlides(backtestParameters, ['Forecast periods', 'Number of splits', 'Step between splits', 'Number of training runs', 'Try the backtest parameters', 'Enough splits to estimate selection bias'], 2),
         {
-            title: N_('Your guess before evaluating'),
+            title: N_('Evaluate two models'),
             part: 2,
             content: () => (
                 <>
-                    <Heading kicker={i18n.t('Before Task 2')} title={i18n.t('Your guess before evaluating')}
-                        lede={i18n.t('Next you see how two models would have forecast the data, compared with a simple baseline model. Guess first: after the task, this workbook shows your guess next to what Chap found.')} />
-                    <TaskFeedback {...GUESS} />
-                </>
-            ),
-        },
-        {
-            title: N_('See how two models would have done'),
-            part: 2,
-            content: () => (
-                <>
-                    <Heading kicker={i18n.t('Task 2 of 3 · In the Modeling App')} title={i18n.t('See how two models would have done')}
-                        lede={rich(i18n.t('Two models could suit dengue in your provinces: <strong>MSTL + ARIMA + RF residual</strong> and <strong>CHAP-EWARS Model</strong>. How would they have forecast the data you brought in?'))} />
+                    <Heading kicker={i18n.t('Task 2 of 3 · In the Modeling App')} title={i18n.t('Evaluate two models')}
+                        lede={rich(i18n.t('Go to the Modeling App and evaluate two models in your setup, <name/>: <strong>MSTL + AutoARIMA</strong> and <strong>MSTL + ARIMA + RF residual</strong>. Choose the settings you think fit.'), { name: <DecisionName /> })} />
+                    <p>{i18n.t('When the evaluation has finished, try to answer these questions from the results. After the check, this workbook asks what you found.')}</p>
                     <Goals items={[
-                        i18n.t('How well did they forecast four weeks ahead, the notice you need to get staff ready?'),
+                        i18n.t('How well did they forecast up to four weeks ahead, the notice you need to get staff ready?'),
                         i18n.t('Did they forecast better than a simple baseline model?'),
                         i18n.t('Is the better model really better, or could its lead be luck?'),
                     ]} />
-                    <p>{rich(i18n.t('Evaluate them in your setup, <name/>, the way you think fits. Chap may need some time: you can leave the page and come back.'), { name: <DecisionName /> })}</p>
+                    <p>{i18n.t('Chap may need some time: you can leave the page and come back.')}</p>
                     <OpenModelingApp target="setups" />
                     <Hint title={i18n.t('Hint for setting up the evaluation')}>
                         <p>{i18n.t('Forecast 4 periods ahead: with weekly data, that is 4 weeks. Chap needs at least 31 splits to estimate selection bias for 4 periods. 35 splits with a step of 1 take about 10 minutes, longer when others are evaluating at the same time.')}</p>
@@ -255,8 +252,19 @@ export const presentation: Presentation = {
             ),
         },
         checkSlide(2, 'evaluate', N_('Check your evaluation'),
-            N_('An evaluation shows here once it has finished, with the comparison and your guess if you made one. The check repeats every 30 seconds while this slide is open.')),
-        feedbackSlide(2, N_('How did the comparison go?'), EVALUATION_FEEDBACK),
+            N_('An evaluation shows here once it has finished, with the comparison. The check repeats every 30 seconds while this slide is open.')),
+        {
+            title: N_('What you found in the evaluation'),
+            part: 2,
+            content: () => (
+                <>
+                    <Heading kicker={i18n.t('After Task 2')} title={i18n.t('What you found in the evaluation')}
+                        lede={i18n.t('Answer from what the Modeling App showed you. This is not a test: we want to know how you read the results.')} />
+                    <TaskFeedback {...RESULTS} />
+                </>
+            ),
+        },
+        feedbackSlide(2, N_('How did the evaluation go?'), EVALUATION_FEEDBACK),
         taskStart(3, 3, N_('Start of Task 3'), N_('Decide whether to use a model'),
             N_('You have seen how the two models did. Now the decision.')),
         {
@@ -265,13 +273,13 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Task 3 of 3 · In the Modeling App')} title={i18n.t('Decide whether to use a model')}
-                        lede={i18n.t('Would you trust one of the two models to tell you when to get extra staff ready?')} />
+                        lede={i18n.t('Look again at the evaluation of the better of the two models. Would you use it to tell you when to get extra staff ready?')} />
                     <Goals items={[
-                        i18n.t('Does it beat the baseline, and by enough to matter for staffing?'),
-                        i18n.t('In a province you pick, did its past forecasts follow the reported cases?'),
-                        i18n.t('Would its forecasts have given you four weeks’ notice?'),
+                        i18n.t('Does it beat the baseline?'),
+                        i18n.t('How do its evaluation plots look to you?'),
+                        i18n.t('Does it seem good enough to be a candidate for actual predictions?'),
                     ]} />
-                    <p>{rich(i18n.t('If you would use one, create a prediction setup with it in <name/>. You do not need to run a prediction. If you would use neither, hold off: that is a decision too.'), { name: <DecisionName /> })}</p>
+                    <p>{rich(i18n.t('Would you make a prediction setup with it? If so, create one in <name/>. You do not need to run a prediction. If not, hold off: that is a decision too.'), { name: <DecisionName /> })}</p>
                     <OpenModelingApp target="setups" />
                     <Hint title={i18n.t('Hint for creating a prediction setup')}>
                         <p>{i18n.t('In your setup, continue to create a prediction setup. There you can see a model’s past forecasts next to the reported cases. Leave signals and DHIS2 output empty.')}</p>
@@ -302,6 +310,21 @@ export const presentation: Presentation = {
                         lede={i18n.t('Anything else you want to tell us, or something you wish the Modeling App did? The team turns requests into user stories: short descriptions of who needs to do what, which guide what we build next.')} />
                     <TaskFeedback {...REQUESTS} />
                     <Note>{rich(i18n.t('See the user stories the team works from in <link>User stories</link>.'), { link: <a href={USER_STORIES_PAGE} target="_blank" rel="noreferrer" /> })}</Note>
+                </>
+            ),
+        },
+        {
+            title: N_('Try more on your own'),
+            part: 3,
+            content: () => (
+                <>
+                    <Heading kicker={i18n.t('If you want')} title={i18n.t('Try more on your own')}
+                        lede={i18n.t('The tasks are done. If you have time, try more on your own. Nothing here is checked.')} />
+                    <Goals items={[
+                        rich(i18n.t('<strong>More climate covariates.</strong> The training DHIS2 also has precipitation and humidity: <strong>{{precipitation}}</strong> and <strong>{{humidity}}</strong>. Bring them into a new setup and evaluate MSTL + ARIMA + RF residual with them. Does it do better than with air temperature alone?', { precipitation: EXTRA_COVARIATES[0], humidity: EXTRA_COVARIATES[1] })),
+                        rich(i18n.t('<strong>Open Geo Service.</strong> The two came from the climate data in the training <link>Open Geo Service</link>. Open Datasets to see it on a map, with temperature, rainfall and humidity for Lao PDR. Session 4 shows how it brings such data into DHIS2.'), { link: <a href={OPEN_GEO_SERVICE} target="_blank" rel="noreferrer" /> }),
+                        i18n.t('Would the better model’s forecasts have given you four weeks’ notice? Pick a province and look at the weeks before cases rose.'),
+                    ]} />
                 </>
             ),
         },

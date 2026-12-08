@@ -25,16 +25,19 @@ function feedback(id: string, outcome: string, difficulty: string, comment: stri
     return { choices, comment: { id: id + '-comment', question: comment } };
 }
 
+/** The open question after Tasks 1 and 2: anything about the task, not only where it went wrong. */
+const ANYTHING = N_('Anything you want to tell us about this task? (Optional)');
+
 export const DATA_FEEDBACK = feedback('import',
     N_('How far did you get with the data import?'),
     N_('Overall, how easy or difficult was Task 1?'),
-    N_('Where did you hesitate or get stuck? (Optional)'),
+    ANYTHING,
 );
 
 export const EVALUATION_FEEDBACK = feedback('evaluate',
-    N_('How far did you get with the baseline comparison?'),
+    N_('How far did you get with the evaluation?'),
     N_('Overall, how easy or difficult was Task 2?'),
-    N_('Where did you hesitate or get stuck? (Optional)'),
+    ANYTHING,
 );
 
 export const SETUP_FEEDBACK = feedback('setup',
@@ -72,19 +75,23 @@ export const REQUESTS = {
     comment: { id: 'request-text', question: N_('Your idea, request or other feedback. If it is something you want to do, try: “As a …, I want to …, so that …”.') },
 };
 
-/**
- * The guess before Task 2. The check after it shows the guess next to what Chap found, in the order of
- * GUESS_VERDICTS in progress.ts.
- */
-export const GUESS = {
-    choices: [{
-        id: 'guess-baseline',
-        question: N_('Before you evaluate: will the two models forecast dengue cases better than a simple baseline model?'),
-        options: options([N_('Better'), N_('Worse'), N_('I have no idea')]),
-    }],
-    comment: { id: 'guess-why', question: N_('Why do you think so? (Optional)') },
+/** After Task 2: what the participant read from the evaluation. The model names are as the Modeling App shows them. */
+export const RESULTS = {
+    choices: [
+        {
+            id: 'results-best',
+            question: N_('Which model did best in your evaluation?'),
+            options: options(['MSTL + AutoARIMA', 'MSTL + ARIMA + RF residual', N_('A simple baseline model'), N_('I could not tell')]),
+        },
+        {
+            id: 'results-new-data',
+            question: N_('Do you think that model would forecast as well on new data, the weeks to come?'),
+            options: options([N_('Yes'), N_('Probably'), N_('Not sure'), N_('Probably not'), N_('No')]),
+        },
+    ],
+    comment: { id: 'results-why', question: N_('What in the results makes you think so? (Optional)') },
 };
 
-const tasks = [GUESS, DATA_FEEDBACK, EVALUATION_FEEDBACK, SETUP_FEEDBACK, FORMAT_FEEDBACK, REQUESTS];
+const tasks = [DATA_FEEDBACK, RESULTS, EVALUATION_FEEDBACK, SETUP_FEEDBACK, FORMAT_FEEDBACK, REQUESTS];
 export const RESULT_QUESTIONS = [...CONCEPT_QUESTIONS, ...tasks.flatMap(task => task.choices)];
 export const OPEN_QUESTIONS = tasks.map(task => task.comment);

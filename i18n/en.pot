@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-07T10:19:57.169Z\n"
+"POT-Creation-Date: 2026-12-08T11:24:03.849Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -2310,7 +2310,6 @@ msgstr ""
 "the order counts, not how close the numbers are."
 
 #: packages/teaching/src/SamplingViews.tsx
-#: material/presentations/session-5/src/progress.ts
 msgid "about the same"
 msgstr "about the same"
 
@@ -3168,7 +3167,6 @@ msgid "Somewhat better"
 msgstr "Somewhat better"
 
 #: material/presentations/guided-setup/src/questions.ts
-#: material/presentations/session-5/src/questions.ts
 msgid "Worse"
 msgstr "Worse"
 
@@ -11075,6 +11073,7 @@ msgstr ""
 "in that score?"
 
 #: material/presentations/session-3/src/questions.ts
+#: material/presentations/session-5/src/questions.ts
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 msgid "No"
@@ -11091,6 +11090,7 @@ msgstr ""
 "not selection bias."
 
 #: material/presentations/session-3/src/questions.ts
+#: material/presentations/session-5/src/questions.ts
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
@@ -14363,10 +14363,6 @@ msgid "Does it beat a simple baseline?"
 msgstr "Does it beat a simple baseline?"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "Your guess"
-msgstr "Your guess"
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "use {{count}}"
 msgid_plural "use {{count}}"
 msgstr[0] "use {{count}}"
@@ -14375,18 +14371,6 @@ msgstr[1] "use {{count}}"
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "Not compared yet"
 msgstr "Not compared yet"
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "no guess"
-msgstr "no guess"
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "as you guessed"
-msgstr "as you guessed"
-
-#: material/presentations/session-5/src/ProgressCheck.tsx
-msgid "you guessed {{guess}}"
-msgstr "you guessed {{guess}}"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid "What the training Chap saved under your label shows here."
@@ -14411,15 +14395,6 @@ msgstr "To check"
 #: material/presentations/session-5/src/appLink.ts
 msgid "{{label}} dengue staffing"
 msgstr "{{label}} dengue staffing"
-
-#: material/presentations/session-5/src/progress.ts
-msgid "better"
-msgstr "better"
-
-#: material/presentations/session-5/src/progress.ts
-#: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
-msgid "worse"
-msgstr "worse"
 
 #: material/presentations/session-5/src/progress.ts
 msgid "Yes, {{amount}} better than {{baseline}}"
@@ -14581,6 +14556,10 @@ msgid "7 (very easy)"
 msgstr "7 (very easy)"
 
 #: material/presentations/session-5/src/questions.ts
+msgid "Anything you want to tell us about this task? (Optional)"
+msgstr "Anything you want to tell us about this task? (Optional)"
+
+#: material/presentations/session-5/src/questions.ts
 msgid "How far did you get with the data import?"
 msgstr "How far did you get with the data import?"
 
@@ -14589,12 +14568,8 @@ msgid "Overall, how easy or difficult was Task 1?"
 msgstr "Overall, how easy or difficult was Task 1?"
 
 #: material/presentations/session-5/src/questions.ts
-msgid "Where did you hesitate or get stuck? (Optional)"
-msgstr "Where did you hesitate or get stuck? (Optional)"
-
-#: material/presentations/session-5/src/questions.ts
-msgid "How far did you get with the baseline comparison?"
-msgstr "How far did you get with the baseline comparison?"
+msgid "How far did you get with the evaluation?"
+msgstr "How far did you get with the evaluation?"
 
 #: material/presentations/session-5/src/questions.ts
 msgid "Overall, how easy or difficult was Task 2?"
@@ -14694,24 +14669,36 @@ msgstr ""
 "try: “As a …, I want to …, so that …”."
 
 #: material/presentations/session-5/src/questions.ts
+msgid "Which model did best in your evaluation?"
+msgstr "Which model did best in your evaluation?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "A simple baseline model"
+msgstr "A simple baseline model"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "I could not tell"
+msgstr "I could not tell"
+
+#: material/presentations/session-5/src/questions.ts
 msgid ""
-"Before you evaluate: will the two models forecast dengue cases better than "
-"a simple baseline model?"
+"Do you think that model would forecast as well on new data, the weeks to "
+"come?"
 msgstr ""
-"Before you evaluate: will the two models forecast dengue cases better than "
-"a simple baseline model?"
+"Do you think that model would forecast as well on new data, the weeks to "
+"come?"
 
 #: material/presentations/session-5/src/questions.ts
-msgid "Better"
-msgstr "Better"
+msgid "Probably"
+msgstr "Probably"
 
 #: material/presentations/session-5/src/questions.ts
-msgid "I have no idea"
-msgstr "I have no idea"
+msgid "Probably not"
+msgstr "Probably not"
 
 #: material/presentations/session-5/src/questions.ts
-msgid "Why do you think so? (Optional)"
-msgstr "Why do you think so? (Optional)"
+msgid "What in the results makes you think so? (Optional)"
+msgstr "What in the results makes you think so? (Optional)"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Trying the decision support setup"
@@ -14784,6 +14771,14 @@ msgstr "The decision"
 #: material/presentations/session-5/src/slides.tsx
 msgid "Your experience in the Modeling App"
 msgstr "Your experience in the Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Tell us anything about this task, good or bad: what worked, what was "
+"unclear, where you got stuck, what you would change."
+msgstr ""
+"Tell us anything about this task, good or bad: what worked, what was "
+"unclear, where you got stuck, what you would change."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14910,19 +14905,29 @@ msgstr ""
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"<strong>Task 2, two models.</strong> See how two models would have forecast "
-"those weeks, compared with a simple baseline model."
+"<strong>Task 2, two models.</strong> Evaluate two models in the Modeling "
+"App, compare them with a simple baseline model, and answer a few questions "
+"on the results."
 msgstr ""
-"<strong>Task 2, two models.</strong> See how two models would have forecast "
-"those weeks, compared with a simple baseline model."
+"<strong>Task 2, two models.</strong> Evaluate two models in the Modeling "
+"App, compare them with a simple baseline model, and answer a few questions "
+"on the results."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"<strong>Task 3, the decision.</strong> Decide whether you would use one of "
-"them, and if so, create a prediction setup."
+"<strong>Task 3, the decision.</strong> Decide whether one of them is good "
+"enough to use, and if so, create a prediction setup."
 msgstr ""
-"<strong>Task 3, the decision.</strong> Decide whether you would use one of "
-"them, and if so, create a prediction setup."
+"<strong>Task 3, the decision.</strong> Decide whether one of them is good "
+"enough to use, and if so, create a prediction setup."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>If you want, try more on your own.</strong> For example more "
+"climate covariates, also from Open Geo Service."
+msgstr ""
+"<strong>If you want, try more on your own.</strong> For example more "
+"climate covariates, also from Open Geo Service."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "What is already in the training DHIS2"
@@ -15005,12 +15010,12 @@ msgstr "Task 1 of 3 · In the Modeling App"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "To see when dengue season starts, you need every province’s cases, week by "
-"week. The two models you want to try also use air temperature and "
-"population."
+"week. One of the two models you want to try, MSTL + ARIMA + RF residual, "
+"also uses air temperature and population."
 msgstr ""
 "To see when dengue season starts, you need every province’s cases, week by "
-"week. The two models you want to try also use air temperature and "
-"population."
+"week. One of the two models you want to try, MSTL + ARIMA + RF residual, "
+"also uses air temperature and population."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -15071,40 +15076,16 @@ msgid "Start of Task 2"
 msgstr "Start of Task 2"
 
 #: material/presentations/session-5/src/slides.tsx
-msgid "Compare two models with a baseline"
-msgstr "Compare two models with a baseline"
+msgid "Evaluate two models"
+msgstr "Evaluate two models"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "Your data is in. First, the settings Chap needs to test a model on past "
-"data: the pictures use months, so read each month as a week. Then your "
-"guess, and the task."
+"data: the pictures use months, so read each month as a week. Then the task."
 msgstr ""
 "Your data is in. First, the settings Chap needs to test a model on past "
-"data: the pictures use months, so read each month as a week. Then your "
-"guess, and the task."
-
-#: material/presentations/session-5/src/slides.tsx
-msgid "Your guess before evaluating"
-msgstr "Your guess before evaluating"
-
-#: material/presentations/session-5/src/slides.tsx
-msgid "Before Task 2"
-msgstr "Before Task 2"
-
-#: material/presentations/session-5/src/slides.tsx
-msgid ""
-"Next you see how two models would have forecast the data, compared with a "
-"simple baseline model. Guess first: after the task, this workbook shows "
-"your guess next to what Chap found."
-msgstr ""
-"Next you see how two models would have forecast the data, compared with a "
-"simple baseline model. Guess first: after the task, this workbook shows "
-"your guess next to what Chap found."
-
-#: material/presentations/session-5/src/slides.tsx
-msgid "See how two models would have done"
-msgstr "See how two models would have done"
+"data: the pictures use months, so read each month as a week. Then the task."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Task 2 of 3 · In the Modeling App"
@@ -15112,21 +15093,29 @@ msgstr "Task 2 of 3 · In the Modeling App"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Two models could suit dengue in your provinces: <strong>MSTL + ARIMA + RF "
-"residual</strong> and <strong>CHAP-EWARS Model</strong>. How would they "
-"have forecast the data you brought in?"
+"Go to the Modeling App and evaluate two models in your setup, <name/>: "
+"<strong>MSTL + AutoARIMA</strong> and <strong>MSTL + ARIMA + RF "
+"residual</strong>. Choose the settings you think fit."
 msgstr ""
-"Two models could suit dengue in your provinces: <strong>MSTL + ARIMA + RF "
-"residual</strong> and <strong>CHAP-EWARS Model</strong>. How would they "
-"have forecast the data you brought in?"
+"Go to the Modeling App and evaluate two models in your setup, <name/>: "
+"<strong>MSTL + AutoARIMA</strong> and <strong>MSTL + ARIMA + RF "
+"residual</strong>. Choose the settings you think fit."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"How well did they forecast four weeks ahead, the notice you need to get "
-"staff ready?"
+"When the evaluation has finished, try to answer these questions from the "
+"results. After the check, this workbook asks what you found."
 msgstr ""
-"How well did they forecast four weeks ahead, the notice you need to get "
-"staff ready?"
+"When the evaluation has finished, try to answer these questions from the "
+"results. After the check, this workbook asks what you found."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"How well did they forecast up to four weeks ahead, the notice you need to "
+"get staff ready?"
+msgstr ""
+"How well did they forecast up to four weeks ahead, the notice you need to "
+"get staff ready?"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Did they forecast better than a simple baseline model?"
@@ -15137,12 +15126,8 @@ msgid "Is the better model really better, or could its lead be luck?"
 msgstr "Is the better model really better, or could its lead be luck?"
 
 #: material/presentations/session-5/src/slides.tsx
-msgid ""
-"Evaluate them in your setup, <name/>, the way you think fits. Chap may need "
-"some time: you can leave the page and come back."
-msgstr ""
-"Evaluate them in your setup, <name/>, the way you think fits. Chap may need "
-"some time: you can leave the page and come back."
+msgid "Chap may need some time: you can leave the page and come back."
+msgstr "Chap may need some time: you can leave the page and come back."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Hint for setting up the evaluation"
@@ -15166,17 +15151,31 @@ msgstr "Check your evaluation"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"An evaluation shows here once it has finished, with the comparison and your "
-"guess if you made one. The check repeats every 30 seconds while this slide "
-"is open."
+"An evaluation shows here once it has finished, with the comparison. The "
+"check repeats every 30 seconds while this slide is open."
 msgstr ""
-"An evaluation shows here once it has finished, with the comparison and your "
-"guess if you made one. The check repeats every 30 seconds while this slide "
-"is open."
+"An evaluation shows here once it has finished, with the comparison. The "
+"check repeats every 30 seconds while this slide is open."
 
 #: material/presentations/session-5/src/slides.tsx
-msgid "How did the comparison go?"
-msgstr "How did the comparison go?"
+msgid "What you found in the evaluation"
+msgstr "What you found in the evaluation"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "After Task 2"
+msgstr "After Task 2"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Answer from what the Modeling App showed you. This is not a test: we want "
+"to know how you read the results."
+msgstr ""
+"Answer from what the Modeling App showed you. This is not a test: we want "
+"to know how you read the results."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "How did the evaluation go?"
+msgstr "How did the evaluation go?"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Start of Task 3"
@@ -15196,33 +15195,33 @@ msgstr "Task 3 of 3 · In the Modeling App"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Would you trust one of the two models to tell you when to get extra staff "
-"ready?"
+"Look again at the evaluation of the better of the two models. Would you use "
+"it to tell you when to get extra staff ready?"
 msgstr ""
-"Would you trust one of the two models to tell you when to get extra staff "
-"ready?"
+"Look again at the evaluation of the better of the two models. Would you use "
+"it to tell you when to get extra staff ready?"
 
 #: material/presentations/session-5/src/slides.tsx
-msgid "Does it beat the baseline, and by enough to matter for staffing?"
-msgstr "Does it beat the baseline, and by enough to matter for staffing?"
+msgid "Does it beat the baseline?"
+msgstr "Does it beat the baseline?"
 
 #: material/presentations/session-5/src/slides.tsx
-msgid "In a province you pick, did its past forecasts follow the reported cases?"
-msgstr "In a province you pick, did its past forecasts follow the reported cases?"
+msgid "How do its evaluation plots look to you?"
+msgstr "How do its evaluation plots look to you?"
 
 #: material/presentations/session-5/src/slides.tsx
-msgid "Would its forecasts have given you four weeks’ notice?"
-msgstr "Would its forecasts have given you four weeks’ notice?"
+msgid "Does it seem good enough to be a candidate for actual predictions?"
+msgstr "Does it seem good enough to be a candidate for actual predictions?"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"If you would use one, create a prediction setup with it in <name/>. You do "
-"not need to run a prediction. If you would use neither, hold off: that is a "
-"decision too."
+"Would you make a prediction setup with it? If so, create one in <name/>. "
+"You do not need to run a prediction. If not, hold off: that is a decision "
+"too."
 msgstr ""
-"If you would use one, create a prediction setup with it in <name/>. You do "
-"not need to run a prediction. If you would use neither, hold off: that is a "
-"decision too."
+"Would you make a prediction setup with it? If so, create one in <name/>. "
+"You do not need to run a prediction. If not, hold off: that is a decision "
+"too."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Hint for creating a prediction setup"
@@ -15281,6 +15280,56 @@ msgstr ""
 #: material/presentations/session-5/src/slides.tsx
 msgid "See the user stories the team works from in <link>User stories</link>."
 msgstr "See the user stories the team works from in <link>User stories</link>."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Try more on your own"
+msgstr "Try more on your own"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "If you want"
+msgstr "If you want"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The tasks are done. If you have time, try more on your own. Nothing here is "
+"checked."
+msgstr ""
+"The tasks are done. If you have time, try more on your own. Nothing here is "
+"checked."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>More climate covariates.</strong> The training DHIS2 also has "
+"precipitation and humidity: <strong>{{precipitation}}</strong> and "
+"<strong>{{humidity}}</strong>. Bring them into a new setup and evaluate "
+"MSTL + ARIMA + RF residual with them. Does it do better than with air "
+"temperature alone?"
+msgstr ""
+"<strong>More climate covariates.</strong> The training DHIS2 also has "
+"precipitation and humidity: <strong>{{precipitation}}</strong> and "
+"<strong>{{humidity}}</strong>. Bring them into a new setup and evaluate "
+"MSTL + ARIMA + RF residual with them. Does it do better than with air "
+"temperature alone?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>Open Geo Service.</strong> The two came from the climate data in "
+"the training <link>Open Geo Service</link>. Open Datasets to see it on a "
+"map, with temperature, rainfall and humidity for Lao PDR. Session 4 shows "
+"how it brings such data into DHIS2."
+msgstr ""
+"<strong>Open Geo Service.</strong> The two came from the climate data in "
+"the training <link>Open Geo Service</link>. Open Datasets to see it on a "
+"map, with temperature, rainfall and humidity for Lao PDR. Session 4 shows "
+"how it brings such data into DHIS2."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Would the better model’s forecasts have given you four weeks’ notice? Pick "
+"a province and look at the weeks before cases rose."
+msgstr ""
+"Would the better model’s forecasts have given you four weeks’ notice? Pick "
+"a province and look at the weeks before cases rose."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Thank you"
@@ -26105,6 +26154,10 @@ msgstr "Times drawn"
 #: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
 msgid "better than the baseline"
 msgstr "better than the baseline"
+
+#: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
+msgid "worse"
+msgstr "worse"
 
 #: material/for-trainers/selection-bias-bbc-cv/src/slides/ScoreGrid.tsx
 msgid "a drawn block"

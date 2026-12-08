@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cleanLabel, isLabel, sameLabel, suggestLabel } from '../label';
-import { comparisonText, modelName, type ProgressReport, taskChecks, verdict, week } from '../progress';
+import { comparisonText, modelName, type ProgressReport, taskChecks, week } from '../progress';
 
 const dataset = {
     name: 'W17 dengue staffing', created: '2026-12-10T09:00:00', orgUnits: 18,
@@ -27,9 +27,6 @@ describe('task checks', () => {
     });
 
     it('reads the comparison with the baseline as the Modeling App does: any gain is better', () => {
-        expect(verdict(0.12)).toBe('better');
-        expect(verdict(0)).toBe('same');
-        expect(verdict(-0.01)).toBe('worse');
         const comparison = { metric: 'CRPS (log1p)', baseline: 'seasonal shift persistence', value: 0.12, ratio: true };
         expect(comparisonText(comparison)).toBe('Yes, 12% better than seasonal shift persistence');
         expect(comparisonText({ ...comparison, value: -0.3 })).toBe('No, 30% worse than seasonal shift persistence');
