@@ -1,0 +1,19 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "Survey of DHIS2 and Chap setups"
+label: "Survey"
+kind: tool
+summary: "Tell the Chap team which DHIS2 instances, apps and versions you have, and whether Chap Core, the Open Geo Service and CAPS are set up. About 10 minutes."
+audience: [implementer, hmis-staff]
+level: intro
+duration: 10 # minutes
+delivery: [self-paced]
+data: chap # no slide shows data: the page is a form; the Chap snapshot is the one every new deck gets
+# Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from
+# elsewhere), say what it is, why, and who cleared it; reviewers check this line before approving:
+# custom-data: "Invented quiz numbers, cleared with <who> on <date>"
+builds-on: []
+tags: [survey, setup, versions]
+topics: []
+port: 5333

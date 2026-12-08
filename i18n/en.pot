@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-08T11:24:03.849Z\n"
+"POT-Creation-Date: 2026-12-08T11:43:00.543Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -311,6 +311,7 @@ msgstr "Not sent. Check your connection and try again."
 
 #: packages/deck/src/Live.tsx
 #: packages/deck/src/TaskFeedback.tsx
+#: material/forms/setup-survey/src/SurveyForm.tsx
 msgid "Sending…"
 msgstr "Sending…"
 
@@ -579,6 +580,7 @@ msgstr "Synthetic data. Where the numbers on the slides come from"
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 #: material/for-trainers/quiz-results/src/ProgressTable.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+#: material/forms/setup-survey/src/SurveyAnswers.tsx
 msgid "Loading…"
 msgstr "Loading…"
 
@@ -11076,6 +11078,7 @@ msgstr ""
 #: material/presentations/session-5/src/questions.ts
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
+#: material/forms/setup-survey/src/survey.ts
 msgid "No"
 msgstr "No"
 
@@ -11094,6 +11097,7 @@ msgstr ""
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
+#: material/forms/setup-survey/src/survey.ts
 msgid "Yes"
 msgstr "Yes"
 
@@ -13217,6 +13221,7 @@ msgid "Using Open Geo Service"
 msgstr "Using Open Geo Service"
 
 #: material/presentations/session-4/src/slides.tsx
+#: material/forms/setup-survey/src/SurveyForm.tsx
 msgid "Open Geo Service"
 msgstr "Open Geo Service"
 
@@ -16869,6 +16874,8 @@ msgstr "Import the prediction run"
 #: material/guides/user-stories/src/stories.ts
 #: material/releases/release-2026-12-07/src/slides.tsx
 #: material/releases/since-september-2026/src/slides.tsx
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
 msgid "Modeling App"
 msgstr "Modeling App"
 
@@ -16937,6 +16944,7 @@ msgid "Optional. A code for the signal level reached."
 msgstr "Optional. A code for the signal level reached."
 
 #: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
+#: material/forms/setup-survey/src/SurveyForm.tsx
 msgid "Open full size"
 msgstr "Open full size"
 
@@ -17553,6 +17561,7 @@ msgid "Modeling platform"
 msgstr "Modeling platform"
 
 #: material/guides/user-stories/src/stories.ts
+#: material/forms/setup-survey/src/survey.ts
 msgid "Climate data"
 msgstr "Climate data"
 
@@ -18366,6 +18375,7 @@ msgstr ""
 "email. Your browser gets a random number, so we can tell answers apart."
 
 #: material/quiz/seminar-preparation-quiz/src/slides.tsx
+#: material/forms/setup-survey/src/SurveyForm.tsx
 msgid "About you"
 msgstr "About you"
 
@@ -25831,11 +25841,13 @@ msgstr ""
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 #: material/for-trainers/quiz-results/src/ProgressTable.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+#: material/forms/setup-survey/src/SurveyAnswers.tsx
 msgid "The answers service replied {{status}}."
 msgstr "The answers service replied {{status}}."
 
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+#: material/forms/setup-survey/src/SurveyAnswers.tsx
 msgid ""
 "Could not reach the answers service. It runs on the hosted site (NREC), not "
 "on this host."
@@ -26045,6 +26057,10 @@ msgid "Running a practice"
 msgstr "Running a practice"
 
 #: material/for-trainers/quiz-results/src/slides.tsx
+msgid "Survey answers"
+msgstr "Survey answers"
+
+#: material/for-trainers/quiz-results/src/slides.tsx
 msgid ""
 "Choose a presentation and session to see quiz results, task ratings and "
 "comments."
@@ -26113,6 +26129,18 @@ msgstr ""
 "Answers are anonymous: a random number per browser, the session code, and "
 "the picks. They are saved by the answers service on the hosted site, so "
 "practice links on other hosts do not save anything."
+
+#: material/for-trainers/quiz-results/src/slides.tsx
+msgid "Answers to the survey of DHIS2 and Chap setups"
+msgstr "Answers to the survey of DHIS2 and Chap setups"
+
+#: material/for-trainers/quiz-results/src/slides.tsx
+msgid ""
+"One row for each DHIS2 instance. Someone who sent the form again shows "
+"once, with their latest answers."
+msgstr ""
+"One row for each DHIS2 instance. Someone who sent the form again shows "
+"once, with their latest answers."
 
 #: material/for-trainers/selection-bias-bbc-cv/src/slides.tsx
 msgid "Estimating selection bias with BBC-CV"
@@ -26858,3 +26886,326 @@ msgstr ""
 #: material/for-trainers/your-data/src/slides.tsx
 msgid "Keep the synthetic example for slides whose text names specific numbers."
 msgstr "Keep the synthetic example for slides whose text names specific numbers."
+
+#: material/forms/setup-survey/src/SurveyAnswers.tsx
+msgid "{{count}} answer, {{rows}} DHIS2 instances"
+msgid_plural "{{count}} answer, {{rows}} DHIS2 instances"
+msgstr[0] "{{count}} answer, {{rows}} DHIS2 instances"
+msgstr[1] "{{count}} answers, {{rows}} DHIS2 instances"
+
+#: material/forms/setup-survey/src/SurveyAnswers.tsx
+msgid "Download CSV"
+msgstr "Download CSV"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"Open any app in this DHIS2 and click your initials in the top right corner. "
+"The DHIS2 version is at the bottom of the menu."
+msgstr ""
+"Open any app in this DHIS2 and click your initials in the top right corner. "
+"The DHIS2 version is at the bottom of the menu."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"The menu under your initials, here in the Modeling App: DHIS2 2.42.7.1 and "
+"Modeling App 7.7.0."
+msgstr ""
+"The menu under your initials, here in the Modeling App: DHIS2 2.42.7.1 and "
+"Modeling App 7.7.0."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"Open the app and click your initials in the top right corner. The app "
+"version is at the bottom of the menu, under the DHIS2 version."
+msgstr ""
+"Open the app and click your initials in the top right corner. The app "
+"version is at the bottom of the menu, under the DHIS2 version."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "The menu under your initials in the Modeling App."
+msgstr "The menu under your initials in the Modeling App."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"Or open App Management and choose Custom apps: every app you installed is "
+"listed with its version."
+msgstr ""
+"Or open App Management and choose Custom apps: every app you installed is "
+"listed with its version."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "App Management, Custom apps."
+msgstr "App Management, Custom apps."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"Open the Modeling App, choose Settings at the bottom of the menu on the "
+"left, then General. The version is under Server information, next to Chap "
+"Version."
+msgstr ""
+"Open the Modeling App, choose Settings at the bottom of the menu on the "
+"left, then General. The version is under Server information, next to Chap "
+"Version."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Modeling App, Settings, General."
+msgstr "Modeling App, Settings, General."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"If you have the CAPS app, open it and choose About. Under Connected "
+"systems, the Open Climate Service card (the old name of the Open Geo "
+"Service) says whether it is connected. If not, ask the person who set up "
+"your servers, or choose \"Don't know\"."
+msgstr ""
+"If you have the CAPS app, open it and choose About. Under Connected "
+"systems, the Open Climate Service card (the old name of the Open Geo "
+"Service) says whether it is connected. If not, ask the person who set up "
+"your servers, or choose \"Don't know\"."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"Open the CAPS app in DHIS2 and choose About. Under Connected systems, the "
+"CAPS API card shows the version of the CAPS engine. If you do not have the "
+"CAPS app, ask the person who set up your servers, or choose \"Don't know\"."
+msgstr ""
+"Open the CAPS app in DHIS2 and choose About. Under Connected systems, the "
+"CAPS API card shows the version of the CAPS engine. If you do not have the "
+"CAPS app, ask the person who set up your servers, or choose \"Don't know\"."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"The level you want forecasts for, such as district. In the Maintenance app, "
+"Organisation unit level lists the levels of your hierarchy. A rough number "
+"of org units is fine."
+msgstr ""
+"The level you want forecasts for, such as district. In the Maintenance app, "
+"Organisation unit level lists the levels of your hierarchy. A rough number "
+"of org units is fine."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Hide help"
+msgstr "Hide help"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Where do I find this?"
+msgstr "Where do I find this?"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "(required)"
+msgstr "(required)"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Version of {{name}}"
+msgstr "Version of {{name}}"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Version, e.g. {{example}}"
+msgstr "Version, e.g. {{example}}"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Version"
+msgstr "Version"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "DHIS2 instance {{number}}"
+msgstr "DHIS2 instance {{number}}"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Remove"
+msgstr "Remove"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Name or address"
+msgstr "Name or address"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "e.g. National HMIS, or hmis.health.gov"
+msgstr "e.g. National HMIS, or hmis.health.gov"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
+msgid "Used for"
+msgstr "Used for"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
+msgid "DHIS2 version"
+msgstr "DHIS2 version"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "e.g. 2.41.3"
+msgstr "e.g. 2.41.3"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
+msgid "CAPS app"
+msgstr "CAPS app"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
+msgid "Climate App"
+msgstr "Climate App"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Anything else about this instance"
+msgstr "Anything else about this instance"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid ""
+"Your answers could not be sent. They are kept in this browser: try again in "
+"a moment, or copy them and email them to the Chap team."
+msgstr ""
+"Your answers could not be sent. They are kept in this browser: try again in "
+"a moment, or copy them and email them to the Chap team."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Thank you, your answers are sent"
+msgstr "Thank you, your answers are sent"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "The Chap team will read them and come back to you if anything is unclear."
+msgstr "The Chap team will read them and come back to you if anything is unclear."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Change your answers"
+msgstr "Change your answers"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
+msgid "Country or organisation"
+msgstr "Country or organisation"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Who is the main user, and what is their background?"
+msgstr "Who is the main user, and what is their background?"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "e.g. an epidemiologist in the surveillance unit"
+msgstr "e.g. an epidemiologist in the surveillance unit"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Your DHIS2 instances"
+msgstr "Your DHIS2 instances"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "One card for each DHIS2 instance you use for health or climate data."
+msgstr "One card for each DHIS2 instance you use for health or climate data."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "+ Add another DHIS2 instance"
+msgstr "+ Add another DHIS2 instance"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Chap and climate services"
+msgstr "Chap and climate services"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "These run on servers, outside DHIS2."
+msgstr "These run on servers, outside DHIS2."
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
+msgid "Chap Core"
+msgstr "Chap Core"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Is the Open Geo Service up and running?"
+msgstr "Is the Open Geo Service up and running?"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+#: material/forms/setup-survey/src/survey.ts
+msgid "CAPS engine"
+msgstr "CAPS engine"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Predictions"
+msgstr "Predictions"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Which org unit level do you run predictions at?"
+msgstr "Which org unit level do you run predictions at?"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "e.g. District (level 3)"
+msgstr "e.g. District (level 3)"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "How many org units at that level?"
+msgstr "How many org units at that level?"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "e.g. 140"
+msgstr "e.g. 140"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Send to the Chap team"
+msgstr "Send to the Chap team"
+
+#: material/forms/setup-survey/src/SurveyForm.tsx
+msgid "Copy my answers"
+msgstr "Copy my answers"
+
+#: material/forms/setup-survey/src/slides.tsx
+msgid "Survey of DHIS2 and Chap setups"
+msgstr "Survey of DHIS2 and Chap setups"
+
+#: material/forms/setup-survey/src/slides.tsx
+msgid "Survey"
+msgstr "Survey"
+
+#: material/forms/setup-survey/src/slides.tsx
+msgid "Tell us about your DHIS2 and Chap setup"
+msgstr "Tell us about your DHIS2 and Chap setup"
+
+#: material/forms/setup-survey/src/slides.tsx
+msgid ""
+"It takes about 10 minutes. Leave out what you do not know. Your answers are "
+"kept in this browser until you send them."
+msgstr ""
+"It takes about 10 minutes. Leave out what you do not know. Your answers are "
+"kept in this browser until you send them."
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Don't know"
+msgstr "Don't know"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "HMIS"
+msgstr "HMIS"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Both"
+msgstr "Both"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Write the country or organisation at the top of the form."
+msgstr "Write the country or organisation at the top of the form."
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "DHIS2 instance"
+msgstr "DHIS2 instance"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Notes on this instance"
+msgstr "Notes on this instance"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Open Geo Service running"
+msgstr "Open Geo Service running"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Prediction level"
+msgstr "Prediction level"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Org units at that level"
+msgstr "Org units at that level"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Main user and background"
+msgstr "Main user and background"
+
+#: material/forms/setup-survey/src/survey.ts
+msgid "Sent"
+msgstr "Sent"

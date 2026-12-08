@@ -1,6 +1,7 @@
 import { Heading, i18n, N_, rich, type Presentation } from '@learning-material/deck';
 import { FeedbackView } from './FeedbackView';
 import { ResultsView } from './ResultsView';
+import { SurveyAnswersView } from './SurveyAnswersView';
 
 const PRACTICE = '../../presentations/session-1-practice/';
 
@@ -8,7 +9,7 @@ export const presentation: Presentation = {
     slug: 'quiz-results',
     label: N_('Quiz results'),
     title: N_('Practice results and feedback'),
-    parts: [N_('Results'), N_('Slide feedback'), N_('Running a practice')],
+    parts: [N_('Results'), N_('Slide feedback'), N_('Running a practice'), N_('Survey answers')],
     feedback: false,
     slides: [
         {
@@ -62,6 +63,20 @@ export const presentation: Presentation = {
                     <p className="note">
                         {i18n.t('Answers are anonymous: a random number per browser, the session code, and the picks. They are saved by the answers service on the hosted site, so practice links on other hosts do not save anything.')}
                     </p>
+                </>
+            ),
+        },
+        {
+            title: N_('Survey answers'),
+            part: 3,
+            scroll: true,
+            content: () => (
+                <>
+                    <Heading
+                        title={i18n.t('Answers to the survey of DHIS2 and Chap setups')}
+                        lede={i18n.t('One row for each DHIS2 instance. Someone who sent the form again shows once, with their latest answers.')}
+                    />
+                    <SurveyAnswersView />
                 </>
             ),
         },
