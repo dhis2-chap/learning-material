@@ -1,0 +1,12 @@
+/* The workbook's link on the last slide, large enough to read off a shared screen. */
+.workbook-link {
+    margin: 48px 0;
+    font-size: 40px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* The three tasks, read from a shared screen. */
+.intro-steps .flow-step p {
+    font-size: 22px;
+}

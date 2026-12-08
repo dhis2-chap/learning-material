@@ -50,7 +50,7 @@ it signs you in to a training DHIS2, where you bring weekly dengue and climate d
 compare two models with a baseline and decide whether you would use one for staffing. Tell us how each task
 went. Allow about 45 minutes plus the time your evaluation takes to run.
 
-{{material session-5}}
+{{material session-5, session-5-intro}}
 
 ## Session 6, 17 December 2026
 

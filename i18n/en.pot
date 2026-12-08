@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-08T12:27:31.424Z\n"
+"POT-Creation-Date: 2026-12-08T15:17:50.792Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -3213,6 +3213,7 @@ msgstr "The four steps"
 #: material/presentations/session-3/src/slides.tsx
 #: material/presentations/session-4/src/slides.tsx
 #: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 msgid "Your feedback"
 msgstr "Your feedback"
 
@@ -3352,6 +3353,7 @@ msgstr "Answer from your phone"
 
 #: material/presentations/guided-setup/src/slides.tsx
 #: material/presentations/session-1/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 msgid "Before we start"
 msgstr "Before we start"
 
@@ -3366,6 +3368,7 @@ msgstr ""
 #: material/presentations/guided-setup/src/slides.tsx
 #: material/presentations/session-1/src/slides.tsx
 #: material/presentations/session-4/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 msgid ""
 "Anonymous: no name is saved. On a laptop, open the link we paste in the "
 "chat."
@@ -7486,6 +7489,7 @@ msgstr "What should we explain better from last week?"
 #: material/presentations/session-2/src/slides.tsx
 #: material/presentations/session-2/src/slides/modelTerms.tsx
 #: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 msgid "Recap"
 msgstr "Recap"
 
@@ -14711,6 +14715,7 @@ msgid "What in the results makes you think so? (Optional)"
 msgstr "What in the results makes you think so? (Optional)"
 
 #: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 msgid "Trying the decision support setup"
 msgstr "Trying the decision support setup"
 
@@ -14845,6 +14850,7 @@ msgid "Task {{task}} of {{total}}"
 msgstr "Task {{task}} of {{total}}"
 
 #: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 #: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Question {{number}} of {{total}}"
 msgstr "Question {{number}} of {{total}}"
@@ -14854,6 +14860,7 @@ msgid "Session 5 · Self-paced practice"
 msgstr "Session 5 · Self-paced practice"
 
 #: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 msgid ""
 "Your province needs four weeks to get extra staff ready for dengue season. "
 "Could a forecast tell you when to start?"
@@ -15354,6 +15361,282 @@ msgstr ""
 "You checked whether a forecast could tell your province when to get extra "
 "staff ready. Thank you for telling us how it went: in Session 6, on 17 "
 "December, we go through what you told us."
+
+#: material/presentations/session-5-intro/src/questions.ts
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "When will you do the tasks?"
+msgstr "When will you do the tasks?"
+
+#: material/presentations/session-5-intro/src/questions.ts
+msgid "Now, on this call"
+msgstr "Now, on this call"
+
+#: material/presentations/session-5-intro/src/questions.ts
+msgid "Later, before 15 December"
+msgstr "Later, before 15 December"
+
+#: material/presentations/session-5-intro/src/questions.ts
+msgid "Not sure yet"
+msgstr "Not sure yet"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Introduction to Session 5"
+msgstr "Introduction to Session 5"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Session 5 · Introduction"
+msgstr "Session 5 · Introduction"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "How Session 5 works"
+msgstr "How Session 5 works"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "<strong>Session 1.</strong> Models, baseline models and metrics."
+msgstr "<strong>Session 1.</strong> Models, baseline models and metrics."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"<strong>Session 2.</strong> Evaluating models, and comparing them with a "
+"baseline model."
+msgstr ""
+"<strong>Session 2.</strong> Evaluating models, and comparing them with a "
+"baseline model."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "<strong>Session 3.</strong> How much to trust an evaluation: selection bias."
+msgstr "<strong>Session 3.</strong> How much to trust an evaluation: selection bias."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"<strong>Session 4.</strong> Getting climate data for modeling with Open Geo "
+"Service."
+msgstr ""
+"<strong>Session 4.</strong> Getting climate data for modeling with Open Geo "
+"Service."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Task 1: the data"
+msgstr "Task 1: the data"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"Start your setup and bring in weekly dengue cases and climate data from "
+"DHIS2."
+msgstr ""
+"Start your setup and bring in weekly dengue cases and climate data from "
+"DHIS2."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Task 2: two models"
+msgstr "Task 2: two models"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Evaluate two models and compare them with a simple baseline model."
+msgstr "Evaluate two models and compare them with a simple baseline model."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Task 3: the decision"
+msgstr "Task 3: the decision"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"Decide whether one is good enough to use. If so, create a prediction setup "
+"with it."
+msgstr ""
+"Decide whether one is good enough to use. If so, create a prediction setup "
+"with it."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"You do the tasks yourself, in the Modeling App, when it suits you between "
+"10 and 15 December."
+msgstr ""
+"You do the tasks yourself, in the Modeling App, when it suits you between "
+"10 and 15 December."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"The tasks say what to find out, not which buttons to press. We want to see "
+"whether the Modeling App leads you there."
+msgstr ""
+"The tasks say what to find out, not which buttons to press. We want to see "
+"whether the Modeling App leads you there."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Where you got stuck, and what was unclear."
+msgstr "Where you got stuck, and what was unclear."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "What you would change, and what you wish the Modeling App did."
+msgstr "What you would change, and what you wish the Modeling App did."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"Answer the short form after each task, even if you stopped partway. We see "
+"what you did under your label, not your name."
+msgstr ""
+"Answer the short form after each task, even if you stopped partway. We see "
+"what you did under your label, not your name."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "<strong>Hints.</strong> Each task has a hint you can open."
+msgstr "<strong>Hints.</strong> Each task has a hint you can open."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"<strong>Example dengue staffing.</strong> If a task does not work, a button "
+"opens the trainer’s finished setup. Read it, do not change it, and go on "
+"with the next task."
+msgstr ""
+"<strong>Example dengue staffing.</strong> If a task does not work, a button "
+"opens the trainer’s finished setup. Read it, do not change it, and go on "
+"with the next task."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"<strong>Ask us.</strong> Here on the call now, or later by email to "
+"{{email}} or to Edvin on Slack."
+msgstr ""
+"<strong>Ask us.</strong> Here on the call now, or later by email to "
+"{{email}} or to Edvin on Slack."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Chap webinar · Session 5"
+msgstr "Chap webinar · Session 5"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Questions on your phone"
+msgstr "Questions on your phone"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"Scan the code and keep the page open. We ask a few short questions during "
+"the call."
+msgstr ""
+"Scan the code and keep the page open. We ask a few short questions during "
+"the call."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "The webinars so far"
+msgstr "The webinars so far"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Session 5 puts these ideas to use in the Modeling App."
+msgstr "Session 5 puts these ideas to use in the Modeling App."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Part 1: Recap"
+msgstr "Part 1: Recap"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Three ideas the tasks build on, then three questions to check them."
+msgstr "Three ideas the tasks build on, then three questions to check them."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Part 2: How Session 5 works"
+msgstr "Part 2: How Session 5 works"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "A session you do on your own, in the Modeling App."
+msgstr "A session you do on your own, in the Modeling App."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "A self-paced session"
+msgstr "A self-paced session"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
+msgid "The decision support setup"
+msgstr "The decision support setup"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"A new, experimental way through the Modeling App 7.7, from DHIS2 data to a "
+"prediction setup. You go through it in three tasks."
+msgstr ""
+"A new, experimental way through the Modeling App 7.7, from DHIS2 data to a "
+"prediction setup. You go through it in three tasks."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Signing in, and your label"
+msgstr "Signing in, and your label"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Everyone signs in to the same training DHIS2, with one shared login."
+msgstr "Everyone signs in to the same training DHIS2, with one shared login."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"The workbook gives you a label, such as <strong>Pepper9168</strong>. It "
+"names your decision support setup and keeps your work apart from everyone "
+"else’s."
+msgstr ""
+"The workbook gives you a label, such as <strong>Pepper9168</strong>. It "
+"names your decision support setup and keeps your work apart from everyone "
+"else’s."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"Use the same browser all the way through. Started in another browser? The "
+"workbook can bring your label back."
+msgstr ""
+"Use the same browser all the way through. Started in another browser? The "
+"workbook can bring your label back."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Part 3: Your feedback"
+msgstr "Part 3: Your feedback"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "What we want to hear from you, and where to get help."
+msgstr "What we want to hear from you, and where to get help."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "What we want your feedback on"
+msgstr "What we want your feedback on"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"The decision support setup comes from internal discussions. It is new and "
+"may change, and we want to develop it together with you. In Session 6, on "
+"17 December, we go through what you told us."
+msgstr ""
+"The decision support setup comes from internal discussions. It is new and "
+"may change, and we want to develop it together with you. In Session 6, on "
+"17 December, we go through what you told us."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "If you get stuck"
+msgstr "If you get stuck"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Telling us where you got stuck is useful feedback too."
+msgstr "Telling us where you got stuck is useful feedback too."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Your plan"
+msgstr "Your plan"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Start now"
+msgstr "Start now"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"Open the workbook on your computer, in its own tab. We stay on the call: "
+"ask here if you get stuck."
+msgstr ""
+"Open the workbook on your computer, in its own tab. We stay on the call: "
+"ask here if you get stuck."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"Open until 15 December. About 45 minutes, plus waiting while Chap runs your "
+"evaluation. You can skip the workbook’s recap: we just did it."
+msgstr ""
+"Open until 15 December. About 45 minutes, plus waiting while Chap runs your "
+"evaluation. You can skip the workbook’s recap: we just did it."
 
 #: material/metrics/crps/src/slides.tsx
 msgid "Close and sharp"
@@ -19232,10 +19515,6 @@ msgid ""
 msgstr ""
 "<strong>Named API tokens</strong> in chap-core, each with a tier that sets "
 "what it may do."
-
-#: material/releases/release-2026-12-07/src/slides.tsx
-msgid "The decision support setup"
-msgstr "The decision support setup"
 
 #: material/releases/release-2026-12-07/src/slides.tsx
 msgid ""
@@ -26377,6 +26656,10 @@ msgstr "Session 3 · Live"
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Guided setup · Live"
 msgstr "Guided setup · Live"
+
+#: material/for-trainers/quiz-results/src/ResultsView.tsx
+msgid "Session 5 · Introduction, live"
+msgstr "Session 5 · Introduction, live"
 
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Results key"
