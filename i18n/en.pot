@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-09T11:04:28.428Z\n"
+"POT-Creation-Date: 2026-12-09T13:18:42.798Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -14398,8 +14398,28 @@ msgid "Signing you in to the training DHIS2…"
 msgstr "Signing you in to the training DHIS2…"
 
 #: material/presentations/session-5/src/OpenModelingApp.tsx
-msgid "Your browser blocked the new tab. Allow pop-ups for this site and try again."
-msgstr "Your browser blocked the new tab. Allow pop-ups for this site and try again."
+msgid ""
+"Sign in there with username {{username}} and password {{password}}, then "
+"press this button again."
+msgstr ""
+"Sign in there with username {{username}} and password {{password}}, then "
+"press this button again."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"Sign in there with the login in your invitation, then press this button "
+"again."
+msgstr ""
+"Sign in there with the login in your invitation, then press this button "
+"again."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"Your browser blocked the new tab. Allow pop-ups for this site and try "
+"again, or copy the link."
+msgstr ""
+"Your browser blocked the new tab. Allow pop-ups for this site and try "
+"again, or copy the link."
 
 #: material/presentations/session-5/src/OpenModelingApp.tsx
 msgid "Signing you in…"
@@ -14423,19 +14443,27 @@ msgstr "Opened in a new tab."
 
 #: material/presentations/session-5/src/OpenModelingApp.tsx
 msgid ""
-"Sign in there with username {{username}} and password {{password}}, then "
-"press this button again."
+"If DHIS2 asks you to sign in, use username {{username}} and password "
+"{{password}}."
 msgstr ""
-"Sign in there with username {{username}} and password {{password}}, then "
-"press this button again."
+"If DHIS2 asks you to sign in, use username {{username}} and password "
+"{{password}}."
 
 #: material/presentations/session-5/src/OpenModelingApp.tsx
-msgid ""
-"Sign in there with the login in your invitation, then press this button "
-"again."
-msgstr ""
-"Sign in there with the login in your invitation, then press this button "
-"again."
+msgid "If DHIS2 asks you to sign in, use the login in your invitation."
+msgstr "If DHIS2 asks you to sign in, use the login in your invitation."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Link copied. Paste it in the address bar of a new tab."
+msgstr "Link copied. Paste it in the address bar of a new tab."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Could not copy. Copy this link yourself:"
+msgstr "Could not copy. Copy this link yourself:"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Copy link"
+msgstr "Copy link"
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid ""
@@ -14711,29 +14739,21 @@ msgid "Anything you want to tell us about this task? (Optional)"
 msgstr "Anything you want to tell us about this task? (Optional)"
 
 #: material/presentations/session-5/src/questions.ts
-msgid "How far did you get with the data import?"
-msgstr "How far did you get with the data import?"
+msgid "Overall, how easy or difficult was this task?"
+msgstr "Overall, how easy or difficult was this task?"
 
 #: material/presentations/session-5/src/questions.ts
-msgid "Overall, how easy or difficult was Task 1?"
-msgstr "Overall, how easy or difficult was Task 1?"
+msgid "How far did you get with the data import?"
+msgstr "How far did you get with the data import?"
 
 #: material/presentations/session-5/src/questions.ts
 msgid "How far did you get with the evaluation?"
 msgstr "How far did you get with the evaluation?"
 
 #: material/presentations/session-5/src/questions.ts
-msgid "Overall, how easy or difficult was Task 2?"
-msgstr "Overall, how easy or difficult was Task 2?"
-
-#: material/presentations/session-5/src/questions.ts
 #: material/presentations/session-5/src/slides.tsx
 msgid "What did you decide?"
 msgstr "What did you decide?"
-
-#: material/presentations/session-5/src/questions.ts
-msgid "Overall, how easy or difficult was Task 3?"
-msgstr "Overall, how easy or difficult was Task 3?"
 
 #: material/presentations/session-5/src/questions.ts
 msgid "What did you base your decision on, and what was missing? (Optional)"
@@ -15330,6 +15350,10 @@ msgstr ""
 "the questions on the next slide."
 
 #: material/presentations/session-5/src/slides.tsx
+msgid "Open your evaluation in the Modeling App"
+msgstr "Open your evaluation in the Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
 msgid "What you found in the evaluation"
 msgstr "What you found in the evaluation"
 
@@ -15372,6 +15396,14 @@ msgstr ""
 #: material/presentations/session-5/src/slides.tsx
 msgid "Does it beat the baseline?"
 msgstr "Does it beat the baseline?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"How much of its lead is expected on new data? See <strong>Selection "
+"bias</strong> under the evaluation table."
+msgstr ""
+"How much of its lead is expected on new data? See <strong>Selection "
+"bias</strong> under the evaluation table."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "How do its evaluation plots look to you?"

@@ -49,22 +49,24 @@ function feedback(id: string, outcome: string, difficulty: string, comment: stri
 
 /** The open question after Tasks 1 and 2: anything about the task, not only where it went wrong. */
 const ANYTHING = N_('Anything you want to tell us about this task? (Optional)');
+/** The same for every task: each feedback slide is about one task. */
+const DIFFICULTY = N_('Overall, how easy or difficult was this task?');
 
 export const DATA_FEEDBACK = feedback('import',
     N_('How far did you get with the data import?'),
-    N_('Overall, how easy or difficult was Task 1?'),
+    DIFFICULTY,
     ANYTHING,
 );
 
 export const EVALUATION_FEEDBACK = feedback('evaluate',
     N_('How far did you get with the evaluation?'),
-    N_('Overall, how easy or difficult was Task 2?'),
+    DIFFICULTY,
     ANYTHING,
 );
 
 export const SETUP_FEEDBACK = feedback('setup',
     N_('What did you decide?'),
-    N_('Overall, how easy or difficult was Task 3?'),
+    DIFFICULTY,
     N_('What did you base your decision on, and what was missing? (Optional)'),
     options([
         N_('Use a model, and I created a prediction setup'),

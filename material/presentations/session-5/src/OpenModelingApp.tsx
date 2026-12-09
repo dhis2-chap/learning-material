@@ -69,23 +69,56 @@ const showSigningIn = (tab: Window) => {
     }
 };
 
+/** Where a button leads for this participant: the training DHIS2's login and the address in the Modeling App. */
+const resolve = async (target: AppTarget, label: string) => {
+    const step = target === 'evaluate' || target === 'model' ? target : undefined;
+    const [login, setup] = await Promise.all([fetchLogin(), step ? fetchSetup(label, step) : undefined]);
+    const base = login?.url ?? TRAINING_DHIS2;
+    return { login, setup, base, url: appLink(base, target, decisionName(label), setup === 'none' ? undefined : setup) };
+};
+
+/**
+ * Copies a text, also when it is only known after a request: Safari copies only during the click, which a
+ * ClipboardItem made from a promise counts as. Resolves to whether it was copied.
+ */
+const copyLater = async (text: Promise<string>) => {
+    try {
+        if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+            await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(value => new Blob([value], { type: 'text/plain' })) })]);
+            return true;
+        }
+    } catch {
+        // Try the plain way below.
+    }
+    try {
+        await navigator.clipboard.writeText(await text);
+        return true;
+    } catch {
+        return false;
+    }
+};
+
 /**
  * Signs the participant in to the training DHIS2 with the shared login and opens the Modeling App in a new tab, as
  * chap.dhis2.org's "Try the demo" does. It works where this site and DHIS2 are on the same site (chap-sandbox.dhis2.org
  * and climate.im.dhis2.org); elsewhere, as on localhost, the browser drops DHIS2's cookie and the login is shown instead.
+ * "Copy link" copies the same address, for another tab or browser; it does not sign in.
  */
-export const OpenModelingApp = ({ target }: { target: AppTarget }) => {
+export const OpenModelingApp = ({ target, text }: { target: AppTarget; text?: string }) => {
     const exporting = useExporting();
     const [label] = usePracticeLabel();
     const [status, setStatus] = useState('');
     const [busy, setBusy] = useState(false);
     const decision = decisionName(label);
+    const signInText = (login: Login | null) => login
+        ? i18n.t('Sign in there with username {{username}} and password {{password}}, then press this button again.', { username: login.username, password: login.password })
+        : i18n.t('Sign in there with the login in your invitation, then press this button again.');
 
     const open = async () => {
         // Opened during the click, so pop-up blockers let it through; it moves to the app once signed in.
         const tab = window.open('about:blank', '_blank');
         if (!tab) {
-            setStatus(i18n.t('Your browser blocked the new tab. Allow pop-ups for this site and try again.'));
+            setStatus(i18n.t('Your browser blocked the new tab. Allow pop-ups for this site and try again, or copy the link.'));
             return;
         }
         showSigningIn(tab);
@@ -93,32 +126,41 @@ export const OpenModelingApp = ({ target }: { target: AppTarget }) => {
         if (target === 'new') void navigator.clipboard?.writeText(decision).catch(() => undefined);
         setBusy(true);
         setStatus(i18n.t('Signing you in…'));
-        const step = target === 'evaluate' || target === 'model' ? target : undefined;
-        const [login, setup] = await Promise.all([fetchLogin(), step ? fetchSetup(label, step) : undefined]);
-        const base = login?.url ?? TRAINING_DHIS2;
+        const { login, setup, base, url } = await resolve(target, label);
         const signedIn = login && sameSite(window.location.hostname, new URL(base).hostname) ? await signIn(login) : false;
         const opened = target === 'new'
             ? i18n.t('Opened in a new tab, with “Decision to support” filled in as “{{decision}}”.', { decision })
             : setup === 'none'
                 ? i18n.t('Nothing under {{label}} yet, so the list of setups opened in a new tab. Start with Task 1.', { label })
                 : i18n.t('Opened in a new tab.');
-        setStatus(signedIn
-            ? opened
-            : login
-                ? i18n.t('Sign in there with username {{username}} and password {{password}}, then press this button again.', { username: login.username, password: login.password })
-                : i18n.t('Sign in there with the login in your invitation, then press this button again.'));
-        tab.location.href = appLink(base, target, decision, setup === 'none' ? undefined : setup);
+        setStatus(signedIn ? opened : signInText(login));
+        tab.location.href = url;
         setBusy(false);
     };
 
+    const copy = async () => {
+        const link = resolve(target, label);
+        const copied = await copyLater(link.then(({ url }) => url));
+        const { login, url } = await link;
+        const hint = login
+            ? i18n.t('If DHIS2 asks you to sign in, use username {{username}} and password {{password}}.', { username: login.username, password: login.password })
+            : i18n.t('If DHIS2 asks you to sign in, use the login in your invitation.');
+        // The address is not put into a translated text, which would escape its “&”.
+        setStatus(copied
+            ? `${i18n.t('Link copied. Paste it in the address bar of a new tab.')} ${hint}`
+            : `${i18n.t('Could not copy. Copy this link yourself:')} ${url} ${hint}`);
+    };
+
+    const shown = text ?? buttonText(target);
     if (exporting) {
-        return <p className="open-app"><span className="button button-primary">{buttonText(target)}</span></p>;
+        return <p className="open-app"><span className="button button-primary">{shown}</span></p>;
     }
     return (
         <p className="open-app">
             <button type="button" className="button button-primary" disabled={busy} onClick={() => void open()}>
-                {buttonText(target)}
+                {shown}
             </button>
+            <button type="button" className="button" onClick={() => void copy()}>{i18n.t('Copy link')}</button>
             <span className="open-app-status" aria-live="polite">{status}</span>
         </p>
     );

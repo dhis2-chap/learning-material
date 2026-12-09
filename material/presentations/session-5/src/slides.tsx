@@ -262,6 +262,7 @@ export const presentation: Presentation = {
                     <Heading kicker={i18n.t('After Task 2')} title={i18n.t('Look through your evaluation')}
                         lede={i18n.t('What each model forecast in your evaluation, against the cases that were reported. Look at a few provinces, and at less notice, before you answer the questions on the next slide.')} />
                     <EvaluationPlot />
+                    <OpenModelingApp target="evaluate" text={i18n.t('Open your evaluation in the Modeling App')} />
                 </>
             ),
         },
@@ -288,6 +289,7 @@ export const presentation: Presentation = {
                         lede={i18n.t('Look again at the evaluation of the better of the two models. Would you use it to tell you when to get extra staff ready?')} />
                     <Goals items={[
                         i18n.t('Does it beat the baseline?'),
+                        rich(i18n.t('How much of its lead is expected on new data? See <strong>Selection bias</strong> under the evaluation table.')),
                         i18n.t('How do its evaluation plots look to you?'),
                         i18n.t('Does it seem good enough to be a candidate for actual predictions?'),
                     ]} />
