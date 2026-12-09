@@ -9,7 +9,7 @@ import { OPEN_QUESTION as SESSION_2_OPEN, RESULT_QUESTIONS as SESSION_2_QUESTION
 import { ALL_QUESTIONS as PREPARATION_QUIZ, CLOSING_QUESTION as PREPARATION_GOAL, OPEN_QUESTIONS as PREPARATION_OPEN, POLL_QUESTIONS as PREPARATION_POLLS } from '@learning-material/seminar-preparation-quiz/questions';
 import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/guided-setup/questions';
 import { ProgressTable } from './ProgressTable';
-import { RECAP_QUESTIONS as SESSION_5_INTRO_QUIZ, WHEN_QUESTION as SESSION_5_INTRO_WHEN } from '@learning-material/session-5-intro/questions';
+import { BACKTEST_QUESTIONS as SESSION_5_INTRO_QUIZ, WHEN_QUESTION as SESSION_5_INTRO_WHEN } from '@learning-material/session-5-intro/questions';
 import { OPEN_QUESTIONS as SESSION_5_COMMENTS, RESULT_QUESTIONS as SESSION_5_POLLS } from '@learning-material/session-5/questions';
 
 /**

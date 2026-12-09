@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-09T10:56:06.192Z\n"
+"POT-Creation-Date: 2026-12-09T11:00:03.217Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -14595,6 +14595,86 @@ msgid "Prediction setup created"
 msgstr "Prediction setup created"
 
 #: material/presentations/session-5/src/questions.ts
+msgid ""
+"Your province needs four weeks to get extra staff ready. With weekly data, "
+"how many forecast periods should the evaluation have?"
+msgstr ""
+"Your province needs four weeks to get extra staff ready. With weekly data, "
+"how many forecast periods should the evaluation have?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"One week ahead is less notice than you need. The evaluation would only "
+"score forecasts one week ahead."
+msgstr ""
+"One week ahead is less notice than you need. The evaluation would only "
+"score forecasts one week ahead."
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Forecast as far ahead as the decision needs: four weeks of notice, so four "
+"periods."
+msgstr ""
+"Forecast as far ahead as the decision needs: four weeks of notice, so four "
+"periods."
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"More than the decision needs. Forecasts further ahead are usually less "
+"certain, and Chap needs more splits to estimate selection bias."
+msgstr ""
+"More than the decision needs. Forecasts further ahead are usually less "
+"certain, and Chap needs more splits to estimate selection bias."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "What do you get from more splits?"
+msgstr "What do you get from more splits?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "More forecasts to score, so one lucky stretch counts for less"
+msgstr "More forecasts to score, so one lucky stretch counts for less"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Each split adds forecasts to compare with what was reported. More splits "
+"also take longer to run."
+msgstr ""
+"Each split adds forecasts to compare with what was reported. More splits "
+"also take longer to run."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Forecasts further ahead"
+msgstr "Forecasts further ahead"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"That is the forecast periods. Every split forecasts the same number of "
+"periods."
+msgstr ""
+"That is the forecast periods. Every split forecasts the same number of "
+"periods."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "A model trained more often"
+msgstr "A model trained more often"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"That is the number of training runs. With 1, the model is trained once, "
+"however many splits there are."
+msgstr ""
+"That is the number of training runs. With 1, the model is trained once, "
+"however many splits there are."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "A faster evaluation"
+msgstr "A faster evaluation"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "More splits take longer to run, not shorter."
+msgstr "More splits take longer to run, not shorter."
+
+#: material/presentations/session-5/src/questions.ts
 msgid "Finished without the hints"
 msgstr "Finished without the hints"
 
@@ -14904,6 +14984,12 @@ msgstr "Task {{task}} of {{total}}"
 
 #: material/presentations/session-5/src/slides.tsx
 #: material/presentations/session-5-intro/src/slides.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Backtest parameters"
+msgstr "Backtest parameters"
+
+#: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
 #: material/quiz/seminar-preparation-quiz/src/slides.tsx
 msgid "Question {{number}} of {{total}}"
 msgstr "Question {{number}} of {{total}}"
@@ -14958,12 +15044,8 @@ msgstr ""
 "without your name."
 
 #: material/presentations/session-5/src/slides.tsx
-msgid ""
-"<strong>Recap.</strong> Three ideas from earlier sessions, and three "
-"questions to check them."
-msgstr ""
-"<strong>Recap.</strong> Three ideas from earlier sessions, and three "
-"questions to check them."
+msgid "<strong>Recap.</strong> Three ideas from earlier sessions."
+msgstr "<strong>Recap.</strong> Three ideas from earlier sessions."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -14975,13 +15057,13 @@ msgstr ""
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"<strong>Task 2, two models.</strong> Evaluate two models in the Modeling "
-"App, compare them with a simple baseline model, and answer a few questions "
-"on the results."
+"<strong>Task 2, two models.</strong> See what the backtest parameters do. "
+"Then evaluate two models in the Modeling App, compare them with a simple "
+"baseline model, and answer a few questions on the results."
 msgstr ""
-"<strong>Task 2, two models.</strong> Evaluate two models in the Modeling "
-"App, compare them with a simple baseline model, and answer a few questions "
-"on the results."
+"<strong>Task 2, two models.</strong> See what the backtest parameters do. "
+"Then evaluate two models in the Modeling App, compare them with a simple "
+"baseline model, and answer a few questions on the results."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
@@ -15048,10 +15130,10 @@ msgstr "Recap of earlier sessions"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "Three ideas the tasks build on: the model terms, what a backtest does, and "
-"the four baseline models. Then three questions to check them."
+"the four baseline models."
 msgstr ""
 "Three ideas the tasks build on: the model terms, what a backtest does, and "
-"the four baseline models. Then three questions to check them."
+"the four baseline models."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Start of Task 1"
@@ -15152,10 +15234,12 @@ msgstr "Evaluate two models"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "Your data is in. First, the settings Chap needs to test a model on past "
-"data: the pictures use months, so read each month as a week. Then the task."
+"data, and two questions on them. The pictures use months: read each month "
+"as a week. Then the task."
 msgstr ""
 "Your data is in. First, the settings Chap needs to test a model on past "
-"data: the pictures use months, so read each month as a week. Then the task."
+"data, and two questions on them. The pictures use months: read each month "
+"as a week. Then the task."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Task 2 of 3 · In the Modeling App"
@@ -15593,12 +15677,24 @@ msgid "Part 1: Recap"
 msgstr "Part 1: Recap"
 
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid "Three ideas the tasks build on, then three questions to check them."
-msgstr "Three ideas the tasks build on, then three questions to check them."
+msgid "Three ideas the tasks build on."
+msgstr "Three ideas the tasks build on."
 
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid "Part 2: How Session 5 works"
-msgstr "Part 2: How Session 5 works"
+msgid "Part 2: Backtest parameters"
+msgstr "Part 2: Backtest parameters"
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid ""
+"The settings you choose in Task 2 to test the models on past data. The "
+"pictures use months: read each month as a week."
+msgstr ""
+"The settings you choose in Task 2 to test the models on past data. The "
+"pictures use months: read each month as a week."
+
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Part 3: How Session 5 works"
+msgstr "Part 3: How Session 5 works"
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid "A session you do on your own, in the Modeling App."
@@ -15648,8 +15744,8 @@ msgstr ""
 "workbook can bring your label back."
 
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid "Part 3: Your feedback"
-msgstr "Part 3: Your feedback"
+msgid "Part 4: Your feedback"
+msgstr "Part 4: Your feedback"
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid "What we want to hear from you, and where to get help."
@@ -15696,10 +15792,12 @@ msgstr ""
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid ""
 "Open until 15 December. About 45 minutes, plus waiting while Chap runs your "
-"evaluation. You can skip the workbook’s recap: we just did it."
+"evaluation. You can skip the workbook’s recap and backtest parameters: we "
+"just did them."
 msgstr ""
 "Open until 15 December. About 45 minutes, plus waiting while Chap runs your "
-"evaluation. You can skip the workbook’s recap: we just did it."
+"evaluation. You can skip the workbook’s recap and backtest parameters: we "
+"just did them."
 
 #: material/metrics/crps/src/slides.tsx
 msgid "Close and sharp"
@@ -16996,10 +17094,6 @@ msgstr[1] ""
 #: material/guides/backtest-parameters/src/BacktestGrid.tsx
 msgid "Three years of data is too short for these values."
 msgstr "Three years of data is too short for these values."
-
-#: material/guides/backtest-parameters/src/slides.tsx
-msgid "Backtest parameters"
-msgstr "Backtest parameters"
 
 #: material/guides/backtest-parameters/src/slides.tsx
 #: material/guides/signals-on-dhis2-dashboards/src/slides.tsx

@@ -6,7 +6,7 @@ import {
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
 import { presentation as backtestParameters } from '@learning-material/backtest-parameters/slides';
-import { CONCEPT_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, FORMAT_FEEDBACK, REQUESTS, RESULTS, SETUP_FEEDBACK } from './questions';
+import { BACKTEST_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, FORMAT_FEEDBACK, REQUESTS, RESULTS, SETUP_FEEDBACK } from './questions';
 import { DecisionName, LabelPicker } from './LabelPicker';
 import { OpenModelingApp } from './OpenModelingApp';
 import { EvaluationPlot } from './EvaluationPlot';
@@ -105,12 +105,12 @@ function taskStart(part: number, task: number, title: string, heading: string, t
 }
 
 /** One question a slide, saved under its id, so trainers see which ideas were clear before people tried the app. */
-const conceptQuiz = (questions: QuizQuestion[]): Slide[] => questions.map((question, index) => ({
-    title: `Check the ideas: question ${index + 1}`,
-    part: 0,
+const backtestQuiz = (questions: QuizQuestion[]): Slide[] => questions.map((question, index) => ({
+    title: `Backtest parameters: question ${index + 1}`,
+    part: 2,
     content: () => (
         <>
-            <Heading kicker={i18n.t('Recap')} title={i18n.t('Question {{number}} of {{total}}', { number: index + 1, total: questions.length })} />
+            <Heading kicker={i18n.t('Backtest parameters')} title={i18n.t('Question {{number}} of {{total}}', { number: index + 1, total: questions.length })} />
             <Quiz id={question.id} question={question.question} options={question.options} />
         </>
     ),
@@ -155,9 +155,9 @@ export const presentation: Presentation = {
                     <Heading title={i18n.t('This session step by step')}
                         lede={i18n.t('About 45 minutes, plus waiting while Chap runs your evaluation. After each task, tell us how it went, even if you stopped. Your answers reach the team without your name.')} />
                     <Goals items={[
-                        rich(i18n.t('<strong>Recap.</strong> Three ideas from earlier sessions, and three questions to check them.')),
+                        rich(i18n.t('<strong>Recap.</strong> Three ideas from earlier sessions.')),
                         rich(i18n.t('<strong>Task 1, the data.</strong> Bring in the weekly dengue cases of every province, with what the models need.')),
-                        rich(i18n.t('<strong>Task 2, two models.</strong> Evaluate two models in the Modeling App, compare them with a simple baseline model, and answer a few questions on the results.')),
+                        rich(i18n.t('<strong>Task 2, two models.</strong> See what the backtest parameters do. Then evaluate two models in the Modeling App, compare them with a simple baseline model, and answer a few questions on the results.')),
                         rich(i18n.t('<strong>Task 3, the decision.</strong> Decide whether one of them is good enough to use, and if so, create a prediction setup.')),
                         rich(i18n.t('<strong>If you want, try more on your own.</strong> For example more climate covariates, also from Open Geo Service.')),
                     ]} />
@@ -197,12 +197,11 @@ export const presentation: Presentation = {
             kind: 'section',
             part: 0,
             content: () => <SectionSlide part={0} of={PARTS.length} title={i18n.t('Recap')}
-                question={i18n.t('Three ideas the tasks build on: the model terms, what a backtest does, and the four baseline models. Then three questions to check them.')} />,
+                question={i18n.t('Three ideas the tasks build on: the model terms, what a backtest does, and the four baseline models.')} />,
         },
         ...takeSlides(session2, ['The model terms in one picture'], 0),
         ...takeSlides(backtestParameters, ['What a backtest does'], 0),
         ...takeSlides(session1, ['Four baseline models'], 0),
-        ...conceptQuiz(CONCEPT_QUESTIONS),
         taskStart(1, 1, N_('Start of Task 1'), N_('Bring in the data'),
             N_('The recap is done and the tasks start. You do each task in the Modeling App, then come back to this workbook to check it and tell us how it went.')),
         {
@@ -229,8 +228,9 @@ export const presentation: Presentation = {
             N_('This is what Chap saved from your import. Fix what is marked in the Modeling App, then check again.')),
         feedbackSlide(1, N_('How did the data import go?'), DATA_FEEDBACK),
         taskStart(2, 2, N_('Start of Task 2'), N_('Evaluate two models'),
-            N_('Your data is in. First, the settings Chap needs to test a model on past data: the pictures use months, so read each month as a week. Then the task.')),
+            N_('Your data is in. First, the settings Chap needs to test a model on past data, and two questions on them. The pictures use months: read each month as a week. Then the task.')),
         ...takeSlides(backtestParameters, ['Forecast periods', 'Number of splits', 'Step between splits', 'Number of training runs', 'Try the backtest parameters', 'Enough splits to estimate selection bias'], 2),
+        ...backtestQuiz(BACKTEST_QUESTIONS),
         {
             title: N_('Evaluate two models'),
             part: 2,

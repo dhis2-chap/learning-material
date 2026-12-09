@@ -4,10 +4,10 @@
 title: "Introduction to Session 5"
 label: "Session 5 · Introduction"
 # kind: practice # or guide, tool; leave out for slides
-summary: "A live introduction to the self-paced Session 5: a recap, how the session works, and what we want your feedback on."
+summary: "A live introduction to the self-paced Session 5: a recap, the backtest parameters you choose in Task 2, how the session works, and what we want your feedback on."
 audience: [district-health-officer, hmis-staff, epidemiologist, implementer]
 level: intro
-duration: 15 # minutes
+duration: 20 # minutes
 delivery: [live]
 data: chap
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from

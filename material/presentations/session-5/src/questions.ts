@@ -1,9 +1,31 @@
 import type { QuizQuestion } from '@learning-material/deck';
 import { N_ } from '@learning-material/deck/i18n';
-import { QUESTIONS as SESSION_1 } from '@learning-material/session-1-practice/questions';
 
-/** Three questions on the ideas the tasks need, from the Session 1 practice. Saved here under their own ids. */
-export const CONCEPT_QUESTIONS: QuizQuestion[] = [SESSION_1.packageOrConfigured, SESSION_1.whatModelSees, SESSION_1.flatAtUsualLevel];
+/**
+ * Two questions on the backtest parameters, after their slides and before Task 2. The live introduction asks them too,
+ * under its own ids. Keep ids and option order stable after the session opens.
+ */
+export const BACKTEST_QUESTIONS: QuizQuestion[] = [
+    {
+        id: 'backtest-forecast-periods',
+        question: N_('Your province needs four weeks to get extra staff ready. With weekly data, how many forecast periods should the evaluation have?'),
+        options: [
+            { label: '1', explanation: N_('One week ahead is less notice than you need. The evaluation would only score forecasts one week ahead.') },
+            { label: '4', correct: true, explanation: N_('Forecast as far ahead as the decision needs: four weeks of notice, so four periods.') },
+            { label: '12', explanation: N_('More than the decision needs. Forecasts further ahead are usually less certain, and Chap needs more splits to estimate selection bias.') },
+        ],
+    },
+    {
+        id: 'backtest-more-splits',
+        question: N_('What do you get from more splits?'),
+        options: [
+            { label: N_('More forecasts to score, so one lucky stretch counts for less'), correct: true, explanation: N_('Each split adds forecasts to compare with what was reported. More splits also take longer to run.') },
+            { label: N_('Forecasts further ahead'), explanation: N_('That is the forecast periods. Every split forecasts the same number of periods.') },
+            { label: N_('A model trained more often'), explanation: N_('That is the number of training runs. With 1, the model is trained once, however many splits there are.') },
+            { label: N_('A faster evaluation'), explanation: N_('More splits take longer to run, not shorter.') },
+        ],
+    },
+];
 
 const options = (labels: string[]) => labels.map(label => ({ label, explanation: '' }));
 const progress = options([
@@ -93,5 +115,5 @@ export const RESULTS = {
 };
 
 const tasks = [DATA_FEEDBACK, RESULTS, EVALUATION_FEEDBACK, SETUP_FEEDBACK, FORMAT_FEEDBACK, REQUESTS];
-export const RESULT_QUESTIONS = [...CONCEPT_QUESTIONS, ...tasks.flatMap(task => task.choices)];
+export const RESULT_QUESTIONS = [...BACKTEST_QUESTIONS, ...tasks.flatMap(task => task.choices)];
 export const OPEN_QUESTIONS = tasks.map(task => task.comment);

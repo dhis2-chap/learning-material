@@ -7,14 +7,15 @@ import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
 import { presentation as session5 } from '@learning-material/session-5/slides';
 import { presentation as backtestParameters } from '@learning-material/backtest-parameters/slides';
-import { RECAP_QUESTIONS, WHEN_QUESTION } from './questions';
+import { BACKTEST_QUESTIONS, WHEN_QUESTION } from './questions';
 
-// A live call before the self-paced Session 5: a recap, how the session works, what we want feedback on, and then
+// A live call before the self-paced Session 5: a recap, the backtest parameters people choose in Task 2, how the
+// session works, what we want feedback on, and then
 // people start the workbook while we stay on the call to help.
 
 const TITLE = N_('Introduction to Session 5');
 const LABEL = N_('Session 5 · Introduction');
-const PARTS = [N_('Recap'), N_('How Session 5 works'), N_('Your feedback')];
+const PARTS = [N_('Recap'), N_('Backtest parameters'), N_('How Session 5 works'), N_('Your feedback')];
 
 /** The workbook, by its short link, so it is easy to read off the screen and type. */
 const WORKBOOK = 'https://chap-sandbox.dhis2.org/learning-material/session-5/';
@@ -87,7 +88,7 @@ export const presentation: Presentation = {
     label: LABEL,
     title: TITLE,
     parts: PARTS,
-    live: [...RECAP_QUESTIONS, WHEN_QUESTION],
+    live: [...BACKTEST_QUESTIONS, WHEN_QUESTION],
     slides: [
         {
             title: TITLE,
@@ -120,18 +121,28 @@ export const presentation: Presentation = {
             kind: 'section',
             part: 0,
             content: () => <SectionSlide part={0} of={PARTS.length} title={i18n.t('Recap')}
-                question={i18n.t('Three ideas the tasks build on, then three questions to check them.')} />,
+                question={i18n.t('Three ideas the tasks build on.')} />,
         },
         ...takeSlides(session2, ['The model terms in one picture'], 0),
-        ...takeSlides(backtestParameters, ['What a backtest does'], 0),
         ...takeSlides(session1, ['Four baseline models'], 0),
-        ...RECAP_QUESTIONS.map((question, index): Slide => ({
-            title: `Recap: question ${index + 1}`,
-            part: 0,
+        ...takeSlides(backtestParameters, ['What a backtest does'], 0),
+
+        // Backtest parameters ----------------------------------------------------------------------------------------
+        {
+            title: N_('Part 2: Backtest parameters'),
+            kind: 'section',
+            part: 1,
+            content: () => <SectionSlide part={1} of={PARTS.length} title={i18n.t('Backtest parameters')}
+                question={i18n.t('The settings you choose in Task 2 to test the models on past data. The pictures use months: read each month as a week.')} />,
+        },
+        ...takeSlides(backtestParameters, ['Forecast periods', 'Number of splits', 'Step between splits', 'Number of training runs', 'Try the backtest parameters'], 1),
+        ...BACKTEST_QUESTIONS.map((question, index): Slide => ({
+            title: `Backtest parameters: question ${index + 1}`,
+            part: 1,
             live: [question],
             content: () => (
                 <>
-                    <Heading kicker={i18n.t('Recap')} title={i18n.t('Question {{number}} of {{total}}', { number: index + 1, total: RECAP_QUESTIONS.length })} />
+                    <Heading kicker={i18n.t('Backtest parameters')} title={i18n.t('Question {{number}} of {{total}}', { number: index + 1, total: BACKTEST_QUESTIONS.length })} />
                     <LivePoll question={question} />
                 </>
             ),
@@ -139,16 +150,16 @@ export const presentation: Presentation = {
 
         // How Session 5 works ----------------------------------------------------------------------------------------
         {
-            title: N_('Part 2: How Session 5 works'),
+            title: N_('Part 3: How Session 5 works'),
             kind: 'section',
-            part: 1,
-            content: () => <SectionSlide part={1} of={PARTS.length} title={i18n.t('How Session 5 works')}
+            part: 2,
+            content: () => <SectionSlide part={2} of={PARTS.length} title={i18n.t('How Session 5 works')}
                 question={i18n.t('A session you do on your own, in the Modeling App.')} />,
         },
-        pointsSlide(N_('A self-paced session'), 1, SELF_PACED),
+        pointsSlide(N_('A self-paced session'), 2, SELF_PACED),
         {
             title: N_('The decision support setup'),
-            part: 1,
+            part: 2,
             steps: STEPS.length - 1,
             content: ({ step }) => (
                 <>
@@ -158,8 +169,8 @@ export const presentation: Presentation = {
                 </>
             ),
         },
-        ...takeSlides(session5, ['How this session works'], 1),
-        pointsSlide(N_('Signing in, and your label'), 1, [
+        ...takeSlides(session5, ['How this session works'], 2),
+        pointsSlide(N_('Signing in, and your label'), 2, [
             N_('Everyone signs in to the same training DHIS2, with one shared login.'),
             N_('The workbook gives you a label, such as <strong>Pepper9168</strong>. It names your decision support setup and keeps your work apart from everyone else’s.'),
             N_('Use the same browser all the way through. Started in another browser? The workbook can bring your label back.'),
@@ -167,18 +178,18 @@ export const presentation: Presentation = {
 
         // Your feedback ----------------------------------------------------------------------------------------------
         {
-            title: N_('Part 3: Your feedback'),
+            title: N_('Part 4: Your feedback'),
             kind: 'section',
-            part: 2,
-            content: () => <SectionSlide part={2} of={PARTS.length} title={i18n.t('Your feedback')}
+            part: 3,
+            content: () => <SectionSlide part={3} of={PARTS.length} title={i18n.t('Your feedback')}
                 question={i18n.t('What we want to hear from you, and where to get help.')} />,
         },
-        pointsSlide(N_('What we want your feedback on'), 2, FEEDBACK,
+        pointsSlide(N_('What we want your feedback on'), 3, FEEDBACK,
             N_('The decision support setup comes from internal discussions. It is new and may change, and we want to develop it together with you. In Session 6, on 17 December, we go through what you told us.')),
-        pointsSlide(N_('If you get stuck'), 2, STUCK, N_('Telling us where you got stuck is useful feedback too.')),
+        pointsSlide(N_('If you get stuck'), 3, STUCK, N_('Telling us where you got stuck is useful feedback too.')),
         {
             title: N_('When will you do the tasks?'),
-            part: 2,
+            part: 3,
             live: [WHEN_QUESTION],
             content: () => (
                 <>
@@ -189,13 +200,13 @@ export const presentation: Presentation = {
         },
         {
             title: N_('Start now'),
-            part: 2,
+            part: 3,
             content: () => (
                 <>
                     <Heading title={i18n.t('Start now')}
                         lede={i18n.t('Open the workbook on your computer, in its own tab. We stay on the call: ask here if you get stuck.')} />
                     <p className="workbook-link"><a href={WORKBOOK} target="_blank" rel="noreferrer">{WORKBOOK_TEXT}</a></p>
-                    <Note>{i18n.t('Open until 15 December. About 45 minutes, plus waiting while Chap runs your evaluation. You can skip the workbook’s recap: we just did it.')}</Note>
+                    <Note>{i18n.t('Open until 15 December. About 45 minutes, plus waiting while Chap runs your evaluation. You can skip the workbook’s recap and backtest parameters: we just did them.')}</Note>
                 </>
             ),
         },
