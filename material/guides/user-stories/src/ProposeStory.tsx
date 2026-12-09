@@ -83,7 +83,7 @@ export const ProposeStory = () => {
                 <p className="note">
                     {rich(
                         i18n.t(
-                            'The issue opens on GitHub, filled in, for you to check and submit; you need a GitHub account. To make a pull request instead, copy the YAML, check the <code>id</code> (it can never be reused) and add it to <file>{{domain}}.yaml</file>. The team goes through proposals at its team meeting. For an idea that is not a story yet, <issue>open an issue</issue> in your own words.',
+                            'The issue opens on GitHub, filled in, for you to check and submit; you need a GitHub account. To make a pull request instead, copy the YAML, check the <code>id</code> (it can never be reused) and add it to <file>{{domain}}.yaml</file>. Anyone on the team can add it to the file. For an idea that is not a story yet, <issue>open an issue</issue> in your own words.',
                             { domain: proposal.domain },
                         ),
                         {

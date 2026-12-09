@@ -16,9 +16,17 @@ export const STATUSES = ['current', 'planned', 'proposed'] as const;
 export type Status = (typeof STATUSES)[number];
 
 export const STATUS_TEXT: Record<Status, string> = {
-    current: N_('Should work today'),
-    planned: N_('Where we want to get to'),
-    proposed: N_('Suggested, not yet decided'),
+    current: N_('We mean to support this today'),
+    planned: N_('We think we will support this'),
+    proposed: N_('The author is unsure and wants someone else to look at it'),
+};
+
+/** How sure we are that someone needs the story (`need`), and how much it matters (`importance`). */
+export const MARK_TEXT: Record<string, string> = {
+    observed: N_('We have seen someone who needs this'),
+    plausible: N_('We believe someone needs this'),
+    primary: N_('One of the few stories that matter most; tools check these'),
+    secondary: N_('A small group of users, or a side path'),
 };
 
 export interface StartsAt {
@@ -35,6 +43,10 @@ export interface Story {
     goal: string;
     /** Anything other than the three statuses in the README is shown as written. */
     status: Status | string;
+    /** `plausible` unless the file says `observed`. */
+    need: string;
+    /** `secondary` unless the file says `primary`. */
+    importance: string;
     startsAt: StartsAt[];
     doneWhen: string[];
     jira: string[];
@@ -78,6 +90,8 @@ export const parseStoryFile = (source: string, file: string): Story[] => {
                 reader: text(raw.reader),
                 goal,
                 status: text(raw.status) || 'proposed',
+                need: text(raw.need) || 'plausible',
+                importance: text(raw.importance) || 'secondary',
                 startsAt: list(raw.starts_at).flatMap(item => {
                     if (!item || typeof item !== 'object') return [];
                     const { repo, path } = item as Record<string, unknown>;
@@ -96,13 +110,16 @@ export interface StoryFilter {
     domain: string | null;
     status: string | null;
     query: string;
+    /** Only the primary stories. */
+    primary?: boolean;
 }
 
-export const filterStories = (stories: Story[], { domain, status, query }: StoryFilter): Story[] => {
+export const filterStories = (stories: Story[], { domain, status, query, primary }: StoryFilter): Story[] => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     return stories.filter(story => {
         if (domain && story.domain !== domain) return false;
         if (status && story.status !== status) return false;
+        if (primary && story.importance !== 'primary') return false;
         const haystack = [story.id, story.reader, story.goal, story.notes, ...story.doneWhen, ...story.jira].join(' ').toLowerCase();
         return words.every(word => haystack.includes(word));
     });
@@ -170,7 +187,7 @@ export const proposalYaml = (proposal: Proposal): string => {
 const newIssue = (title: string, body: string): string =>
     `${REPO_URL}/issues/new?${new URLSearchParams({ title, body }).toString()}`;
 
-/** A new issue with the proposal in the body, ready for the team meeting. */
+/** A new issue with the proposal in the body, for someone on the team to add to the file. */
 export const proposalIssueUrl = (proposal: Proposal): string =>
     newIssue(
         `Proposed story: ${proposal.reader.trim() || 'someone'} wants to ${proposal.goal.trim() || '…'}`,

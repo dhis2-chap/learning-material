@@ -1,17 +1,22 @@
 import { Card, Cards, Heading, i18n, N_, rich, TitleSlide, type Presentation } from '@learning-material/deck';
 import { Fragment } from 'react';
 import { ProposeStory } from './ProposeStory';
-import { StatusBadge, StoryBrowser } from './StoryBrowser';
+import { MarkBadge, StatusBadge, StoryBrowser } from './StoryBrowser';
 import { REPO_URL } from './stories';
 
 const TITLE = N_('User stories');
 const LABEL = N_('Guide');
 const PARTS = [N_('How a story is written'), N_('The stories'), N_('Propose a story')];
 
-const LIFECYCLE = [
-    { status: 'proposed', text: N_('Someone suggests a story, in a pull request or an issue, and says who asked for it and why.') },
-    { status: 'planned', text: N_('Accepted at the team meeting, but not true yet. It becomes current when the work is done.') },
-    { status: 'current', text: N_('Should work today, and docs-review checks it against the docs. An accepted story that already works comes straight here.') },
+const STATUS_STEPS = [
+    { status: 'proposed', text: N_('The author is unsure about the story and wants someone else to look at it. Never required: a story can go in as planned or current at once.') },
+    { status: 'planned', text: N_('We think we will support this. It becomes current when the work is done.') },
+    { status: 'current', text: N_('We mean to support this today.') },
+];
+
+const MARKS = [
+    { mark: 'observed', text: N_('We have seen someone who needs this, at a workshop or in a request from a country. Without it a story is plausible: we believe someone needs it.') },
+    { mark: 'primary', text: N_('One of the few stories that matter most, ten at the most. The primary stories that are current are the ones docs-review checks against the docs. Without it a story is secondary.') },
 ];
 
 export const presentation: Presentation = {
@@ -53,7 +58,7 @@ export const presentation: Presentation = {
                         <Card title={i18n.t('Starts at')}>
                             <p>
                                 {i18n.t(
-                                    'The pages where the reader starts, in order. Tools walk through the docs from there as that reader. Not always known yet for planned and proposed stories.',
+                                    'The pages where the reader starts, in order. Tools walk through the docs from there as that reader. Required only for primary stories that are current.',
                                 )}
                             </p>
                         </Card>
@@ -65,16 +70,16 @@ export const presentation: Presentation = {
             ),
         },
         {
-            title: N_('From proposed to current'),
+            title: N_('What we say about a story'),
             part: 0,
             content: () => (
                 <>
                     <Heading
-                        title={i18n.t('From proposed to current')}
-                        lede={i18n.t('A story is never closed. Once it works, it stays and should keep working.')}
+                        title={i18n.t('What we say about a story')}
+                        lede={i18n.t('A story that may be wrong is better than no story. Anyone on the team can add, rewrite or delete one; nobody has to approve it.')}
                     />
                     <div className="flow">
-                        {LIFECYCLE.map((step, index) => (
+                        {STATUS_STEPS.map((step, index) => (
                             <Fragment key={step.status}>
                                 {index > 0 && <span className="flow-arrow" aria-hidden="true">→</span>}
                                 <div className="flow-step">
@@ -84,7 +89,14 @@ export const presentation: Presentation = {
                             </Fragment>
                         ))}
                     </div>
-                    <p className="note">{i18n.t('A proposal the team drops is closed with a reason. If it was already in a file as proposed, it is deleted.')}</p>
+                    <div className="flow">
+                        {MARKS.map(step => (
+                            <div className="flow-step" key={step.mark}>
+                                <p><MarkBadge mark={step.mark} /></p>
+                                <p>{i18n.t(step.text)}</p>
+                            </div>
+                        ))}
+                    </div>
                 </>
             ),
         },
@@ -105,7 +117,7 @@ export const presentation: Presentation = {
                 <>
                     <Heading
                         title={i18n.t('Propose a story')}
-                        lede={i18n.t('Anyone can propose a story. Fill in what you know; the team adds the rest.')}
+                        lede={i18n.t('Anyone can propose a story. Fill in what you know; the team adds the rest. If you are on the team, add it to the file directly.')}
                     />
                     <ProposeStory />
                 </>
@@ -121,7 +133,7 @@ export const presentation: Presentation = {
                         <li>
                             {rich(
                                 i18n.t(
-                                    'The stories are YAML files in <link>dhis2-chap/user-stories</link>, one per domain. Each team owns its file. Its README explains the format and how a proposal becomes a story.',
+                                    'The stories are YAML files in <link>dhis2-chap/user-stories</link>, one per domain. Each team owns its file. Its README explains the format and how to add or change a story.',
                                 ),
                                 { link: <a href={REPO_URL} target="_blank" rel="noreferrer" /> },
                             )}

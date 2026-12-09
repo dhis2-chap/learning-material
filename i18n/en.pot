@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-09T11:00:03.217Z\n"
+"POT-Creation-Date: 2026-12-09T11:04:28.428Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -17759,16 +17759,16 @@ msgid ""
 "The issue opens on GitHub, filled in, for you to check and submit; you need "
 "a GitHub account. To make a pull request instead, copy the YAML, check the "
 "<code>id</code> (it can never be reused) and add it to "
-"<file>{{domain}}.yaml</file>. The team goes through proposals at its team "
-"meeting. For an idea that is not a story yet, <issue>open an issue</issue> "
-"in your own words."
+"<file>{{domain}}.yaml</file>. Anyone on the team can add it to the file. "
+"For an idea that is not a story yet, <issue>open an issue</issue> in your "
+"own words."
 msgstr ""
 "The issue opens on GitHub, filled in, for you to check and submit; you need "
 "a GitHub account. To make a pull request instead, copy the YAML, check the "
 "<code>id</code> (it can never be reused) and add it to "
-"<file>{{domain}}.yaml</file>. The team goes through proposals at its team "
-"meeting. For an idea that is not a story yet, <issue>open an issue</issue> "
-"in your own words."
+"<file>{{domain}}.yaml</file>. Anyone on the team can add it to the file. "
+"For an idea that is not a story yet, <issue>open an issue</issue> in your "
+"own words."
 
 #: material/guides/user-stories/src/StoryBrowser.tsx
 msgid "Reader not named"
@@ -17820,8 +17820,8 @@ msgid "Status"
 msgstr "Status"
 
 #: material/guides/user-stories/src/StoryBrowser.tsx
-msgid "No story matches. Clear the search or pick another status."
-msgstr "No story matches. Clear the search or pick another status."
+msgid "No story matches. Clear the search or the filters."
+msgstr "No story matches. Clear the search or the filters."
 
 #: material/guides/user-stories/src/StoryBrowser.tsx
 msgid ""
@@ -17853,27 +17853,37 @@ msgstr "Propose a story"
 
 #: material/guides/user-stories/src/slides.tsx
 msgid ""
-"Someone suggests a story, in a pull request or an issue, and says who asked "
-"for it and why."
+"The author is unsure about the story and wants someone else to look at it. "
+"Never required: a story can go in as planned or current at once."
 msgstr ""
-"Someone suggests a story, in a pull request or an issue, and says who asked "
-"for it and why."
+"The author is unsure about the story and wants someone else to look at it. "
+"Never required: a story can go in as planned or current at once."
+
+#: material/guides/user-stories/src/slides.tsx
+msgid "We think we will support this. It becomes current when the work is done."
+msgstr "We think we will support this. It becomes current when the work is done."
+
+#: material/guides/user-stories/src/slides.tsx
+msgid "We mean to support this today."
+msgstr "We mean to support this today."
 
 #: material/guides/user-stories/src/slides.tsx
 msgid ""
-"Accepted at the team meeting, but not true yet. It becomes current when the "
-"work is done."
+"We have seen someone who needs this, at a workshop or in a request from a "
+"country. Without it a story is plausible: we believe someone needs it."
 msgstr ""
-"Accepted at the team meeting, but not true yet. It becomes current when the "
-"work is done."
+"We have seen someone who needs this, at a workshop or in a request from a "
+"country. Without it a story is plausible: we believe someone needs it."
 
 #: material/guides/user-stories/src/slides.tsx
 msgid ""
-"Should work today, and docs-review checks it against the docs. An accepted "
-"story that already works comes straight here."
+"One of the few stories that matter most, ten at the most. The primary "
+"stories that are current are the ones docs-review checks against the docs. "
+"Without it a story is secondary."
 msgstr ""
-"Should work today, and docs-review checks it against the docs. An accepted "
-"story that already works comes straight here."
+"One of the few stories that matter most, ten at the most. The primary "
+"stories that are current are the ones docs-review checks against the docs. "
+"Without it a story is secondary."
 
 #: material/guides/user-stories/src/slides.tsx
 msgid "User stories for Chap and the climate data tools"
@@ -17928,12 +17938,12 @@ msgstr ""
 #: material/guides/user-stories/src/slides.tsx
 msgid ""
 "The pages where the reader starts, in order. Tools walk through the docs "
-"from there as that reader. Not always known yet for planned and proposed "
-"stories."
+"from there as that reader. Required only for primary stories that are "
+"current."
 msgstr ""
 "The pages where the reader starts, in order. Tools walk through the docs "
-"from there as that reader. Not always known yet for planned and proposed "
-"stories."
+"from there as that reader. Required only for primary stories that are "
+"current."
 
 #: material/guides/user-stories/src/slides.tsx
 msgid ""
@@ -17944,20 +17954,16 @@ msgstr ""
 "import runs again the next night without manual steps”."
 
 #: material/guides/user-stories/src/slides.tsx
-msgid "From proposed to current"
-msgstr "From proposed to current"
-
-#: material/guides/user-stories/src/slides.tsx
-msgid "A story is never closed. Once it works, it stays and should keep working."
-msgstr "A story is never closed. Once it works, it stays and should keep working."
+msgid "What we say about a story"
+msgstr "What we say about a story"
 
 #: material/guides/user-stories/src/slides.tsx
 msgid ""
-"A proposal the team drops is closed with a reason. If it was already in a "
-"file as proposed, it is deleted."
+"A story that may be wrong is better than no story. Anyone on the team can "
+"add, rewrite or delete one; nobody has to approve it."
 msgstr ""
-"A proposal the team drops is closed with a reason. If it was already in a "
-"file as proposed, it is deleted."
+"A story that may be wrong is better than no story. Anyone on the team can "
+"add, rewrite or delete one; nobody has to approve it."
 
 #: material/guides/user-stories/src/slides.tsx
 msgid "All stories"
@@ -17968,8 +17974,12 @@ msgid "Filter by domain and status, or search."
 msgstr "Filter by domain and status, or search."
 
 #: material/guides/user-stories/src/slides.tsx
-msgid "Anyone can propose a story. Fill in what you know; the team adds the rest."
-msgstr "Anyone can propose a story. Fill in what you know; the team adds the rest."
+msgid ""
+"Anyone can propose a story. Fill in what you know; the team adds the rest. "
+"If you are on the team, add it to the file directly."
+msgstr ""
+"Anyone can propose a story. Fill in what you know; the team adds the rest. "
+"If you are on the team, add it to the file directly."
 
 #: material/guides/user-stories/src/slides.tsx
 msgid "Where the stories live"
@@ -17978,28 +17988,44 @@ msgstr "Where the stories live"
 #: material/guides/user-stories/src/slides.tsx
 msgid ""
 "The stories are YAML files in <link>dhis2-chap/user-stories</link>, one per "
-"domain. Each team owns its file. Its README explains the format and how a "
-"proposal becomes a story."
+"domain. Each team owns its file. Its README explains the format and how to "
+"add or change a story."
 msgstr ""
 "The stories are YAML files in <link>dhis2-chap/user-stories</link>, one per "
-"domain. Each team owns its file. Its README explains the format and how a "
-"proposal becomes a story."
+"domain. Each team owns its file. Its README explains the format and how to "
+"add or change a story."
 
 #: material/guides/user-stories/src/slides.tsx
 msgid "When a story links to Jira, the background and discussion are there."
 msgstr "When a story links to Jira, the background and discussion are there."
 
 #: material/guides/user-stories/src/stories.ts
-msgid "Should work today"
-msgstr "Should work today"
+msgid "We mean to support this today"
+msgstr "We mean to support this today"
 
 #: material/guides/user-stories/src/stories.ts
-msgid "Where we want to get to"
-msgstr "Where we want to get to"
+msgid "We think we will support this"
+msgstr "We think we will support this"
 
 #: material/guides/user-stories/src/stories.ts
-msgid "Suggested, not yet decided"
-msgstr "Suggested, not yet decided"
+msgid "The author is unsure and wants someone else to look at it"
+msgstr "The author is unsure and wants someone else to look at it"
+
+#: material/guides/user-stories/src/stories.ts
+msgid "We have seen someone who needs this"
+msgstr "We have seen someone who needs this"
+
+#: material/guides/user-stories/src/stories.ts
+msgid "We believe someone needs this"
+msgstr "We believe someone needs this"
+
+#: material/guides/user-stories/src/stories.ts
+msgid "One of the few stories that matter most; tools check these"
+msgstr "One of the few stories that matter most; tools check these"
+
+#: material/guides/user-stories/src/stories.ts
+msgid "A small group of users, or a side path"
+msgstr "A small group of users, or a side path"
 
 #: material/guides/user-stories/src/stories.ts
 msgid "Modeling platform"

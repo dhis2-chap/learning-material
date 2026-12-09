@@ -17,6 +17,8 @@ const FILE = `
   reader: decision maker
   goal: see this period's prediction for my area
   status: planned
+  need: observed
+  importance: primary
   starts_at: []
   done_when:
     - the prediction is on a dashboard
@@ -41,6 +43,8 @@ describe('parseStoryFile', () => {
             reader: 'newcomer model developer',
             goal: 'get a first model running and evaluated with `chap eval`',
             status: 'current',
+            need: 'plausible',
+            importance: 'secondary',
             startsAt: [
                 {
                     repo: 'dhis2-chap/chap-core',
@@ -52,6 +56,7 @@ describe('parseStoryFile', () => {
             jira: ['CLIM-374'],
             notes: '',
         });
+        expect(stories[1]).toMatchObject({ need: 'observed', importance: 'primary' });
         expect(stories[1].doneWhen).toEqual(['the prediction is on a dashboard']);
         expect(stories[1].notes).toBe('Where this person works is open.');
         expect(stories[1].startsAt).toEqual([]);
@@ -67,6 +72,9 @@ describe('filtering and counting', () => {
 
     it('filters on domain, status and every word of the search', () => {
         expect(filterStories(stories, { domain: null, status: 'planned', query: '' })).toHaveLength(1);
+        expect(filterStories(stories, { domain: null, status: null, query: '', primary: true }).map(story => story.id)).toEqual([
+            'decision-maker-act-on-prediction',
+        ]);
         expect(filterStories(stories, { domain: 'modeling', status: null, query: '' })).toHaveLength(0);
         expect(filterStories(stories, { domain: null, status: null, query: 'CHAP eval' }).map(story => story.id)).toEqual([
             'newcomer-first-eval',

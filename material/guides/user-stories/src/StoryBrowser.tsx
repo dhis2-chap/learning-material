@@ -1,7 +1,7 @@
 import './stories.css';
 import { i18n, rich } from '@learning-material/deck';
 import { useState } from 'react';
-import { changeIssueUrl, countByStatus, domainTitle, filterStories, JIRA_URL, REPO_URL, STATUS_TEXT, type Story } from './stories';
+import { changeIssueUrl, countByStatus, domainTitle, filterStories, JIRA_URL, MARK_TEXT, REPO_URL, STATUS_TEXT, type Story } from './stories';
 import { useStories } from './useStories';
 
 /** Story text may mark commands with backticks, as in the YAML; show those as code. */
@@ -18,11 +18,20 @@ export const StatusBadge = ({ status }: { status: string }) => (
     <span className={`story-status story-status-${status}`} title={statusLabel(status)}>{status}</span>
 );
 
+/** `primary` and `observed` are shown on a story; the defaults, `secondary` and `plausible`, are not. */
+export const MarkBadge = ({ mark }: { mark: string }) => (
+    <span className="story-status story-mark" title={MARK_TEXT[mark] ? i18n.t(MARK_TEXT[mark]) : mark}>{mark}</span>
+);
+
 const StoryCard = ({ story }: { story: Story }) => (
     <article className="story">
         <header>
             <p className="eyebrow">{story.reader || i18n.t('Reader not named')}</p>
-            <StatusBadge status={story.status} />
+            <span className="story-badges">
+                {story.importance === 'primary' && <MarkBadge mark="primary" />}
+                {story.need === 'observed' && <MarkBadge mark="observed" />}
+                <StatusBadge status={story.status} />
+            </span>
         </header>
         <h3><WithCode text={story.goal} /></h3>
         {story.doneWhen.length > 0 && (
@@ -71,6 +80,7 @@ export const StoryBrowser = () => {
     const [domain, setDomain] = useState<string | null>(null);
     const [status, setStatus] = useState<string | null>(null);
     const [query, setQuery] = useState('');
+    const [primary, setPrimary] = useState(false);
 
     if (stories.state === 'loading') return <p className="muted">{i18n.t('Reading the stories from GitHub…')}</p>;
     if (stories.state === 'error')
@@ -88,7 +98,7 @@ export const StoryBrowser = () => {
         );
 
     const inDomain = filterStories(stories.stories, { domain, status: null, query });
-    const shown = filterStories(inDomain, { domain: null, status, query: '' });
+    const shown = filterStories(inDomain, { domain: null, status, query: '', primary });
     return (
         <div className="story-browser">
             <div className="toolbar">
@@ -127,11 +137,20 @@ export const StoryBrowser = () => {
                         {item} · {count}
                     </button>
                 ))}
+                <button
+                    type="button"
+                    className={primary ? 'chip chip-on' : 'chip'}
+                    aria-pressed={primary}
+                    title={i18n.t(MARK_TEXT.primary)}
+                    onClick={() => setPrimary(!primary)}
+                >
+                    {'primary'} · {inDomain.filter(story => story.importance === 'primary').length}
+                </button>
             </div>
             {shown.length ? (
                 <div className="story-grid">{shown.map(story => <StoryCard key={story.id} story={story} />)}</div>
             ) : (
-                <p className="muted">{i18n.t('No story matches. Clear the search or pick another status.')}</p>
+                <p className="muted">{i18n.t('No story matches. Clear the search or the filters.')}</p>
             )}
             <p className="note story-source">
                 {rich(
