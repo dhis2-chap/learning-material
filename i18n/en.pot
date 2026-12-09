@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-08T19:18:05.986Z\n"
+"POT-Creation-Date: 2026-12-09T10:56:06.192Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -8224,6 +8224,7 @@ msgid "Median"
 msgstr "Median"
 
 #: material/presentations/session-2/src/slides/maeByHand.tsx
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
 msgid "Reported"
 msgstr "Reported"
 
@@ -18738,8 +18739,8 @@ msgid "Your goal"
 msgstr "Your goal"
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
-msgid "Evaluating forecasting models for a malaria programme"
-msgstr "Evaluating forecasting models for a malaria programme"
+msgid "Evaluating forecasting models on routine health data"
+msgstr "Evaluating forecasting models on routine health data"
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "Why Chap"
@@ -18830,8 +18831,8 @@ msgid "Why must a model be checked before we trust what it says about the future
 msgstr "Why must a model be checked before we trust what it says about the future?"
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
-msgid "Questions a malaria programme asks about the future"
-msgstr "Questions a malaria programme asks about the future"
+msgid "Questions a health programme asks about the future"
+msgstr "Questions a health programme asks about the future"
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "Each answer comes from a model, so we need to know how good that model is."
@@ -18917,10 +18918,10 @@ msgstr "A range of possible case numbers for each period ahead"
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid ""
 "The forecasts in this presentation come from Chap’s demo server: simulated "
-"weekly dengue cases in provinces of Laos, not malaria data."
+"weekly dengue cases in provinces of Laos."
 msgstr ""
 "The forecasts in this presentation come from Chap’s demo server: simulated "
-"weekly dengue cases in provinces of Laos, not malaria data."
+"weekly dengue cases in provinces of Laos."
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "Many methods fit that definition"
@@ -19162,13 +19163,115 @@ msgstr "Next step"
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid ""
-"Evaluate models on your own malaria data in the Modeling App, with the "
-"baselines next to them, and look at the metrics for the decision you want "
-"to support."
+"Evaluate models on your own data in the Modeling App, with the baselines "
+"next to them, and look at the metrics for the decision you want to support."
 msgstr ""
-"Evaluate models on your own malaria data in the Modeling App, with the "
-"baselines next to them, and look at the metrics for the decision you want "
-"to support."
+"Evaluate models on your own data in the Modeling App, with the baselines "
+"next to them, and look at the metrics for the decision you want to support."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Simple rules:</strong> scale the last reported week by the changes "
+"seen at the same time of year in earlier years"
+msgstr ""
+"<strong>Simple rules:</strong> scale the last reported week by the changes "
+"seen at the same time of year in earlier years"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Bayesian regression:</strong> draw from the posterior predictive "
+"distribution"
+msgstr ""
+"<strong>Bayesian regression:</strong> draw from the posterior predictive "
+"distribution"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Machine learning:</strong> take the forecasts of an ensemble of "
+"models, or add errors resampled from training"
+msgstr ""
+"<strong>Machine learning:</strong> take the forecasts of an ensemble of "
+"models, or add errors resampled from training"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Mechanistic models:</strong> run the simulation many times, drawing "
+"parameters and noise each run"
+msgstr ""
+"<strong>Mechanistic models:</strong> run the simulation many times, drawing "
+"parameters and noise each run"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Models that are not fitted:</strong> run with parameter values "
+"across the range given in the literature"
+msgstr ""
+"<strong>Models that are not fitted:</strong> run with parameter values "
+"across the range given in the literature"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Automatic model selection:</strong> give the samples of the model "
+"it picks, or a mix of several models"
+msgstr ""
+"<strong>Automatic model selection:</strong> give the samples of the model "
+"it picks, or a mix of several models"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"A forecast {{weeks}} weeks ahead: many possible case numbers for each week, "
+"and the bands Chap draws from them"
+msgstr ""
+"A forecast {{weeks}} weeks ahead: many possible case numbers for each week, "
+"and the bands Chap draws from them"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid "Weeks ahead: 1 to {{weeks}}"
+msgstr "Weeks ahead: 1 to {{weeks}}"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid "What a model gives Chap"
+msgstr "What a model gives Chap"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"Samples for each org unit and each period ahead, in the same table whatever "
+"the method: one row per org unit and period, one column per sample."
+msgstr ""
+"Samples for each org unit and each period ahead, in the same table whatever "
+"the method: one row per org unit and period, one column per sample."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Samples:</strong> many possible case numbers for each week ahead. "
+"The dots stand for them: {{samples}} values spread evenly through each "
+"week’s samples."
+msgstr ""
+"<strong>Samples:</strong> many possible case numbers for each week ahead. "
+"The dots stand for them: {{samples}} values spread evenly through each "
+"week’s samples."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Bands:</strong> Chap turns the samples into the bands of the "
+"Modeling App. 8 in 10 samples lie inside the 80% band (light, the dark part "
+"included), half inside the 50% band (dark), and the line is the median."
+msgstr ""
+"<strong>Bands:</strong> Chap turns the samples into the bands of the "
+"Modeling App. 8 in 10 samples lie inside the 80% band (light, the dark part "
+"included), half inside the 50% band (dark), and the line is the median."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"A forecast from Chap’s demo server: simulated weekly dengue cases in one "
+"province of Laos."
+msgstr ""
+"A forecast from Chap’s demo server: simulated weekly dengue cases in one "
+"province of Laos."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid "How methods make samples"
+msgstr "How methods make samples"
 
 #: material/releases/release-2026-11-17/src/slides.tsx
 msgid "What is new in the Modeling app 7.6 and chap-core 2.8"

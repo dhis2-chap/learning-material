@@ -3,12 +3,13 @@ import { presentation as backtestParameters } from '@learning-material/backtest-
 import { presentation as seminarDecisions } from '@learning-material/seminar-decisions/slides';
 import { evaluationSlide, EXAMPLE, modelName, percent, THAILAND_NOTE } from '@learning-material/session-3/selection-bias';
 import { backtestAgainstActual, latestForecast } from '@learning-material/slides';
+import { whatAModelGives } from './whatAModelGives';
 
 // The forecast charts are Chap forecasts and backtests, as in the webinar series: the library slides show this deck's
 // snapshot (prediction setup 2 on master, simulated weekly dengue), and the slides taken from seminar-decisions show
 // its own snapshot of the same setup. The backtest diagram of backtest-parameters has no data.
 
-const TITLE = N_('Evaluating forecasting models for a malaria programme');
+const TITLE = N_('Evaluating forecasting models on routine health data');
 const LABEL = N_('Why Chap');
 const SUMMARY = N_('Chap evaluates every forecasting model in the same way, and puts the evaluated model into routine use in DHIS2.');
 const PARTS = [N_('Why a model must be checked'), N_('Evaluating any model in the same way'), N_('Metrics, scenarios and routine use')];
@@ -51,12 +52,12 @@ export const presentation: Presentation = {
         // Part 1 ----------------------------------------------------------------------------------------------------
         section(0, N_('Why must a model be checked before we trust what it says about the future?')),
         {
-            title: N_('Questions a malaria programme asks about the future'),
+            title: N_('Questions a health programme asks about the future'),
             part: 0,
             steps: QUESTIONS.length,
             content: ({ step }) => (
                 <>
-                    <Heading title={i18n.t('Questions a malaria programme asks about the future')} />
+                    <Heading title={i18n.t('Questions a health programme asks about the future')} />
                     <Points step={step} items={[...QUESTIONS.map(q => <>{rich(i18n.t(q))}</>), <>{i18n.t('Each answer comes from a model, so we need to know how good that model is.')}</>]} />
                 </>
             ),
@@ -96,7 +97,7 @@ export const presentation: Presentation = {
                         <span className="flow-arrow" aria-hidden>→</span>
                         <div className="flow-step"><p><strong>{i18n.t('Probabilistic forecasts')}</strong></p><p>{i18n.t('A range of possible case numbers for each period ahead')}</p></div>
                     </div>
-                    <Note>{i18n.t('The forecasts in this presentation come from Chap’s demo server: simulated weekly dengue cases in provinces of Laos, not malaria data.')}</Note>
+                    <Note>{i18n.t('The forecasts in this presentation come from Chap’s demo server: simulated weekly dengue cases in provinces of Laos.')}</Note>
                 </>
             ),
         },
@@ -259,10 +260,11 @@ export const presentation: Presentation = {
                 <>
                     <Heading title={i18n.t('Next step')} />
                     <Callout>
-                        <p>{i18n.t('Evaluate models on your own malaria data in the Modeling App, with the baselines next to them, and look at the metrics for the decision you want to support.')}</p>
+                        <p>{i18n.t('Evaluate models on your own data in the Modeling App, with the baselines next to them, and look at the metrics for the decision you want to support.')}</p>
                     </Callout>
                 </>
             ),
         },
+        whatAModelGives,
     ],
 };

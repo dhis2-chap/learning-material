@@ -26354,3 +26354,136 @@ msgid ""
 msgstr ""
 "Le biais de sélection : quelle part de l’avance du meilleur modèle devrait "
 "venir de la chance. <strong>Communiquez le nombre attendu.</strong>"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Evaluating forecasting models on routine health data"
+msgstr "Évaluer des modèles de prévision sur les données sanitaires de routine"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Questions a health programme asks about the future"
+msgstr "Questions qu’un programme de santé se pose sur l’avenir"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"The forecasts in this presentation come from Chap’s demo server: simulated "
+"weekly dengue cases in provinces of Laos."
+msgstr ""
+"Les prévisions de cette présentation viennent du serveur de démonstration "
+"de Chap : des cas de dengue hebdomadaires simulés dans des provinces du "
+"Laos."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Evaluate models on your own data in the Modeling App, with the baselines "
+"next to them, and look at the metrics for the decision you want to support."
+msgstr ""
+"Évaluez des modèles sur vos propres données dans l’application Modeling, "
+"avec les modèles de référence à côté, et regardez les métriques adaptées à "
+"la décision que vous voulez appuyer."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Simple rules:</strong> scale the last reported week by the changes "
+"seen at the same time of year in earlier years"
+msgstr ""
+"<strong>Règles simples :</strong> multiplier la dernière semaine notifiée "
+"par les variations observées à la même période des années précédentes"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Bayesian regression:</strong> draw from the posterior predictive "
+"distribution"
+msgstr ""
+"<strong>Régression bayésienne :</strong> tirer de la distribution "
+"prédictive a posteriori"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Machine learning:</strong> take the forecasts of an ensemble of "
+"models, or add errors resampled from training"
+msgstr ""
+"<strong>Apprentissage automatique :</strong> prendre les prévisions d’un "
+"ensemble de modèles, ou ajouter des erreurs rééchantillonnées de "
+"l’entraînement"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Mechanistic models:</strong> run the simulation many times, drawing "
+"parameters and noise each run"
+msgstr ""
+"<strong>Modèles mécanistes :</strong> lancer la simulation de nombreuses "
+"fois, en tirant les paramètres et le bruit à chaque fois"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Models that are not fitted:</strong> run with parameter values "
+"across the range given in the literature"
+msgstr ""
+"<strong>Modèles non ajustés :</strong> les lancer avec des valeurs de "
+"paramètres couvrant l’intervalle donné dans la littérature"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Automatic model selection:</strong> give the samples of the model "
+"it picks, or a mix of several models"
+msgstr ""
+"<strong>Sélection automatique de modèles :</strong> donner les échantillons "
+"du modèle choisi, ou un mélange de plusieurs modèles"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"A forecast {{weeks}} weeks ahead: many possible case numbers for each week, "
+"and the bands Chap draws from them"
+msgstr ""
+"Une prévision à {{weeks}} semaines : de nombreux nombres de cas possibles "
+"pour chaque semaine, et les bandes que Chap en tire"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid "Weeks ahead: 1 to {{weeks}}"
+msgstr "Semaines à venir : 1 à {{weeks}}"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid "What a model gives Chap"
+msgstr "Ce qu’un modèle fournit à Chap"
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"Samples for each org unit and each period ahead, in the same table whatever "
+"the method: one row per org unit and period, one column per sample."
+msgstr ""
+"Des échantillons pour chaque unité d’organisation et chaque période à "
+"venir, dans le même tableau quelle que soit la méthode : une ligne par "
+"unité d’organisation et période, une colonne par échantillon."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Samples:</strong> many possible case numbers for each week ahead. "
+"The dots stand for them: {{samples}} values spread evenly through each "
+"week’s samples."
+msgstr ""
+"<strong>Échantillons :</strong> de nombreux nombres de cas possibles pour "
+"chaque semaine à venir. Les points les représentent : {{samples}} valeurs "
+"réparties régulièrement parmi les échantillons de chaque semaine."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"<strong>Bands:</strong> Chap turns the samples into the bands of the "
+"Modeling App. 8 in 10 samples lie inside the 80% band (light, the dark part "
+"included), half inside the 50% band (dark), and the line is the median."
+msgstr ""
+"<strong>Bandes :</strong> Chap transforme les échantillons en bandes de "
+"l’application Modeling. 8 échantillons sur 10 sont dans la bande à 80 % "
+"(claire, partie foncée comprise), la moitié dans la bande à 50 % (foncée), "
+"et la ligne est la médiane."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid ""
+"A forecast from Chap’s demo server: simulated weekly dengue cases in one "
+"province of Laos."
+msgstr ""
+"Une prévision du serveur de démonstration de Chap : des cas de dengue "
+"hebdomadaires simulés dans une province du Laos."
+
+#: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
+msgid "How methods make samples"
+msgstr "Comment les méthodes produisent des échantillons"

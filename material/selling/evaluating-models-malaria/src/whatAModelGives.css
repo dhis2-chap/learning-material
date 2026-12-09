@@ -1,0 +1,70 @@
+/* 'What a model gives Chap': the forecast plot on the left, in the colours of Chap's own plot (as Session 2's
+   'Reading the bands'), and how methods make samples on the right. */
+.model-gives {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+.model-gives-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.model-gives-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.model-gives-tick {
+    font-size: 15px;
+    fill: var(--muted);
+}
+.model-gives-split {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+}
+.model-gives-hidden {
+    opacity: 0;
+}
+.model-gives-wide {
+    fill: #c4dcf2;
+}
+.model-gives-mid {
+    fill: #9bbdff;
+}
+.model-gives-median {
+    fill: none;
+    stroke: #004bbd;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.model-gives-sample {
+    fill: #004bbd;
+    fill-opacity: 0.45;
+    transition: fill-opacity 0.2s;
+}
+.model-gives-sample-faint {
+    fill-opacity: 0.15;
+}
+.model-gives-reported {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+.model-gives-text {
+    margin: 8px 0 0;
+}
+.model-gives-source {
+    margin: 6px 0 0;
+    font-size: 0.8em;
+    color: var(--muted);
+}
+.model-gives-methods-title {
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+.model-gives-methods .points {
+    font-size: 0.9em;
+}
