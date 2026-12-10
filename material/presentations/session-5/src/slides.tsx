@@ -5,6 +5,7 @@ import {
 } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
+import { presentation as session3 } from '@learning-material/session-3/slides';
 import { presentation as backtestParameters } from '@learning-material/backtest-parameters/slides';
 import { BACKTEST_QUESTIONS, DATA_FEEDBACK, EVALUATION_FEEDBACK, FORMAT_FEEDBACK, REQUESTS, RESULTS, SETUP_FEEDBACK } from './questions';
 import { DecisionName, LabelPicker } from './LabelPicker';
@@ -197,11 +198,12 @@ export const presentation: Presentation = {
             kind: 'section',
             part: 0,
             content: () => <SectionSlide part={0} of={PARTS.length} title={i18n.t('Recap')}
-                question={i18n.t('Three ideas the tasks build on: the model terms, what a backtest does, and the four baseline models.')} />,
+                question={i18n.t('Four ideas the tasks build on: the model terms, what a backtest does, the four baseline models and selection bias.')} />,
         },
         ...takeSlides(session2, ['The model terms in one picture'], 0),
         ...takeSlides(backtestParameters, ['What a backtest does'], 0),
         ...takeSlides(session1, ['Four baseline models'], 0),
+        ...takeSlides(session3, ['What we mean by selection bias'], 0),
         taskStart(1, 1, N_('Start of Task 1'), N_('Bring in the data'),
             N_('The recap is done and the tasks start. You do each task in the Modeling App, then come back to this workbook to check it and tell us how it went.')),
         {

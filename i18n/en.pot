@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-10T09:39:05.027Z\n"
+"POT-Creation-Date: 2026-12-10T09:41:08.395Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -15149,11 +15149,11 @@ msgstr "Recap of earlier sessions"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
-"Three ideas the tasks build on: the model terms, what a backtest does, and "
-"the four baseline models."
+"Four ideas the tasks build on: the model terms, what a backtest does, the "
+"four baseline models and selection bias."
 msgstr ""
-"Three ideas the tasks build on: the model terms, what a backtest does, and "
-"the four baseline models."
+"Four ideas the tasks build on: the model terms, what a backtest does, the "
+"four baseline models and selection bias."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Start of Task 1"
@@ -15709,8 +15709,8 @@ msgid "Part 1: Recap"
 msgstr "Part 1: Recap"
 
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid "Three ideas the tasks build on."
-msgstr "Three ideas the tasks build on."
+msgid "Four ideas the tasks build on."
+msgstr "Four ideas the tasks build on."
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid "Part 2: Backtest parameters"

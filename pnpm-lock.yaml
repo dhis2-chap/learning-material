@@ -1212,6 +1212,9 @@ importers:
       '@learning-material/session-2':
         specifier: workspace:*
         version: link:../session-2
+      '@learning-material/session-3':
+        specifier: workspace:*
+        version: link:../session-3
       '@learning-material/slides':
         specifier: workspace:*
         version: link:../../../packages/slides
@@ -1249,6 +1252,9 @@ importers:
       '@learning-material/session-2':
         specifier: workspace:*
         version: link:../session-2
+      '@learning-material/session-3':
+        specifier: workspace:*
+        version: link:../session-3
       '@learning-material/session-5':
         specifier: workspace:*
         version: link:../session-5

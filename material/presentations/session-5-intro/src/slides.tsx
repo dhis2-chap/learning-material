@@ -5,6 +5,7 @@ import {
 } from '@learning-material/deck';
 import { presentation as session1 } from '@learning-material/session-1/slides';
 import { presentation as session2 } from '@learning-material/session-2/slides';
+import { presentation as session3 } from '@learning-material/session-3/slides';
 import { presentation as session5 } from '@learning-material/session-5/slides';
 import { presentation as backtestParameters } from '@learning-material/backtest-parameters/slides';
 import { BACKTEST_QUESTIONS, WHEN_QUESTION } from './questions';
@@ -121,11 +122,12 @@ export const presentation: Presentation = {
             kind: 'section',
             part: 0,
             content: () => <SectionSlide part={0} of={PARTS.length} title={i18n.t('Recap')}
-                question={i18n.t('Three ideas the tasks build on.')} />,
+                question={i18n.t('Four ideas the tasks build on.')} />,
         },
         ...takeSlides(session2, ['The model terms in one picture'], 0),
         ...takeSlides(session1, ['Four baseline models'], 0),
         ...takeSlides(backtestParameters, ['What a backtest does'], 0),
+        ...takeSlides(session3, ['What we mean by selection bias'], 0),
 
         // Backtest parameters ----------------------------------------------------------------------------------------
         {
