@@ -6,6 +6,7 @@ import { ALL_QUESTIONS as SESSION_2_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_2_F
 import { ALL_QUESTIONS as SESSION_3_LIVE_QUIZ, FEEDBACK_QUESTIONS as SESSION_3_FEEDBACK } from '@learning-material/session-3/questions';
 import { OPEN_QUESTION as SESSION_1_OPEN, RESULT_QUESTIONS as SESSION_1_QUESTIONS } from '@learning-material/session-1-practice/questions';
 import { OPEN_QUESTION as SESSION_2_OPEN, RESULT_QUESTIONS as SESSION_2_QUESTIONS } from '@learning-material/session-2-practice/questions';
+import { ALL_QUESTIONS as POST_TEST_QUIZ, CLOSING_QUESTION as POST_TEST_OPEN } from '@learning-material/seminar-post-test/questions';
 import { ALL_QUESTIONS as PREPARATION_QUIZ, CLOSING_QUESTION as PREPARATION_GOAL, OPEN_QUESTIONS as PREPARATION_OPEN, POLL_QUESTIONS as PREPARATION_POLLS } from '@learning-material/seminar-preparation-quiz/questions';
 import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/guided-setup/questions';
 import { ProgressTable } from './ProgressTable';
@@ -21,6 +22,7 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
     { slug: 'session-2-practice', title: N_('Session 2 · Practice'), questions: SESSION_2_QUESTIONS, open: [SESSION_2_OPEN] },
     { slug: 'session-5', title: N_('Session 5 · Decision support setup'), questions: SESSION_5_POLLS, open: SESSION_5_COMMENTS },
     { slug: 'seminar-preparation-quiz', title: N_('Seminar · Quiz before the preparation sessions'), questions: [...PREPARATION_QUIZ, ...PREPARATION_POLLS], open: [...PREPARATION_OPEN, PREPARATION_GOAL] },
+    { slug: 'seminar-post-test', title: N_('Seminar · Quiz after the seminar'), questions: POST_TEST_QUIZ, open: [POST_TEST_OPEN] },
     {
         slug: 'session-1',
         title: N_('Session 1 · Live'),

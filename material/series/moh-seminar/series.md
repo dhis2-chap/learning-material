@@ -53,3 +53,10 @@ DHIS2 through a prediction setup, and followed once it is in use.
 Builds on Part 4.
 
 {{material seminar-routine-use}}
+
+## After the seminar
+
+**Quiz after the seminar** Eighteen multiple choice questions on baseline models, metrics, backtest parameters,
+models on little data and putting a model into routine use. Take it after Part 5.
+
+{{material seminar-post-test}}
