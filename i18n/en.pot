@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-10T09:56:34.298Z\n"
+"POT-Creation-Date: 2026-12-10T10:14:01.336Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -23505,13 +23505,11 @@ msgstr ""
 
 #: material/moh-seminar/seminar-routine-use/src/slides.tsx
 msgid ""
-"<strong>Optional:</strong> a signal policy that turns each forecast into "
-"signals for someone to review, and the DHIS2 data elements the forecasts "
-"are written to."
+"<strong>Optional:</strong> the DHIS2 data elements the forecasts are "
+"written to."
 msgstr ""
-"<strong>Optional:</strong> a signal policy that turns each forecast into "
-"signals for someone to review, and the DHIS2 data elements the forecasts "
-"are written to."
+"<strong>Optional:</strong> the DHIS2 data elements the forecasts are "
+"written to."
 
 #: material/moh-seminar/seminar-routine-use/src/slides.tsx
 msgid ""
@@ -23653,14 +23651,6 @@ msgstr ""
 
 #: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
 msgid ""
-"<strong>What to do:</strong> check how complete the last period is before "
-"each run, and wait until it is complete."
-msgstr ""
-"<strong>What to do:</strong> check how complete the last period is before "
-"each run, and wait until it is complete."
-
-#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
-msgid ""
 "Made-up monthly cases of a district. The forecast is seasonal shift "
 "persistence, which starts from the last month’s cases."
 msgstr ""
@@ -23704,14 +23694,6 @@ msgstr ""
 "<strong>When predicting starts,</strong> the pipeline gives a percentage: "
 "62. The run still succeeds: the values are numbers, just 100 times larger "
 "than any the model has seen."
-
-#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
-msgid ""
-"<strong>What to do:</strong> check the data for a prediction against the "
-"data of the evaluation: units, ranges, org units and periods."
-msgstr ""
-"<strong>What to do:</strong> check the data for a prediction against the "
-"data of the evaluation: units, ranges, org units and periods."
 
 #: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
 msgid "Made-up coverage, to show the change."

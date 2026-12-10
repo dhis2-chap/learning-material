@@ -20,7 +20,7 @@ const PARTS = [N_('Putting a model into use'), N_('What can go wrong'), N_('Moni
 const PROMOTING = [
     N_('<strong>Check first:</strong> the model beats the baseline model on the metric for your decision, and its Coverage 10-90 is close to 0.8: about 8 in 10 reported values fell inside its 80% band.'),
     N_('<strong>Create a prediction setup from the evaluation:</strong> it keeps the evaluation’s configured model, org units and data sources, so the forecasts come from the model that was evaluated.'),
-    N_('<strong>Optional:</strong> a signal policy that turns each forecast into signals for someone to review, and the DHIS2 data elements the forecasts are written to.'),
+    N_('<strong>Optional:</strong> the DHIS2 data elements the forecasts are written to.'),
     N_('<strong>Run it</strong> by hand, or on a schedule. Scheduling is experimental and needs the separate Chap scheduler, which a system administrator sets up.'),
     N_('<strong>Follow it:</strong> once the cases are reported, monitoring scores each run against a baseline model, next to how the model did in its evaluation.'),
 ];

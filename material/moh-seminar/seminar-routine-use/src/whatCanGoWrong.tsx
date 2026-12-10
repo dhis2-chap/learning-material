@@ -68,7 +68,7 @@ const LateReporting = ({ step }: { step: number }) => {
 export const lateReporting: Slide = {
     title: N_('Cases reported late'),
     part: 1,
-    steps: 2,
+    steps: 1,
     content: ({ step }) => (
         <>
             <Heading title={i18n.t('Cases reported late')} lede={i18n.t('When a forecast is made, the last period is often not fully reported yet.')} />
@@ -78,7 +78,6 @@ export const lateReporting: Slide = {
                 items={[
                     <>{rich(i18n.t('<strong>With complete data</strong>, the forecast follows the season from the last month’s cases.'))}</>,
                     <>{rich(i18n.t('<strong>With only {{share}} of the last month reported</strong> (the ring is what came in later), the same model forecasts far too low for every month ahead.', { share: `${Math.round(INCOMPLETE_SHARE * 100)}%` }))}</>,
-                    <>{rich(i18n.t('<strong>What to do:</strong> check how complete the last period is before each run, and wait until it is complete.'))}</>,
                 ]}
             />
             <p className="wrong-source">{i18n.t('Made-up monthly cases of a district. The forecast is seasonal shift persistence, which starts from the last month’s cases.')}</p>
@@ -99,7 +98,7 @@ const COVERAGE = PIPELINE_MONTHS.map((_, index) => {
 export const pipelineChange: Slide = {
     title: N_('A change in the data pipeline'),
     part: 1,
-    steps: 2,
+    steps: 1,
     content: ({ step }) => (
         <>
             <Heading title={i18n.t('A change in the data pipeline')} lede={i18n.t('Coverage of an intervention, such as bed nets, used as a covariate.')} />
@@ -116,7 +115,6 @@ export const pipelineChange: Slide = {
                 items={[
                     <>{rich(i18n.t('<strong>In the data the model was trained and evaluated on,</strong> coverage is a ratio: 0.62.'))}</>,
                     <>{rich(i18n.t('<strong>When predicting starts,</strong> the pipeline gives a percentage: 62. The run still succeeds: the values are numbers, just 100 times larger than any the model has seen.'))}</>,
-                    <>{rich(i18n.t('<strong>What to do:</strong> check the data for a prediction against the data of the evaluation: units, ranges, org units and periods.'))}</>,
                 ]}
             />
             <p className="wrong-source">{i18n.t('Made-up coverage, to show the change.')}</p>

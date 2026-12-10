@@ -26536,13 +26536,11 @@ msgstr ""
 
 #: material/moh-seminar/seminar-routine-use/src/slides.tsx
 msgid ""
-"<strong>Optional:</strong> a signal policy that turns each forecast into "
-"signals for someone to review, and the DHIS2 data elements the forecasts "
-"are written to."
+"<strong>Optional:</strong> the DHIS2 data elements the forecasts are "
+"written to."
 msgstr ""
-"<strong>Facultatif :</strong> une politique de signaux qui transforme "
-"chaque prévision en signaux qu’une personne examine, et les éléments de "
-"données DHIS2 où les prévisions sont écrites."
+"<strong>Facultatif :</strong> les éléments de données DHIS2 où les "
+"prévisions sont écrites."
 
 #: material/moh-seminar/seminar-routine-use/src/slides.tsx
 msgid ""
