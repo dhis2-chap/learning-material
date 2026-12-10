@@ -156,7 +156,7 @@ export const presentation: Presentation = {
                     <Heading title={i18n.t('This session step by step')}
                         lede={i18n.t('About 45 minutes, plus waiting while Chap runs your evaluation. After each task, tell us how it went, even if you stopped. Your answers reach the team without your name.')} />
                     <Goals items={[
-                        rich(i18n.t('<strong>Recap.</strong> Three ideas from earlier sessions.')),
+                        rich(i18n.t('<strong>Recap.</strong> Four ideas from earlier sessions.')),
                         rich(i18n.t('<strong>Task 1, the data.</strong> Bring in the weekly dengue cases of every province, with what the models need.')),
                         rich(i18n.t('<strong>Task 2, two models.</strong> See what the backtest parameters do. Then evaluate two models in the Modeling App, compare them with a simple baseline model, and answer a few questions on the results.')),
                         rich(i18n.t('<strong>Task 3, the decision.</strong> Decide whether one of them is good enough to use, and if so, create a prediction setup.')),

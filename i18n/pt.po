@@ -26085,3 +26085,7 @@ msgid "{{label}} has data already, so this opens your setup at Evaluate."
 msgstr ""
 "{{label}} já tem dados, por isso este botão abre a sua configuração no "
 "passo Avaliar."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "<strong>Recap.</strong> Four ideas from earlier sessions."
+msgstr "<strong>Recapitulação.</strong> Quatro ideias de sessões anteriores."
