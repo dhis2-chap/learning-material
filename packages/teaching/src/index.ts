@@ -27,3 +27,4 @@ export * from './capacity';
 export * from './CapacityViews';
 export * from './metricContrast';
 export * from './MetricContrastViews';
+export { sampleSteps, type SampleSteps } from './sampling';

@@ -26487,3 +26487,399 @@ msgstr ""
 #: material/selling/evaluating-models-malaria/src/whatAModelGives.tsx
 msgid "How methods make samples"
 msgstr "Comment les méthodes produisent des échantillons"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "From an evaluated model to routine forecasts"
+msgstr "D’un modèle évalué aux prévisions de routine"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "Part 5"
+msgstr "Partie 5"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"How a model that passed its evaluation is put into routine use in DHIS2, "
+"and followed once it is in use."
+msgstr ""
+"Comment un modèle qui a réussi son évaluation est mis en service dans "
+"DHIS2, puis suivi une fois en service."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "Putting a model into use"
+msgstr "Mettre un modèle en service"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "Monitoring"
+msgstr "Suivi"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>Check first:</strong> the model beats the baseline model on the "
+"metric for your decision, and its Coverage 10-90 is close to 0.8: about 8 "
+"in 10 reported values fell inside its 80% band."
+msgstr ""
+"<strong>Vérifiez d’abord :</strong> le modèle fait mieux que le modèle de "
+"référence sur la métrique de votre décision, et sa Couverture 10-90 est "
+"proche de 0,8 : environ 8 valeurs notifiées sur 10 sont tombées dans sa "
+"bande à 80 %."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>Create a prediction setup from the evaluation:</strong> it keeps "
+"the evaluation’s configured model, org units and data sources, so the "
+"forecasts come from the model that was evaluated."
+msgstr ""
+"<strong>Créez une configuration de prédiction à partir de l’évaluation "
+":</strong> elle reprend le modèle configuré, les unités d’organisation et "
+"les sources de données de l’évaluation, donc les prévisions viennent du "
+"modèle évalué."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>Optional:</strong> a signal policy that turns each forecast into "
+"signals for someone to review, and the DHIS2 data elements the forecasts "
+"are written to."
+msgstr ""
+"<strong>Facultatif :</strong> une politique de signaux qui transforme "
+"chaque prévision en signaux qu’une personne examine, et les éléments de "
+"données DHIS2 où les prévisions sont écrites."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>Run it</strong> by hand, or on a schedule. Scheduling is "
+"experimental and needs the separate Chap scheduler, which a system "
+"administrator sets up."
+msgstr ""
+"<strong>Exécutez-la</strong> à la main ou selon une planification. La "
+"planification est expérimentale et nécessite le planificateur Chap, un "
+"service séparé qu’un administrateur système met en place."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>Follow it:</strong> once the cases are reported, monitoring scores "
+"each run against a baseline model, next to how the model did in its "
+"evaluation."
+msgstr ""
+"<strong>Suivez-la :</strong> une fois les cas notifiés, le suivi note "
+"chaque exécution par rapport à un modèle de référence, à côté des résultats "
+"du modèle lors de son évaluation."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>We tried too many models,</strong> and the best one was just lucky "
+"in the evaluation."
+msgstr ""
+"<strong>Nous avons essayé trop de modèles,</strong> et le meilleur a "
+"simplement eu de la chance lors de l’évaluation."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>Cases come in too late,</strong> so the forecasts are made from "
+"incomplete data."
+msgstr ""
+"<strong>Les cas arrivent trop tard,</strong> donc les prévisions sont "
+"faites à partir de données incomplètes."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"<strong>Something in the data pipeline is wrong,</strong> so the model gets "
+"data unlike the data it was evaluated on."
+msgstr ""
+"<strong>Quelque chose ne va pas dans le pipeline de données,</strong> donc "
+"le modèle reçoit des données différentes de celles sur lesquelles il a été "
+"évalué."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "A prediction setup puts the evaluated configured model into routine use."
+msgstr ""
+"Une configuration de prédiction met en service le modèle configuré qui a "
+"été évalué."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"Many problems show up in the first runs, so monitor a new prediction setup "
+"for a while before anyone acts on its forecasts."
+msgstr ""
+"Beaucoup de problèmes apparaissent dès les premières exécutions : suivez "
+"une nouvelle configuration de prédiction un certain temps avant que "
+"quiconque agisse sur ses prévisions."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"Keep following it: performance can drop later when the data or the disease "
+"changes."
+msgstr ""
+"Continuez à la suivre : les performances peuvent baisser plus tard, quand "
+"les données ou la maladie changent."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "How does an evaluated model start making the forecasts we use?"
+msgstr ""
+"Comment un modèle évalué se met-il à produire les prévisions que nous "
+"utilisons ?"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "From an evaluation to a prediction setup"
+msgstr "D’une évaluation à une configuration de prédiction"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"When an evaluation shows that a model is good enough for the decision, a "
+"prediction setup puts it into routine use."
+msgstr ""
+"Quand une évaluation montre qu’un modèle est assez bon pour la décision, "
+"une configuration de prédiction le met en service."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid ""
+"The check in the Modeling App, for the model of the prediction setup on "
+"Chap’s demo server (simulated weekly dengue)."
+msgstr ""
+"La vérification dans l’application Modeling, pour le modèle de la "
+"configuration de prédiction sur le serveur de démonstration de Chap (dengue "
+"hebdomadaire simulée)."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "Why can a model that passed its evaluation still give poor forecasts?"
+msgstr ""
+"Pourquoi un modèle qui a réussi son évaluation peut-il quand même donner de "
+"mauvaises prévisions ?"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "Three things that can go wrong"
+msgstr "Trois choses qui peuvent mal tourner"
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "The evaluation said the model is good enough, but its forecasts are not."
+msgstr ""
+"L’évaluation disait que le modèle était assez bon, mais ses prévisions ne "
+"le sont pas."
+
+#: material/moh-seminar/seminar-routine-use/src/slides.tsx
+msgid "How do we see that a model in use gives poor forecasts?"
+msgstr "Comment voir qu’un modèle en service donne de mauvaises prévisions ?"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"Monthly cases, and a forecast three months ahead made with the last month "
+"complete and with it only partly reported"
+msgstr ""
+"Cas mensuels, et une prévision à trois mois, faite avec le dernier mois "
+"complet, puis avec ce mois notifié en partie seulement"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Cases reported late"
+msgstr "Cas notifiés en retard"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "When a forecast is made, the last period is often not fully reported yet."
+msgstr ""
+"Quand une prévision est faite, la dernière période n’est souvent pas encore "
+"entièrement notifiée."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>With complete data</strong>, the forecast follows the season from "
+"the last month’s cases."
+msgstr ""
+"<strong>Avec des données complètes</strong>, la prévision suit la saison à "
+"partir des cas du dernier mois."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>With only {{share}} of the last month reported</strong> (the ring "
+"is what came in later), the same model forecasts far too low for every "
+"month ahead."
+msgstr ""
+"<strong>Avec seulement {{share}} du dernier mois notifié</strong> (le "
+"cercle montre ce qui est arrivé plus tard), le même modèle prévoit beaucoup "
+"trop bas pour chaque mois à venir."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>What to do:</strong> check how complete the last period is before "
+"each run, and wait until it is complete."
+msgstr ""
+"<strong>Que faire :</strong> vérifiez la complétude de la dernière période "
+"avant chaque exécution, et attendez qu’elle soit complète."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"Made-up monthly cases of a district. The forecast is seasonal shift "
+"persistence, which starts from the last month’s cases."
+msgstr ""
+"Cas mensuels inventés d’un district. La prévision est la persistance avec "
+"décalage saisonnier, qui part des cas du dernier mois."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "A change in the data pipeline"
+msgstr "Un changement dans le pipeline de données"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Coverage of an intervention, such as bed nets, used as a covariate."
+msgstr ""
+"La couverture d’une intervention, comme les moustiquaires, utilisée comme "
+"covariable."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"Coverage of an intervention by month: a ratio up to when predicting starts, "
+"a percentage after"
+msgstr ""
+"Couverture d’une intervention par mois : une proportion jusqu’au début de "
+"la prédiction, un pourcentage ensuite"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Predicting starts"
+msgstr "Début de la prédiction"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>In the data the model was trained and evaluated on,</strong> "
+"coverage is a ratio: 0.62."
+msgstr ""
+"<strong>Dans les données d’entraînement et d’évaluation du modèle,</strong> "
+"la couverture est une proportion : 0,62."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>When predicting starts,</strong> the pipeline gives a percentage: "
+"62. The run still succeeds: the values are numbers, just 100 times larger "
+"than any the model has seen."
+msgstr ""
+"<strong>Au début de la prédiction,</strong> le pipeline fournit un "
+"pourcentage : 62. L’exécution réussit quand même : ce sont des nombres, "
+"simplement 100 fois plus grands que tous ceux que le modèle a vus."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>What to do:</strong> check the data for a prediction against the "
+"data of the evaluation: units, ranges, org units and periods."
+msgstr ""
+"<strong>Que faire :</strong> comparez les données d’une prédiction à celles "
+"de l’évaluation : unités, plages de valeurs, unités d’organisation et "
+"périodes."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Made-up coverage, to show the change."
+msgstr "Couverture inventée, pour montrer le changement."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Monitor before you act on the forecasts"
+msgstr "Suivez avant d’agir sur les prévisions"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"Many problems, such as late reporting or a changed pipeline, show up in the "
+"first runs. Let the prediction setup run for a while before anyone acts on "
+"its forecasts."
+msgstr ""
+"Beaucoup de problèmes, comme une notification tardive ou un pipeline "
+"modifié, apparaissent dès les premières exécutions. Laissez la "
+"configuration de prédiction tourner un certain temps avant que quiconque "
+"agisse sur ses prévisions."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"Monitoring in the Modeling App, for the prediction setup on Chap’s demo "
+"server (simulated weekly dengue)."
+msgstr ""
+"Le suivi dans l’application Modeling, pour la configuration de prédiction "
+"sur le serveur de démonstration de Chap (dengue hebdomadaire simulée)."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>Grey:</strong> how the model did against {{baseline}} in each split "
+"of its evaluation."
+msgstr ""
+"<strong>Gris :</strong> les résultats du modèle par rapport à {{baseline}} "
+"dans chaque découpage de son évaluation."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>Blue:</strong> each prediction run, scored as its cases come in. "
+"Here {{runs}} runs, {{low}} to {{high}} better than the baseline, against "
+"{{evaluation}} in the evaluation: a few runs are not enough to tell a "
+"difference."
+msgstr ""
+"<strong>Bleu :</strong> chaque exécution de prédiction, notée à mesure que "
+"ses cas arrivent. Ici {{runs}} exécutions, de {{low}} à {{high}} de mieux "
+"que le modèle de référence, contre {{evaluation}} dans l’évaluation : "
+"quelques exécutions ne suffisent pas pour voir une différence."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>Worse than the baseline, or far below the evaluation?</strong> Find "
+"out why before the forecasts are used."
+msgstr ""
+"<strong>Moins bon que le modèle de référence, ou bien en dessous de "
+"l’évaluation ?</strong> Cherchez pourquoi avant d’utiliser les prévisions."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Performance can drop later"
+msgstr "Les performances peuvent baisser plus tard"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "A model that did well for months can start to do worse."
+msgstr ""
+"Un modèle qui a bien marché pendant des mois peut commencer à faire moins "
+"bien."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"Weekly cases in two provinces that are merged: one stops reporting, the "
+"other reports the cases of both"
+msgstr ""
+"Cas hebdomadaires dans deux provinces fusionnées : l’une cesse de notifier, "
+"l’autre notifie les cas des deux"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "The org units are merged"
+msgstr "Les unités d’organisation sont fusionnées"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Province A"
+msgstr "Province A"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Province B"
+msgstr "Province B"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid "Province B without the merge"
+msgstr "Province B sans la fusion"
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>The target data changes:</strong> here two provinces are merged. "
+"One stops reporting, the other suddenly reports the cases of both, and a "
+"model trained on the old pattern is wrong for it."
+msgstr ""
+"<strong>Les données cibles changent :</strong> ici, deux provinces sont "
+"fusionnées. L’une cesse de notifier, l’autre notifie soudain les cas des "
+"deux, et un modèle entraîné sur l’ancien schéma se trompe."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>Other changes:</strong> a new case definition, more testing, or a "
+"new reporting form."
+msgstr ""
+"<strong>Autres changements :</strong> une nouvelle définition de cas, "
+"davantage de tests ou un nouveau formulaire de notification."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"<strong>Or the model is not flexible enough</strong> to learn a pattern "
+"that changes slowly. Monitoring shows the drop, so keep following it."
+msgstr ""
+"<strong>Ou le modèle n’est pas assez souple</strong> pour apprendre une "
+"régularité qui change lentement. Le suivi montre la baisse : continuez donc "
+"à le suivre."
+
+#: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
+msgid ""
+"Chap’s simulated weekly dengue for two provinces of Laos, merged as an "
+"example."
+msgstr ""
+"Dengue hebdomadaire simulée par Chap pour deux provinces du Laos, "
+"fusionnées pour l’exemple."

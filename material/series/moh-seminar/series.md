@@ -44,3 +44,12 @@ than it. We end with what to watch for when you evaluate many models.
 Builds on Part 3.
 
 {{material seminar-comparing-models}}
+
+## Part 5
+
+**From an evaluated model to routine forecasts** How a model that passed its evaluation is put into routine use in
+DHIS2 through a prediction setup, and followed once it is in use.
+
+Builds on Part 4.
+
+{{material seminar-routine-use}}

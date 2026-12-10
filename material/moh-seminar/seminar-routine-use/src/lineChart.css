@@ -1,0 +1,74 @@
+/* The line charts of the "what can go wrong" slides, in the colours of Chap's own plot (as Session 2's bands). */
+.line-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.line-chart-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.line-chart-tick {
+    font-size: 15px;
+    fill: var(--muted);
+}
+.line-chart-marker {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+}
+.line-chart-marker-label {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+.line-chart-band {
+    fill: #c4dcf2;
+}
+.line-chart-median {
+    fill: none;
+    stroke: #004bbd;
+    stroke-width: 3;
+}
+.line-chart-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.line-chart-reported .line-chart-line {
+    stroke: var(--observed);
+}
+.line-chart-reported .line-chart-dot {
+    fill: var(--observed);
+}
+.line-chart-second .line-chart-line {
+    stroke: #6b4fbb;
+}
+.line-chart-second .line-chart-dot {
+    fill: #6b4fbb;
+}
+/* A value reported later: a ring, so it does not rely on colour alone. */
+.line-chart-later {
+    fill: none;
+    stroke: var(--observed);
+    stroke-width: 2.5;
+    stroke-dasharray: 3 3;
+}
+/* The forecast made with complete data, kept faint behind the one made with incomplete data. */
+.line-chart-faint .line-chart-band {
+    fill: #e3eef9;
+}
+.line-chart-faint .line-chart-median {
+    stroke: #9bbdff;
+    stroke-dasharray: 6 4;
+}
+.line-chart-hidden {
+    opacity: 0;
+}
+/* What a series would have been without the change, faint and dashed. */
+.line-chart-ghost .line-chart-line {
+    stroke: #6b4fbb;
+    stroke-opacity: 0.45;
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+}

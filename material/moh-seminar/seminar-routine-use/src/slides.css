@@ -1,0 +1,36 @@
+/* The baseline check beside the points of 'From an evaluation to a prediction setup'. */
+.routine-check-source {
+    margin: 8px 0 0;
+    font-size: 0.75em;
+    color: var(--muted);
+}
+
+/* Notes under the charts of the "what can go wrong" slides. */
+.wrong-source {
+    margin: 6px 0 0;
+    font-size: 0.75em;
+    color: var(--muted);
+}
+.wrong-legend {
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    font-size: 0.85em;
+}
+.wrong-legend span::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+.wrong-legend-a::before {
+    background: var(--observed);
+}
+.wrong-legend-b::before {
+    background: #6b4fbb;
+}
+.wrong-legend-ghost::before {
+    background: repeating-linear-gradient(90deg, rgba(107, 79, 187, 0.45) 0 6px, transparent 6px 10px);
+}

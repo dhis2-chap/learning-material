@@ -745,6 +745,43 @@ importers:
         specifier: ^6.4.5
         version: 6.4.5(@types/node@22.20.5)(tsx@4.23.15)(yaml@2.9.1)
 
+  material/moh-seminar/seminar-routine-use:
+    dependencies:
+      '@chap-blocks/ui':
+        specifier: workspace:*
+        version: link:../../../vendor/chap-blocks/packages/ui
+      '@learning-material/data':
+        specifier: workspace:*
+        version: link:../../../packages/data
+      '@learning-material/deck':
+        specifier: workspace:*
+        version: link:../../../packages/deck
+      '@learning-material/session-2':
+        specifier: workspace:*
+        version: link:../../presentations/session-2
+      '@learning-material/slides':
+        specifier: workspace:*
+        version: link:../../../packages/slides
+      '@learning-material/teaching':
+        specifier: workspace:*
+        version: link:../../../packages/teaching
+      '@tanstack/react-query':
+        specifier: ^4.42.0
+        version: 4.44.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^4.7.0
+        version: 4.7.0(vite@6.4.5(@types/node@22.20.5)(tsx@4.23.15)(yaml@2.9.1))
+      vite:
+        specifier: ^6.4.5
+        version: 6.4.5(@types/node@22.20.5)(tsx@4.23.15)(yaml@2.9.1)
+
   material/moh-seminar/seminar-statistics:
     dependencies:
       '@chap-blocks/ui':
@@ -1488,8 +1525,8 @@ importers:
   vendor/chap-blocks/packages/core:
     dependencies:
       '@dhis2/multi-calendar-dates':
-        specifier: ^2.1.2
-        version: 2.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^3.2.1
+        version: 3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       date-fns:
         specifier: ^4.1.0
         version: 4.4.0
@@ -1512,8 +1549,8 @@ importers:
         specifier: 1.2.0
         version: 1.2.0
       '@dhis2/multi-calendar-dates':
-        specifier: ^2.1.2
-        version: 2.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^3.2.1
+        version: 3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dhis2/ui':
         specifier: ^10.13.0
         version: 10.20.0(@dhis2/app-runtime@3.17.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.13)(react@18.3.1))
@@ -1630,8 +1667,8 @@ importers:
         specifier: ^4.1.2
         version: 4.4.5
       '@dhis2/multi-calendar-dates':
-        specifier: ^2.1.2
-        version: 2.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^3.2.1
+        version: 3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dhis2/ui':
         specifier: ^10.13.0
         version: 10.20.0(@dhis2/app-runtime@3.17.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.13)(react@18.3.1))
@@ -2169,12 +2206,6 @@ packages:
   '@dhis2/maps-gl@4.4.5':
     resolution: {integrity: sha512-iowuy3FuJFZFOxzIi5AoyAYcohrAeIIH5Gp3hDf+T9wAswPet7hvJCrXthjx70G2hn+d527f5l7Es/1enT+oZQ==}
 
-  '@dhis2/multi-calendar-dates@2.1.2':
-    resolution: {integrity: sha512-7/EuYZFi266QwyRpK+s79iEiwdOUVBwM+QjKwNUHN3zdYMDmQcWLTo5TujJFg1XnnQ8UhdiRqESq5rgoJkM2fQ==}
-    peerDependencies:
-      react: '>=16.8'
-      react-dom: '>=16.8'
-
   '@dhis2/multi-calendar-dates@3.2.1':
     resolution: {integrity: sha512-jVQghamp4lc/9P3lls/VVbJan6DvKM2NH9Beqf93YCB11CT0vQGhLQY+E1DgDx9IMvlhyMtOb1JUZuZJj3Ub9A==}
     peerDependencies:
@@ -2689,10 +2720,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@js-temporal/polyfill@0.4.3':
-    resolution: {integrity: sha512-6Fmjo/HlkyVCmJzAPnvtEWlcbQUSRhi8qlN9EtJA/wP7FqXsevLLrlojR44kzNzrRkpf7eDJ+z7b4xQD/Ycypw==}
-    engines: {node: '>=12'}
 
   '@js-temporal/polyfill@0.5.1':
     resolution: {integrity: sha512-hloP58zRVCRSpgDxmqCWJNlizAlUgJFqG2ypq79DCvyv9tHjRYMDOcPFjzfl/A1/YxDvRCZz8wvZvmapQnKwFQ==}
@@ -5710,14 +5737,6 @@ snapshots:
       suggestions: 1.7.1
       uuid: 9.0.1
 
-  '@dhis2/multi-calendar-dates@2.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
-    dependencies:
-      '@dhis2/d2-i18n': 1.2.0
-      '@js-temporal/polyfill': 0.4.3
-      classnames: 2.5.1
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-
   '@dhis2/multi-calendar-dates@3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@dhis2/d2-i18n': 1.2.0
@@ -6080,11 +6099,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
-
-  '@js-temporal/polyfill@0.4.3':
-    dependencies:
-      jsbi: 4.3.2
-      tslib: 2.9.1
 
   '@js-temporal/polyfill@0.5.1':
     dependencies:
