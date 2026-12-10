@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-10T08:54:19.181Z\n"
+"POT-Creation-Date: 2026-12-10T09:20:37.671Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -14873,8 +14873,8 @@ msgstr "What in the results makes you think so? (Optional)"
 
 #: material/presentations/session-5/src/slides.tsx
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid "Trying the decision support setup"
-msgstr "Trying the decision support setup"
+msgid "Practice on model evaluation"
+msgstr "Practice on model evaluation"
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "Session 5"
@@ -15024,12 +15024,8 @@ msgstr "Session 5 · Self-paced practice"
 
 #: material/presentations/session-5/src/slides.tsx
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid ""
-"Your province needs four weeks to get extra staff ready for dengue season. "
-"Could a forecast tell you when to start?"
-msgstr ""
-"Your province needs four weeks to get extra staff ready for dengue season. "
-"Could a forecast tell you when to start?"
+msgid "Practicing the material on evaluation from the first three sessions."
+msgstr "Practicing the material on evaluation from the first three sessions."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "How this session works"
@@ -15038,10 +15034,10 @@ msgstr "How this session works"
 #: material/presentations/session-5/src/slides.tsx
 msgid ""
 "We have set up everything for this session. You need only a web browser, "
-"and no earlier sessions."
+"where you will use the Modeling app."
 msgstr ""
 "We have set up everything for this session. You need only a web browser, "
-"and no earlier sessions."
+"where you will use the Modeling app."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid ""

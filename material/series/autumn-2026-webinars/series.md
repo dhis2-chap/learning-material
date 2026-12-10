@@ -45,7 +45,7 @@ Service.
 
 ## Session 5, 10 December 2026
 
-**Trying the decision support setup** is a self-paced exercise, open 10–15 December. Open the workbook below:
+**Practice on model evaluation** is a self-paced exercise, open 10–15 December. Open the workbook below:
 it signs you in to a training DHIS2, where you bring weekly dengue and climate data into the Modeling App,
 compare two models with a baseline and decide whether you would use one for staffing. Tell us how each task
 went. Allow about 45 minutes plus the time your evaluation takes to run.

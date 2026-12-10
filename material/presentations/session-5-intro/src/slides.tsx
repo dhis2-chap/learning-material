@@ -94,8 +94,8 @@ export const presentation: Presentation = {
             title: TITLE,
             kind: 'title',
             content: () => (
-                <TitleSlide eyebrow={i18n.t('Chap webinar · Session 5')} title={i18n.t('Trying the decision support setup')}
-                    lede={i18n.t('Your province needs four weeks to get extra staff ready for dengue season. Could a forecast tell you when to start?')}
+                <TitleSlide eyebrow={i18n.t('Chap webinar · Session 5')} title={i18n.t('Practice on model evaluation')}
+                    lede={i18n.t('Practicing the material on evaluation from the first three sessions.')}
                     parts={PARTS.map(part => i18n.t(part))} />
             ),
         },

@@ -13,7 +13,7 @@ import { EvaluationPlot } from './EvaluationPlot';
 import { ProgressCheck } from './ProgressCheck';
 import type { Task } from './progress';
 
-const TITLE = N_('Trying the decision support setup');
+const TITLE = N_('Practice on model evaluation');
 const LABEL = N_('Session 5');
 /** The data elements the tasks use in the training DHIS2, by what they hold. Their names are as in DHIS2, so not translated. */
 const DATA_ELEMENTS: [string, string][] = [
@@ -128,14 +128,14 @@ export const presentation: Presentation = {
             title: TITLE,
             kind: 'title',
             content: () => <TitleSlide eyebrow={i18n.t('Session 5 · Self-paced practice')} title={i18n.t(TITLE)}
-                lede={i18n.t('Your province needs four weeks to get extra staff ready for dengue season. Could a forecast tell you when to start?')} />,
+                lede={i18n.t('Practicing the material on evaluation from the first three sessions.')} />,
         },
         {
             title: N_('How this session works'),
             content: () => (
                 <>
                     <Heading title={i18n.t('How this session works')}
-                        lede={i18n.t('We have set up everything for this session. You need only a web browser, and no earlier sessions.')} />
+                        lede={i18n.t('We have set up everything for this session. You need only a web browser, where you will use the Modeling app.')} />
                     <div className="flow">
                         {SETUP.map(([name, text], index) => (
                             <Fragment key={name}>

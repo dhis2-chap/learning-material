@@ -1,7 +1,7 @@
 # Who this is for and how it is run. Values for audience, level, delivery and data come from
 # material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
 # A series lists its material itself, in material/series/<slug>/series.md.
-title: "Trying the decision support setup"
+title: "Practice on model evaluation"
 label: "Session 5"
 kind: practice
 summary: "Try the Modeling App's decision support setup with weekly dengue training data. Compare two models with a baseline, decide whether you would use one, and tell us where you got stuck."
