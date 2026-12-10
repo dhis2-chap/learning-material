@@ -145,7 +145,7 @@ export const presentation: Presentation = {
                             </Fragment>
                         ))}
                     </div>
-                    <Note>{i18n.t('The tasks say what you want to find out, not which buttons to press: we want to learn whether the Modeling App leads you there. If you need help, write to {{email}} or to Edvin on Slack.', { email: 'edvin@dhis2.org' })}</Note>
+                    <Note>{i18n.t('The tasks say what you want to find out, not which buttons to press: we want to learn whether the Modeling App leads you there. If you need help, ask in {{channel}} on the DHIS2 Slack. The channel is open, so anyone can join it.', { channel: '#climate-webinar-series' })}</Note>
                 </>
             ),
         },

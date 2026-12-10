@@ -47,10 +47,13 @@ const FEEDBACK = [
     N_('Answer the short form after each task, even if you stopped partway. We see what you did under your label, not your name.'),
 ];
 
+/** The open channel on the DHIS2 Slack where people ask for help with the webinar series. */
+const HELP_CHANNEL = '#climate-webinar-series';
+
 const STUCK = [
     N_('<strong>Hints.</strong> Each task has a hint you can open.'),
     N_('<strong>Example dengue staffing.</strong> If a task does not work, a button opens the trainer’s finished setup. Read it, do not change it, and go on with the next task.'),
-    N_('<strong>Ask us.</strong> Here on the call now, or later in the #climate-general channel on Slack.'),
+    N_('<strong>Ask us.</strong> Here on the call now, or later in {{channel}} on the DHIS2 Slack. The channel is open, so anyone can join it.'),
 ];
 
 const pointsSlide = (title: string, part: number, items: string[], lede?: string, kicker?: string): Slide => ({
@@ -60,7 +63,7 @@ const pointsSlide = (title: string, part: number, items: string[], lede?: string
     content: ({ step }) => (
         <>
             <Heading kicker={kicker && i18n.t(kicker)} title={i18n.t(title)} lede={lede && i18n.t(lede)} />
-            <Points step={step} items={items.map(item => rich(i18n.t(item)))} />
+            <Points step={step} items={items.map(item => rich(i18n.t(item, { channel: HELP_CHANNEL })))} />
         </>
     ),
 });

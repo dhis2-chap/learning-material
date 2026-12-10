@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-10T09:41:08.395Z\n"
+"POT-Creation-Date: 2026-12-10T09:56:34.298Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -15043,11 +15043,13 @@ msgstr ""
 msgid ""
 "The tasks say what you want to find out, not which buttons to press: we "
 "want to learn whether the Modeling App leads you there. If you need help, "
-"write to {{email}} or to Edvin on Slack."
+"ask in {{channel}} on the DHIS2 Slack. The channel is open, so anyone can "
+"join it."
 msgstr ""
 "The tasks say what you want to find out, not which buttons to press: we "
 "want to learn whether the Modeling App leads you there. If you need help, "
-"write to {{email}} or to Edvin on Slack."
+"ask in {{channel}} on the DHIS2 Slack. The channel is open, so anyone can "
+"join it."
 
 #: material/presentations/session-5/src/slides.tsx
 msgid "This session step by step"
@@ -15674,11 +15676,11 @@ msgstr ""
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid ""
-"<strong>Ask us.</strong> Here on the call now, or later in the "
-"#climate-general channel on Slack."
+"<strong>Ask us.</strong> Here on the call now, or later in {{channel}} on "
+"the DHIS2 Slack. The channel is open, so anyone can join it."
 msgstr ""
-"<strong>Ask us.</strong> Here on the call now, or later in the "
-"#climate-general channel on Slack."
+"<strong>Ask us.</strong> Here on the call now, or later in {{channel}} on "
+"the DHIS2 Slack. The channel is open, so anyone can join it."
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid "Chap webinar · Session 5"
