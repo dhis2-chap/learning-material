@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-10T10:14:01.336Z\n"
+"POT-Creation-Date: 2026-12-10T10:32:16.159Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -14466,8 +14466,20 @@ msgid "Could not copy. Copy this link yourself:"
 msgstr "Could not copy. Copy this link yourself:"
 
 #: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open your setup"
+msgstr "Open your setup"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
 msgid "Copy link"
 msgstr "Copy link"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Start a new setup instead"
+msgstr "Start a new setup instead"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "{{label}} has data already, so this opens your setup at Evaluate."
+msgstr "{{label}} has data already, so this opens your setup at Evaluate."
 
 #: material/presentations/session-5/src/ProgressCheck.tsx
 msgid ""

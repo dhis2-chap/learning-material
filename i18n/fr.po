@@ -28499,3 +28499,17 @@ msgstr ""
 "Une configuration de prédiction utilise le fournisseur de son test "
 "rétrospectif : choisissez celui que vous utiliseriez pour de vraies "
 "prévisions."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open your setup"
+msgstr "Ouvrir votre configuration"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Start a new setup instead"
+msgstr "Commencer plutôt une nouvelle configuration"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "{{label}} has data already, so this opens your setup at Evaluate."
+msgstr ""
+"{{label}} a déjà des données : ce bouton ouvre donc votre configuration à "
+"l’étape Évaluer."

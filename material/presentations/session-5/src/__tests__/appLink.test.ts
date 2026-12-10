@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appLink, findSetup } from '../appLink';
+import { appLink, findSetup, startTarget } from '../appLink';
 import type { ProgressReport } from '../progress';
 
 const dataset = (id: number) => ({
@@ -36,5 +36,17 @@ describe('opening the participant’s setup', () => {
         expect(appLink(base, 'model', undefined, { datasetId: 5, specificationId: null })).toBe(`${base}/apps/dhis2-chapmodeling-app#/guided/model?datasetId=5`);
         expect(appLink(base, 'model')).toBe(`${base}/apps/dhis2-chapmodeling-app#/guided`);
         expect(appLink(base, 'new', 'W17 dengue staffing')).toBe(`${base}/apps/dhis2-chapmodeling-app#/guided/data?import=true&name=W17%20dengue%20staffing`);
+    });
+});
+
+describe('Task 1’s button', () => {
+    it('opens the participant’s setup when their label has data, else a new setup', () => {
+        expect(startTarget(report([dataset(5)]))).toBe('evaluate');
+        // Also from a server that gives no ids: then the list of setups opens, not a second setup of the same name.
+        const { id: _id, ...noId } = dataset(5);
+        expect(startTarget(report([noId]))).toBe('evaluate');
+        expect(startTarget(report([]))).toBe('new');
+        // The check could not tell: a new setup, as before.
+        expect(startTarget(undefined)).toBe('new');
     });
 });

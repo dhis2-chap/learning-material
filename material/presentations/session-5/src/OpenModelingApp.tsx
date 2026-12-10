@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { i18n, QUIZ_API, useExporting } from '@learning-material/deck';
-import { type AppTarget, appLink, decisionName, findSetup, sameSite, type Setup, TRAINING_DHIS2 } from './appLink';
+import { type AppTarget, appLink, decisionName, findSetup, sameSite, type Setup, startTarget, TRAINING_DHIS2 } from './appLink';
 import { usePracticeLabel } from './label';
 import type { ProgressReport } from './progress';
 import './progress.css';
@@ -16,19 +16,46 @@ const fetchLogin = async (): Promise<Login | null> => {
     }
 };
 
+/** What the training Chap has under the participant's label; undefined when the check failed. */
+const fetchProgress = async (label: string): Promise<ProgressReport | undefined> => {
+    try {
+        const response = await fetch(`${QUIZ_API}/progress?${new URLSearchParams({ label })}`, { cache: 'no-store' });
+        return response.ok ? await response.json() as ProgressReport : undefined;
+    } catch {
+        return undefined;
+    }
+};
+
 /**
  * The participant's setup for a step, found by their label in the training Chap: 'none' when the label has no data
  * yet, undefined when the check could not tell (then the button opens the list of setups).
  */
 const fetchSetup = async (label: string, step: 'evaluate' | 'model'): Promise<Setup | 'none' | undefined> => {
-    try {
-        const response = await fetch(`${QUIZ_API}/progress?${new URLSearchParams({ label })}`, { cache: 'no-store' });
-        if (!response.ok) return undefined;
-        const report = await response.json() as ProgressReport;
-        return report.datasets.length ? findSetup(report, step) : 'none';
-    } catch {
-        return undefined;
-    }
+    const report = await fetchProgress(label);
+    if (!report) return undefined;
+    return report.datasets.length ? findSetup(report, step) : 'none';
+};
+
+/**
+ * For Task 1's button: whether the participant's label has data already, checked when the slide shows and again when
+ * they come back to this tab from the Modeling App. Then the button opens their setup instead of a new one.
+ */
+const useProgress = (label: string, check: boolean) => {
+    const [report, setReport] = useState<ProgressReport | undefined>(undefined);
+    useEffect(() => {
+        if (!check) return;
+        let current = true;
+        // A failed check keeps what the last one found.
+        const look = () => void fetchProgress(label).then(found => current && found && setReport(found));
+        setReport(undefined);
+        look();
+        window.addEventListener('focus', look);
+        return () => {
+            current = false;
+            window.removeEventListener('focus', look);
+        };
+    }, [label, check]);
+    return report;
 };
 
 /** What a button says. */
@@ -110,11 +137,15 @@ export const OpenModelingApp = ({ target, text }: { target: AppTarget; text?: st
     const [status, setStatus] = useState('');
     const [busy, setBusy] = useState(false);
     const decision = decisionName(label);
+    const progress = useProgress(label, target === 'new' && !exporting);
+    // Task 1's button opens the participant's setup when their label has data already.
+    const main = target === 'new' ? startTarget(progress) : target;
+    const yours = main !== target;
     const signInText = (login: Login | null) => login
         ? i18n.t('Sign in there with username {{username}} and password {{password}}, then press this button again.', { username: login.username, password: login.password })
         : i18n.t('Sign in there with the login in your invitation, then press this button again.');
 
-    const open = async () => {
+    const open = async (to: AppTarget) => {
         // Opened during the click, so pop-up blockers let it through; it moves to the app once signed in.
         const tab = window.open('about:blank', '_blank');
         if (!tab) {
@@ -123,12 +154,12 @@ export const OpenModelingApp = ({ target, text }: { target: AppTarget; text?: st
         }
         showSigningIn(tab);
         // Copied too, in case a Modeling App does not fill in the name from the link.
-        if (target === 'new') void navigator.clipboard?.writeText(decision).catch(() => undefined);
+        if (to === 'new') void navigator.clipboard?.writeText(decision).catch(() => undefined);
         setBusy(true);
         setStatus(i18n.t('Signing you in…'));
-        const { login, setup, base, url } = await resolve(target, label);
+        const { login, setup, base, url } = await resolve(to, label);
         const signedIn = login && sameSite(window.location.hostname, new URL(base).hostname) ? await signIn(login) : false;
-        const opened = target === 'new'
+        const opened = to === 'new'
             ? i18n.t('Opened in a new tab, with “Decision to support” filled in as “{{decision}}”.', { decision })
             : setup === 'none'
                 ? i18n.t('Nothing under {{label}} yet, so the list of setups opened in a new tab. Start with Task 1.', { label })
@@ -139,7 +170,7 @@ export const OpenModelingApp = ({ target, text }: { target: AppTarget; text?: st
     };
 
     const copy = async () => {
-        const link = resolve(target, label);
+        const link = resolve(main, label);
         const copied = await copyLater(link.then(({ url }) => url));
         const { login, url } = await link;
         const hint = login
@@ -151,17 +182,22 @@ export const OpenModelingApp = ({ target, text }: { target: AppTarget; text?: st
             : `${i18n.t('Could not copy. Copy this link yourself:')} ${url} ${hint}`);
     };
 
-    const shown = text ?? buttonText(target);
+    const shown = yours ? i18n.t('Open your setup') : text ?? buttonText(target);
     if (exporting) {
         return <p className="open-app"><span className="button button-primary">{shown}</span></p>;
     }
     return (
         <p className="open-app">
-            <button type="button" className="button button-primary" disabled={busy} onClick={() => void open()}>
+            <button type="button" className="button button-primary" disabled={busy} onClick={() => void open(main)}>
                 {shown}
             </button>
             <button type="button" className="button" onClick={() => void copy()}>{i18n.t('Copy link')}</button>
-            <span className="open-app-status" aria-live="polite">{status}</span>
+            {yours && (
+                <button type="button" className="button" disabled={busy} onClick={() => void open('new')}>{i18n.t('Start a new setup instead')}</button>
+            )}
+            <span className="open-app-status" aria-live="polite">
+                {status || (yours ? i18n.t('{{label}} has data already, so this opens your setup at Evaluate.', { label }) : '')}
+            </span>
         </p>
     );
 };

@@ -34,6 +34,12 @@ export const findSetup = (report: Pick<ProgressReport, 'datasets' | 'evaluations
 /** The trainer's “Example dengue staffing” in the training Chap: its data and its setup (4 periods, 35 splits, step 1). */
 export const EXAMPLE = { datasetId: 4, specificationId: 5 };
 
+/**
+ * What Task 1's button opens: the participant's own setup when their label has data already, so that coming back to
+ * Task 1 does not make a second setup with the same name; else, or when the check could not tell, a new setup.
+ */
+export const startTarget = (report: Pick<ProgressReport, 'datasets'> | undefined): AppTarget => (report?.datasets.length ? 'evaluate' : 'new');
+
 /** The decision name for Task 1, with the participant's label at the start. */
 export const decisionName = (label: string) => i18n.t('{{label}} dengue staffing', { label });
 

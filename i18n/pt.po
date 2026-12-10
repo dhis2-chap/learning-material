@@ -26071,3 +26071,17 @@ msgid ""
 msgstr ""
 "Uma configuração de previsão usa o fornecedor com que foi executado o seu "
 "teste retrospetivo, por isso escolha o que usaria em previsões reais."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open your setup"
+msgstr "Abrir a sua configuração"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Start a new setup instead"
+msgstr "Iniciar uma nova configuração em vez disso"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "{{label}} has data already, so this opens your setup at Evaluate."
+msgstr ""
+"{{label}} já tem dados, por isso este botão abre a sua configuração no "
+"passo Avaliar."
