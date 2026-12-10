@@ -135,6 +135,10 @@ English terms the team keeps apart stay apart in French:
 | feedback | retours | new |
 | chat (meeting, video call) | discussion | Zoom's label |
 | tag (status of a setup) | étiquette | new |
+| label (a participant’s code, e.g. Heron4271) | étiquette | new; « sous l’étiquette {{label}} » |
+| workbook (practice deck) | cahier d’exercices | new; not shortened to *cahier* |
+| training Chap, training DHIS2, training Open Geo Service | le Chap de formation, le DHIS2 de formation, l’Open Geo Service de formation | new; never *de la formation* |
+| Decision to support (app field) | « Décision à éclairer » | MA |
 | logs | journaux | new |
 | coming soon | bientôt disponible | new |
 | upload / download | téléverser / télécharger | new |
@@ -223,7 +227,7 @@ English terms the team keeps apart stay apart in French:
 | maximum likelihood fit | ajustement par maximum de vraisemblance | new |
 | split, leaf, box (decision tree) | division, feuille, boîte | new; not *découpage* (backtest) |
 | closer fit, fits closely | meilleur ajustement, très bien ajusté | new |
-| Training / Predicting / Validating / Testing (step labels) | Entraînement / Prédiction / Validation / Test | new; training runs → entraînements |
+| Training / Predicting / Validating / Testing (step labels) | Entraînement / Prédiction / Validation / Test | new; training runs of a backtest → exécutions d’entraînement |
 | outcome (value predicted or observed) | résultat | new |
 | way 1, ways to sample | méthode 1, méthodes d’échantillonnage | new |
 
@@ -279,6 +283,9 @@ English terms the team keeps apart stay apart in French:
 | exceedance probability; cross a threshold | probabilité de dépassement; dépasser un seuil | new |
 | point forecast; the point configuration | prévision ponctuelle; la configuration « point » | new |
 | supplies (ordered ahead) | intrants | new; usual in francophone African health systems |
+| notice (time before a decision) | avance | new; « quatre semaines d’avance », "less notice" → moins d’avance; not *délai* |
+| future-weather provider | fournisseur de météo future | MA |
+| provider names: Seasonal climatology, Damped persistence, MSTL + ARIMA, Observed weather | kept in English | MA keeps them |
 
 ### Evaluation and metrics
 
@@ -294,6 +301,11 @@ English terms the team keeps apart stay apart in French:
 | rolling-origin evaluation | évaluation à origine glissante | new |
 | split (of a backtest) | découpage | new; the app says *répartition* (use it only to quote its screen) |
 | split point | point de coupure | new |
+| Split {{number}} (row label) | Découpage {{number}} | new; the column grows to fit it |
+| step (between splits) | pas | MA |
+| training runs (backtest) | exécutions d’entraînement | MA |
+| backtest fields: Forecast periods, Number of splits, Step between splits, Number of training runs | « Périodes de prévision », « Nombre de répartitions », « Pas entre les répartitions », « Nombre d’exécutions d’entraînement » | MA; in prose: découpages, pas |
+| lucky stretch | un coup de chance | new; never *période* (forecast period) |
 | round | tour | new |
 | cross-validation | validation croisée | new; nested → imbriquée; bootstrapping → par bootstrap |
 | blocked cross-validation | validation croisée par blocs | new |
@@ -462,6 +474,9 @@ English terms the team keeps apart stay apart in French:
 | Start page | Page d’accueil | LM |
 | task (in a practice deck), practice set | exercice (Exercice 1), série d’exercices | new; not *tâche* (job); "Practice after Session 2" → Exercices après la session 2 |
 | Try it; Check (noun); Quick check | Essayez; Vérification; Vérification rapide | new |
+| hint (box in a task) | indice | new; « Indice pour trouver les données », "without the hints" → sans les indices; not *astuce* |
+| self-paced | en autonomie | new |
+| hold off (not make a prediction setup) | s’abstenir | new; "if you held off" → si vous vous êtes abstenu |
 | Right. | Exact. | new; standalone quiz feedback → Bonne réponse. |
 | Warm-up; Background (part) | Échauffement; Contexte | new |
 | Compared (column); row | Comparaison; ligne | new |

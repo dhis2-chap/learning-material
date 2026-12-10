@@ -24477,3 +24477,1597 @@ msgstr ""
 "<strong>Pergunte-nos.</strong> Aqui na chamada, agora, ou mais tarde em "
 "{{channel}} no Slack do DHIS2. O canal é aberto: qualquer pessoa pode "
 "entrar."
+
+#: packages/deck/src/Export.tsx
+msgid ""
+"For a PDF, choose Save as PDF as the destination in the print window. The "
+"presentation, for PowerPoint, Keynote or Google Slides, keeps each slide as "
+"a picture, with its text in the speaker notes."
+msgstr ""
+"Para um PDF, escolha «Guardar como PDF» como destino na janela de "
+"impressão. A apresentação, para PowerPoint, Keynote ou Google Slides, "
+"mantém cada diapositivo como imagem, com o texto nas notas do orador."
+
+#: packages/deck/src/Export.tsx
+msgid "Making the presentation…"
+msgstr "A criar a apresentação…"
+
+#: packages/deck/src/Export.tsx
+msgid "Download presentation"
+msgstr "Transferir apresentação"
+
+#: packages/deck/src/Export.tsx
+msgid ""
+"{{file}} is downloaded. Open it in PowerPoint or Keynote. For Google "
+"Slides, <link>open a new presentation</link>, then choose File, Import "
+"slides, Upload, pick the file and import all slides."
+msgstr ""
+"{{file}} foi transferido. Abra-o no PowerPoint ou no Keynote. Para o Google "
+"Slides, <link>abra uma nova apresentação</link>, depois escolha Ficheiro, "
+"Importar diapositivos, Carregar, selecione o ficheiro e importe todos os "
+"diapositivos."
+
+#: packages/deck/src/TaskFeedback.tsx
+msgid "Send feedback"
+msgstr "Enviar comentários"
+
+#: packages/deck/src/TaskFeedback.tsx
+msgid "Some feedback could not be sent. Try again to send the remaining answers."
+msgstr ""
+"Não foi possível enviar alguns comentários. Tente de novo para enviar as "
+"restantes respostas."
+
+#: packages/deck/src/TaskFeedback.tsx
+msgid "An answer was already sent from this browser. The first answer counts."
+msgstr ""
+"Já foi enviada uma resposta a partir deste navegador. Conta a primeira "
+"resposta."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Too many checks. Wait a minute and try again."
+msgstr "Demasiadas verificações. Aguarde um minuto e tente de novo."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid ""
+"The plot is not available right now. Look at the evaluation in the Modeling "
+"App instead."
+msgstr ""
+"O gráfico não está disponível de momento. Veja antes a avaliação na "
+"Modeling App."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "The training Chap did not answer. Try again in a minute."
+msgstr "O Chap de formação não respondeu. Tente de novo dentro de um minuto."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "Não foi possível contactar o servidor. Verifique a ligação e tente de novo."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Your evaluation is drawn here, province by province."
+msgstr "A sua avaliação aparece aqui, província a província."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Reading your evaluation…"
+msgstr "A ler a sua avaliação…"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid ""
+"No finished evaluation under {{label}} yet. Go back to the check, or look "
+"at the trainer’s example."
+msgstr ""
+"Ainda não há nenhuma avaliação concluída com {{label}}. Volte à verificação "
+"ou veja o exemplo do formador."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Show the example evaluation"
+msgstr "Mostrar a avaliação de exemplo"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Province"
+msgstr "Província"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Weeks of notice"
+msgstr "Semanas de antecedência"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "The trainer’s example"
+msgstr "O exemplo do formador"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Nothing to draw for this province."
+msgstr "Nada a desenhar para esta província."
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Reported cases"
+msgstr "Casos notificados"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "Median forecast"
+msgstr "Previsão mediana"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "50% interval"
+msgstr "Intervalo de 50%"
+
+#: material/presentations/session-5/src/EvaluationPlot.tsx
+msgid "80% interval"
+msgstr "Intervalo de 80%"
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid ""
+"The Task 1 button opens the Modeling App with “Decision to support” filled "
+"in as <name/>. Keep it as it is: you never type the label."
+msgstr ""
+"O botão da Tarefa 1 abre a Modeling App com «Decisão a apoiar» preenchido "
+"com <name/>. Deixe como está: nunca tem de escrever a etiqueta."
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid ""
+"After each task, a check slide shows what the training Chap has under your "
+"label."
+msgstr ""
+"Após cada tarefa, um diapositivo de verificação mostra o que o Chap de "
+"formação tem com a sua etiqueta."
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "Started in another browser?"
+msgstr "Começou noutro navegador?"
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid ""
+"This browser keeps your label. If you began in another browser, type the "
+"label you had there: it starts the name of your setup in the Modeling App."
+msgstr ""
+"Este navegador guarda a sua etiqueta. Se começou noutro navegador, escreva "
+"a etiqueta que tinha lá: é o início do nome da sua configuração na Modeling "
+"App."
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "e.g. Heron4271"
+msgstr "p. ex. Heron4271"
+
+#: material/presentations/session-5/src/LabelPicker.tsx
+msgid "Use this label"
+msgstr "Utilizar esta etiqueta"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open the Modeling App: new setup"
+msgstr "Abrir a Modeling App: nova configuração"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open your setup: Evaluate"
+msgstr "Abrir a sua configuração: Avaliar"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open your setup: Create prediction setup"
+msgstr "Abrir a sua configuração: Criar configuração de previsão"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Open the trainer’s setup"
+msgstr "Abrir a configuração do formador"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Opening the Modeling App…"
+msgstr "A abrir a Modeling App…"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Signing you in to the training DHIS2…"
+msgstr "A iniciar sessão no DHIS2 de formação…"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"Sign in there with username {{username}} and password {{password}}, then "
+"press this button again."
+msgstr ""
+"Inicie sessão lá com o utilizador {{username}} e a palavra-passe "
+"{{password}} e depois carregue de novo neste botão."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"Sign in there with the login in your invitation, then press this button "
+"again."
+msgstr ""
+"Inicie sessão lá com os dados de acesso do seu convite e depois carregue de "
+"novo neste botão."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"Your browser blocked the new tab. Allow pop-ups for this site and try "
+"again, or copy the link."
+msgstr ""
+"O seu navegador bloqueou o novo separador. Permita janelas pop-up neste "
+"site e tente de novo, ou copie a ligação."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Signing you in…"
+msgstr "A iniciar sessão…"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Opened in a new tab, with “Decision to support” filled in as “{{decision}}”."
+msgstr ""
+"Aberto num novo separador, com «Decisão a apoiar» preenchido com "
+"«{{decision}}»."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"Nothing under {{label}} yet, so the list of setups opened in a new tab. "
+"Start with Task 1."
+msgstr ""
+"Ainda nada com {{label}}, por isso abriu-se a lista de configurações num "
+"novo separador. Comece pela Tarefa 1."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Opened in a new tab."
+msgstr "Aberto num novo separador."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid ""
+"If DHIS2 asks you to sign in, use username {{username}} and password "
+"{{password}}."
+msgstr ""
+"Se o DHIS2 pedir para iniciar sessão, use o utilizador {{username}} e a "
+"palavra-passe {{password}}."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "If DHIS2 asks you to sign in, use the login in your invitation."
+msgstr "Se o DHIS2 pedir para iniciar sessão, use os dados de acesso do seu convite."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Link copied. Paste it in the address bar of a new tab."
+msgstr "Ligação copiada. Cole-a na barra de endereço de um novo separador."
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Could not copy. Copy this link yourself:"
+msgstr "Não foi possível copiar. Copie esta ligação manualmente:"
+
+#: material/presentations/session-5/src/OpenModelingApp.tsx
+msgid "Copy link"
+msgstr "Copiar ligação"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid ""
+"Checking your progress is not available right now. You can still do the "
+"tasks and send feedback."
+msgstr ""
+"A verificação do progresso não está disponível de momento. Pode na mesma "
+"fazer as tarefas e enviar comentários."
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Weeks ahead"
+msgstr "Semanas à frente"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "use {{count}}"
+msgid_plural "use {{count}}"
+msgstr[0] "use {{count}}"
+msgstr[1] "use {{count}}"
+msgstr[2] "use {{count}}"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "What the training Chap saved under your label shows here."
+msgstr "Aqui aparece o que o Chap de formação gravou com a sua etiqueta."
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Your label: <strong>{{label}}</strong>"
+msgstr "A sua etiqueta: <strong>{{label}}</strong>"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Checking…"
+msgstr "A verificar…"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "Check now"
+msgstr "Verificar agora"
+
+#: material/presentations/session-5/src/ProgressCheck.tsx
+msgid "To check"
+msgstr "Por verificar"
+
+#: material/presentations/session-5/src/appLink.ts
+msgid "{{label}} dengue staffing"
+msgstr "{{label}} pessoal para a dengue"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Prediction setup “{{name}}” uses {{model}}."
+msgstr "A configuração de previsão «{{name}}» usa o modelo {{model}}."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"Nothing under {{label}} yet. Finish the import in the setup the Task 1 "
+"button opened, and keep {{label}} at the start of “Decision to support”."
+msgstr ""
+"Ainda nada com {{label}}. Termine a importação na configuração que o botão "
+"da Tarefa 1 abriu e mantenha {{label}} no início de «Decisão a apoiar»."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "air temperature"
+msgstr "temperatura do ar"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "population"
+msgstr "população"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Found “{{name}}” with {{count}} of the {{total}} provinces."
+msgid_plural "Found “{{name}}” with {{count}} of the {{total}} provinces."
+msgstr[0] "Encontrado «{{name}}» com {{count}} das {{total}} províncias."
+msgstr[1] "Encontrado «{{name}}» com {{count}} das {{total}} províncias."
+msgstr[2] "Encontrado «{{name}}» com {{count}} das {{total}} províncias."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Weeks {{first}} to {{last}}."
+msgstr "Semanas {{first}} a {{last}}."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"Periods {{first}} to {{last}}. The exercise uses weekly data from week 1 of "
+"2018 to week 46 of 2026."
+msgstr ""
+"Períodos {{first}} a {{last}}. O exercício usa dados semanais da semana 1 "
+"de 2018 à semana 46 de 2026."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"Missing {{names}}. Start a new setup with the Task 1 button and add those "
+"columns before you import."
+msgstr ""
+"Falta: {{names}}. Comece uma nova configuração com o botão da Tarefa 1 e "
+"acrescente essas colunas antes de importar."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Has air temperature and population."
+msgstr "Tem temperatura do ar e população."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"No finished evaluation on “{{name}}” yet. If you started one, it may still "
+"be running: check again in a few minutes."
+msgstr ""
+"Ainda não há nenhuma avaliação concluída de «{{name}}». Se iniciou uma, "
+"pode ainda estar em execução: verifique de novo dentro de alguns minutos."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "{{model}} forecast {{count}} weeks ahead in the evaluation."
+msgid_plural "{{model}} forecast {{count}} weeks ahead in the evaluation."
+msgstr[0] "O modelo {{model}} previu {{count}} semana à frente na avaliação."
+msgstr[1] "O modelo {{model}} previu {{count}} semanas à frente na avaliação."
+msgstr[2] "O modelo {{model}} previu {{count}} semanas à frente na avaliação."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"{{model}} forecast {{count}} periods ahead in the evaluation. The exercise "
+"uses {{weeks}} weeks."
+msgid_plural ""
+"{{model}} forecast {{count}} periods ahead in the evaluation. The exercise "
+"uses {{weeks}} weeks."
+msgstr[0] ""
+"O modelo {{model}} previu {{count}} período à frente na avaliação. O "
+"exercício usa {{weeks}} semanas."
+msgstr[1] ""
+"O modelo {{model}} previu {{count}} períodos à frente na avaliação. O "
+"exercício usa {{weeks}} semanas."
+msgstr[2] ""
+"O modelo {{model}} previu {{count}} períodos à frente na avaliação. O "
+"exercício usa {{weeks}} semanas."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Compared with a simple baseline on {{metric}}."
+msgstr "Comparado com um modelo de referência simples em {{metric}}."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"The comparison with a simple baseline is not ready yet. Chap evaluates the "
+"baseline models in the background: check again in a minute."
+msgstr ""
+"A comparação com um modelo de referência simples ainda não está pronta. O "
+"Chap avalia os modelos de referência em segundo plano: verifique de novo "
+"dentro de um minuto."
+
+#: material/presentations/session-5/src/progress.ts
+msgid ""
+"No prediction setup yet. If you decided to hold off, that is a valid "
+"outcome: say why in the feedback."
+msgstr ""
+"Ainda não há configuração de previsão. Se decidiu não criar nenhuma por "
+"agora, é um resultado válido: explique porquê nos comentários."
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Nothing in Chap yet"
+msgstr "Ainda nada no Chap"
+
+#: material/presentations/session-5/src/progress.ts
+#: material/for-trainers/quiz-results/src/ProgressTable.tsx
+msgid "Data imported"
+msgstr "Dados importados"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Model evaluated"
+msgstr "Modelo avaliado"
+
+#: material/presentations/session-5/src/progress.ts
+msgid "Prediction setup created"
+msgstr "Configuração de previsão criada"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Your province needs four weeks to get extra staff ready. With weekly data, "
+"how many forecast periods should the evaluation have?"
+msgstr ""
+"A sua província precisa de quatro semanas para preparar pessoal extra. Com "
+"dados semanais, quantos períodos de previsão deve ter a avaliação?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"One week ahead is less notice than you need. The evaluation would only "
+"score forecasts one week ahead."
+msgstr ""
+"Uma semana à frente é menos antecedência do que precisa. A avaliação só "
+"pontuaria previsões a uma semana à frente."
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Forecast as far ahead as the decision needs: four weeks of notice, so four "
+"periods."
+msgstr ""
+"Preveja até onde a decisão precisar: quatro semanas de antecedência, "
+"portanto quatro períodos."
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"More than the decision needs. Forecasts further ahead are usually less "
+"certain, and Chap needs more splits to estimate selection bias."
+msgstr ""
+"Mais do que a decisão precisa. As previsões mais à frente costumam ser mais "
+"incertas, e o Chap precisa de mais divisões para estimar o viés de seleção."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "What do you get from more splits?"
+msgstr "O que ganha com mais divisões?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "More forecasts to score, so one lucky stretch counts for less"
+msgstr "Mais previsões a pontuar, por isso uma fase de sorte conta menos"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Each split adds forecasts to compare with what was reported. More splits "
+"also take longer to run."
+msgstr ""
+"Cada divisão acrescenta previsões a comparar com o que foi notificado. Mais "
+"divisões também demoram mais a executar."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Forecasts further ahead"
+msgstr "Previsões mais à frente"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"That is the forecast periods. Every split forecasts the same number of "
+"periods."
+msgstr ""
+"Isso é o que fazem os períodos de previsão. Cada divisão prevê o mesmo "
+"número de períodos."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "A model trained more often"
+msgstr "Um modelo treinado mais vezes"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"That is the number of training runs. With 1, the model is trained once, "
+"however many splits there are."
+msgstr ""
+"Isso é o que faz o número de execuções de treino. Com 1, o modelo é "
+"treinado uma vez, seja qual for o número de divisões."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "A faster evaluation"
+msgstr "Uma avaliação mais rápida"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "More splits take longer to run, not shorter."
+msgstr "Mais divisões demoram mais a executar, não menos."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Finished without the hints"
+msgstr "Concluí sem as dicas"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Finished, using the hints"
+msgstr "Concluí com as dicas"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Finished with help from someone"
+msgstr "Concluí com a ajuda de alguém"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Got partway"
+msgstr "Fiz uma parte"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Could not start"
+msgstr "Não consegui começar"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Continued with the Example"
+msgstr "Continuei com o exemplo"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "1 (very difficult)"
+msgstr "1 (muito difícil)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "7 (very easy)"
+msgstr "7 (muito fácil)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Anything you want to tell us about this task? (Optional)"
+msgstr "Algo que nos queira dizer sobre esta tarefa? (Opcional)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Overall, how easy or difficult was this task?"
+msgstr "No geral, quão fácil ou difícil foi esta tarefa?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "How far did you get with the data import?"
+msgstr "Até onde chegou com a importação dos dados?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "How far did you get with the evaluation?"
+msgstr "Até onde chegou com a avaliação?"
+
+#: material/presentations/session-5/src/questions.ts
+#: material/presentations/session-5/src/slides.tsx
+msgid "What did you decide?"
+msgstr "O que decidiu?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "What did you base your decision on, and what was missing? (Optional)"
+msgstr "Em que baseou a sua decisão, e o que faltou? (Opcional)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Use a model, and I created a prediction setup"
+msgstr "Usar um modelo, e criei uma configuração de previsão"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Use a model, but I could not create the prediction setup"
+msgstr "Usar um modelo, mas não consegui criar a configuração de previsão"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Use neither model for now"
+msgstr "Não usar nenhum dos modelos por agora"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "I could not decide"
+msgstr "Não consegui decidir"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "I did not get this far"
+msgstr "Não cheguei até aqui"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Would you like more sessions set up this way?"
+msgstr "Gostaria de mais sessões organizadas desta forma?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Yes, as it is"
+msgstr "Sim, tal como está"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Yes, with changes"
+msgstr "Sim, com alterações"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "I prefer a session led by a trainer"
+msgstr "Prefiro uma sessão orientada por um formador"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Not sure"
+msgstr "Não tenho a certeza"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"What worked well in a session set up this way, and what would you change? "
+"(Optional)"
+msgstr ""
+"O que funcionou bem numa sessão organizada desta forma, e o que mudaria? "
+"(Opcional)"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "What is your idea or request about?"
+msgstr "Sobre o que é a sua ideia ou pedido?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Bringing in data"
+msgstr "Obter dados"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Prediction setups"
+msgstr "Configurações de previsão"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Signals"
+msgstr "Sinais"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "This session"
+msgstr "Esta sessão"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Something else"
+msgstr "Outra coisa"
+
+#: material/presentations/session-5/src/questions.ts
+msgid ""
+"Your idea, request or other feedback. If it is something you want to do, "
+"try: “As a …, I want to …, so that …”."
+msgstr ""
+"A sua ideia, pedido ou outro comentário. Se for algo que quer fazer, "
+"experimente: «Como …, quero …, para que …»."
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Which model did best in your evaluation?"
+msgstr "Que modelo se saiu melhor na sua avaliação?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "A simple baseline model"
+msgstr "Um modelo de referência simples"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "I could not tell"
+msgstr "Não consegui perceber"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Do you think that model would forecast well on new data, the weeks to come?"
+msgstr ""
+"Acha que esse modelo faria boas previsões em dados novos, nas próximas "
+"semanas?"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Probably"
+msgstr "Provavelmente"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "Probably not"
+msgstr "Provavelmente não"
+
+#: material/presentations/session-5/src/questions.ts
+msgid "What in the results makes you think so? (Optional)"
+msgstr "O que nos resultados o leva a pensar isso? (Opcional)"
+
+#: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Practice on model evaluation"
+msgstr "Exercícios de avaliação de modelos"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Session 5"
+msgstr "Sessão 5"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Dengue cases, weekly"
+msgstr "Casos de dengue, semanais"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Air temperature, weekly mean"
+msgstr "Temperatura do ar, média semanal"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Population"
+msgstr "População"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "This workbook"
+msgstr "Este caderno de exercícios"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Gives you each task, checks what you did, and asks how it went. Keep it "
+"open in its own tab."
+msgstr ""
+"Dá-lhe cada tarefa, verifica o que fez e pergunta como correu. Mantenha-o "
+"aberto num separador próprio."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "The Modeling App"
+msgstr "A Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Where you do the tasks, in a training DHIS2 set up for this session with "
+"the data already in. A button on each task signs you in."
+msgstr ""
+"Onde faz as tarefas, num DHIS2 de formação preparado para esta sessão, já "
+"com os dados. Um botão em cada tarefa inicia a sessão por si."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Chap"
+msgstr "Chap"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Runs the models when you evaluate them. The training DHIS2 is connected to "
+"a training Chap."
+msgstr ""
+"Executa os modelos quando os avalia. O DHIS2 de formação está ligado a um "
+"Chap de formação."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "The data"
+msgstr "Os dados"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Two models"
+msgstr "Dois modelos"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "The decision"
+msgstr "A decisão"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Your experience in the Modeling App"
+msgstr "A sua experiência na Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Tell us anything about this task, good or bad: what worked, what was "
+"unclear, where you got stuck, what you would change."
+msgstr ""
+"Diga-nos o que quiser sobre esta tarefa, bom ou mau: o que funcionou, o que "
+"não ficou claro, onde ficou bloqueado, o que mudaria."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Open the trainer’s setup, “Example dengue staffing”, with the button below. "
+"Its data is imported and its evaluation has finished, so you can do Tasks 2 "
+"and 3 by reading it. Do not change it. In the feedback, choose “Continued "
+"with the Example”."
+msgstr ""
+"Abra a configuração do formador, «Example dengue staffing», com o botão "
+"abaixo. Os dados estão importados e a avaliação concluída, por isso pode "
+"fazer as Tarefas 2 e 3 a partir dela. Não a altere. Nos comentários, "
+"escolha «Continuei com o exemplo»."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"If your evaluation failed or is still running, open the trainer’s setup "
+"with the button below and read its comparison with a baseline instead, for "
+"the two models of the task. Yours may finish while you do. In the feedback, "
+"choose “Continued with the Example”."
+msgstr ""
+"Se a sua avaliação falhou ou ainda está em execução, abra a configuração do "
+"formador com o botão abaixo e leia antes a comparação com um modelo de "
+"referência, para os dois modelos da tarefa. A sua pode terminar entretanto. "
+"Nos comentários, escolha «Continuei com o exemplo»."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Decide from the trainer’s setup, which the button below opens, looking at "
+"the two models of the task. Do not create a prediction setup in it: others "
+"use it too."
+msgstr ""
+"Decida a partir da configuração do formador, que o botão abaixo abre, "
+"olhando para os dois modelos da tarefa. Não crie nela uma configuração de "
+"previsão: outros também a utilizam."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Didn’t manage?"
+msgstr "Não conseguiu?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "What the training Chap saved"
+msgstr "O que o Chap de formação gravou"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The team sees what Chap saved for each label, and when it was checked here. "
+"It shows us where people get stuck."
+msgstr ""
+"A equipa vê o que o Chap gravou para cada etiqueta e quando foi verificado "
+"aqui. Isso mostra-nos onde as pessoas ficam bloqueadas."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Task {{task}} of {{total}}"
+msgstr "Tarefa {{task}} de {{total}}"
+
+#: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Backtest parameters"
+msgstr "Parâmetros do teste retrospetivo"
+
+#: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/slides.tsx
+msgid "Question {{number}} of {{total}}"
+msgstr "Pergunta {{number}} de {{total}}"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Session 5 · Self-paced practice"
+msgstr "Sessão 5 · Exercícios ao seu ritmo"
+
+#: material/presentations/session-5/src/slides.tsx
+#: material/presentations/session-5-intro/src/slides.tsx
+msgid "Practicing the material on evaluation from the first three sessions."
+msgstr "Praticar a matéria sobre avaliação das três primeiras sessões."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "How this session works"
+msgstr "Como funciona esta sessão"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"We have set up everything for this session. You need only a web browser, "
+"where you will use the Modeling App."
+msgstr ""
+"Preparámos tudo para esta sessão. Só precisa de um navegador web, onde vai "
+"utilizar a Modeling App."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "This session step by step"
+msgstr "Esta sessão passo a passo"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"About 45 minutes, plus waiting while Chap runs your evaluation. After each "
+"task, tell us how it went, even if you stopped. Your answers reach the team "
+"without your name."
+msgstr ""
+"Cerca de 45 minutos, mais a espera enquanto o Chap executa a sua avaliação. "
+"Depois de cada tarefa, diga-nos como correu, mesmo que tenha parado. As "
+"suas respostas chegam à equipa sem o seu nome."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "<strong>Recap.</strong> Three ideas from earlier sessions."
+msgstr "<strong>Recapitulação.</strong> Três ideias de sessões anteriores."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>Task 1, the data.</strong> Bring in the weekly dengue cases of "
+"every province, with what the models need."
+msgstr ""
+"<strong>Tarefa 1, os dados.</strong> Obtenha os casos semanais de dengue de "
+"todas as províncias, com aquilo de que os modelos precisam."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>Task 2, two models.</strong> See what the backtest parameters do. "
+"Then evaluate two models in the Modeling App, compare them with a simple "
+"baseline model, and answer a few questions on the results."
+msgstr ""
+"<strong>Tarefa 2, dois modelos.</strong> Veja o que fazem os parâmetros do "
+"teste retrospetivo. Depois avalie dois modelos na Modeling App, compare-os "
+"com um modelo de referência simples e responda a algumas perguntas sobre os "
+"resultados."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>Task 3, the decision.</strong> Decide whether one of them is good "
+"enough to use, and if so, create a prediction setup."
+msgstr ""
+"<strong>Tarefa 3, a decisão.</strong> Decida se um deles é suficientemente "
+"bom para utilizar e, se for, crie uma configuração de previsão."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>If you want, try more on your own.</strong> For example more "
+"climate covariates, also from Open Geo Service."
+msgstr ""
+"<strong>Se quiser, experimente mais por conta própria.</strong> Por "
+"exemplo, mais covariáveis climáticas, também do Open Geo Service."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "What is already in the training DHIS2"
+msgstr "O que já está no DHIS2 de formação"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"You do not need to prepare any data. The training DHIS2 already has what "
+"the tasks need, in three data elements."
+msgstr ""
+"Não precisa de preparar dados. O DHIS2 de formação já tem aquilo de que as "
+"tarefas precisam, em três elementos de dados."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "What"
+msgstr "O quê"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Data element"
+msgstr "Elemento de dados"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"All three are in the data set <strong>{{dataSet}}</strong>, for the 18 "
+"provinces of Lao PDR, from week 1 of 2018 to week 46 of 2026. The dengue "
+"cases are simulated."
+msgstr ""
+"Os três estão no conjunto de dados <strong>{{dataSet}}</strong>, para as 18 "
+"províncias da RDP do Laos, da semana 1 de 2018 à semana 46 de 2026. Os "
+"casos de dengue são simulados."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Your label"
+msgstr "A sua etiqueta"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"This browser made a label for you. Everyone shares one login, so the label "
+"keeps your work apart from everyone else’s and lets this workbook find it."
+msgstr ""
+"Este navegador criou uma etiqueta para si. Todos partilham os mesmos dados "
+"de acesso, por isso a etiqueta separa o seu trabalho do dos outros e "
+"permite a este caderno de exercícios encontrá-lo."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Recap of earlier sessions"
+msgstr "Recapitulação das sessões anteriores"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Four ideas the tasks build on: the model terms, what a backtest does, the "
+"four baseline models and selection bias."
+msgstr ""
+"Quatro ideias que as tarefas usam: os termos dos modelos, o que faz um "
+"teste retrospetivo, os quatro modelos de referência e o viés de seleção."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Start of Task 1"
+msgstr "Início da Tarefa 1"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Bring in the data"
+msgstr "Obter os dados"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The recap is done and the tasks start. You do each task in the Modeling "
+"App, then come back to this workbook to check it and tell us how it went."
+msgstr ""
+"A recapitulação terminou e as tarefas começam. Faz cada tarefa na Modeling "
+"App e depois volta a este caderno de exercícios para a verificar e nos "
+"dizer como correu."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Bring in the data for your decision"
+msgstr "Obter os dados para a sua decisão"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Task 1 of 3 · In the Modeling App"
+msgstr "Tarefa 1 de 3 · Na Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"To see when dengue season starts, you need every province’s cases, week by "
+"week. One of the two models you want to try, MSTL + ARIMA + RF residual, "
+"also uses air temperature and population."
+msgstr ""
+"Para ver quando começa a época da dengue, precisa dos casos de cada "
+"província, semana a semana. Um dos dois modelos que quer experimentar, MSTL "
+"+ ARIMA + RF residual, também usa a temperatura do ar e a população."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Weekly dengue cases for every province, from week 1 of 2018 to week 46 of "
+"2026."
+msgstr ""
+"Casos semanais de dengue de todas as províncias, da semana 1 de 2018 à "
+"semana 46 de 2026."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Air temperature and population for the same weeks and provinces."
+msgstr "Temperatura do ar e população para as mesmas semanas e províncias."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"A setup of your own, named <name/>. The button below fills in this name: "
+"keep it as it is."
+msgstr ""
+"Uma configuração sua, com o nome <name/>. O botão abaixo preenche este "
+"nome: mantenha-o como está."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Start a new decision support setup, bring in this data and import it."
+msgstr ""
+"Inicie uma nova configuração de apoio à decisão, obtenha estes dados e "
+"importe-os."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Hint for finding the data"
+msgstr "Dica para encontrar os dados"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The training data elements start with “Training -”. Columns for more "
+"models, such as air temperature and population, are added on the right "
+"before you import."
+msgstr ""
+"Os elementos de dados de formação começam por «Training -». As colunas para "
+"mais modelos, como temperatura do ar e população, acrescentam-se à direita "
+"antes de importar."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Check your data"
+msgstr "Verifique os seus dados"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"This is what Chap saved from your import. Fix what is marked in the "
+"Modeling App, then check again."
+msgstr ""
+"Isto é o que o Chap gravou da sua importação. Corrija na Modeling App o que "
+"estiver assinalado e depois verifique de novo."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "How did the data import go?"
+msgstr "Como correu a importação dos dados?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Start of Task 2"
+msgstr "Início da Tarefa 2"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Evaluate two models"
+msgstr "Avaliar dois modelos"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Your data is in. First, the settings Chap needs to test a model on past "
+"data, and two questions on them. The pictures use months: read each month "
+"as a week. Then the task."
+msgstr ""
+"Os seus dados estão importados. Primeiro, as definições de que o Chap "
+"precisa para testar um modelo em dados anteriores e duas perguntas sobre "
+"elas. As imagens usam meses: leia cada mês como uma semana. Depois, a "
+"tarefa."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Task 2 of 3 · In the Modeling App"
+msgstr "Tarefa 2 de 3 · Na Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Go to the Modeling App and evaluate two models in your setup, <name/>: "
+"<strong>MSTL + AutoARIMA</strong> and <strong>MSTL + ARIMA + RF "
+"residual</strong>. Choose the settings you think fit."
+msgstr ""
+"Vá à Modeling App e avalie dois modelos na sua configuração, <name/>: "
+"<strong>MSTL + AutoARIMA</strong> e <strong>MSTL + ARIMA + RF "
+"residual</strong>. Escolha as definições que achar adequadas."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"When the evaluation has finished, try to answer these questions from the "
+"results. After the check, this workbook asks what you found."
+msgstr ""
+"Quando a avaliação terminar, tente responder a estas perguntas com os "
+"resultados. Após a verificação, este caderno de exercícios pergunta o que "
+"descobriu."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"How well did they forecast up to four weeks ahead, the notice you need to "
+"get staff ready?"
+msgstr ""
+"Quão bem previram até quatro semanas à frente, a antecedência de que "
+"precisa para preparar o pessoal?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Did they forecast better than a simple baseline model?"
+msgstr "Previram melhor do que um modelo de referência simples?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Is the better model really better, or could its lead be luck?"
+msgstr "O melhor modelo é mesmo melhor, ou a sua vantagem pode ser sorte?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Chap may need some time: you can leave the page and come back."
+msgstr "O Chap pode demorar algum tempo: pode sair da página e voltar."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Hint for setting up the evaluation"
+msgstr "Dica para configurar a avaliação"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Forecast 4 periods ahead: with weekly data, that is 4 weeks. Chap needs at "
+"least 31 splits to estimate selection bias for 4 periods. 35 splits with a "
+"step of 1 take about 10 minutes, longer when others are evaluating at the "
+"same time."
+msgstr ""
+"Preveja 4 períodos à frente: com dados semanais, são 4 semanas. O Chap "
+"precisa de pelo menos 31 divisões para estimar o viés de seleção para 4 "
+"períodos. 35 divisões com um espaçamento de 1 demoram cerca de 10 minutos, "
+"mais quando outros estão a avaliar ao mesmo tempo."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Check your evaluation"
+msgstr "Verifique a sua avaliação"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"An evaluation shows here once it has finished. The check repeats every 30 "
+"seconds while this slide is open."
+msgstr ""
+"Uma avaliação aparece aqui quando terminar. A verificação repete-se a cada "
+"30 segundos enquanto este diapositivo estiver aberto."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Look through your evaluation"
+msgstr "Examine a sua avaliação"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "After Task 2"
+msgstr "Depois da Tarefa 2"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"What each model forecast in your evaluation, against the cases that were "
+"reported. Look at a few provinces, and at less notice, before you answer "
+"the questions on the next slide."
+msgstr ""
+"O que cada modelo previu na sua avaliação, face aos casos notificados. Veja "
+"algumas províncias e previsões com menos antecedência, antes de responder "
+"às perguntas do diapositivo seguinte."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Open your evaluation in the Modeling App"
+msgstr "Abrir a sua avaliação na Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "What you found in the evaluation"
+msgstr "O que descobriu na avaliação"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Answer from what you saw in your evaluation. This is not a test: we want to "
+"know how you read the results."
+msgstr ""
+"Responda a partir do que viu na sua avaliação. Isto não é um teste: "
+"queremos saber como lê os resultados."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "How did the evaluation go?"
+msgstr "Como correu a avaliação?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Start of Task 3"
+msgstr "Início da Tarefa 3"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Decide whether to use a model"
+msgstr "Decidir se deve usar um modelo"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "You have seen how the two models did. Now the decision."
+msgstr "Já viu como se saíram os dois modelos. Agora, a decisão."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Task 3 of 3 · In the Modeling App"
+msgstr "Tarefa 3 de 3 · Na Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Look again at the evaluation of the better of the two models. Would you use "
+"it to tell you when to get extra staff ready?"
+msgstr ""
+"Volte a ver a avaliação do melhor dos dois modelos. Usaria este modelo para "
+"saber quando preparar pessoal extra?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Does it beat the baseline?"
+msgstr "Supera a referência?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"How much of its lead is expected on new data? See <strong>Selection "
+"bias</strong> under the evaluation table."
+msgstr ""
+"Quanto da sua vantagem se espera em dados novos? Veja <strong>Viés de "
+"seleção</strong> por baixo da tabela de avaliação."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "How do its evaluation plots look to you?"
+msgstr "Como lhe parecem os seus gráficos de avaliação?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Does it seem good enough to be a candidate for actual predictions?"
+msgstr "Parece suficientemente bom para ser candidato a previsões reais?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Would you make a prediction setup with it? If so, create one in <name/>. "
+"You do not need to run a prediction. If not, hold off: that is a decision "
+"too."
+msgstr ""
+"Criaria uma configuração de previsão com ele? Se sim, crie uma em <name/>. "
+"Não precisa de executar uma previsão. Se não, não crie nenhuma por agora: "
+"isso também é uma decisão."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Hint for creating a prediction setup"
+msgstr "Dica para criar uma configuração de previsão"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"In your setup, continue to create a prediction setup. There you can see a "
+"model’s past forecasts next to the reported cases. Leave signals and DHIS2 "
+"output empty."
+msgstr ""
+"Na sua configuração, continue para criar uma configuração de previsão. Aí "
+"pode ver as previsões anteriores de um modelo ao lado dos casos "
+"notificados. Deixe vazios os sinais e a saída para o DHIS2."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Check your prediction setup"
+msgstr "Verifique a sua configuração de previsão"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"If you created a prediction setup, check that it uses the model you chose. "
+"If you held off, nothing shows here."
+msgstr ""
+"Se criou uma configuração de previsão, verifique se usa o modelo que "
+"escolheu. Se não criou nenhuma, nada aparece aqui."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Your feedback on this kind of session"
+msgstr "A sua opinião sobre este tipo de sessão"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"This session was self-paced, with tasks in the Modeling App instead of a "
+"trainer showing each step. Tell us how that worked for you, so we know "
+"whether to set up more sessions this way."
+msgstr ""
+"Esta sessão foi ao seu ritmo, com tarefas na Modeling App em vez de um "
+"formador mostrar cada passo. Diga-nos como funcionou para si, para sabermos "
+"se devemos organizar mais sessões assim."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Ideas and requests for the Modeling App"
+msgstr "Ideias e pedidos para a Modeling App"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Anything else you want to tell us, or something you wish the Modeling App "
+"did? The team turns requests into user stories: short descriptions of who "
+"needs to do what, which guide what we build next."
+msgstr ""
+"Mais alguma coisa que nos queira dizer, ou algo que gostaria que a Modeling "
+"App fizesse? A equipa transforma pedidos em histórias de utilizador: "
+"descrições curtas de quem precisa de fazer o quê, que orientam o que "
+"construímos a seguir."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "See the user stories the team works from in <link>User stories</link>."
+msgstr ""
+"Veja as histórias de utilizador com que a equipa trabalha em "
+"<link>Histórias de utilizador</link>."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Try more on your own"
+msgstr "Experimente mais por conta própria"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "If you want"
+msgstr "Se quiser"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"The tasks are done. If you have time, try more on your own. Nothing here is "
+"checked."
+msgstr ""
+"As tarefas estão concluídas. Se tiver tempo, experimente mais por conta "
+"própria. Nada aqui é verificado."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>More climate covariates.</strong> The training DHIS2 also has "
+"precipitation and humidity: <strong>{{precipitation}}</strong> and "
+"<strong>{{humidity}}</strong>. Bring them into a new setup and evaluate "
+"MSTL + ARIMA + RF residual with them. Does it do better than with air "
+"temperature alone?"
+msgstr ""
+"<strong>Mais covariáveis climáticas.</strong> O DHIS2 de formação também "
+"tem precipitação e humidade: <strong>{{precipitation}}</strong> e "
+"<strong>{{humidity}}</strong>. Obtenha-as numa nova configuração e avalie "
+"com elas o MSTL + ARIMA + RF residual. Funciona melhor do que só com a "
+"temperatura do ar?"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"<strong>Open Geo Service.</strong> The two came from the climate data in "
+"the training <link>Open Geo Service</link>. Open Datasets to see it on a "
+"map, with temperature, rainfall and humidity for Lao PDR. Session 4 shows "
+"how it brings such data into DHIS2."
+msgstr ""
+"<strong>Open Geo Service.</strong> Os dois vieram dos dados climáticos do "
+"<link>Open Geo Service</link> de formação. Abra a página Datasets para os "
+"ver num mapa, com temperatura, precipitação e humidade da RDP do Laos. A "
+"Sessão 4 mostra como traz esses dados para o DHIS2."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"Would the better model’s forecasts have given you four weeks’ notice? Pick "
+"a province and look at the weeks before cases rose."
+msgstr ""
+"As previsões do melhor modelo ter-lhe-iam dado quatro semanas de "
+"antecedência? Escolha uma província e veja as semanas antes de os casos "
+"subirem."
+
+#: material/presentations/session-5/src/slides.tsx
+msgid "Thank you"
+msgstr "Obrigado"
+
+#: material/presentations/session-5/src/slides.tsx
+msgid ""
+"You checked whether a forecast could tell your province when to get extra "
+"staff ready. Thank you for telling us how it went: in Session 6, on 17 "
+"December, we go through what you told us."
+msgstr ""
+"Verificou se uma previsão podia dizer à sua província quando preparar "
+"pessoal extra. Obrigado por nos contar como correu: na Sessão 6, a 17 de "
+"dezembro, analisamos o que nos disse."
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Forecast periods"
+msgstr "Períodos de previsão"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Number of splits"
+msgstr "Número de divisões"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Step between splits"
+msgstr "Espaçamento entre divisões"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Number of training runs"
+msgstr "Número de execuções de treino"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Split {{number}}"
+msgstr "Divisão {{number}}"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "The model is trained here"
+msgstr "O modelo é treinado aqui"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "trains"
+msgstr "treina"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Months the model can read"
+msgstr "Meses que o modelo pode ler"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Months it forecasts"
+msgstr "Meses que prevê"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Months hidden from it"
+msgstr "Meses escondidos ao modelo"
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "The model is first trained on {{count}} months, up to {{month}}."
+msgid_plural "The model is first trained on {{count}} months, up to {{month}}."
+msgstr[0] "O modelo é primeiro treinado com {{count}} mês, até {{month}}."
+msgstr[1] "O modelo é primeiro treinado com {{count}} meses, até {{month}}."
+msgstr[2] "O modelo é primeiro treinado com {{count}} meses, até {{month}}."
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid ""
+"Chap scores {{count}} forecast months in each place: splits × forecast "
+"periods, {{splits}} × {{periods}}."
+msgid_plural ""
+"Chap scores {{count}} forecast months in each place: splits × forecast "
+"periods, {{splits}} × {{periods}}."
+msgstr[0] ""
+"O Chap pontua {{count}} mês de previsão em cada local: divisões × períodos "
+"de previsão, {{splits}} × {{periods}}."
+msgstr[1] ""
+"O Chap pontua {{count}} meses de previsão em cada local: divisões × "
+"períodos de previsão, {{splits}} × {{periods}}."
+msgstr[2] ""
+"O Chap pontua {{count}} meses de previsão em cada local: divisões × "
+"períodos de previsão, {{splits}} × {{periods}}."
+
+#: material/guides/backtest-parameters/src/BacktestGrid.tsx
+msgid "Three years of data is too short for these values."
+msgstr "Três anos de dados não chegam para estes valores."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "What each parameter changes"
+msgstr "O que muda cada parâmetro"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Try them"
+msgstr "Experimente-os"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Splits needed, at least"
+msgstr "Divisões necessárias, no mínimo"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"What each backtest parameter in the Modeling App changes, with a timeline "
+"to try them on: forecast periods, splits, step, training runs and future "
+"weather."
+msgstr ""
+"O que muda cada parâmetro do teste retrospetivo na Modeling App, com uma "
+"linha temporal para os experimentar: períodos de previsão, divisões, "
+"espaçamento, execuções de treino e meteorologia futura."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "What a backtest does"
+msgstr "O que faz um teste retrospetivo"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"Chap pretends it is an earlier month and hides what came after. The model "
+"forecasts the hidden months, and Chap compares the forecast with what was "
+"reported. Each such row is a split."
+msgstr ""
+"O Chap finge que está num mês anterior e esconde o que veio depois. O "
+"modelo prevê os meses escondidos e o Chap compara a previsão com o que foi "
+"notificado. Cada linha destas é uma divisão."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "A period is a month or a week, as in your data. These pictures use months."
+msgstr ""
+"Um período é um mês ou uma semana, como nos seus dados. Estas imagens usam "
+"meses."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"How many months ahead each split forecasts. Choose as far ahead as the "
+"decision needs: forecasts further ahead are usually less certain."
+msgstr ""
+"Quantos meses à frente prevê cada divisão. Escolha prever até onde a "
+"decisão precisar: as previsões mais à frente costumam ser mais incertas."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"How many times Chap pretends it is an earlier month. More splits give more "
+"forecasts to score, so one lucky stretch counts for less. They also take "
+"longer to run."
+msgstr ""
+"Quantas vezes o Chap finge que está num mês anterior. Mais divisões dão "
+"mais previsões para pontuar, por isso uma fase de sorte conta menos. Também "
+"demoram mais a executar."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"How many months from one split to the next. With 1, every month is a split "
+"and the forecasts overlap. With a step as long as the forecast periods, "
+"they follow each other."
+msgstr ""
+"Quantos meses de uma divisão à seguinte. Com 1, cada mês é uma divisão e as "
+"previsões sobrepõem-se. Com um espaçamento igual aos períodos de previsão, "
+"seguem-se umas às outras."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"With 1, the model is trained once, before the first split, and later splits "
+"only let it read the newer months. More runs train it again at evenly "
+"spaced splits, which takes longer."
+msgstr ""
+"Com 1, o modelo é treinado uma vez, antes da primeira divisão, e as "
+"divisões seguintes só o deixam ler os meses mais recentes. Mais execuções "
+"voltam a treiná-lo em divisões espaçadas por igual, o que demora mais."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Try the backtest parameters"
+msgstr "Experimente os parâmetros do teste retrospetivo"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Change all four and watch where the splits fall."
+msgstr "Altere os quatro e veja onde ficam as divisões."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Enough splits to estimate selection bias"
+msgstr "Divisões suficientes para estimar o viés de seleção"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"When you pick the best of several models, part of its lead can be luck. "
+"Chap estimates how much, when at least two models were evaluated with the "
+"same settings and there are enough splits."
+msgstr ""
+"Quando escolhe o melhor de vários modelos, parte da sua vantagem pode ser "
+"sorte. O Chap estima quanto, quando pelo menos dois modelos foram avaliados "
+"com as mesmas definições e há divisões suficientes."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The further ahead each split forecasts, the more splits Chap needs. Use a "
+"step of 1 and a few more splits than the table says. The estimate shows as "
+"<strong>Selection bias</strong> under the evaluation table."
+msgstr ""
+"Quanto mais à frente prevê cada divisão, de mais divisões precisa o Chap. "
+"Use um espaçamento de 1 e algumas divisões a mais do que a tabela indica. A "
+"estimativa aparece como <strong>Viés de seleção</strong> por baixo da "
+"tabela de avaliação."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Future-weather provider"
+msgstr "Fornecedor de meteorologia futura"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"When a model uses climate data, it needs the weather of the weeks it "
+"forecasts. In real use nobody knows it yet, so the provider says what the "
+"model gets instead."
+msgstr ""
+"Quando um modelo usa dados climáticos, precisa da meteorologia das semanas "
+"que prevê. No uso real ninguém a conhece ainda, por isso o fornecedor diz o "
+"que o modelo recebe em vez dela."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Seasonal climatology"
+msgstr "Climatologia sazonal"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The usual weather for that week of the year in each place, from the past "
+"data. The default."
+msgstr ""
+"A meteorologia habitual dessa semana do ano em cada local, a partir dos "
+"dados anteriores. A predefinição."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Damped persistence"
+msgstr "Persistência amortecida"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The usual weather plus how far the weather is from usual now, fading as the "
+"forecast goes further ahead."
+msgstr ""
+"A meteorologia habitual mais a diferença atual face ao habitual, que se "
+"atenua quanto mais à frente for a previsão."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "MSTL + ARIMA"
+msgstr "MSTL + ARIMA"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"A forecast of the weather from its own past. It needs more than two years "
+"of data."
+msgstr ""
+"Uma previsão da meteorologia a partir do seu próprio passado. Precisa de "
+"mais de dois anos de dados."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid "Observed weather"
+msgstr "Meteorologia observada"
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"The weather that really happened. It looks ahead, so the scores look better "
+"than they will in real use. Only for checking a model: a prediction setup "
+"made from it cannot forecast."
+msgstr ""
+"A meteorologia que realmente ocorreu. Espreita o futuro, por isso as "
+"pontuações parecem melhores do que serão no uso real. Só para verificar um "
+"modelo: uma configuração de previsão criada com ela não consegue prever."
+
+#: material/guides/backtest-parameters/src/slides.tsx
+msgid ""
+"A prediction setup uses the provider its backtest was run with, so pick the "
+"one you would use for real forecasts."
+msgstr ""
+"Uma configuração de previsão usa o fornecedor com que foi executado o seu "
+"teste retrospetivo, por isso escolha o que usaria em previsões reais."

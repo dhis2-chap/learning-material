@@ -52,7 +52,7 @@ export const BacktestGrid = ({ initial, controls = true }: { initial: BacktestPa
                     {shows('nRetrain') && <Slider label={i18n.t('Number of training runs')} value={values.nRetrain} min={1} max={values.nSplits} onChange={set('nRetrain')} />}
                 </div>
             )}
-            <div className="bp-grid" style={{ gridTemplateColumns: `130px repeat(${COUNT}, minmax(0, 1fr))` }}>
+            <div className="bp-grid" style={{ gridTemplateColumns: `minmax(130px, max-content) repeat(${COUNT}, minmax(0, 1fr))` }}>
                 <span />
                 {MONTHS.map((date, index) => (
                     <span key={index} className="bp-year">{date.getUTCMonth() === 0 ? date.getUTCFullYear() : ''}</span>

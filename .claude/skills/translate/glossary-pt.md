@@ -364,6 +364,19 @@ Every text uses these. Where two Portuguese words are given, the note says which
 | deck | apresentação | |
 | month names inside a sentence, also through {{month}} | lowercase: *janeiro … dezembro* | only a label that starts a text is capitalized |
 | Coverage 10-90 (metric) | Cobertura 10-90 | where a text names the Modeling App's column, the label the app shows |
+| step between splits, step (backtest parameter) | espaçamento entre divisões, espaçamento | app label; *a step of 1* → *um espaçamento de 1*; *passo* stays for steps of a guide or a setup |
+| number of training runs, training runs | número de execuções de treino, execuções de treino | app |
+| lead (of the better model) | vantagem | |
+| (weeks of) notice | (semanas de) antecedência | *less notice* → *menos antecedência* |
+| hold off (on a prediction setup) | não criar nenhuma (por agora) | *If you held off* → *Se não criou nenhuma* |
+| training Chap, training DHIS2, training Open Geo Service | Chap de formação, DHIS2 de formação, Open Geo Service de formação | the instances set up for a session; DHIS2 names like *Training - …* stay English |
+| workbook (self-paced session) | caderno de exercícios | |
+| label (a participant's tag in a shared login) | etiqueta | *under your label* → *com a sua etiqueta* |
+| hint | dica | *Hint for …* → *Dica para …* |
+| self-paced | ao seu ritmo | |
+| login (username and password) | dados de acesso | *sign in* → *iniciar sessão* |
+| bring in (data) | obter | *bring in and import* → *obter e importar* |
+| Lao PDR | RDP do Laos | |
 
 ## Examples
 
