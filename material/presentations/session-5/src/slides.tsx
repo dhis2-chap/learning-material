@@ -135,7 +135,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading title={i18n.t('How this session works')}
-                        lede={i18n.t('We have set up everything for this session. You need only a web browser, where you will use the Modeling app.')} />
+                        lede={i18n.t('We have set up everything for this session. You need only a web browser, where you will use the Modeling App.')} />
                     <div className="flow">
                         {SETUP.map(([name, text], index) => (
                             <Fragment key={name}>
