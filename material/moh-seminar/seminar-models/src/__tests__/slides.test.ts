@@ -21,7 +21,8 @@ vi.mock('@chap-blocks/ui/tables', blocks);
 describe('seminar-models: the slide list', () => {
     // Importing the slides runs takeSlides, which throws on a title the source deck no longer has.
     // The charts the taken slides import expect a browser when they load; the test only needs the names to exist.
-    it('builds, with a part for every slide and no title used twice', async () => {
+    // Loading the decks it takes from takes about 4 seconds alone and more when every test runs, so 30 seconds, not 5.
+    it('builds, with a part for every slide and no title used twice', { timeout: 30_000 }, async () => {
         for (const name of ['Element', 'HTMLElement', 'Node']) if (!(name in globalThis)) vi.stubGlobal(name, class {});
         for (const name of ['document', 'localStorage']) if (!(name in globalThis)) vi.stubGlobal(name, anything());
         const { presentation } = await import('../slides');
