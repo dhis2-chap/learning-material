@@ -28525,3 +28525,936 @@ msgid ""
 msgstr ""
 "Où l’application Modeling l’affiche : sous le tableau d’évaluation, quand "
 "vous comparez des modèles."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "What is a baseline model in Chap?"
+msgstr "Qu’est-ce qu’un modèle de référence dans Chap ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The best model found in an earlier evaluation, kept to compare new models "
+"with"
+msgstr ""
+"Le meilleur modèle d’une évaluation précédente, gardé pour comparer les "
+"nouveaux modèles"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A baseline model is not picked for being good. It is a simple rule that any "
+"model should beat."
+msgstr ""
+"Un modèle de référence n’est pas choisi parce qu’il est bon. C’est une "
+"règle simple que tout modèle doit battre."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "A simple rule that uses only past cases"
+msgstr "Une règle simple qui n’utilise que les cas passés"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A person could follow it with pen and paper. Chap runs the baseline models "
+"in every evaluation."
+msgstr ""
+"On pourrait l’appliquer avec un papier et un crayon. Chap exécute les "
+"modèles de référence à chaque évaluation."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "A model that uses rainfall and temperature, as well as past cases"
+msgstr "Un modèle qui utilise la pluie et la température, en plus des cas passés"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Climate data is what other models add. A baseline model uses only past "
+"cases."
+msgstr ""
+"Les données climatiques, ce sont les autres modèles qui les ajoutent. Un "
+"modèle de référence n’utilise que les cas passés."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The data a model is trained on"
+msgstr "Les données sur lesquelles un modèle est entraîné"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"That is the training data. A baseline model is a model, one that follows a "
+"simple rule."
+msgstr ""
+"Ce sont les données d’entraînement. Un modèle de référence est un modèle, "
+"qui suit une règle simple."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Which baseline model starts from the last period it saw, then rises or "
+"falls the way cases usually changed at that time of year?"
+msgstr ""
+"Quel modèle de référence part de la dernière période vue, puis monte ou "
+"descend comme les cas évoluaient d’habitude à cette période de l’année ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Global median gives the same forecast every period, from all the periods it "
+"has seen."
+msgstr ""
+"La médiane globale donne la même prévision à chaque période, à partir de "
+"toutes les périodes vues."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Seasonal median takes the middle value of the same month in earlier years. "
+"It ignores whether this year is higher or lower than usual."
+msgstr ""
+"La médiane saisonnière prend la valeur du milieu du même mois les années "
+"précédentes. Elle ignore si cette année est plus haute ou plus basse que "
+"d’habitude."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"It follows the current level and the season. It is the default baseline "
+"model in Chap."
+msgstr ""
+"Il suit le niveau actuel et la saison. C’est le modèle de référence par "
+"défaut dans Chap."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Persistence forecasts the last period unchanged, so it ignores the season."
+msgstr ""
+"La persistance prévoit la dernière période sans la changer : elle ignore "
+"donc la saison."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A model that uses rainfall and temperature scores worse on CRPS than "
+"seasonal shift persistence, on the same backtest. What does that tell you?"
+msgstr ""
+"Un modèle qui utilise la pluie et la température obtient un CRPS moins bon "
+"que la persistance avec décalage saisonnier, sur le même test rétrospectif. "
+"Qu’en concluez-vous ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The model is still better, because it uses climate data and the baseline "
+"model does not"
+msgstr ""
+"Le modèle reste meilleur, car il utilise des données climatiques et pas le "
+"modèle de référence"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Nothing: a model and a baseline model cannot be compared on the same metric"
+msgstr ""
+"Rien : on ne peut pas comparer un modèle et un modèle de référence sur la "
+"même métrique"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"They can, when they are evaluated on the same data with the same backtest. "
+"That is what baseline models are for."
+msgstr ""
+"Si, quand ils sont évalués sur les mêmes données avec le même test "
+"rétrospectif. C’est à cela que servent les modèles de référence."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The baseline model is overfitted to this backtest, so its score is too good"
+msgstr ""
+"Le modèle de référence est en surapprentissage sur ce test, donc son score "
+"est trop bon"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A baseline model follows a fixed simple rule, so it has little to overfit "
+"with."
+msgstr ""
+"Un modèle de référence suit une règle simple et fixe : il a peu de quoi "
+"faire du surapprentissage."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The model is not worth its extra data and effort, so do not put it into use"
+msgstr ""
+"Le modèle ne vaut pas ses données et son effort en plus : ne le mettez pas "
+"en service"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A model has to beat a simple rule that uses only past cases before it is "
+"worth using."
+msgstr ""
+"Un modèle doit faire mieux qu’une règle simple qui n’utilise que les cas "
+"passés avant de valoir la peine."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "What does MAE look at?"
+msgstr "Sur quoi porte la MAE ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "How far the median forecast was from what was reported, on average"
+msgstr "L’écart moyen entre la prévision médiane et ce qui a été notifié"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "MAE uses one number per period, the median, and ignores the band around it."
+msgstr ""
+"La MAE utilise un seul nombre par période, la médiane, et ignore la bande "
+"autour."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "How often what was reported fell inside the band"
+msgstr "La fréquence à laquelle ce qui a été notifié tombe dans la bande"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "That is coverage."
+msgstr "C’est la couverture."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "All the possible values of the forecast"
+msgstr "Toutes les valeurs possibles de la prévision"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "That is CRPS. MAE uses only the median."
+msgstr "C’est le CRPS. La MAE n’utilise que la médiane."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Whether an alert was raised before an outbreak"
+msgstr "Si une alerte a été déclenchée avant une flambée"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "That is what the outbreak metrics look at."
+msgstr "C’est ce que regardent les métriques de flambée."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Two models have the same median forecast every week, but one has a much "
+"narrower band. Which metric can tell which of them is better?"
+msgstr ""
+"Deux modèles ont la même prévision médiane chaque semaine, mais l’un a une "
+"bande bien plus étroite. Quelle métrique peut dire lequel est meilleur ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"MAE uses only the median, and the medians are the same, so it gives both "
+"the same score."
+msgstr ""
+"La MAE n’utilise que la médiane, et les médianes sont les mêmes : elle "
+"donne donc le même score aux deux."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"CRPS uses all the possible values, so the width of the band changes the "
+"score. Lower is better."
+msgstr ""
+"Le CRPS utilise toutes les valeurs possibles : la largeur de la bande "
+"change donc le score. Plus la valeur est basse, mieux c’est."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Neither: the models are the same"
+msgstr "Aucune : les modèles sont identiques"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The medians are the same, but not the forecasts. A band that is as narrow "
+"as it can be while still holding what is reported is better."
+msgstr ""
+"Les médianes sont les mêmes, pas les prévisions. Une bande aussi étroite "
+"que possible, qui contient encore ce qui est notifié, est meilleure."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A model’s Coverage 10-90 is 0.5: only 5 in 10 reported values fell inside "
+"its 80% band. What does that say?"
+msgstr ""
+"La Couverture 10-90 d’un modèle est de 0,5 : seules 5 valeurs notifiées sur "
+"10 sont tombées dans sa bande à 80 %. Qu’est-ce que cela indique ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The model is too uncertain: its band is too wide"
+msgstr "Le modèle est trop incertain : sa bande est trop large"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A band that is too wide holds more than 8 in 10 values, so coverage would "
+"be above 0.8."
+msgstr ""
+"Une bande trop large contient plus de 8 valeurs sur 10 : la couverture "
+"serait au-dessus de 0,8."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The model is good: half of the values are inside, and that is enough"
+msgstr "Le modèle est bon : la moitié des valeurs sont dedans, cela suffit"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "An 80% band should hold about 8 in 10 values. The aim is close to 0.8."
+msgstr ""
+"Une bande à 80 % devrait contenir environ 8 valeurs sur 10. On vise une "
+"valeur proche de 0,8."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The model is too certain: its band is too narrow"
+msgstr "Le modèle est trop sûr de lui : sa bande est trop étroite"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Too many reported values fall outside the band, so the forecast says it "
+"knows more than it does."
+msgstr ""
+"Trop de valeurs notifiées tombent hors de la bande : la prévision prétend "
+"en savoir plus qu’elle n’en sait."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The median forecast is far from what was reported"
+msgstr "La prévision médiane est loin de ce qui a été notifié"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Not necessarily. Coverage looks at the band, not the median. The MAE says "
+"how far the median was."
+msgstr ""
+"Pas forcément. La couverture porte sur la bande, pas sur la médiane. C’est "
+"la MAE qui dit à quelle distance était la médiane."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A model’s Coverage 10-90 is 1.0: every reported value fell inside its 80% "
+"band. Is that a good forecast?"
+msgstr ""
+"La Couverture 10-90 d’un modèle est de 1,0 : chaque valeur notifiée est "
+"tombée dans sa bande à 80 %. Est-ce une bonne prévision ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Yes: no reported value fell outside its band, so it never missed"
+msgstr ""
+"Oui : aucune valeur notifiée n’est sortie de sa bande, il ne s’est jamais "
+"trompé"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "A band wide enough to hold everything is not useful for a decision."
+msgstr "Une bande assez large pour tout contenir n’aide pas à prendre une décision."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Not necessarily: its band is probably too wide"
+msgstr "Pas forcément : sa bande est sans doute trop large"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"An 80% band should hold about 8 in 10 values. One that holds all of them is "
+"likely too uncertain. Look at the CRPS and the evaluation plot too."
+msgstr ""
+"Une bande à 80 % devrait contenir environ 8 valeurs sur 10. Si elle les "
+"contient toutes, le modèle est sans doute trop incertain. Regardez aussi le "
+"CRPS et le graphique d’évaluation."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "No: Coverage 10-90 should be as low as possible"
+msgstr "Non : la Couverture 10-90 doit être aussi basse que possible"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Too low means a band that is too narrow. The aim for Coverage 10-90 is "
+"close to 0.8."
+msgstr ""
+"Trop basse, c’est une bande trop étroite. Pour la Couverture 10-90, on vise "
+"une valeur proche de 0,8."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"In a backtest, which data may the model use for the forecast it makes at "
+"each split?"
+msgstr ""
+"Dans un test rétrospectif, quelles données le modèle peut-il utiliser pour "
+"la prévision qu’il fait à chaque découpage ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "All the data, also the months after the split"
+msgstr "Toutes les données, y compris les mois après le découpage"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Then it has seen the periods it forecasts, and the score looks better than "
+"the model is. That is data leakage."
+msgstr ""
+"Il aurait alors vu les périodes qu’il prévoit, et le score paraîtrait "
+"meilleur que le modèle ne l’est. C’est une fuite de données."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"That is leave-one-out. It also trains on later data, which a real forecast "
+"never has."
+msgstr ""
+"C’est le leave-one-out. Il s’entraîne aussi sur des données ultérieures, ce "
+"qu’une vraie prévision n’a jamais."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Only the data that came before the split"
+msgstr "Seulement les données d’avant le découpage"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Only the last year before the split"
+msgstr "Seulement la dernière année avant le découpage"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A backtest lets the model use all the data before the split, not only the "
+"last year."
+msgstr ""
+"Un test rétrospectif laisse le modèle utiliser toutes les données d’avant "
+"le découpage, pas seulement la dernière année."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A backtest on monthly data has 7 splits, one month apart, each forecasting "
+"3 months ahead. Which forecasts get scored?"
+msgstr ""
+"Un test rétrospectif sur des données mensuelles a 7 découpages, à un mois "
+"d’intervalle, qui prévoient chacun 3 mois à l’avance. Quelles prévisions "
+"sont notées ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Forecasts for the last 9 months of the data"
+msgstr "Les prévisions des 9 derniers mois des données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The 7 splits are one month apart and the last forecasts reach 3 months "
+"ahead, so every scored forecast is in the last 9 months."
+msgstr ""
+"Les 7 découpages sont à un mois d’intervalle et les dernières prévisions "
+"vont jusqu’à 3 mois à l’avance : toutes les prévisions notées tombent dans "
+"les 9 derniers mois."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Forecasts for every month of the data"
+msgstr "Les prévisions de chaque mois des données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Only what comes after the first split can be forecast and scored."
+msgstr "Seul ce qui vient après le premier découpage peut être prévu et noté."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Forecasts for the last 3 months"
+msgstr "Les prévisions des 3 derniers mois"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Each split forecasts 3 months, and the splits are spread over the months "
+"before the end."
+msgstr ""
+"Chaque découpage prévoit 3 mois, et les découpages sont répartis sur les "
+"mois avant la fin."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Forecasts for the first 9 months of the data"
+msgstr "Les prévisions des 9 premiers mois des données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The model needs data to train on before the first split, so the splits come "
+"at the end of the data."
+msgstr ""
+"Le modèle a besoin de données d’entraînement avant le premier découpage : "
+"les découpages viennent donc à la fin des données."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "What do you gain from more splits in a backtest, and what does it cost?"
+msgstr ""
+"Que gagne-t-on avec plus de découpages dans un test rétrospectif, et "
+"qu’est-ce que cela coûte ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Better forecasts from the model, at no cost, since the model is the same"
+msgstr "De meilleures prévisions du modèle, sans coût, puisque le modèle est le même"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"More splits do not change the model. They change how many forecasts are "
+"scored."
+msgstr ""
+"Plus de découpages ne changent pas le modèle. Ils changent le nombre de "
+"prévisions notées."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Nothing: the score is the same with few splits as with many"
+msgstr "Rien : le score est le même avec peu ou beaucoup de découpages"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "With few splits, one lucky or unlucky stretch decides the score."
+msgstr ""
+"Avec peu de découpages, un seul coup de chance ou de malchance décide du "
+"score."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Forecasts further ahead, but fewer of them to score in each split"
+msgstr ""
+"Des prévisions plus lointaines, mais moins de prévisions à noter par "
+"découpage"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "How far ahead each split forecasts is a parameter of its own."
+msgstr "Jusqu’où chaque découpage prévoit est un paramètre à part."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "More forecasts to score, but it needs more data and takes longer"
+msgstr "Plus de prévisions à noter, mais il faut plus de données et c’est plus long"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"With more forecasts, one lucky or unlucky stretch counts for less. The "
+"first split moves further back, so there is less data to train on before it."
+msgstr ""
+"Avec plus de prévisions, un coup de chance ou de malchance compte moins. Le "
+"premier découpage recule, donc il reste moins de données d’entraînement "
+"avant lui."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "How should you choose how many periods ahead each split forecasts?"
+msgstr "Comment choisir combien de périodes à l’avance chaque découpage prévoit ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "As far ahead as possible, to get the most forecasts"
+msgstr "Aussi loin que possible, pour avoir le plus de prévisions"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Forecasts further ahead are usually less certain. Test what the decision "
+"will use."
+msgstr ""
+"Les prévisions plus lointaines sont en général plus incertaines. Testez ce "
+"que la décision utilisera."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "As far ahead as the decision needs"
+msgstr "Aussi loin que la décision en a besoin"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The backtest then tests the forecasts you will act on."
+msgstr "Le test rétrospectif teste alors les prévisions sur lesquelles vous agirez."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Always one period, since that gives the best score"
+msgstr "Toujours une période, car c’est ce qui donne le meilleur score"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A good score for one period ahead says little about the forecast two or "
+"three periods ahead, if that is what the decision needs."
+msgstr ""
+"Un bon score à une période à l’avance dit peu sur la prévision à deux ou "
+"trois périodes, si c’est ce dont la décision a besoin."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Little data"
+msgstr "Peu de données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"You have two years of monthly data. A flexible machine learning model with "
+"many covariates fits these two years almost perfectly. What do you expect?"
+msgstr ""
+"Vous avez deux ans de données mensuelles. Un modèle d’apprentissage "
+"automatique flexible, avec beaucoup de covariables, s’ajuste presque "
+"parfaitement à ces deux ans. À quoi vous attendez-vous ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "It will forecast well, since it fits these two years so closely"
+msgstr "Il prévoira bien, puisqu’il s’ajuste très bien à ces deux ans"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Fitting the training data closely says little about new data."
+msgstr "Bien s’ajuster aux données d’entraînement dit peu sur de nouvelles données."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"It may have learned random patterns, and forecast worse than a baseline "
+"model"
+msgstr ""
+"Il a pu apprendre des régularités dues au hasard, et prévoir moins bien "
+"qu’un modèle de référence"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A flexible model needs more data. With little data it easily overfits, and "
+"only a test on data it has not seen shows how good it is."
+msgstr ""
+"Un modèle flexible a besoin de plus de données. Avec peu de données, il "
+"tombe vite dans le surapprentissage, et seul un test sur des données jamais "
+"vues montre ce qu’il vaut."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"It will do better than a baseline model, since it uses more covariates than "
+"past cases alone"
+msgstr ""
+"Il fera mieux qu’un modèle de référence, car il utilise plus de covariables "
+"que les seuls cas passés"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"More covariates make a model more flexible, not better. With little data "
+"they can make it worse."
+msgstr ""
+"Plus de covariables rendent un modèle plus flexible, pas meilleur. Avec peu "
+"de données, elles peuvent le rendre moins bon."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A model is evaluated on two years of monthly data with Chap’s default "
+"backtest. It does clearly better than the baseline models. What should you "
+"keep in mind?"
+msgstr ""
+"Un modèle est évalué sur deux ans de données mensuelles avec le test "
+"rétrospectif par défaut de Chap. Il fait nettement mieux que les modèles de "
+"référence. Que faut-il garder en tête ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Nothing: a backtest is a fair test, however long the data is"
+msgstr ""
+"Rien : un test rétrospectif est un test équitable, quelle que soit la "
+"longueur des données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "It is fair, but on a short dataset it scores only a few forecasts."
+msgstr ""
+"Il est équitable, mais sur un ensemble de données court il ne note que "
+"quelques prévisions."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The model was trained on the same months it was tested on"
+msgstr "Le modèle a été entraîné sur les mêmes mois que ceux du test"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "In a backtest it was not: each split trains only on what came before it."
+msgstr ""
+"Pas dans un test rétrospectif : chaque découpage ne s’entraîne que sur ce "
+"qui le précède."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Two years of monthly data is too short to train any model"
+msgstr "Deux ans de données mensuelles, c’est trop court pour entraîner un modèle"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Models can be trained on two years. What is limited is how much the "
+"evaluation can tell you."
+msgstr ""
+"On peut entraîner des modèles sur deux ans. Ce qui est limité, c’est ce que "
+"l’évaluation peut vous apprendre."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The score comes from fewer than 12 months, so part of the season was never "
+"tested"
+msgstr ""
+"Le score vient de moins de 12 mois : une partie de la saison n’a jamais été "
+"testée"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A short dataset gives few forecasts to score, and the model may have been "
+"lucky on easy months. Read such an evaluation with care."
+msgstr ""
+"Un ensemble de données court donne peu de prévisions à noter, et le modèle "
+"a pu avoir de la chance sur des mois faciles. Lisez une telle évaluation "
+"avec prudence."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"When does the score of the best of many models say least about how it will "
+"do on new data?"
+msgstr ""
+"Quand le score du meilleur parmi de nombreux modèles dit-il le moins sur "
+"ses résultats avec de nouvelles données ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "When few models were tried, on a lot of data"
+msgstr "Quand on a essayé peu de modèles, sur beaucoup de données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Then luck has few chances, and averages out over many scored forecasts."
+msgstr ""
+"La chance a alors peu d’occasions, et se compense sur de nombreuses "
+"prévisions notées."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "When many models were tried, on little data"
+msgstr "Quand on a essayé beaucoup de modèles, sur peu de données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Every model adds a chance to be lucky, and with few scored forecasts luck "
+"counts for more. We call the result selection bias."
+msgstr ""
+"Chaque modèle ajoute une occasion d’avoir de la chance, et avec peu de "
+"prévisions notées la chance compte davantage. Nous appelons cela le biais "
+"de sélection."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "It does not depend on the number of models or the data"
+msgstr "Cela ne dépend ni du nombre de modèles ni des données"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"It depends on both: the more models and the less data, the more the best "
+"score is too optimistic."
+msgstr ""
+"Cela dépend des deux : plus il y a de modèles et moins il y a de données, "
+"plus le meilleur score est trop optimiste."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "From evaluation to routine use"
+msgstr "De l’évaluation à l’usage de routine"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"What should you check before you create a prediction setup from an "
+"evaluation?"
+msgstr ""
+"Que faut-il vérifier avant de créer une configuration de prédiction à "
+"partir d’une évaluation ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"That it beats the baseline models on the metric for your decision, with "
+"Coverage 10-90 close to 0.8"
+msgstr ""
+"Qu’il fait mieux que les modèles de référence sur la métrique de votre "
+"décision, avec une Couverture 10-90 proche de 0,8"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Then the model is better than a simple rule, and its band is about as wide "
+"as it should be."
+msgstr ""
+"Le modèle est alors meilleur qu’une règle simple, et sa bande a à peu près "
+"la bonne largeur."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"That the model uses climate data, such as rainfall and temperature, as well "
+"as past cases"
+msgstr ""
+"Que le modèle utilise des données climatiques, comme la pluie et la "
+"température, en plus des cas passés"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Climate data does not make a model good. The comparison with the baseline "
+"model does."
+msgstr ""
+"Les données climatiques ne rendent pas un modèle bon. C’est la comparaison "
+"avec le modèle de référence qui le dit."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"That the model had the best score of all the configured models you tried in "
+"the evaluation"
+msgstr ""
+"Que le modèle a eu le meilleur score de tous les modèles configurés essayés "
+"dans l’évaluation"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The best of many models looks better than it is. It still has to beat the "
+"baseline models."
+msgstr ""
+"Le meilleur parmi de nombreux modèles paraît meilleur qu’il ne l’est. Il "
+"doit encore faire mieux que les modèles de référence."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Nothing: the prediction setup checks the model itself before its first run"
+msgstr ""
+"Rien : la configuration de prédiction vérifie elle-même le modèle avant sa "
+"première exécution"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The prediction setup uses the configured model you give it. Checking it is "
+"your job."
+msgstr ""
+"La configuration de prédiction utilise le modèle configuré que vous lui "
+"donnez. C’est à vous de le vérifier."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A prediction setup has just been created from a model that passed its "
+"evaluation. When should people start acting on its forecasts?"
+msgstr ""
+"Une configuration de prédiction vient d’être créée à partir d’un modèle qui "
+"a réussi son évaluation. Quand faut-il commencer à agir sur ses prévisions ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "At once, since the model already passed its evaluation on past data"
+msgstr ""
+"Tout de suite, puisque le modèle a déjà réussi son évaluation sur des "
+"données passées"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The evaluation was on past data. Late reporting or a change in the data "
+"pipeline only shows up once the model predicts."
+msgstr ""
+"L’évaluation portait sur des données passées. Une notification tardive ou "
+"un changement dans le pipeline de données n’apparaît qu’une fois que le "
+"modèle prédit."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "After it has run for a while, and its forecasts were checked"
+msgstr "Après un certain temps de fonctionnement, une fois ses prévisions vérifiées"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Many problems show up in the first runs, so monitor a new prediction setup "
+"before anyone acts on its forecasts."
+msgstr ""
+"Beaucoup de problèmes apparaissent aux premières exécutions : suivez une "
+"nouvelle configuration de prédiction avant que quiconque agisse sur ses "
+"prévisions."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Once a year, after the season, when all the cases are reported"
+msgstr "Une fois par an, après la saison, quand tous les cas sont notifiés"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"By then the forecasts are too late for the decisions they are for. Check "
+"the first runs as their cases come in."
+msgstr ""
+"Les prévisions arrivent alors trop tard pour les décisions qu’elles doivent "
+"éclairer. Vérifiez les premières exécutions à mesure que leurs cas arrivent."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A forecast is made while the last month is only partly reported. What "
+"happens to a model that starts from the last month’s cases?"
+msgstr ""
+"Une prévision est faite alors que le dernier mois n’est que partiellement "
+"notifié. Qu’arrive-t-il à un modèle qui part des cas du dernier mois ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Nothing: the model fills in what is missing"
+msgstr "Rien : le modèle complète ce qui manque"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The model takes the cases it gets. It cannot tell that they are incomplete."
+msgstr ""
+"Le modèle prend les cas qu’il reçoit. Il ne peut pas savoir qu’ils sont "
+"incomplets."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The run fails, so nobody sees a forecast"
+msgstr "L’exécution échoue, donc personne ne voit de prévision"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The run succeeds. The numbers are just too low."
+msgstr "L’exécution réussit. Les nombres sont juste trop bas."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "It forecasts too low, for every period ahead"
+msgstr "Il prévoit trop bas, pour chaque période à venir"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"It starts from a level that is too low and carries it into every period it "
+"forecasts."
+msgstr "Il part d’un niveau trop bas et le reporte sur chaque période qu’il prévoit."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "It forecasts too high"
+msgstr "Il prévoit trop haut"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"Missing cases make the last month look lower than it was, so the forecast "
+"is too low."
+msgstr ""
+"Les cas manquants font paraître le dernier mois plus bas qu’il n’était : la "
+"prévision est donc trop basse."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A model in a prediction setup did well for months, and now does worse than "
+"the baseline model. What could be the reason?"
+msgstr ""
+"Un modèle dans une configuration de prédiction a bien marché pendant des "
+"mois, et fait maintenant moins bien que le modèle de référence. Quelle peut "
+"en être la raison ?"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The data has changed: for example org units were merged, or the case "
+"definition changed"
+msgstr ""
+"Les données ont changé : par exemple, des unités d’organisation ont été "
+"fusionnées, ou la définition de cas a changé"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A model trained on the old pattern is wrong for the new one. Monitoring "
+"shows the drop, so find out why before its forecasts are used."
+msgstr ""
+"Un modèle entraîné sur l’ancienne régularité se trompe sur la nouvelle. Le "
+"suivi montre la baisse : trouvez-en la cause avant d’utiliser ses "
+"prévisions."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "Nothing has changed: a model that passed its evaluation stays good"
+msgstr "Rien n’a changé : un modèle qui a réussi son évaluation reste bon"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"The data and the disease can change after the evaluation, so keep following "
+"the model."
+msgstr ""
+"Les données et la maladie peuvent changer après l’évaluation : continuez à "
+"suivre le modèle."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "The model has forgotten what it learned"
+msgstr "Le modèle a oublié ce qu’il a appris"
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid ""
+"A trained model does not forget. The data it gets has changed, or its "
+"pattern has."
+msgstr ""
+"Un modèle entraîné n’oublie pas. Ce sont les données qu’il reçoit qui ont "
+"changé, ou leur régularité."
+
+#: material/quiz/seminar-post-test/src/questions.ts
+msgid "What is still unclear to you after the seminar?"
+msgstr "Qu’est-ce qui reste flou pour vous après le séminaire ?"
+
+#: material/quiz/seminar-post-test/src/slides.tsx
+msgid "Quiz after the seminar"
+msgstr "Quiz après le séminaire"
+
+#: material/quiz/seminar-post-test/src/slides.tsx
+msgid "After · Quiz"
+msgstr "Après · Quiz"
+
+#: material/quiz/seminar-post-test/src/slides.tsx
+msgid ""
+"Eighteen multiple choice questions on baseline models, metrics, backtest "
+"parameters, models on little data and putting a model into routine use, to "
+"check what you take with you from the seminar."
+msgstr ""
+"Dix-huit questions à choix multiples sur les modèles de référence, les "
+"métriques, les paramètres du test rétrospectif, les modèles avec peu de "
+"données et la mise en service d’un modèle en routine, pour vérifier ce que "
+"vous retenez du séminaire."
+
+#: material/quiz/seminar-post-test/src/slides.tsx
+msgid "Seminar on models and evaluation · After · Quiz"
+msgstr "Séminaire sur les modèles et l’évaluation · Après · Quiz"
+
+#: material/quiz/seminar-post-test/src/slides.tsx
+msgid "Your answers help us improve the seminar"
+msgstr "Vos réponses nous aident à améliorer le séminaire"
+
+#: material/quiz/seminar-post-test/src/slides.tsx
+msgid ""
+"The questions are about what the seminar covered. Your answers show us what "
+"came across and what we should explain better. Answer from what you "
+"remember, without looking it up."
+msgstr ""
+"Les questions portent sur ce que le séminaire a couvert. Vos réponses nous "
+"montrent ce qui est passé et ce que nous devrions mieux expliquer. Répondez "
+"de mémoire, sans chercher les réponses."
+
+#: material/quiz/seminar-post-test/src/slides.tsx
+msgid "What is still unclear"
+msgstr "Ce qui reste flou"
