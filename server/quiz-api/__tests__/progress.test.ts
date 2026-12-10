@@ -49,6 +49,12 @@ describe('progress in Chap Core', () => {
         expect(summarizeProgress('W99', LISTS)).toEqual({ label: 'W99', stage: 'none', datasets: [], evaluations: [], setups: [] });
     });
 
+    it('leaves out the dataset a prediction run saves, so the data stays the imported one', () => {
+        const prediction = { id: 5, name: 'W17 dengue staffing prediction', created: '2026-12-10T11:00:00', covariates: ['disease_cases'], type: 'prediction' };
+        const report = summarizeProgress('W17', { ...LISTS, datasets: [...LISTS.datasets, prediction] });
+        expect(report.datasets.map(dataset => dataset.id)).toEqual([1]);
+    });
+
     it('compares as the guided setup check does: the default baseline, on the first default metric', () => {
         const reference = (id: number, name: string, status = 'done') => ({ status, configuredModel: { id, name: `baseline/${name}`, modelTemplate: { name, displayName: name.replace(/_/g, ' ') } } });
         const specification: ChapSpecification = {

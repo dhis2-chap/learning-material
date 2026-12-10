@@ -21,6 +21,8 @@ export interface ChapDataset {
     lastPeriod?: string | null;
     periodType?: string | null;
     covariates?: string[];
+    /** "evaluation" for imported data, "prediction" for the data a prediction run saves. */
+    type?: string | null;
 }
 
 export interface ChapBacktest {
@@ -156,7 +158,8 @@ const byCreated = <T extends { created?: string | null }>(a: T, b: T) => (a.crea
 
 /** What one label has in Chap Core: its data, the evaluations on that data, and the prediction setups made from them. */
 export const matchLabel = (label: string, lists: ChapLists) => {
-    const datasets = lists.datasets.filter(dataset => startsWithLabel(dataset.name, label)).sort(byCreated);
+    // A prediction run saves its own dataset under the setup's name: that is not the participant's data.
+    const datasets = lists.datasets.filter(dataset => dataset.type !== 'prediction' && startsWithLabel(dataset.name, label)).sort(byCreated);
     const datasetIds = new Set(datasets.map(dataset => dataset.id));
     const backtests = lists.backtests
         .filter(backtest => datasetIds.has(backtest.datasetId) || startsWithLabel(backtest.name, label))
