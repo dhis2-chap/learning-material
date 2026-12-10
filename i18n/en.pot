@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-10T10:39:45.491Z\n"
+"POT-Creation-Date: 2026-12-10T11:32:49.923Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -11968,11 +11968,11 @@ msgstr ""
 
 #: material/presentations/session-3/src/slides/selectionBias.tsx
 msgid ""
-"How it could look when you compare models. A coming version, not released "
-"yet."
+"Where the Modeling App shows it: under the evaluation table, when you "
+"compare models."
 msgstr ""
-"How it could look when you compare models. A coming version, not released "
-"yet."
+"Where the Modeling App shows it: under the evaluation table, when you "
+"compare models."
 
 #: material/presentations/session-3/src/slides/selectionBias.tsx
 msgid "Example: selection bias in the Modeling app (earlier method)"
@@ -12379,10 +12379,6 @@ msgid ""
 msgstr ""
 "Not the same as selection bias in epidemiology, where the people in a study "
 "are not representative of the population."
-
-#: material/presentations/session-3/src/slides/selectionBiasDefinition.tsx
-msgid "How can we estimate the selection bias?"
-msgstr "How can we estimate the selection bias?"
 
 #: material/presentations/session-3/src/slides/shiftPool.tsx
 msgid "More shifted baseline models: the validation year and the next, on average"
@@ -15645,18 +15641,6 @@ msgstr ""
 "with it."
 
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid "You do the tasks yourself, in the Modeling App, when it suits you."
-msgstr "You do the tasks yourself, in the Modeling App, when it suits you."
-
-#: material/presentations/session-5-intro/src/slides.tsx
-msgid ""
-"The tasks say what to find out, not which buttons to press. We want to see "
-"whether the Modeling App leads you there."
-msgstr ""
-"The tasks say what to find out, not which buttons to press. We want to see "
-"whether the Modeling App leads you there."
-
-#: material/presentations/session-5-intro/src/slides.tsx
 msgid "Where you got stuck, and what was unclear."
 msgstr "Where you got stuck, and what was unclear."
 
@@ -15747,20 +15731,16 @@ msgid "A session you do on your own, in the Modeling App."
 msgstr "A session you do on your own, in the Modeling App."
 
 #: material/presentations/session-5-intro/src/slides.tsx
-msgid "A self-paced session"
-msgstr "A self-paced session"
-
-#: material/presentations/session-5-intro/src/slides.tsx
 #: material/releases/release-2026-12-07/src/slides.tsx
 msgid "The decision support setup"
 msgstr "The decision support setup"
 
 #: material/presentations/session-5-intro/src/slides.tsx
 msgid ""
-"A new, experimental way through the Modeling App 7.7, from DHIS2 data to a "
+"A new, experimental way through the Modeling App, from DHIS2 data to a "
 "prediction setup. You go through it in three tasks."
 msgstr ""
-"A new, experimental way through the Modeling App 7.7, from DHIS2 data to a "
+"A new, experimental way through the Modeling App, from DHIS2 data to a "
 "prediction setup. You go through it in three tasks."
 
 #: material/presentations/session-5-intro/src/slides.tsx

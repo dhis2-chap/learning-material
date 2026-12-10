@@ -36,11 +36,6 @@ const STEPS: [string, string][] = [
     [N_('Task 3: the decision'), N_('Decide whether one is good enough to use. If so, create a prediction setup with it.')],
 ];
 
-const SELF_PACED = [
-    N_('You do the tasks yourself, in the Modeling App, when it suits you.'),
-    N_('The tasks say what to find out, not which buttons to press. We want to see whether the Modeling App leads you there.'),
-];
-
 const FEEDBACK = [
     N_('Where you got stuck, and what was unclear.'),
     N_('What you would change, and what you wish the Modeling App did.'),
@@ -130,7 +125,8 @@ export const presentation: Presentation = {
         ...takeSlides(session2, ['The model terms in one picture'], 0),
         ...takeSlides(session1, ['Four baseline models'], 0),
         ...takeSlides(backtestParameters, ['What a backtest does'], 0),
-        ...takeSlides(session3, ['What we mean by selection bias'], 0),
+        // What selection bias is, then where Task 3 finds it: the card under the evaluation table.
+        ...takeSlides(session3, ['What we mean by selection bias', 'Example: selection bias in the Modeling app'], 0),
 
         // Backtest parameters ----------------------------------------------------------------------------------------
         {
@@ -140,7 +136,7 @@ export const presentation: Presentation = {
             content: () => <SectionSlide part={1} of={PARTS.length} title={i18n.t('Backtest parameters')}
                 question={i18n.t('The settings you choose in Task 2 to test the models on past data. The pictures use months: read each month as a week.')} />,
         },
-        ...takeSlides(backtestParameters, ['Forecast periods', 'Number of splits', 'Step between splits', 'Number of training runs', 'Try the backtest parameters'], 1),
+        ...takeSlides(backtestParameters, ['Forecast periods', 'Number of splits', 'Step between splits', 'Number of training runs', 'Try the backtest parameters', 'Enough splits to estimate selection bias'], 1),
         ...BACKTEST_QUESTIONS.map((question, index): Slide => ({
             title: `Backtest parameters: question ${index + 1}`,
             part: 1,
@@ -161,7 +157,6 @@ export const presentation: Presentation = {
             content: () => <SectionSlide part={2} of={PARTS.length} title={i18n.t('How Session 5 works')}
                 question={i18n.t('A session you do on your own, in the Modeling App.')} />,
         },
-        pointsSlide(N_('A self-paced session'), 2, SELF_PACED),
         {
             title: N_('The decision support setup'),
             part: 2,
@@ -169,7 +164,7 @@ export const presentation: Presentation = {
             content: ({ step }) => (
                 <>
                     <Heading title={i18n.t('The decision support setup')}
-                        lede={i18n.t('A new, experimental way through the Modeling App 7.7, from DHIS2 data to a prediction setup. You go through it in three tasks.')} />
+                        lede={i18n.t('A new, experimental way through the Modeling App, from DHIS2 data to a prediction setup. You go through it in three tasks.')} />
                     <Steps step={step} />
                 </>
             ),

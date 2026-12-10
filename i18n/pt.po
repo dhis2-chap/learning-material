@@ -26089,3 +26089,11 @@ msgstr ""
 #: material/presentations/session-5/src/slides.tsx
 msgid "<strong>Recap.</strong> Four ideas from earlier sessions."
 msgstr "<strong>Recapitulação.</strong> Quatro ideias de sessões anteriores."
+
+#: material/presentations/session-3/src/slides/selectionBias.tsx
+msgid ""
+"Where the Modeling App shows it: under the evaluation table, when you "
+"compare models."
+msgstr ""
+"Onde a Modeling App o mostra: por baixo da tabela de avaliação, quando "
+"compara modelos."

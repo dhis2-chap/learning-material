@@ -195,7 +195,7 @@ export const THAILAND_NOTE = N_('Numbers from the team’s research: monthly den
 
 export const selectionBiasEvaluation = evaluationSlide({
     title: EVALUATION_TITLE,
-    lede: () => i18n.t('How it could look when you compare models. A coming version, not released yet.'),
+    lede: () => i18n.t('Where the Modeling App shows it: under the evaluation table, when you compare models.'),
     example: EXAMPLE,
     nameOf: modelName,
     steps: [EVALUATION_STEPS[0], EVALUATION_STEPS[1], EVALUATION_NEW],
