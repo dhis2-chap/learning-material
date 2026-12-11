@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-10T14:36:21.001Z\n"
+"POT-Creation-Date: 2026-12-11T10:15:06.891Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -19832,6 +19832,10 @@ msgid "Metrics, scenarios and routine use"
 msgstr "Metrics, scenarios and routine use"
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Sharing modeling ideas"
+msgstr "Sharing modeling ideas"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "<strong>Where</strong> will cases rise in the coming months?"
 msgstr "<strong>Where</strong> will cases rise in the coming months?"
 
@@ -20191,6 +20195,154 @@ msgstr ""
 "you can judge the forecasts of any model."
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why share a model when you find one that works?"
+msgstr "Why share a model when you find one that works?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Models that work on this kind of data are hard to find"
+msgstr "Models that work on this kind of data are hard to find"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Short, gappy series of routine health data are not what most forecasting "
+"methods were made for."
+msgstr ""
+"Short, gappy series of routine health data are not what most forecasting "
+"methods were made for."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A method that works well elsewhere may not beat the baselines here. Each "
+"idea has to be tried and evaluated."
+msgstr ""
+"A method that works well elsewhere may not beat the baselines here. Each "
+"idea has to be tried and evaluated."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"So when someone finds a model that works, <strong>sharing it saves everyone "
+"else the search</strong>."
+msgstr ""
+"So when someone finds a model that works, <strong>sharing it saves everyone "
+"else the search</strong>."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Example: Timestral, from dengue to malaria"
+msgstr "Example: Timestral, from dengue to malaria"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Timestral is a general forecasting model from Mistral AI, trained "
+"beforehand on many time series."
+msgstr ""
+"Timestral is a general forecasting model from Mistral AI, trained "
+"beforehand on many time series."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Dengue:</strong> it was put into Chap and tested on monthly dengue "
+"cases per province in Laos, Thailand and Vietnam, where it did well."
+msgstr ""
+"<strong>Dengue:</strong> it was put into Chap and tested on monthly dengue "
+"cases per province in Laos, Thailand and Vietnam, where it did well."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Shared:</strong> it was listed on the Chap Model Marketplace, so "
+"anyone can run it on their own data."
+msgstr ""
+"<strong>Shared:</strong> it was listed on the Chap Model Marketplace, so "
+"anyone can run it on their own data."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Malaria:</strong> tried on malaria data, it turned out to work well "
+"there too."
+msgstr ""
+"<strong>Malaria:</strong> tried on malaria data, it turned out to work well "
+"there too."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Built on:</strong> this led to new models trained further on "
+"simulated malaria data, such as Timestral Malaria Facility."
+msgstr ""
+"<strong>Built on:</strong> this led to new models trained further on "
+"simulated malaria data, such as Timestral Malaria Facility."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "From the team’s research, not yet published."
+msgstr "From the team’s research, not yet published."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+#: material/releases/release-2026-12-07/src/slides.tsx
+#: material/releases/since-september-2026/src/slides.tsx
+msgid "The Chap Model Marketplace"
+msgstr "The Chap Model Marketplace"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "A catalog of models that run in Chap, where anyone can share a model."
+msgstr "A catalog of models that run in Chap, where anyone can share a model."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Each model has a page with its authors, its version, its license and how to "
+"add it to Chap."
+msgstr ""
+"Each model has a page with its authors, its version, its license and how to "
+"add it to Chap."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Verified means its code was reviewed and checked to run in Chap. It says "
+"nothing about how good its forecasts are."
+msgstr ""
+"Verified means its code was reviewed and checked to run in Chap. It says "
+"nothing about how good its forecasts are."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Evaluate a shared model on your own data, next to the baselines, before you "
+"use it. See <link>the marketplace</link>."
+msgstr ""
+"Evaluate a shared model on your own data, next to the baselines, before you "
+"use it. See <link>the marketplace</link>."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Learning material for modeling"
+msgstr "Learning material for modeling"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "For people who want to try their own ideas."
+msgstr "For people who want to try their own ideas."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Hands-on tutorials in Python and R, from simple models to models of space "
+"and time, for climate-sensitive diseases."
+msgstr ""
+"Hands-on tutorials in Python and R, from simple models to models of space "
+"and time, for climate-sensitive diseases."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap takes care of the data, the evaluation and the link to DHIS2, so a "
+"modeler can focus on the model."
+msgstr ""
+"Chap takes care of the data, the evaluation and the link to DHIS2, so a "
+"modeler can focus on the model."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A new model is evaluated in the same way as the shared ones, so it is easy "
+"to see whether it adds something. See <link>Learn modelling</link> in the "
+"Chap documentation."
+msgstr ""
+"A new model is evaluated in the same way as the shared ones, so it is easy "
+"to see whether it adds something. See <link>Learn modelling</link> in the "
+"Chap documentation."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "A forecast is only useful if the model behind it has been shown to work."
 msgstr "A forecast is only useful if the model behind it has been shown to work."
 
@@ -20221,6 +20373,14 @@ msgid ""
 msgstr ""
 "A prediction setup puts the evaluated configured model into routine use in "
 "DHIS2."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Models that work on this kind of data are hard to find: share them on the "
+"Chap Model Marketplace."
+msgstr ""
+"Models that work on this kind of data are hard to find: share them on the "
+"Chap Model Marketplace."
 
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 msgid "Next step"
@@ -21234,11 +21394,6 @@ msgid ""
 msgstr ""
 "Running a backtest straight from posted data is deprecated. Import a "
 "dataset first, then run the backtest on it."
-
-#: material/releases/release-2026-12-07/src/slides.tsx
-#: material/releases/since-september-2026/src/slides.tsx
-msgid "The Chap Model Marketplace"
-msgstr "The Chap Model Marketplace"
 
 #: material/releases/release-2026-12-07/src/slides.tsx
 msgid "Verified models on the Chap Model Marketplace, with their licenses"

@@ -7,7 +7,7 @@ label: "Why Chap"
 summary: "Why every forecasting model should be evaluated the same way before it is used, and how Chap does that and puts the evaluated model into routine use in DHIS2."
 audience: [ministry-lead, hmis-staff, partner]
 level: intro
-duration: 20 # minutes
+duration: 25 # minutes
 delivery: [live]
 data: chap
 # Data comes from Chap (src/chap-data.ts). Only if the user has cleared other data (synthetic, invented, from

@@ -12,7 +12,9 @@ import { whatAModelGives } from './whatAModelGives';
 const TITLE = N_('Evaluating forecasting models on routine health data');
 const LABEL = N_('Why Chap');
 const SUMMARY = N_('Chap evaluates every forecasting model in the same way, and puts the evaluated model into routine use in DHIS2.');
-const PARTS = [N_('Why a model must be checked'), N_('Evaluating any model in the same way'), N_('Metrics, scenarios and routine use')];
+const PARTS = [N_('Why a model must be checked'), N_('Evaluating any model in the same way'), N_('Metrics, scenarios and routine use'), N_('Sharing modeling ideas')];
+const MARKETPLACE = 'https://chap-marketplace.dhis2.org';
+const LEARN_MODELLING = 'https://dhis2-chap.github.io/chap-core/external_models/learn_modelling/';
 
 const section = (part: number, question: string): Slide => ({
     title: PARTS[part],
@@ -235,9 +237,88 @@ export const presentation: Presentation = {
                 </>
             ),
         },
+        // Part 4 ----------------------------------------------------------------------------------------------------
+        // Timestral: chap-marketplace models/chapkit_timestral_tsfm.yaml (tested on monthly dengue per province in Laos,
+        // Thailand and Vietnam), then the team's malaria work (timestral-spatial, timestral-malaria) and the fine-tuned
+        // Timestral Malaria Facility (guides/how-four-models-forecast). No numbers: the malaria results are unpublished.
+        section(3, N_('Why share a model when you find one that works?')),
+        {
+            title: N_('Models that work on this kind of data are hard to find'),
+            part: 3,
+            steps: 2,
+            content: ({ step }) => (
+                <>
+                    <Heading title={i18n.t('Models that work on this kind of data are hard to find')} />
+                    <Points
+                        step={step}
+                        items={[
+                            <>{i18n.t('Short, gappy series of routine health data are not what most forecasting methods were made for.')}</>,
+                            <>{i18n.t('A method that works well elsewhere may not beat the baselines here. Each idea has to be tried and evaluated.')}</>,
+                            <>{rich(i18n.t('So when someone finds a model that works, <strong>sharing it saves everyone else the search</strong>.'))}</>,
+                        ]}
+                    />
+                </>
+            ),
+        },
+        {
+            title: N_('Example: Timestral, from dengue to malaria'),
+            part: 3,
+            steps: 3,
+            content: ({ step }) => (
+                <>
+                    <Heading title={i18n.t('Example: Timestral, from dengue to malaria')} lede={i18n.t('Timestral is a general forecasting model from Mistral AI, trained beforehand on many time series.')} />
+                    <Points
+                        step={step}
+                        items={[
+                            <>{rich(i18n.t('<strong>Dengue:</strong> it was put into Chap and tested on monthly dengue cases per province in Laos, Thailand and Vietnam, where it did well.'))}</>,
+                            <>{rich(i18n.t('<strong>Shared:</strong> it was listed on the Chap Model Marketplace, so anyone can run it on their own data.'))}</>,
+                            <>{rich(i18n.t('<strong>Malaria:</strong> tried on malaria data, it turned out to work well there too.'))}</>,
+                            <>{rich(i18n.t('<strong>Built on:</strong> this led to new models trained further on simulated malaria data, such as Timestral Malaria Facility.'))}</>,
+                        ]}
+                    />
+                    <Note>{i18n.t('From the team’s research, not yet published.')}</Note>
+                </>
+            ),
+        },
+        {
+            title: N_('The Chap Model Marketplace'),
+            part: 3,
+            steps: 2,
+            content: ({ step }) => (
+                <>
+                    <Heading kicker={'chap-marketplace.dhis2.org'} title={i18n.t('The Chap Model Marketplace')} lede={i18n.t('A catalog of models that run in Chap, where anyone can share a model.')} />
+                    <Points
+                        step={step}
+                        items={[
+                            <>{i18n.t('Each model has a page with its authors, its version, its license and how to add it to Chap.')}</>,
+                            <>{i18n.t('Verified means its code was reviewed and checked to run in Chap. It says nothing about how good its forecasts are.')}</>,
+                            <>{rich(i18n.t('Evaluate a shared model on your own data, next to the baselines, before you use it. See <link>the marketplace</link>.'), { link: <a href={MARKETPLACE} /> })}</>,
+                        ]}
+                    />
+                </>
+            ),
+        },
+        {
+            title: N_('Learning material for modeling'),
+            part: 3,
+            steps: 2,
+            content: ({ step }) => (
+                <>
+                    <Heading title={i18n.t('Learning material for modeling')} lede={i18n.t('For people who want to try their own ideas.')} />
+                    <Points
+                        step={step}
+                        items={[
+                            <>{i18n.t('Hands-on tutorials in Python and R, from simple models to models of space and time, for climate-sensitive diseases.')}</>,
+                            <>{i18n.t('Chap takes care of the data, the evaluation and the link to DHIS2, so a modeler can focus on the model.')}</>,
+                            <>{rich(i18n.t('A new model is evaluated in the same way as the shared ones, so it is easy to see whether it adds something. See <link>Learn modelling</link> in the Chap documentation.'), { link: <a href={LEARN_MODELLING} /> })}</>,
+                        ]}
+                    />
+                </>
+            ),
+        },
         {
             title: N_('Take home'),
-            part: 2,
+            part: 3,
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Summary')} title={i18n.t('Take home')} />
@@ -248,6 +329,7 @@ export const presentation: Presentation = {
                             i18n.t('Metrics can match the decision: ranking org units, or signals against a threshold.'),
                             i18n.t('Scenario results need extra care: a backtest does not check them.'),
                             i18n.t('A prediction setup puts the evaluated configured model into routine use in DHIS2.'),
+                            i18n.t('Models that work on this kind of data are hard to find: share them on the Chap Model Marketplace.'),
                         ]}
                     />
                 </>
@@ -255,7 +337,7 @@ export const presentation: Presentation = {
         },
         {
             title: N_('Next step'),
-            part: 2,
+            part: 3,
             content: () => (
                 <>
                     <Heading title={i18n.t('Next step')} />

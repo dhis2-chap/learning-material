@@ -29458,3 +29458,163 @@ msgstr ""
 #: material/quiz/seminar-post-test/src/slides.tsx
 msgid "What is still unclear"
 msgstr "Ce qui reste flou"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Sharing modeling ideas"
+msgstr "Partager des idées de modélisation"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Why share a model when you find one that works?"
+msgstr "Pourquoi partager un modèle quand on en trouve un qui fonctionne ?"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Models that work on this kind of data are hard to find"
+msgstr ""
+"Les modèles qui fonctionnent sur ce type de données sont difficiles à "
+"trouver"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Short, gappy series of routine health data are not what most forecasting "
+"methods were made for."
+msgstr ""
+"La plupart des méthodes de prévision n’ont pas été conçues pour les séries "
+"courtes et lacunaires des données sanitaires de routine."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A method that works well elsewhere may not beat the baselines here. Each "
+"idea has to be tried and evaluated."
+msgstr ""
+"Une méthode qui fonctionne bien ailleurs peut ne pas faire mieux que les "
+"modèles de référence ici. Chaque idée doit être essayée et évaluée."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"So when someone finds a model that works, <strong>sharing it saves everyone "
+"else the search</strong>."
+msgstr ""
+"Alors, quand quelqu’un trouve un modèle qui fonctionne, <strong>le partager "
+"évite aux autres de le chercher</strong>."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Example: Timestral, from dengue to malaria"
+msgstr "Exemple : Timestral, de la dengue au paludisme"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Timestral is a general forecasting model from Mistral AI, trained "
+"beforehand on many time series."
+msgstr ""
+"Timestral est un modèle de prévision généraliste de Mistral AI, entraîné au "
+"préalable sur de nombreuses séries temporelles."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Dengue:</strong> it was put into Chap and tested on monthly dengue "
+"cases per province in Laos, Thailand and Vietnam, where it did well."
+msgstr ""
+"<strong>Dengue :</strong> il a été intégré à Chap et testé sur les cas "
+"mensuels de dengue par province au Laos, en Thaïlande et au Vietnam, où il "
+"a donné de bons résultats."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Shared:</strong> it was listed on the Chap Model Marketplace, so "
+"anyone can run it on their own data."
+msgstr ""
+"<strong>Partagé :</strong> il a été publié sur le Chap Model Marketplace, "
+"pour que chacun puisse l’exécuter sur ses propres données."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Malaria:</strong> tried on malaria data, it turned out to work well "
+"there too."
+msgstr ""
+"<strong>Paludisme :</strong> essayé sur des données de paludisme, il s’est "
+"révélé efficace là aussi."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"<strong>Built on:</strong> this led to new models trained further on "
+"simulated malaria data, such as Timestral Malaria Facility."
+msgstr ""
+"<strong>Prolongé :</strong> cela a conduit à de nouveaux modèles entraînés "
+"davantage sur des données de paludisme simulées, comme Timestral Malaria "
+"Facility."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "From the team’s research, not yet published."
+msgstr "Issu des recherches de l’équipe, pas encore publié."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "A catalog of models that run in Chap, where anyone can share a model."
+msgstr ""
+"Un catalogue de modèles qui fonctionnent dans Chap, où chacun peut partager "
+"un modèle."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Each model has a page with its authors, its version, its license and how to "
+"add it to Chap."
+msgstr ""
+"Chaque modèle a une page avec ses auteurs, sa version, sa licence et "
+"comment l’ajouter à Chap."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Verified means its code was reviewed and checked to run in Chap. It says "
+"nothing about how good its forecasts are."
+msgstr ""
+"« Verified » signifie que son code a été relu et que son exécution dans "
+"Chap a été vérifiée. Cela ne dit rien de la qualité de ses prévisions."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Evaluate a shared model on your own data, next to the baselines, before you "
+"use it. See <link>the marketplace</link>."
+msgstr ""
+"Évaluez un modèle partagé sur vos propres données, à côté des modèles de "
+"référence, avant de l’utiliser. Voir <link>la place de marché</link>."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "Learning material for modeling"
+msgstr "Supports de formation à la modélisation"
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid "For people who want to try their own ideas."
+msgstr "Pour celles et ceux qui veulent essayer leurs propres idées."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Hands-on tutorials in Python and R, from simple models to models of space "
+"and time, for climate-sensitive diseases."
+msgstr ""
+"Des tutoriels pratiques en Python et en R, des modèles simples aux modèles "
+"spatio-temporels, pour les maladies sensibles au climat."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Chap takes care of the data, the evaluation and the link to DHIS2, so a "
+"modeler can focus on the model."
+msgstr ""
+"Chap s’occupe des données, de l’évaluation et du lien avec DHIS2, pour que "
+"le modélisateur puisse se concentrer sur le modèle."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"A new model is evaluated in the same way as the shared ones, so it is easy "
+"to see whether it adds something. See <link>Learn modelling</link> in the "
+"Chap documentation."
+msgstr ""
+"Un nouveau modèle est évalué de la même façon que les modèles partagés : on "
+"voit facilement s’il apporte quelque chose. Voir <link>« Learn modelling "
+"»</link> dans la documentation de Chap."
+
+#: material/selling/evaluating-models-malaria/src/slides.tsx
+msgid ""
+"Models that work on this kind of data are hard to find: share them on the "
+"Chap Model Marketplace."
+msgstr ""
+"Les modèles qui fonctionnent sur ce type de données sont difficiles à "
+"trouver : partagez-les sur le Chap Model Marketplace."
