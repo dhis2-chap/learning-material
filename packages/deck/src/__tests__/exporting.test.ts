@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     everyStepFromUrl,
+    answersFromUrl,
     exportFileName,
     exportModeFromUrl,
     exportPages,
@@ -41,12 +42,15 @@ describe('export URL', () => {
         expect(everyStepFromUrl(exportQuery({ frame: true, everyStep: true }))).toBe(true);
         expect(exportQuery({ frame: true, lang: 'fr' })).toBe('?export=frame&lang=fr');
         expect(exportQuery({ lang: 'en' })).toBe('?export');
+        expect(answersFromUrl(exportQuery({ frame: true }))).toBe(false);
+        expect(answersFromUrl(exportQuery({ frame: true, answers: true, lang: 'fr' }))).toBe(true);
     });
 
     it('names the file after the slug', () => {
         expect(exportFileName('session-1', 'pdf')).toBe('session-1.pdf');
         expect(exportFileName('session-1', 'pptx', true)).toBe('session-1-every-step.pptx');
         expect(exportFileName('session-1', 'pdf', false, 'fr')).toBe('session-1-fr.pdf');
+        expect(exportFileName('quiz', 'pdf', false, 'fr', true)).toBe('quiz-fr-answers.pdf');
     });
 });
 

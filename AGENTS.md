@@ -247,9 +247,9 @@ pnpm snapshot <collection>/<slug> [--server master|stable|local|<url>]
                              # run src/chap-data.ts against Chap and save src/data/chap.json
 pnpm snapshot data           # refresh the shared snapshot in packages/data (not material already made)
 pnpm snapshot                # what the Chap server has: datasets, backtests, setups, predictions, alerts
-pnpm export <slug>|<collection>|--all [--pdf] [--pptx] [--every-step] [--lang fr]
+pnpm export <slug>|<collection>|--all [--pdf] [--pptx] [--every-step] [--answers] [--lang fr]
                              # save presentations as PDF and PowerPoint in exports/ (the deck's Export button does
-                             # the same in the browser)
+                             # the same in the browser); --answers shows each quiz question with its right answer
 pnpm sync:terminology        # bring in the team's terms from dhis2-chap/user-stories for the glossary page
                              # (--check: fail if the saved copy is behind; a workflow runs the sync on a schedule)
 pnpm translations:sync [--dry-run]  # upload new texts and translations to Transifex, download every language

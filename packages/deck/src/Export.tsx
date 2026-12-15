@@ -6,6 +6,7 @@ import {
     exportFileName,
     exportPages,
     exportQuery,
+    answersFromUrl,
     freezeMediaQueries,
     pageBreaks,
     pageNotes,
@@ -240,6 +241,7 @@ const inlineSvgStyles = (root: HTMLElement) => {
 
 /** A picture of every page, for the PowerPoint file: done in the browser, with what the browser has drawn. */
 const downloadPptx = async (root: HTMLElement, presentation: Presentation, everyStep: boolean) => {
+    const answers = answersFromUrl();
     const [{ toJpeg }, { buildPptx }] = await Promise.all([import('html-to-image'), import('./pptx')]);
     const { title, pages } = summarize(root, presentation);
     const elements = Array.from(root.querySelectorAll<HTMLElement>('.export-page'));
@@ -252,7 +254,7 @@ const downloadPptx = async (root: HTMLElement, presentation: Presentation, every
         const image = await toJpeg(element, options);
         slides.push({ image, title: pages[index].title, notes: pages[index].notes });
     }
-    await buildPptx(slides, { title }).writeFile({ fileName: exportFileName(presentation.slug, 'pptx', everyStep, i18n.language) });
+    await buildPptx(slides, { title }).writeFile({ fileName: exportFileName(presentation.slug, 'pptx', everyStep, i18n.language, answers) });
 };
 
 /**
@@ -270,7 +272,7 @@ export const ExportFrame = ({ presentation, everyStep }: { presentation: Present
         trackRequests();
         document.documentElement.classList.add('exporting');
         // The browser offers the title as the PDF's file name.
-        document.title = exportFileName(presentation.slug, 'pdf', everyStep, i18n.language).replace(/\.pdf$/, '');
+        document.title = exportFileName(presentation.slug, 'pdf', everyStep, i18n.language, answersFromUrl()).replace(/\.pdf$/, '');
     }, [presentation.slug, everyStep]);
 
     useEffect(() => {
@@ -362,6 +364,9 @@ const ExportButton = ({ primary = false, working, disabled, onClick, children }:
  */
 export const ExportShell = ({ presentation }: { presentation: Presentation }) => {
     const [everyStep, setEveryStep] = useState(false);
+    const [answers, setAnswers] = useState(false);
+    /** Whether the slides have a quiz question, found once they are drawn: only then is there an answer to show. */
+    const [hasQuiz, setHasQuiz] = useState(false);
     const [summary, setSummary] = useState<ExportSummary | null>(null);
     const [busy, setBusy] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -378,7 +383,9 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
     useEffect(() => {
         const onMessage = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== frameWindow()) return;
-            if (event.data?.type === 'chap-export-ready') setSummary(event.data.summary as ExportSummary);
+            if (event.data?.type !== 'chap-export-ready') return;
+            setSummary(event.data.summary as ExportSummary);
+            if (frameWindow()?.document.querySelector('.quiz')) setHasQuiz(true);
         };
         window.addEventListener('message', onMessage);
         return () => window.removeEventListener('message', onMessage);
@@ -412,7 +419,7 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
         try {
             await target.ready;
             await target.downloadPptx();
-            setDownloaded(exportFileName(presentation.slug, 'pptx', everyStep, i18n.language));
+            setDownloaded(exportFileName(presentation.slug, 'pptx', everyStep, i18n.language, answers));
         } catch (error) {
             console.error(error);
             setFailed(true);
@@ -446,6 +453,21 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
                     />
                     {i18n.t('A page for every step')}
                 </label>
+                {hasQuiz && (
+                    <label className="export-option">
+                        <input
+                            type="checkbox"
+                            disabled={busy}
+                            checked={answers}
+                            onChange={event => {
+                                setSummary(null);
+                                setDownloaded(null);
+                                setAnswers(event.target.checked);
+                            }}
+                        />
+                        {i18n.t('Show the answers')}
+                    </label>
+                )}
                 <ExportButton primary onClick={print} disabled={!summary} working={!summary}>
                     {summary ? i18n.t('Save as PDF') : i18n.t('Drawing the pages…')}
                 </ExportButton>
@@ -472,9 +494,9 @@ export const ExportShell = ({ presentation }: { presentation: Presentation }) =>
             <div className="export-preview" style={{ width: EXPORT_WIDTH * scale, height: EXPORT_HEIGHT * scale }}>
                 <iframe
                     ref={frameRef}
-                    key={String(everyStep)}
+                    key={`${everyStep}-${answers}`}
                     title={i18n.t('The pages to export')}
-                    src={exportQuery({ frame: true, everyStep, lang: i18n.language })}
+                    src={exportQuery({ frame: true, everyStep, answers, lang: i18n.language })}
                     width={EXPORT_WIDTH}
                     height={EXPORT_HEIGHT}
                     style={{ transform: `scale(${scale})` }}

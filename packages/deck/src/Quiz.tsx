@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePresentationSlug, useExporting } from './context';
+import { answersFromUrl } from './exporting';
 import { i18n, N_ } from './i18n';
 import { recordPick, useMyAnswers } from './responses';
 
@@ -29,12 +30,14 @@ const SAVED_PROMPT = N_('Pick the answer you think is right. If it is wrong, you
 export const Quiz = ({ id, question, options, prompt }: { id?: string; question: string; options: QuizOption[]; prompt?: string }) => {
     const presentation = usePresentationSlug();
     const saving = Boolean(id && presentation);
-    // An export shows the question as it is first seen, not what this browser picked.
+    // An export shows the question as it is first seen, not what this browser picked; an export with the answers
+    // (`&answers`) shows the right one picked, with its explanation.
     const exporting = useExporting();
+    const key = exporting && answersFromUrl() ? options.findIndex(option => option.correct) : -1;
     const mine = useMyAnswers(presentation ?? '');
     const saved = exporting ? undefined : mine[id ?? '']?.picks;
     const [local, setLocal] = useState<number | null>(null);
-    const picked = saving ? (saved?.at(-1)?.choice ?? null) : local;
+    const picked = key >= 0 ? key : saving ? (saved?.at(-1)?.choice ?? null) : local;
     const answer = picked === null ? null : options[picked];
 
     const pick = (index: number) => {

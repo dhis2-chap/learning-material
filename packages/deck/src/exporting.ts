@@ -5,7 +5,7 @@ import type { Presentation, Slide } from './types';
  * PowerPoint (which Google Slides imports). `?export` opens the export page: buttons, and a preview in a frame. The
  * frame is `?export=frame`, the slides alone; `pnpm export` opens that one in a headless browser. `&steps=all` gives a
  * page per reveal step, as the slide looks at each press of the arrow key, instead of one page per slide with
- * everything shown.
+ * everything shown. `&answers` shows each quiz question with its right answer picked and explained, for a printed key.
  */
 export const EXPORT_WIDTH = 1280;
 export const EXPORT_HEIGHT = 720;
@@ -20,12 +20,14 @@ export const exportModeFromUrl = (search = window.location.search): ExportMode |
 
 export const everyStepFromUrl = (search = window.location.search) => new URLSearchParams(search).get('steps') === 'all';
 
+export const answersFromUrl = (search = window.location.search) => new URLSearchParams(search).has('answers');
+
 /**
  * The query that opens the export page (`frame`: the slides alone), keeping nothing else of the current URL but the
  * language (`lang`, as in `?lang=fr`; none for English).
  */
-export const exportQuery = ({ frame = false, everyStep = false, lang }: { frame?: boolean; everyStep?: boolean; lang?: string } = {}) =>
-    `?export${frame ? '=frame' : ''}${everyStep ? '&steps=all' : ''}${lang && lang !== 'en' ? `&lang=${lang}` : ''}`;
+export const exportQuery = ({ frame = false, everyStep = false, answers = false, lang }: { frame?: boolean; everyStep?: boolean; answers?: boolean; lang?: string } = {}) =>
+    `?export${frame ? '=frame' : ''}${everyStep ? '&steps=all' : ''}${answers ? '&answers' : ''}${lang && lang !== 'en' ? `&lang=${lang}` : ''}`;
 
 export interface ExportPage {
     /** Index of the slide in the presentation. */
@@ -53,9 +55,9 @@ export const pageNotes = (title: string, text: string) => {
     return [title, ...lines].join('\n');
 };
 
-/** A name for the saved file: the slug, with `-every-step` when it has a page per step. */
-export const exportFileName = (slug: string, extension: 'pdf' | 'pptx', everyStep = false, lang?: string) =>
-    `${slug}${lang && lang !== 'en' ? `-${lang}` : ''}${everyStep ? '-every-step' : ''}.${extension}`;
+/** A name for the saved file: the slug, with `-every-step` when it has a page per step and `-answers` when it shows them. */
+export const exportFileName = (slug: string, extension: 'pdf' | 'pptx', everyStep = false, lang?: string, answers = false) =>
+    `${slug}${lang && lang !== 'en' ? `-${lang}` : ''}${everyStep ? '-every-step' : ''}${answers ? '-answers' : ''}.${extension}`;
 
 /** What the slides page reports once every page is drawn: `pnpm export` and the export page's buttons wait for it. */
 export interface ExportSummary {
