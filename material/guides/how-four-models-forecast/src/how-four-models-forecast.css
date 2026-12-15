@@ -1,0 +1,173 @@
+.hfm-split {
+    display: grid;
+    gap: 12px;
+}
+.hfm-split .segment {
+    font-size: 18px;
+}
+.hfm-chart {
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+}
+.points + .hfm-split,
+.points + .callout {
+    margin-top: 16px;
+}
+.hfm-grid {
+    stroke: var(--line);
+}
+.hfm-axis {
+    stroke: #a0adba;
+}
+.hfm-tick {
+    fill: var(--muted);
+    font-size: 17px;
+}
+.hfm-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.hfm-line-logged {
+    stroke: var(--observed);
+}
+.hfm-line-seasonal {
+    stroke: var(--accent);
+}
+.hfm-line-rest {
+    stroke: var(--ink);
+}
+
+.hfm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+}
+.hfm-table th,
+.hfm-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.hfm-table thead th {
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+}
+.hfm-table tbody th {
+    width: 17%;
+    color: var(--muted);
+    font-weight: 500;
+}
+.callout .hfm-formula {
+    margin: 0;
+    font-size: 24px;
+    text-align: center;
+    color: var(--ink);
+}
+
+@media (max-width: 760px) {
+    .hfm-table {
+        font-size: 14px;
+    }
+    .hfm-table th,
+    .hfm-table td {
+        padding: 6px;
+    }
+}
+
+/* Diagrams. */
+.hfm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    font-size: 18px;
+    color: var(--ink);
+}
+.hfm-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.hfm-legend svg {
+    width: 36px;
+    height: 8px;
+}
+.hfm-legend .hfm-line {
+    stroke-width: 3;
+}
+.hfm-dashed {
+    stroke-dasharray: 7 5;
+}
+.hfm-faint {
+    opacity: 0.35;
+}
+.hfm-thick {
+    stroke-width: 3.5;
+}
+.hfm-thin {
+    stroke-width: 1.5;
+}
+.hfm-ahead {
+    fill: var(--accent-soft);
+}
+.hfm-area {
+    fill: #dbe7fb;
+}
+.hfm-label {
+    fill: var(--ink);
+    font-size: 19px;
+    font-weight: 600;
+}
+.hfm-label-accent {
+    fill: var(--accent);
+}
+.hfm-arrow {
+    fill: var(--accent);
+    font-size: 40px;
+}
+.hfm-cell {
+    fill: #c9d3dd;
+}
+.hfm-cell-cases {
+    fill: var(--observed);
+}
+.hfm-cell-ahead {
+    fill: #9db9e6;
+}
+.hfm-cell-unknown {
+    fill: white;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+}
+.hfm-bar-narrow {
+    fill: #a0adba;
+}
+.hfm-bar-wide {
+    fill: var(--accent);
+}
+.hfm-inputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr) auto minmax(0, 1.2fr);
+    align-items: center;
+    gap: 12px;
+}
+.hfm-inputs-stack {
+    display: grid;
+    gap: 10px;
+}
+.hfm-inputs .flow-step {
+    padding: 14px 18px;
+}
+.hfm-inputs .flow-step p,
+.flow-step p {
+    font-size: 18px;
+}
+
+@media (max-width: 760px) {
+    .hfm-inputs {
+        grid-template-columns: 1fr;
+    }
+}
