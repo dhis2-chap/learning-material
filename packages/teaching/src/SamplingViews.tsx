@@ -33,9 +33,19 @@ const tickStep = (max: number, count: number) => {
     return [1, 2, 5, 10].map(unit => unit * power).find(step => step >= rough) ?? power * 10;
 };
 
-const STRIP = { width: 420, height: 40 };
+const STRIP = { width: 420, height: 54 };
 
-/** The 100 samples as dots on a line, with the original values ringed and the 10–90% band and the median marked. */
+/** How many samples each distinct value has, in order of value. */
+const counts = (values: number[]) => {
+    const byValue = new Map<number, number>();
+    values.forEach(value => byValue.set(value, (byValue.get(value) ?? 0) + 1));
+    return [...byValue.entries()].sort(([a], [b]) => a - b);
+};
+
+/**
+ * The samples as dots on a line, with the original values ringed and the 10–90% band and the median marked. Samples
+ * repeat the values they come from, so each value is labelled with how many samples it has.
+ */
 const DotStrip = ({ values, marks = [], band, label }: {
     values: number[]; marks?: number[]; band?: { low: number; median: number; high: number }; label: (value: number) => string;
 }) => {
@@ -44,7 +54,14 @@ const DotStrip = ({ values, marks = [], band, label }: {
     const max = Math.max(...values, ...marks);
     const span = max - min || 1;
     const xOf = (value: number) => pad + ((value - min) / span) * (STRIP.width - 2 * pad);
-    const y = 18;
+    const y = 32;
+    // Labels closer than this to the one before are left out, so they do not overlap.
+    let lastLabelX = -Infinity;
+    const labels = counts(values).flatMap(([value, count]) => {
+        if (count < 2 || xOf(value) - lastLabelX < 26) return [];
+        lastLabelX = xOf(value);
+        return [{ value, count }];
+    });
     return (
         <svg className="dot-strip" viewBox={`0 0 ${STRIP.width} ${STRIP.height}`} role="img" aria-label={i18n.t('{{samples}} samples from {{min}} to {{max}}', { samples: values.length, min: label(min), max: label(max) })}>
             {band && <rect x={xOf(band.low)} y={y - 10} width={xOf(band.high) - xOf(band.low)} height={20} className="sample-band" />}
@@ -56,6 +73,9 @@ const DotStrip = ({ values, marks = [], band, label }: {
                 <circle key={`mark-${index}`} cx={xOf(value)} cy={y} r={5} className="sample-mark" />
             ))}
             {band && <line x1={xOf(band.median)} x2={xOf(band.median)} y1={y - 12} y2={y + 12} className="sample-median" />}
+            {labels.map(({ value, count }) => (
+                <text key={`count-${value}`} x={xOf(value)} y={y - 16} className="sample-count" textAnchor="middle">{`${count}×`}</text>
+            ))}
             <text x={pad} y={STRIP.height - 4} className="sample-tick">{label(min)}</text>
             {band && (band.median - min) / span > 0.15 && (max - band.median) / span > 0.15 && (
                 <text x={xOf(band.median)} y={STRIP.height - 4} className="sample-tick" textAnchor="middle">{label(band.median)}</text>
@@ -122,7 +142,7 @@ const Step = ({ number, result = false, children }: { number: number; result?: b
     </li>
 );
 
-/** Steps 1 to 3: from the last month seen to 100 ratio samples. */
+/** Steps 1 to 3: from the last month seen to the ratio samples. */
 const Collecting = ({ steps }: { steps: SampleSteps }) => {
     const fromMonth = shortMonth(steps.changes[0].from.period);
     const toMonth = shortMonth(steps.target);
@@ -149,7 +169,7 @@ const Collecting = ({ steps }: { steps: SampleSteps }) => {
             </Step>
             <Step number={3}>
                 <p>
-                    {rich(i18n.t('<strong>Spread these {{changes}} changes into {{samples}} samples</strong>, evenly from the smallest to the largest, half below the middle one and half above.', { changes: steps.changes.length, samples: N_SAMPLES }))}
+                    {rich(i18n.t('<strong>Repeat each of these {{changes}} changes about equally often</strong>, to get {{samples}} samples. The middle one is the median change, and every other sample is a change that was seen: nothing is made up in between.', { changes: steps.changes.length, samples: N_SAMPLES }))}
                 </p>
                 <DotStrip values={steps.ratioSamples} marks={steps.changes.map(change => change.ratio)} label={times} />
             </Step>
@@ -180,7 +200,7 @@ const Result = ({ steps }: { steps: SampleSteps }) => (
 const ORIGINS_SHOWN = 24;
 
 /**
- * Pick the last month seen and how far ahead to look: the four steps from one number to 100 samples, the way
+ * Pick the last month seen and how far ahead to look: the four steps from one number to N_SAMPLES samples, the way
  * chap-core's seasonal shift persistence makes them, beside a chart of the samples as dots with their band.
  */
 export const HowSamplesAreMade = ({ data }: { data: CaseSeries }) => {

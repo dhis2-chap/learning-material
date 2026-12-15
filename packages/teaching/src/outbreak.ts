@@ -12,7 +12,7 @@ import { N_ } from '@learning-material/deck/i18n';
  * before it. A month is an outbreak when the real cases are above the threshold, and it is alerted when at least a
  * share `exceedance` of the forecast lies above it.
  *
- * chap-core counts the share of its 100 samples above the threshold. The deck keeps five quantiles, so a share of
+ * chap-core counts the share of its samples above the threshold. The deck keeps five quantiles, so a share of
  * 25%, 50% or 75% is read off the 75%, 50% or 25% quantile: the forecast puts at least that share above the threshold
  * when that quantile is above it.
  */

@@ -204,8 +204,8 @@ describe('statements in the metrics presentations', () => {
         expect(winner('2025', 'coverage_10_90')).toEqual(['global_median', 'persistence']);
     });
 
-    it('together: seasonal median catches 42% in 2025, and persistence beats it on 3 of the 5 error metrics', () => {
-        expect(Math.round(value('2025', 'seasonal_median', 'coverage_10_90') * 100)).toBe(42);
+    it('together: seasonal median catches half in 2025 (Session 1, question s1-eval-plot-1), and persistence beats it on 3 of the 5 error metrics', () => {
+        expect(Math.round(value('2025', 'seasonal_median', 'coverage_10_90') * 100)).toBe(50);
         const errors = METRICS.filter(metric => metric.goal === 'lower');
         const better = errors.filter(metric => value('2025', 'seasonal_shift_persistence', metric.id) < value('2025', 'seasonal_median', metric.id));
         expect(better.map(metric => metric.id)).toEqual(['crps_log1p', 'winkler_score_25_75_log1p', 'mape']);

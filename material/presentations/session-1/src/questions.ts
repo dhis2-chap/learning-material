@@ -73,12 +73,12 @@ export const TERMINOLOGY_QUESTIONS: QuizQuestion[] = [
         options: [
             {
                 label: N_('Yes: the line is close to the orange, and the band covers what happened'),
-                explanation: N_('The line is close, but the band does not cover it: most orange points sit just outside the light band, so the forecast is more certain than it should be.'),
+                explanation: N_('The line is close, but the band does not cover it: half of the orange points sit outside the light band, so the forecast is more certain than it should be.'),
             },
             {
-                label: N_('Not quite: the band is too narrow, so most real values fall outside it'),
+                label: N_('Not quite: the band is too narrow, so many real values fall outside it'),
                 correct: true,
-                explanation: N_('Only about 4 in 10 real values are inside the light band. The line is close, but the forecast claims more certainty than it has.'),
+                explanation: N_('Only half of the real values are inside the light band, where about 8 in 10 should be. The line is close, but the forecast claims more certainty than it has.'),
             },
             {
                 label: N_('No: it is a step behind, and only rises after cases have risen'),

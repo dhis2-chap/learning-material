@@ -149,7 +149,7 @@ describe('comparisons on the bundled data', () => {
     it('the global median catches most values only with a very wide band', () => {
         const global = score('global_median', '2025');
         expect(global.coverage).toBeGreaterThan(0.75);
-        expect(global.width).toBeGreaterThan(score('seasonal_median', '2025').width * 3);
+        expect(global.width).toBeGreaterThan(score('seasonal_median', '2025').width * 2.5);
         expect(global.mae).toBeGreaterThan(score('seasonal_median', '2025').mae * 2);
     });
 

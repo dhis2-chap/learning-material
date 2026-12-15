@@ -1,6 +1,6 @@
 import { Heading, i18n, MyAnswersSummary, N_, Note, OpenQuestion, Quiz, rich, SectionSlide, SessionCode, type Presentation, type QuizQuestion } from '@learning-material/deck';
 import { SYNTHETIC_DISTRICT } from '@learning-material/data';
-import { BacktestGallery, HowRulesPredict, HowSamplesAreMade, MetricPlayground, ModelStages } from '@learning-material/teaching';
+import { BacktestGallery, HowRulesPredict, HowSamplesAreMade, MetricPlayground, ModelStages, N_SAMPLES } from '@learning-material/teaching';
 import { ALL_QUESTIONS, OPEN_QUESTION, QUESTIONS } from './questions';
 
 const data = SYNTHETIC_DISTRICT;
@@ -159,7 +159,7 @@ export const presentation: Presentation = {
                     <Heading
                         kicker={i18n.t('Try it')}
                         title={i18n.t('A baseline still has to give a band')}
-                        lede={i18n.t('Chap wants a band, not one number. Step through how seasonal shift persistence turns the last month into 100 samples.')}
+                        lede={i18n.t('Chap wants a band, not one number. Step through how seasonal shift persistence turns the last month into {{samples}} samples.', { samples: N_SAMPLES })}
                     />
                     <HowSamplesAreMade data={data} />
                 </>

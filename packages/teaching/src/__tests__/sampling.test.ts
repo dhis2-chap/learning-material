@@ -1,28 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { SYNTHETIC_DISTRICT, nextMonths, type MonthlyCases } from '@learning-material/data';
-import { baselineById, quantile } from '../baselines';
-import { N_SAMPLES, SAMPLE_LEVELS, quantileSamples, sampleSteps, shiftRatio } from '../sampling';
+import { N_SAMPLES, baselineById, evenSamples, quantile } from '../baselines';
+import EVEN_SAMPLES from './even-samples.json';
+import { sampleSteps, shiftRatio } from '../sampling';
 
 /** Three years where every month has the value of its month number times 10. */
 const yearly = (): MonthlyCases[] => nextMonths('201912', 36).map(period => ({ period, value: Number(period.slice(4, 6)) * 10 }));
 
-describe('quantile samples', () => {
-    it('uses the 100 levels of chap-core, with the median twice in the middle', () => {
-        expect(SAMPLE_LEVELS).toHaveLength(N_SAMPLES);
-        expect(SAMPLE_LEVELS).toEqual([...SAMPLE_LEVELS].sort((a, b) => a - b));
-        expect(SAMPLE_LEVELS[49]).toBe(0.5);
-        expect(SAMPLE_LEVELS[50]).toBe(0.5);
-        expect(SAMPLE_LEVELS[0]).toBeCloseTo(0.5 / 99);
-        expect(SAMPLE_LEVELS[99]).toBeCloseTo(98.5 / 99);
+describe('even samples', () => {
+    it('gives exactly what chap-core\'s even_samples gives', () => {
+        // Computed with even_samples in chap_core/models/builtin/empirical.py.
+        for (const { values, samples } of EVEN_SAMPLES) expect(evenSamples(values)).toEqual(samples);
     });
 
-    it('spreads the values from the smallest to the largest, median in the middle', () => {
-        const samples = quantileSamples([5, 1, 3]);
+    it('repeats the values without making up new ones, with the exact median in the middle', () => {
+        const samples = evenSamples([5, 1, 3]);
         expect(samples).toHaveLength(N_SAMPLES);
         expect(samples).toEqual([...samples].sort((a, b) => a - b));
-        expect(samples[0]).toBeCloseTo(1 + 2 * (0.5 / 99) * 2);
-        expect(samples[99]).toBeCloseTo(5 - 2 * (0.5 / 99) * 2);
-        expect(quantile(samples, 0.5)).toBe(3);
+        expect(new Set(samples)).toEqual(new Set([1, 3, 5]));
+        expect(samples[(N_SAMPLES - 1) / 2]).toBe(3);
+        expect(evenSamples([4, 2])[(N_SAMPLES - 1) / 2]).toBe(3);
     });
 });
 
@@ -59,9 +56,10 @@ describe('sample steps', () => {
             expect(steps.band.median).toBeCloseTo((steps.last.value + 1) * quantile(steps.changes.map(change => change.ratio), 0.5) - 1);
             const forecast = baselineById('seasonal_shift_persistence').forecast(training, nextMonths(steps.last.period, horizon))[horizon - 1];
             expect(steps.band.median).toBeCloseTo(forecast.median);
-            // The band read off 100 samples sits within a few cases of the band read off the ratios directly.
-            expect(Math.abs(steps.band.low - forecast.quantile_low)).toBeLessThan(0.05 * forecast.median + 1);
-            expect(Math.abs(steps.band.high - forecast.quantile_high)).toBeLessThan(0.05 * forecast.median + 1);
+            // The demo and the baseline read the band off the same samples.
+            expect(steps.band.low).toBeCloseTo(forecast.quantile_low);
+            expect(steps.band.high).toBeCloseTo(forecast.quantile_high);
+            expect(steps.samples.every(sample => steps.changes.some(change => Math.abs(sample - Math.max((steps.last.value + 1) * change.ratio - 1, 0)) < 1e-9))).toBe(true);
         }
     });
 

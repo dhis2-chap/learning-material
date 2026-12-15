@@ -12,7 +12,7 @@ import { i18n, N_ } from '@learning-material/deck/i18n';
  * - Winkler 25-75 (log1p) is the width of the 25th–75th band plus 2/α = 4 times the distance outside it, on log(1 + x).
  * - CRPS (log1p) scores the whole forecast distribution on log(1 + x).
  *
- * chap-core reads the percentiles from 100 samples; here the forecasts are the five quantiles the charts draw, so all
+ * chap-core reads the percentiles from its samples; here the forecasts are the five quantiles the charts draw, so all
  * metrics but CRPS come out the same. CRPS needs the whole distribution: it is integrated over a quantile function
  * drawn through the five quantiles (see `quantileFunction`), which is close to, not exactly, chap-core's value.
  */

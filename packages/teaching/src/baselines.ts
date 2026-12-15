@@ -4,7 +4,8 @@ import { N_ } from '@learning-material/deck/i18n';
 
 /**
  * TypeScript versions of the four baseline models in chap-core (`chap_core/models/builtin/*`), for one location and
- * monthly data. chap-core draws 100 samples per period; here we go straight to the five quantiles the charts draw.
+ * monthly data. Like chap-core, each forecast is made from N_SAMPLES samples that are all observed values (see
+ * `evenSamples`); the charts then read the five quantiles off those samples.
  */
 
 export type Quantiles = Record<QuantileKey, number>;
@@ -27,10 +28,33 @@ export const quantile = (values: number[], level: number) => {
     return sorted[below] + (sorted[above] - sorted[below]) * (position - below);
 };
 
-const quantilesOf = (values: number[], transform: (value: number) => number = value => value): Quantiles =>
-    Object.fromEntries(
-        Object.entries(QUANTILE_LEVELS).map(([key, level]) => [key, transform(quantile(values, level))]),
-    ) as Quantiles;
+/** The number of samples chap-core's baselines give for each period (`N_SAMPLES` in `empirical.py`). */
+export const N_SAMPLES = 101;
+
+/**
+ * chap-core's `even_samples` (`chap_core/models/builtin/empirical.py`): N_SAMPLES sorted samples in which every
+ * value is repeated about equally often, mirrored around the middle, with the exact median as the middle sample.
+ * Nothing is interpolated: every sample except the middle one is one of the values, and the middle one is too unless
+ * there is an even number of values.
+ */
+export const evenSamples = (values: number[]): number[] => {
+    if (values.length === 0) throw new Error('samples of no values');
+    const sorted = [...values].sort((a, b) => a - b);
+    const count = sorted.length;
+    const spreadCount = N_SAMPLES - 1;
+    const lower = Array.from({ length: spreadCount }, (_, position) => Math.floor(((2 * position + 1) * count) / (2 * spreadCount)));
+    const spread = lower.map((_, position) =>
+        position < spreadCount / 2 ? sorted[lower[position]] : sorted[count - 1 - lower[spreadCount - 1 - position]],
+    );
+    const half = Math.floor(spreadCount / 2);
+    return [...spread.slice(0, half), quantile(sorted, 0.5), ...spread.slice(half)];
+};
+
+/** The five quantiles of the samples made from the values, each sample transformed first, as chap-core reads them. */
+const quantilesOf = (values: number[], transform: (value: number) => number = value => value): Quantiles => {
+    const samples = evenSamples(values).map(transform);
+    return Object.fromEntries(Object.entries(QUANTILE_LEVELS).map(([key, level]) => [key, quantile(samples, level)])) as Quantiles;
+};
 
 /** Smallest k with P(X ≤ k) ≥ level for X ~ Poisson(mean). */
 export const poissonQuantile = (mean: number, level: number) => {

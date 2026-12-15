@@ -1,23 +1,14 @@
 import { monthOf, nextMonths, type MonthlyCases } from '@learning-material/data';
-import { quantile } from './baselines';
+import { N_SAMPLES, evenSamples, quantile } from './baselines';
 
 /**
  * How seasonal shift persistence turns the last observed month into samples, step by step, the way chap-core's
  * built-in model does it (`chap_core/models/builtin/seasonal_shift_persistence.py` and `empirical.py`). A baseline
- * is a pen-and-paper rule, but in Chap every model returns samples: here 100 per month, so the median and the band
- * are read off the samples as for any other model.
+ * is a pen-and-paper rule, but in Chap every model returns samples: here N_SAMPLES per month, each one of the changes
+ * seen, so the median and the band are read off the samples as for any other model.
  */
 
-export const N_SAMPLES = 100;
-
-/** chap-core's quantile levels: 99 spread evenly and symmetric around 0.5, plus 0.5 once more, so the two middle
- * samples are both the median. */
-export const SAMPLE_LEVELS: number[] = [...Array.from({ length: N_SAMPLES - 1 }, (_, index) => (index + 0.5) / (N_SAMPLES - 1)), 0.5].sort(
-    (a, b) => a - b,
-);
-
-/** 100 deterministic samples spread over the values, sorted, with their median in the middle. */
-export const quantileSamples = (values: number[]) => SAMPLE_LEVELS.map(level => quantile(values, level));
+export { N_SAMPLES };
 
 /** chap-core's ratio: one is added so a month with 0 cases still gives a usable change. */
 export const shiftRatio = (from: number, to: number) => (to + 1) / (from + 1);
@@ -38,7 +29,7 @@ export interface SampleSteps {
     target: string;
     /** Step 2: the same jump in earlier years, oldest first. */
     changes: Change[];
-    /** Step 3: the changes spread into 100 sorted samples. */
+    /** Step 3: the changes, each repeated about equally often, as N_SAMPLES sorted samples. */
     ratioSamples: number[];
     /** Step 4: the last value scaled by each ratio sample, never below 0, sorted. */
     samples: number[];
@@ -60,7 +51,7 @@ export const sampleSteps = (training: MonthlyCases[], horizon: number): SampleSt
         return from && monthOf(to.period) === monthOf(target) ? [{ from, to, ratio: shiftRatio(from.value, to.value) }] : [];
     });
     if (changes.length < 2) return null;
-    const ratioSamples = quantileSamples(changes.map(change => change.ratio));
+    const ratioSamples = evenSamples(changes.map(change => change.ratio));
     const samples = ratioSamples.map(ratio => Math.max((last.value + 1) * ratio - 1, 0));
     return {
         last,
