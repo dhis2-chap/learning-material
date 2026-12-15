@@ -2404,13 +2404,15 @@ msgstr "{{from}}: {{fromCases}} casos. {{to}}: {{toCases}} casos. {{change}}."
 
 #: packages/teaching/src/SamplingViews.tsx
 msgid ""
-"<strong>Spread these {{changes}} changes into {{samples}} samples</strong>, "
-"evenly from the smallest to the largest, half below the middle one and half "
-"above."
+"<strong>Repeat each of these {{changes}} changes about equally "
+"often</strong>, to get {{samples}} samples. The middle one is the median "
+"change, and every other sample is a change that was seen: nothing is made up"
+" in between."
 msgstr ""
-"<strong>Distribua estas {{changes}} variações por {{samples}} "
-"amostras</strong>, de forma uniforme da menor à maior, metade abaixo e "
-"metade acima da variação do meio."
+"<strong>Repita cada uma destas {{changes}} variações mais ou menos o mesmo "
+"número de vezes</strong>, para obter {{samples}} amostras. A do meio é a "
+"variação mediana, e cada uma das outras é uma variação que foi observada: "
+"nada é inventado entre elas."
 
 #: packages/teaching/src/SamplingViews.tsx
 msgid ""
@@ -5057,27 +5059,29 @@ msgstr "Sim: a linha está próxima do laranja e a banda cobre o que aconteceu"
 
 #: material/presentations/session-1/src/questions.ts
 msgid ""
-"The line is close, but the band does not cover it: most orange points sit "
-"just outside the light band, so the forecast is more certain than it should "
+"The line is close, but the band does not cover it: half of the orange points"
+" sit outside the light band, so the forecast is more certain than it should "
 "be."
 msgstr ""
-"A linha está próxima, mas a banda não cobre o que aconteceu: a maioria dos "
-"pontos laranja fica logo fora da banda clara, por isso a previsão está mais "
+"A linha está próxima, mas a banda não cobre o que aconteceu: metade dos "
+"pontos laranja fica fora da banda clara, por isso a previsão está mais "
 "confiante do que devia."
 
 #: material/presentations/session-1/src/questions.ts
-msgid "Not quite: the band is too narrow, so most real values fall outside it"
+msgid "Not quite: the band is too narrow, so many real values fall outside it"
 msgstr ""
-"Não exatamente: a banda é demasiado estreita, por isso a maioria dos "
-"valores reais fica fora dela"
+"Não exatamente: a banda é demasiado estreita, por isso muitos valores reais "
+"ficam fora dela"
 
 #: material/presentations/session-1/src/questions.ts
 msgid ""
-"Only about 4 in 10 real values are inside the light band. The line is "
-"close, but the forecast claims more certainty than it has."
+"Only half of the real values are inside the light band, where about 8 in 10 "
+"should be. The line is close, but the forecast claims more certainty than it"
+" has."
 msgstr ""
-"Só cerca de 4 em cada 10 valores reais estão dentro da banda clara. A linha "
-"está próxima, mas a previsão afirma mais certeza do que tem."
+"Só metade dos valores reais está dentro da banda clara, onde deviam estar "
+"cerca de 8 em cada 10. A linha está próxima, mas a previsão afirma mais "
+"certeza do que tem."
 
 #: material/presentations/session-1/src/questions.ts
 msgid "No: it is a step behind, and only rises after cases have risen"
@@ -7073,10 +7077,11 @@ msgstr "Experimente: um modelo de referência também dá uma banda"
 #: material/presentations/session-1-practice/src/slides.tsx
 msgid ""
 "Chap wants a band, not one number. Step through how seasonal shift "
-"persistence turns the last month into 100 samples."
+"persistence turns the last month into {{samples}} samples."
 msgstr ""
 "O Chap quer uma banda, não um único número. Veja passo a passo como a "
-"persistência com desvio sazonal transforma o último mês em 100 amostras."
+"persistência com desvio sazonal transforma o último mês em {{samples}} "
+"amostras."
 
 #: material/presentations/session-1-practice/src/slides.tsx
 msgid "Why a band?"

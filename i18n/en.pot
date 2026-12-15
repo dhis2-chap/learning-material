@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-11T10:15:06.891Z\n"
+"POT-Creation-Date: 2026-12-15T10:02:39.614Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -152,6 +152,10 @@ msgstr ""
 #: packages/deck/src/Export.tsx
 msgid "A page for every step"
 msgstr "A page for every step"
+
+#: packages/deck/src/Export.tsx
+msgid "Show the answers"
+msgstr "Show the answers"
 
 #: packages/deck/src/Export.tsx
 msgid "Save as PDF"
@@ -811,6 +815,8 @@ msgstr "Chap default"
 #: packages/teaching/src/MetricContrastViews.tsx
 #: packages/teaching/src/OutbreakViews.tsx
 #: packages/slides/src/ChapSlides.tsx
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+#: material/guides/how-four-models-forecast/src/SeasonalSplit.tsx
 #: material/moh-seminar/seminar-decisions/src/slides/RankingViews.tsx
 #: material/moh-seminar/seminar-decisions/src/slides/SignalViews.tsx
 #: material/moh-seminar/seminar-models/src/slides/ForecastByWeek.tsx
@@ -1228,6 +1234,7 @@ msgstr ""
 "Coverage is not in the table: Chap compares it with its 80% target instead."
 
 #: packages/teaching/src/ChapMetricViews.tsx
+#: material/guides/how-four-models-forecast/src/slides.tsx
 msgid "None"
 msgstr "None"
 
@@ -1441,6 +1448,8 @@ msgstr ""
 #: packages/teaching/src/MetricContrastViews.tsx
 #: packages/teaching/src/stages.ts
 #: material/presentations/session-2/src/slides/modelTerms.tsx
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+#: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/moh-seminar/seminar-routine-use/src/whatCanGoWrong.tsx
 #: material/moh-seminar/seminar-statistics/src/slides/MoreViews.tsx
 msgid "Forecast"
@@ -1695,6 +1704,7 @@ msgstr "Quick question"
 #: material/presentations/session-1/src/slides.tsx
 #: material/presentations/session-4/src/slides.tsx
 #: material/metrics/metrics-together/src/slides.tsx
+#: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 #: material/moh-seminar/seminar-comparing-models/src/slides.tsx
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
@@ -1711,6 +1721,7 @@ msgstr "Take home"
 #: material/presentations/session-3/src/slides/summary.tsx
 #: material/presentations/session-4/src/slides.tsx
 #: material/metrics/metrics-together/src/slides.tsx
+#: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/selling/evaluating-models-malaria/src/slides.tsx
 #: material/moh-seminar/seminar-comparing-models/src/slides.tsx
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
@@ -2363,13 +2374,15 @@ msgstr "{{from}}: {{fromCases}} cases. {{to}}: {{toCases}} cases. {{change}}."
 
 #: packages/teaching/src/SamplingViews.tsx
 msgid ""
-"<strong>Spread these {{changes}} changes into {{samples}} samples</strong>, "
-"evenly from the smallest to the largest, half below the middle one and half "
-"above."
+"<strong>Repeat each of these {{changes}} changes about equally "
+"often</strong>, to get {{samples}} samples. The middle one is the median "
+"change, and every other sample is a change that was seen: nothing is made "
+"up in between."
 msgstr ""
-"<strong>Spread these {{changes}} changes into {{samples}} samples</strong>, "
-"evenly from the smallest to the largest, half below the middle one and half "
-"above."
+"<strong>Repeat each of these {{changes}} changes about equally "
+"often</strong>, to get {{samples}} samples. The middle one is the median "
+"change, and every other sample is a change that was seen: nothing is made "
+"up in between."
 
 #: packages/teaching/src/SamplingViews.tsx
 msgid ""
@@ -2840,6 +2853,7 @@ msgstr ""
 
 #: packages/teaching/src/stages.ts
 #: packages/teaching/src/templates.ts
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
 msgid "Rainfall"
 msgstr "Rainfall"
 
@@ -3055,6 +3069,7 @@ msgstr ""
 "more mosquitoes in 1–3 months."
 
 #: packages/teaching/src/templates.ts
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
 msgid "Mean temperature"
 msgstr "Mean temperature"
 
@@ -4966,25 +4981,27 @@ msgstr "Yes: the line is close to the orange, and the band covers what happened"
 
 #: material/presentations/session-1/src/questions.ts
 msgid ""
-"The line is close, but the band does not cover it: most orange points sit "
-"just outside the light band, so the forecast is more certain than it should "
-"be."
+"The line is close, but the band does not cover it: half of the orange "
+"points sit outside the light band, so the forecast is more certain than it "
+"should be."
 msgstr ""
-"The line is close, but the band does not cover it: most orange points sit "
-"just outside the light band, so the forecast is more certain than it should "
-"be."
+"The line is close, but the band does not cover it: half of the orange "
+"points sit outside the light band, so the forecast is more certain than it "
+"should be."
 
 #: material/presentations/session-1/src/questions.ts
-msgid "Not quite: the band is too narrow, so most real values fall outside it"
-msgstr "Not quite: the band is too narrow, so most real values fall outside it"
+msgid "Not quite: the band is too narrow, so many real values fall outside it"
+msgstr "Not quite: the band is too narrow, so many real values fall outside it"
 
 #: material/presentations/session-1/src/questions.ts
 msgid ""
-"Only about 4 in 10 real values are inside the light band. The line is "
-"close, but the forecast claims more certainty than it has."
+"Only half of the real values are inside the light band, where about 8 in 10 "
+"should be. The line is close, but the forecast claims more certainty than "
+"it has."
 msgstr ""
-"Only about 4 in 10 real values are inside the light band. The line is "
-"close, but the forecast claims more certainty than it has."
+"Only half of the real values are inside the light band, where about 8 in 10 "
+"should be. The line is close, but the forecast claims more certainty than "
+"it has."
 
 #: material/presentations/session-1/src/questions.ts
 msgid "No: it is a step behind, and only rises after cases have risen"
@@ -5404,6 +5421,7 @@ msgstr ""
 #: material/presentations/session-3/src/slides.tsx
 #: material/presentations/session-4/src/slides.tsx
 #: material/metrics/metrics-together/src/slides.tsx
+#: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/moh-seminar/seminar-comparing-models/src/slides.tsx
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
@@ -6291,6 +6309,7 @@ msgstr ""
 "changes it."
 
 #: material/presentations/session-1-practice/src/questions.ts
+#: material/guides/how-four-models-forecast/src/slides.tsx
 msgid "All four"
 msgstr "All four"
 
@@ -6958,10 +6977,10 @@ msgstr "Try it: a baseline still gives a band"
 #: material/presentations/session-1-practice/src/slides.tsx
 msgid ""
 "Chap wants a band, not one number. Step through how seasonal shift "
-"persistence turns the last month into 100 samples."
+"persistence turns the last month into {{samples}} samples."
 msgstr ""
 "Chap wants a band, not one number. Step through how seasonal shift "
-"persistence turns the last month into 100 samples."
+"persistence turns the last month into {{samples}} samples."
 
 #: material/presentations/session-1-practice/src/slides.tsx
 msgid "Why a band?"
@@ -8031,6 +8050,7 @@ msgstr "forecast week"
 #: material/presentations/session-2/src/slides/logScale.tsx
 #: material/presentations/session-2/src/slides/sameMisses.tsx
 #: material/presentations/session-2/src/slides/winnerNextYear.tsx
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
 msgid "cases"
 msgstr "cases"
 
@@ -11103,6 +11123,7 @@ msgstr ""
 
 #: material/presentations/session-3/src/questions.ts
 #: material/presentations/session-5/src/questions.ts
+#: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/forms/setup-survey/src/survey.ts
@@ -11121,6 +11142,7 @@ msgstr ""
 
 #: material/presentations/session-3/src/questions.ts
 #: material/presentations/session-5/src/questions.ts
+#: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
@@ -14910,6 +14932,7 @@ msgid "Air temperature, weekly mean"
 msgstr "Air temperature, weekly mean"
 
 #: material/presentations/session-5/src/slides.tsx
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
 msgid "Population"
 msgstr "Population"
 
@@ -17137,6 +17160,7 @@ msgid "Three years of data is too short for these values."
 msgstr "Three years of data is too short for these values."
 
 #: material/guides/backtest-parameters/src/slides.tsx
+#: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
 #: material/guides/user-stories/src/slides.tsx
 msgid "Guide"
@@ -17323,6 +17347,792 @@ msgid ""
 msgstr ""
 "A prediction setup uses the provider its backtest was run with, so pick the "
 "one you would use for real forecasts."
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "This view needs weekly or monthly data with at least two years of values."
+msgstr "This view needs weekly or monthly data with at least two years of values."
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "Seasonal pattern, repeated"
+msgstr "Seasonal pattern, repeated"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "The rest, held at its recent level"
+msgstr "The rest, held at its recent level"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "Added together"
+msgstr "Added together"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid ""
+"The seasonal pattern and the rest of the last two years, each continued "
+"ahead, and their sum"
+msgstr ""
+"The seasonal pattern and the rest of the last two years, each continued "
+"ahead, and their sum"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid ""
+"A normal distribution on the log scale, and the same distribution in cases, "
+"with a longer tail upwards"
+msgstr ""
+"A normal distribution on the log scale, and the same distribution in cases, "
+"with a longer tail upwards"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "On the log scale: the same on both sides"
+msgstr "On the log scale: the same on both sides"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "log(1 + cases)"
+msgstr "log(1 + cases)"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "In cases: a longer tail upwards"
+msgstr "In cases: a longer tail upwards"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "The ARIMA forecast as a curve, moved by the correction and then made wider"
+msgstr "The ARIMA forecast as a curve, moved by the correction and then made wider"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+#: material/guides/how-four-models-forecast/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+msgid "ARIMA"
+msgstr "ARIMA"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "Moved by the correction"
+msgstr "Moved by the correction"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "Wider where the trees disagree"
+msgstr "Wider where the trees disagree"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "Time of year"
+msgstr "Time of year"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid ""
+"The inputs of the network: 36 periods of history and 3 periods ahead, where "
+"only the cases are unknown"
+msgstr ""
+"The inputs of the network: 36 periods of history and 3 periods ahead, where "
+"only the cases are unknown"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "36 periods of history"
+msgstr "36 periods of history"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "3 periods ahead"
+msgstr "3 periods ahead"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "← to forecast"
+msgstr "← to forecast"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid ""
+"A Poisson and a negative binomial distribution with the same mean: the "
+"negative binomial is wider"
+msgstr ""
+"A Poisson and a negative binomial distribution with the same mean: the "
+"negative binomial is wider"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "Poisson, mean 10"
+msgstr "Poisson, mean 10"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "Negative binomial, mean 10"
+msgstr "Negative binomial, mean 10"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid ""
+"Five narrow distributions, one for each network, and the wider distribution "
+"of all their samples together"
+msgstr ""
+"Five narrow distributions, one for each network, and the wider distribution "
+"of all their samples together"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "All samples together"
+msgstr "All samples together"
+
+#: material/guides/how-four-models-forecast/src/Diagrams.tsx
+msgid "One curve for each network"
+msgstr "One curve for each network"
+
+#: material/guides/how-four-models-forecast/src/SeasonalSplit.tsx
+msgid "Seasonal pattern"
+msgstr "Seasonal pattern"
+
+#: material/guides/how-four-models-forecast/src/SeasonalSplit.tsx
+msgid "The rest"
+msgstr "The rest"
+
+#: material/guides/how-four-models-forecast/src/SeasonalSplit.tsx
+msgid "This view needs weekly or monthly data; {{dataset}} has other periods."
+msgstr "This view needs weekly or monthly data; {{dataset}} has other periods."
+
+#: material/guides/how-four-models-forecast/src/SeasonalSplit.tsx
+msgid ""
+"This view needs at least two years of values. Pick another location or "
+"dataset."
+msgstr ""
+"This view needs at least two years of values. Pick another location or "
+"dataset."
+
+#: material/guides/how-four-models-forecast/src/SeasonalSplit.tsx
+msgid "What the chart shows"
+msgstr "What the chart shows"
+
+#: material/guides/how-four-models-forecast/src/SeasonalSplit.tsx
+msgid "{{view}} over time, on the scale of log(1 + cases)"
+msgstr "{{view}} over time, on the scale of log(1 + cases)"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "How four models make their forecasts"
+msgstr "How four models make their forecasts"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"How MSTL + AutoARIMA, MSTL multistep, Deep Auto Regressive and Timestral "
+"Malaria Facility turn case history into a probabilistic forecast, and what "
+"data each one needs."
+msgstr ""
+"How MSTL + AutoARIMA, MSTL multistep, Deep Auto Regressive and Timestral "
+"Malaria Facility turn case history into a probabilistic forecast, and what "
+"data each one needs."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Side by side"
+msgstr "Side by side"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "MSTL"
+msgstr "MSTL"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Takes out the seasonal pattern, as before."
+msgstr "Takes out the seasonal pattern, as before."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"One order for all locations, (0, 1, 2) by default. Only the coefficients "
+"are fitted for each location."
+msgstr ""
+"One order for all locations, (0, 1, 2) by default. Only the coefficients "
+"are fitted for each location."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+#: material/quiz/seminar-preparation-quiz/src/questions.ts
+#: material/moh-seminar/seminar-statistics/src/more.ts
+msgid "Random forest"
+msgstr "Random forest"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Corrects the ARIMA forecast, using covariates that ARIMA cannot see."
+msgstr "Corrects the ARIMA forecast, using covariates that ARIMA cannot see."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "100 samples"
+msgstr "100 samples"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Drawn from a range that is wider where the random forest is unsure."
+msgstr "Drawn from a range that is wider where the random forest is unsure."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Timestral-5M"
+msgstr "Timestral-5M"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "A general model for time series from Mistral AI, trained beforehand."
+msgstr "A general model for time series from Mistral AI, trained beforehand."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Fine-tuning"
+msgstr "Fine-tuning"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Trained further on simulated weekly malaria data, before it comes to Chap."
+msgstr "Trained further on simulated weekly malaria data, before it comes to Chap."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Training in Chap"
+msgstr "Training in Chap"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Only loads the model. Your data does not change it."
+msgstr "Only loads the model. Your data does not change it."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Reads the history of a location and continues it."
+msgstr "Reads the history of a location and continues it."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Fitted to your data"
+msgstr "Fitted to your data"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Covariates"
+msgstr "Covariates"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Optional: climate, spraying"
+msgstr "Optional: climate, spraying"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Rainfall, mean temperature and population"
+msgstr "Rainfall, mean temperature and population"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Periods"
+msgstr "Periods"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Weekly or monthly"
+msgstr "Weekly or monthly"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Weekly or monthly; spraying features monthly only"
+msgstr "Weekly or monthly; spraying features monthly only"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Weekly"
+msgstr "Weekly"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Needs covariates for the forecast periods"
+msgstr "Needs covariates for the forecast periods"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "When it uses covariates"
+msgstr "When it uses covariates"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Where the range of values comes from"
+msgstr "Where the range of values comes from"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "A normal distribution on the log scale"
+msgstr "A normal distribution on the log scale"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "The same, widened by the random forest"
+msgstr "The same, widened by the random forest"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Negative binomial distributions from five networks"
+msgstr "Negative binomial distributions from five networks"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Quantiles from the network"
+msgstr "Quantiles from the network"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Author-assessed status"
+msgstr "Author-assessed status"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Yellow"
+msgstr "Yellow"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Red"
+msgstr "Red"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Say in one sentence how each of the four models makes its forecast."
+msgstr "Say in one sentence how each of the four models makes its forecast."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Say what data each model needs."
+msgstr "Say what data each model needs."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Say which models are fitted to your data and which are not."
+msgstr "Say which models are fitted to your data and which are not."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "A seasonal pattern and the rest"
+msgstr "A seasonal pattern and the rest"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"MSTL splits the cases of each location into a pattern that repeats every "
+"year and what is left: trend and remainder."
+msgstr ""
+"MSTL splits the cases of each location into a pattern that repeats every "
+"year and what is left: trend and remainder."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"The scale is log(1 + cases), which the models work on: 2.4 is 10 cases, 4.6 "
+"is 100 cases. The cases shown by default are simulated. The pattern here is "
+"a simple average for each time of the year, to show the idea: MSTL smooths "
+"it and lets it change slowly over the years."
+msgstr ""
+"The scale is log(1 + cases), which the models work on: 2.4 is 10 cases, 4.6 "
+"is 100 cases. The cases shown by default are simulated. The pattern here is "
+"a simple average for each time of the year, to show the idea: MSTL smooths "
+"it and lets it change slowly over the years."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Two forecasts, added together"
+msgstr "Two forecasts, added together"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The seasonal pattern is carried forward.</strong> The last cycle is "
+"repeated: 52 weeks or 12 months."
+msgstr ""
+"<strong>The seasonal pattern is carried forward.</strong> The last cycle is "
+"repeated: 52 weeks or 12 months."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The rest is forecast by AutoARIMA.</strong> For each location it "
+"tries several ARIMA models and picks one."
+msgstr ""
+"<strong>The rest is forecast by AutoARIMA.</strong> For each location it "
+"tries several ARIMA models and picks one."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The two are added</strong> and turned back from log(1 + cases) to "
+"cases."
+msgstr ""
+"<strong>The two are added</strong> and turned back from log(1 + cases) to "
+"cases."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"In this chart the rest is only held at its recent level. The model "
+"forecasts it with AutoARIMA."
+msgstr ""
+"In this chart the rest is only held at its recent level. The model "
+"forecasts it with AutoARIMA."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "From one forecast to 100 samples"
+msgstr "From one forecast to 100 samples"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"Chap requires a probabilistic forecast: many possible values for each "
+"period."
+msgstr ""
+"Chap requires a probabilistic forecast: many possible values for each "
+"period."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "<strong>ARIMA gives a mean and an interval</strong> for each period ahead."
+msgstr "<strong>ARIMA gives a mean and an interval</strong> for each period ahead."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The model draws 100 values</strong> from a normal distribution with "
+"that mean and spread, on the log scale."
+msgstr ""
+"<strong>The model draws 100 values</strong> from a normal distribution with "
+"that mean and spread, on the log scale."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>Each value is turned back to cases</strong>, and never goes below "
+"zero."
+msgstr ""
+"<strong>Each value is turned back to cases</strong>, and never goes below "
+"zero."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "The model uses no covariates: only past cases."
+msgstr "The model uses no covariates: only past cases."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "The same start, with three changes"
+msgstr "The same start, with three changes"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"It also splits off the seasonal pattern with MSTL and forecasts the rest "
+"with ARIMA."
+msgstr ""
+"It also splits off the seasonal pattern with MSTL and forecasts the rest "
+"with ARIMA."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "What the random forest reads"
+msgstr "What the random forest reads"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "One forest for all locations predicts how far the ARIMA model was off."
+msgstr "One forest for all locations predicts how far the ARIMA model was off."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Climate anomalies"
+msgstr "Climate anomalies"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"Each covariate with its own seasonal pattern removed, from 1 to 3 periods "
+"back by default. You can set the lags for each covariate."
+msgstr ""
+"Each covariate with its own seasonal pattern removed, from 1 to 3 periods "
+"back by default. You can set the lags for each covariate."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Recent history"
+msgstr "Recent history"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"The last 3 values of the series without its seasonal pattern. Where they "
+"are not reported yet, the ARIMA forecast fills in."
+msgstr ""
+"The last 3 values of the series without its seasonal pattern. Where they "
+"are not reported yet, the ARIMA forecast fills in."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "The location"
+msgstr "The location"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"One column for each location, so the shared forest knows which one it is "
+"looking at."
+msgstr ""
+"One column for each location, so the shared forest knows which one it is "
+"looking at."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Spraying, if you set it up"
+msgstr "Spraying, if you set it up"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"Features made from a column of indoor residual spraying (IRS) campaigns, "
+"such as time since the last campaign. Off until you name the column."
+msgstr ""
+"Features made from a column of indoor residual spraying (IRS) campaigns, "
+"such as time since the last campaign. Off until you name the column."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "A wider range where the trees disagree"
+msgstr "A wider range where the trees disagree"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The correction is one number.</strong> By itself it moves the "
+"forecast and leaves the range as ARIMA made it."
+msgstr ""
+"<strong>The correction is one number.</strong> By itself it moves the "
+"forecast and leaves the range as ARIMA made it."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The trees of the forest each give their own correction.</strong> "
+"How much they disagree says how unsure the correction is."
+msgstr ""
+"<strong>The trees of the forest each give their own correction.</strong> "
+"How much they disagree says how unsure the correction is."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>That disagreement is added to the spread</strong> before the 100 "
+"samples are drawn."
+msgstr ""
+"<strong>That disagreement is added to the spread</strong> before the 100 "
+"samples are drawn."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"variance of the forecast = variance from ARIMA + 0.5 × variance between the "
+"trees"
+msgstr ""
+"variance of the forecast = variance from ARIMA + 0.5 × variance between the "
+"trees"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "A neural network that reads a window of history"
+msgstr "A neural network that reads a window of history"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Each network is recurrent (GRU) and is trained on all locations together."
+msgstr "Each network is recurrent (GRU) and is trained on all locations together."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>It reads the last 36 periods</strong> by default. For weekly data, "
+"52 is recommended."
+msgstr ""
+"<strong>It reads the last 36 periods</strong> by default. For weekly data, "
+"52 is recommended."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>For each period it gets</strong> the cases, as log(1 + cases), and "
+"rainfall, mean temperature and population. You can add more covariates."
+msgstr ""
+"<strong>For each period it gets</strong> the cases, as log(1 + cases), and "
+"rainfall, mean temperature and population. You can add more covariates."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>It also gets the time of year and the location.</strong> For each "
+"location the network learns a small set of numbers of its own."
+msgstr ""
+"<strong>It also gets the time of year and the location.</strong> For each "
+"location the network learns a small set of numbers of its own."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>It needs the covariates for the forecast periods too</strong>, so "
+"Chap has to give it future weather."
+msgstr ""
+"<strong>It needs the covariates for the forecast periods too</strong>, so "
+"Chap has to give it future weather."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "A distribution of counts for every period ahead"
+msgstr "A distribution of counts for every period ahead"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The output is a negative binomial distribution</strong> for each "
+"period ahead: a distribution of whole numbers that can be wider than a "
+"Poisson."
+msgstr ""
+"<strong>The output is a negative binomial distribution</strong> for each "
+"period ahead: a distribution of whole numbers that can be wider than a "
+"Poisson."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>Training makes the reported cases likely</strong> under those "
+"distributions. Periods with no reported count are skipped."
+msgstr ""
+"<strong>Training makes the reported cases likely</strong> under those "
+"distributions. Periods with no reported count are skipped."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The samples are drawn from the distributions</strong>, so they are "
+"counts already."
+msgstr ""
+"<strong>The samples are drawn from the distributions</strong>, so they are "
+"counts already."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Five networks, one forecast"
+msgstr "Five networks, one forecast"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>Five networks are trained</strong>, each from a different random "
+"start."
+msgstr ""
+"<strong>Five networks are trained</strong>, each from a different random "
+"start."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>Each gives its own samples</strong>, and all the samples are put "
+"together into one forecast."
+msgstr ""
+"<strong>Each gives its own samples</strong>, and all the samples are put "
+"together into one forecast."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "<strong>Where the networks disagree, the range gets wider.</strong>"
+msgstr "<strong>Where the networks disagree, the range gets wider.</strong>"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"Training five networks takes time: 400 rounds through the data for each by "
+"default, and 1000 are recommended for weekly data."
+msgstr ""
+"Training five networks takes time: 400 rounds through the data for each by "
+"default, and 1000 are recommended for weekly data."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "A foundation model: nothing is fitted to your data"
+msgstr "A foundation model: nothing is fitted to your data"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Fine-tuned on simulated data only"
+msgstr "Fine-tuned on simulated data only"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"Before it came to Chap, the general model was trained further on weekly "
+"malaria data from a simulator."
+msgstr ""
+"Before it came to Chap, the general model was trained further on weekly "
+"malaria data from a simulator."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>1,500 simulated countries</strong>, each with 8 districts and 240 "
+"health facilities in all."
+msgstr ""
+"<strong>1,500 simulated countries</strong>, each with 8 districts and 240 "
+"health facilities in all."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>Each district has a season</strong>, with its peak anywhere in the "
+"year, and anomalies that last for months."
+msgstr ""
+"<strong>Each district has a season</strong>, with its peak anywhere in the "
+"year, and anomalies that last for months."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The facilities report with the usual problems</strong>: missed "
+"weeks, outages, late starts, closures, stockouts, shifts in level and "
+"outliers."
+msgstr ""
+"<strong>The facilities report with the usual problems</strong>: missed "
+"weeks, outages, late starts, closures, stockouts, shifts in level and "
+"outliers."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "No real case counts were used in the fine-tuning."
+msgstr "No real case counts were used in the fine-tuning."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "What it reads and what it returns"
+msgstr "What it reads and what it returns"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The cases of the location</strong>: the last 256 weeks. A week with "
+"no count is read as zero."
+msgstr ""
+"<strong>The cases of the location</strong>: the last 256 weeks. A week with "
+"no count is read as zero."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>The other locations with the same parent</strong>, added up: such "
+"as the rest of the district."
+msgstr ""
+"<strong>The other locations with the same parent</strong>, added up: such "
+"as the rest of the district."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "<strong>The time of year</strong> of each week."
+msgstr "<strong>The time of year</strong> of each week."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "<strong>Timestral-5M</strong>, fine-tuned"
+msgstr "<strong>Timestral-5M</strong>, fine-tuned"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>21 quantiles for each week ahead</strong>, never above 10 times the "
+"highest count in the history of the location. Chap gets them as 100 values."
+msgstr ""
+"<strong>21 quantiles for each week ahead</strong>, never above 10 times the "
+"highest count in the history of the location. Chap gets them as 100 values."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"If the data names no parent, the second input is the total of all other "
+"locations. The model takes no weather or population, and was fine-tuned and "
+"scored 12 weeks ahead."
+msgstr ""
+"If the data names no parent, the second input is the total of all other "
+"locations. The model takes no weather or population, and was fine-tuned and "
+"scored 12 weeks ahead."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "The four models side by side"
+msgstr "The four models side by side"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"The author sets the status. Yellow: ready for more rigorous testing on "
+"diverse data. Red: a highly experimental prototype, not validated."
+msgstr ""
+"The author sets the status. Yellow: ready for more rigorous testing on "
+"diverse data. Red: a highly experimental prototype, not validated."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Check: which models can run"
+msgstr "Check: which models can run"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"Your dataset has weekly cases for each health facility and no climate or "
+"population data. Which of the four models can run on it?"
+msgstr ""
+"Your dataset has weekly cases for each health facility and no climate or "
+"population data. Which of the four models can run on it?"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "One of them requires rainfall, mean temperature and population."
+msgstr "One of them requires rainfall, mean temperature and population."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "All except Deep Auto Regressive"
+msgstr "All except Deep Auto Regressive"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"Deep Auto Regressive requires rainfall, mean temperature and population. "
+"The two MSTL models run on past cases alone, and Timestral Malaria Facility "
+"needs no covariates."
+msgstr ""
+"Deep Auto Regressive requires rainfall, mean temperature and population. "
+"The two MSTL models run on past cases alone, and Timestral Malaria Facility "
+"needs no covariates."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "Only Timestral Malaria Facility"
+msgstr "Only Timestral Malaria Facility"
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid "It can, but it is not the only one: look at the covariates row again."
+msgstr "It can, but it is not the only one: look at the covariates row again."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>MSTL + AutoARIMA</strong> repeats the seasonal pattern and "
+"forecasts the rest with ARIMA, from past cases alone."
+msgstr ""
+"<strong>MSTL + AutoARIMA</strong> repeats the seasonal pattern and "
+"forecasts the rest with ARIMA, from past cases alone."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>MSTL multistep</strong> does the same with one ARIMA order for all "
+"locations, and a random forest that corrects the forecast from covariates."
+msgstr ""
+"<strong>MSTL multistep</strong> does the same with one ARIMA order for all "
+"locations, and a random forest that corrects the forecast from covariates."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>Deep Auto Regressive</strong> trains five neural networks on all "
+"locations, with weather and population, and puts their samples together."
+msgstr ""
+"<strong>Deep Auto Regressive</strong> trains five neural networks on all "
+"locations, with weather and population, and puts their samples together."
+
+#: material/guides/how-four-models-forecast/src/slides.tsx
+msgid ""
+"<strong>Timestral Malaria Facility</strong> is fine-tuned beforehand on "
+"simulated data and only reads your history."
+msgstr ""
+"<strong>Timestral Malaria Facility</strong> is fine-tuned beforehand on "
+"simulated data and only reads your history."
 
 #: material/guides/signals-on-dhis2-dashboards/src/slides.tsx
 msgid "Forecasts and signals on a DHIS2 dashboard"
@@ -19458,21 +20268,12 @@ msgstr ""
 "the most weight."
 
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
-#: material/moh-seminar/seminar-statistics/src/more.ts
-msgid "Random forest"
-msgstr "Random forest"
-
-#: material/quiz/seminar-preparation-quiz/src/questions.ts
 msgid ""
 "A random forest is a machine learning model for regression and "
 "classification in general."
 msgstr ""
 "A random forest is a machine learning model for regression and "
 "classification in general."
-
-#: material/quiz/seminar-preparation-quiz/src/questions.ts
-msgid "ARIMA"
-msgstr "ARIMA"
 
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 msgid "ARIMA forecasts a value from earlier values and earlier errors."
