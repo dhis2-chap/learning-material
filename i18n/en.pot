@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-16T09:28:08.337Z\n"
+"POT-Creation-Date: 2026-12-16T09:44:56.771Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -30266,13 +30266,11 @@ msgstr "Hackathon"
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
-"Two days of building apps and functionality around Chap, in teams, with AI "
-"coding agents. This page says what we know so far. Some things are not "
-"decided yet."
+"We will host a two-day hackathon with focus on developing software around "
+"Chap."
 msgstr ""
-"Two days of building apps and functionality around Chap, in teams, with AI "
-"coding agents. This page says what we know so far. Some things are not "
-"decided yet."
+"We will host a two-day hackathon with focus on developing software around "
+"Chap."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "When"
@@ -30334,11 +30332,11 @@ msgstr ""
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
-"It will probably also be open to work on data and other things related to "
-"the Open Geo Service, for those who want that."
+"It will also be open to work on data and other things related to the Open "
+"Geo Service, for those who want that."
 msgstr ""
-"It will probably also be open to work on data and other things related to "
-"the Open Geo Service, for those who want that."
+"It will also be open to work on data and other things related to the Open "
+"Geo Service, for those who want that."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "How it will work"
@@ -30359,36 +30357,20 @@ msgstr ""
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
 "<strong>AI coding agents.</strong> Each team needs access to one AI coding "
-"agent. Not everyone on the team needs one. We cannot pay for licences."
+"agent. Not everyone on the team needs one."
 msgstr ""
 "<strong>AI coding agents.</strong> Each team needs access to one AI coding "
-"agent. Not everyone on the team needs one. We cannot pay for licences."
+"agent. Not everyone on the team needs one."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
 "<strong>Servers.</strong> We set up Chap and DHIS2 with demo data for the "
-"teams, so you can build without installing everything yourself."
+"teams, so you can build without installing everything yourself. You are not "
+"expected to use your own country data."
 msgstr ""
 "<strong>Servers.</strong> We set up Chap and DHIS2 with demo data for the "
-"teams, so you can build without installing everything yourself."
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid ""
-"<strong>Demo data only.</strong> No real country data goes into the coding "
-"agents."
-msgstr ""
-"<strong>Demo data only.</strong> No real country data goes into the coding "
-"agents."
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid ""
-"<strong>Setup before the first day.</strong> Everyone goes through a setup "
-"guide beforehand, so the two days go to building and not to installing. We "
-"send the guide in good time."
-msgstr ""
-"<strong>Setup before the first day.</strong> Everyone goes through a setup "
-"guide beforehand, so the two days go to building and not to installing. We "
-"send the guide in good time."
+"teams, so you can build without installing everything yourself. You are not "
+"expected to use your own country data."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
@@ -30409,10 +30391,12 @@ msgstr "Times are Central European Time (CET), the time in Oslo."
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
 "<strong>Tuesday 2 February.</strong> We start at 10:00 with about an hour "
-"of introduction and forming teams. Then the teams build."
+"of introduction and forming teams. Then the teams develop on their own, but "
+"we are available to assist."
 msgstr ""
 "<strong>Tuesday 2 February.</strong> We start at 10:00 with about an hour "
-"of introduction and forming teams. Then the teams build."
+"of introduction and forming teams. Then the teams develop on their own, but "
+"we are available to assist."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
@@ -30425,26 +30409,6 @@ msgstr ""
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "We do not expect anyone to work in the evening."
 msgstr "We do not expect anyone to work in the evening."
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid "Not decided yet"
-msgstr "Not decided yet"
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid "When sign-up opens, and how many teams there is room for."
-msgstr "When sign-up opens, and how many teams there is room for."
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid "How the winner is chosen."
-msgstr "How the winner is chosen."
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid "How much of the Open Geo Service will be part of it."
-msgstr "How much of the Open Geo Service will be part of it."
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid "We update this page when we know more."
-msgstr "We update this page when we know more."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
