@@ -6,7 +6,7 @@ import './interest.css';
 // reads the answers on for-trainers/quiz-results (InterestAnswers), with the results key. Update the text here when
 // more is decided.
 
-const TITLE = N_('Chap hackathon, 2 and 3 February 2027');
+const TITLE = N_('Climate hackathon, 2 and 3 February 2027');
 const BLOCKS = 'https://chap-sandbox.dhis2.org/blocks/';
 
 export const presentation: Presentation = {
@@ -23,8 +23,8 @@ export const presentation: Presentation = {
                 <div className="hackathon">
                     <Heading
                         kicker={i18n.t('Hackathon')}
-                        title={i18n.t('Chap hackathon, 2 and 3 February 2027')}
-                        lede={i18n.t('We will host a two-day hackathon with focus on developing software around Chap.')}
+                        title={i18n.t('Climate hackathon, 2 and 3 February 2027')}
+                        lede={i18n.t('Two days of building apps and tools around Chap and the Open Geo Service, together with the Climate team. Bring an idea, team up with a few others and build it.')}
                     />
                     <dl className="hackathon-facts">
                         <dt>{i18n.t('When')}</dt>
@@ -32,23 +32,28 @@ export const presentation: Presentation = {
                         <dt>{i18n.t('Where')}</dt>
                         <dd>{i18n.t('Online. Those who are in Oslo can take part in person, but we do not expect anyone to travel to Oslo for this.')}</dd>
                         <dt>{i18n.t('Who')}</dt>
-                        <dd>{i18n.t('Open to anyone who works with Chap or wants to: country teams, HISP groups, implementers, developers and researchers.')}</dd>
+                        <dd>{i18n.t('Open to anyone who works with Chap or the Open Geo Service, or wants to: country teams, HISP groups, implementers, developers and researchers.')}</dd>
                         <dt>{i18n.t('Sign-up')}</dt>
                         <dd>{rich(i18n.t('Not open yet. <link>Tell us that you are interested</link>, and we will write to you when it opens.'), { link: <a href="#interested" /> })}</dd>
                     </dl>
 
-                    <h2>{i18n.t('What you can work on')}</h2>
+                    <h2>{i18n.t('What could you build?')}</h2>
+                    <p>{i18n.t('Something you need, built on Chap, on the Open Geo Service, or on both. For example:')}</p>
                     <ul>
-                        <li>{rich(i18n.t('The hackathon is about Chap and the Chap components library (<link>Chap blocks</link>): building apps or functionality around Chap, for example a dashboard or a prototype for your own use.'), { link: <a href={BLOCKS} /> })}</li>
-                        <li>{i18n.t('It will also be open to work on data and other things related to the Open Geo Service, for those who want that.')}</li>
+                        <li>{i18n.t('A dashboard that shows forecasts the way you want to see them.')}</li>
+                        <li>{i18n.t('A DHIS2 app that fills a need in your own team.')}</li>
+                        <li>{i18n.t('A tool that brings climate or other geographic data from the Open Geo Service into your work.')}</li>
+                        <li>{i18n.t('A new component that others can reuse.')}</li>
                     </ul>
+                    <p>{rich(i18n.t('The Chap components library (<link>Chap blocks</link>) gives you a head start on apps, and the Open Geo Service gives you climate and geographic data. Use one or both.'), { link: <a href={BLOCKS} /> })}</p>
+                    <p>{i18n.t('No idea yet? Come anyway. You can join a team that works on someone else\'s idea.')}</p>
 
                     <h2>{i18n.t('How it will work')}</h2>
                     <p className="muted">{i18n.t('This is the plan so far. Details may change.')}</p>
                     <ul>
                         <li>{rich(i18n.t('<strong>Teams.</strong> You work in a team. You can sign up as a team or alone, and we help those who sign up alone to find a team.'))}</li>
                         <li>{rich(i18n.t('<strong>AI coding agents.</strong> Each team needs access to one AI coding agent. Not everyone on the team needs one.'))}</li>
-                        <li>{rich(i18n.t('<strong>Servers.</strong> We set up Chap and DHIS2 with demo data for the teams, so you can build without installing everything yourself. You are not expected to use your own country data.'))}</li>
+                        <li>{rich(i18n.t('<strong>Servers.</strong> We set up Chap, DHIS2 and the Open Geo Service with demo data for the teams, so you can build without installing everything yourself. You are not expected to use your own country data.'))}</li>
                         <li>{rich(i18n.t('<strong>Presentations and a winner.</strong> On the second day each team presents what it has built, and one winner is chosen.'))}</li>
                     </ul>
 

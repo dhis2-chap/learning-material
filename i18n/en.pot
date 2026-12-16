@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-16T09:44:56.771Z\n"
+"POT-Creation-Date: 2026-12-16T10:20:40.754Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -30229,11 +30229,13 @@ msgstr "I am interested"
 
 #: material/forms/hackathon-2027/src/InterestForm.tsx
 msgid ""
-"Your answers are saved on the server of this site and read only by the Chap "
-"team. We use your email address only to write to you about the hackathon."
+"Your answers are saved on the server of this site and read only by the "
+"Climate team. We use your email address only to write to you about the "
+"hackathon."
 msgstr ""
-"Your answers are saved on the server of this site and read only by the Chap "
-"team. We use your email address only to write to you about the hackathon."
+"Your answers are saved on the server of this site and read only by the "
+"Climate team. We use your email address only to write to you about the "
+"hackathon."
 
 #: material/forms/hackathon-2027/src/interest.ts
 msgid "Write your name."
@@ -30257,8 +30259,8 @@ msgid "Sent"
 msgstr "Sent"
 
 #: material/forms/hackathon-2027/src/slides.tsx
-msgid "Chap hackathon, 2 and 3 February 2027"
-msgstr "Chap hackathon, 2 and 3 February 2027"
+msgid "Climate hackathon, 2 and 3 February 2027"
+msgstr "Climate hackathon, 2 and 3 February 2027"
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "Hackathon"
@@ -30266,11 +30268,13 @@ msgstr "Hackathon"
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
-"We will host a two-day hackathon with focus on developing software around "
-"Chap."
+"Two days of building apps and tools around Chap and the Open Geo Service, "
+"together with the Climate team. Bring an idea, team up with a few others "
+"and build it."
 msgstr ""
-"We will host a two-day hackathon with focus on developing software around "
-"Chap."
+"Two days of building apps and tools around Chap and the Open Geo Service, "
+"together with the Climate team. Bring an idea, team up with a few others "
+"and build it."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "When"
@@ -30298,11 +30302,11 @@ msgstr "Who"
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
-"Open to anyone who works with Chap or wants to: country teams, HISP groups, "
-"implementers, developers and researchers."
+"Open to anyone who works with Chap or the Open Geo Service, or wants to: "
+"country teams, HISP groups, implementers, developers and researchers."
 msgstr ""
-"Open to anyone who works with Chap or wants to: country teams, HISP groups, "
-"implementers, developers and researchers."
+"Open to anyone who works with Chap or the Open Geo Service, or wants to: "
+"country teams, HISP groups, implementers, developers and researchers."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "Sign-up"
@@ -30317,26 +30321,54 @@ msgstr ""
 "write to you when it opens."
 
 #: material/forms/hackathon-2027/src/slides.tsx
-msgid "What you can work on"
-msgstr "What you can work on"
+msgid "What could you build?"
+msgstr "What could you build?"
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
-"The hackathon is about Chap and the Chap components library (<link>Chap "
-"blocks</link>): building apps or functionality around Chap, for example a "
-"dashboard or a prototype for your own use."
+"Something you need, built on Chap, on the Open Geo Service, or on both. For "
+"example:"
 msgstr ""
-"The hackathon is about Chap and the Chap components library (<link>Chap "
-"blocks</link>): building apps or functionality around Chap, for example a "
-"dashboard or a prototype for your own use."
+"Something you need, built on Chap, on the Open Geo Service, or on both. For "
+"example:"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "A dashboard that shows forecasts the way you want to see them."
+msgstr "A dashboard that shows forecasts the way you want to see them."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "A DHIS2 app that fills a need in your own team."
+msgstr "A DHIS2 app that fills a need in your own team."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
-"It will also be open to work on data and other things related to the Open "
-"Geo Service, for those who want that."
+"A tool that brings climate or other geographic data from the Open Geo "
+"Service into your work."
 msgstr ""
-"It will also be open to work on data and other things related to the Open "
-"Geo Service, for those who want that."
+"A tool that brings climate or other geographic data from the Open Geo "
+"Service into your work."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "A new component that others can reuse."
+msgstr "A new component that others can reuse."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"The Chap components library (<link>Chap blocks</link>) gives you a head "
+"start on apps, and the Open Geo Service gives you climate and geographic "
+"data. Use one or both."
+msgstr ""
+"The Chap components library (<link>Chap blocks</link>) gives you a head "
+"start on apps, and the Open Geo Service gives you climate and geographic "
+"data. Use one or both."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"No idea yet? Come anyway. You can join a team that works on someone else's "
+"idea."
+msgstr ""
+"No idea yet? Come anyway. You can join a team that works on someone else's "
+"idea."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "How it will work"
@@ -30364,13 +30396,13 @@ msgstr ""
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""
-"<strong>Servers.</strong> We set up Chap and DHIS2 with demo data for the "
-"teams, so you can build without installing everything yourself. You are not "
-"expected to use your own country data."
+"<strong>Servers.</strong> We set up Chap, DHIS2 and the Open Geo Service "
+"with demo data for the teams, so you can build without installing "
+"everything yourself. You are not expected to use your own country data."
 msgstr ""
-"<strong>Servers.</strong> We set up Chap and DHIS2 with demo data for the "
-"teams, so you can build without installing everything yourself. You are not "
-"expected to use your own country data."
+"<strong>Servers.</strong> We set up Chap, DHIS2 and the Open Geo Service "
+"with demo data for the teams, so you can build without installing "
+"everything yourself. You are not expected to use your own country data."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""

@@ -81,7 +81,7 @@ export const InterestForm = () => {
                 {status.state === 'error' && <p className="interest-error" role="alert">{status.message}</p>}
             </div>
             <p className="muted">
-                {i18n.t('Your answers are saved on the server of this site and read only by the Chap team. We use your email address only to write to you about the hackathon.')}
+                {i18n.t('Your answers are saved on the server of this site and read only by the Climate team. We use your email address only to write to you about the hackathon.')}
             </p>
         </form>
     );
