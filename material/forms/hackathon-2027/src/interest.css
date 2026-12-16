@@ -1,0 +1,98 @@
+.hackathon {
+    max-width: 760px;
+    white-space: normal;
+}
+.hackathon h2 {
+    margin: 36px 0 10px;
+    font-size: 26px;
+}
+.hackathon ul {
+    margin: 0;
+    padding-left: 22px;
+}
+.hackathon li {
+    margin: 0 0 8px;
+}
+.hackathon-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 20px;
+    margin: 0;
+}
+.hackathon-facts dt {
+    font-weight: 600;
+}
+.hackathon-facts dd {
+    margin: 0;
+}
+.interest {
+    max-width: 560px;
+    padding: 20px 22px 6px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--soft);
+}
+.interest input[type='text'],
+.interest input[type='email'],
+.interest textarea {
+    padding: 9px 11px;
+    border: 1px solid #a0adba;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+    font-size: 17px;
+}
+.interest textarea {
+    resize: vertical;
+}
+.interest input:focus-visible,
+.interest textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+.interest-send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin: 4px 0 14px;
+}
+.interest-send .button-primary {
+    padding: 12px 22px;
+    font-size: 17px;
+}
+.interest-error {
+    margin: 0;
+    color: var(--bad);
+}
+.interest-done {
+    max-width: 560px;
+    padding: 24px 28px;
+    border-radius: 8px;
+    background: var(--good-soft);
+}
+.interest-done h3 {
+    margin: 0 0 6px;
+    color: var(--good);
+}
+.interest-answers {
+    white-space: normal;
+}
+.interest-answers .table-scroll {
+    overflow-x: auto;
+}
+.interest-answers table {
+    border-collapse: collapse;
+    font-size: 15px;
+}
+.interest-answers th,
+.interest-answers td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.interest-answers th {
+    white-space: nowrap;
+}

@@ -1,7 +1,7 @@
 import { Heading, i18n, N_, rich, type Presentation } from '@learning-material/deck';
 import { FeedbackView } from './FeedbackView';
 import { ResultsView } from './ResultsView';
-import { SurveyAnswersView } from './SurveyAnswersView';
+import { InterestAnswersView, SurveyAnswersView } from './SurveyAnswersView';
 
 const PRACTICE = '../../presentations/session-1-practice/';
 
@@ -77,6 +77,20 @@ export const presentation: Presentation = {
                         lede={i18n.t('One row for each DHIS2 instance. Someone who sent the form again shows once, with their latest answers.')}
                     />
                     <SurveyAnswersView />
+                </>
+            ),
+        },
+        {
+            title: N_('Hackathon interest'),
+            part: 3,
+            scroll: true,
+            content: () => (
+                <>
+                    <Heading
+                        title={i18n.t('Who is interested in the hackathon on 2 and 3 February 2027')}
+                        lede={i18n.t('One row for each person. Someone who sent the form again shows once, with their latest answer.')}
+                    />
+                    <InterestAnswersView />
                 </>
             ),
         },

@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-15T10:02:39.614Z\n"
+"POT-Creation-Date: 2026-12-16T09:28:08.337Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -315,6 +315,7 @@ msgstr "Not sent. Check your connection and try again."
 
 #: packages/deck/src/Live.tsx
 #: packages/deck/src/TaskFeedback.tsx
+#: material/forms/hackathon-2027/src/InterestForm.tsx
 #: material/forms/setup-survey/src/SurveyForm.tsx
 msgid "Sending…"
 msgstr "Sending…"
@@ -585,6 +586,7 @@ msgstr "Synthetic data. Where the numbers on the slides come from"
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 #: material/for-trainers/quiz-results/src/ProgressTable.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+#: material/forms/hackathon-2027/src/InterestAnswers.tsx
 #: material/forms/setup-survey/src/SurveyAnswers.tsx
 msgid "Loading…"
 msgstr "Loading…"
@@ -11126,6 +11128,7 @@ msgstr ""
 #: material/guides/how-four-models-forecast/src/slides.tsx
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
+#: material/forms/hackathon-2027/src/interest.ts
 #: material/forms/setup-survey/src/survey.ts
 msgid "No"
 msgstr "No"
@@ -11146,6 +11149,7 @@ msgstr ""
 #: material/quiz/seminar-preparation-quiz/src/questions.ts
 #: material/moh-seminar/seminar-decisions/src/slides.tsx
 #: material/moh-seminar/seminar-evaluation/src/slides.tsx
+#: material/forms/hackathon-2027/src/interest.ts
 #: material/forms/setup-survey/src/survey.ts
 msgid "Yes"
 msgstr "Yes"
@@ -14843,6 +14847,7 @@ msgid "I prefer a session led by a trainer"
 msgstr "I prefer a session led by a trainer"
 
 #: material/presentations/session-5/src/questions.ts
+#: material/forms/hackathon-2027/src/interest.ts
 msgid "Not sure"
 msgstr "Not sure"
 
@@ -29084,12 +29089,14 @@ msgstr ""
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 #: material/for-trainers/quiz-results/src/ProgressTable.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+#: material/forms/hackathon-2027/src/InterestAnswers.tsx
 #: material/forms/setup-survey/src/SurveyAnswers.tsx
 msgid "The answers service replied {{status}}."
 msgstr "The answers service replied {{status}}."
 
 #: material/for-trainers/quiz-results/src/FeedbackView.tsx
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+#: material/forms/hackathon-2027/src/InterestAnswers.tsx
 #: material/forms/setup-survey/src/SurveyAnswers.tsx
 msgid ""
 "Could not reach the answers service. It runs on the hosted site (NREC), not "
@@ -29392,6 +29399,22 @@ msgid ""
 msgstr ""
 "One row for each DHIS2 instance. Someone who sent the form again shows "
 "once, with their latest answers."
+
+#: material/for-trainers/quiz-results/src/slides.tsx
+msgid "Hackathon interest"
+msgstr "Hackathon interest"
+
+#: material/for-trainers/quiz-results/src/slides.tsx
+msgid "Who is interested in the hackathon on 2 and 3 February 2027"
+msgstr "Who is interested in the hackathon on 2 and 3 February 2027"
+
+#: material/for-trainers/quiz-results/src/slides.tsx
+msgid ""
+"One row for each person. Someone who sent the form again shows once, with "
+"their latest answer."
+msgstr ""
+"One row for each person. Someone who sent the form again shows once, with "
+"their latest answer."
 
 #: material/for-trainers/selection-bias-bbc-cv/src/slides.tsx
 msgid "Estimating selection bias with BBC-CV"
@@ -30138,15 +30161,306 @@ msgstr ""
 msgid "Keep the synthetic example for slides whose text names specific numbers."
 msgstr "Keep the synthetic example for slides whose text names specific numbers."
 
+#: material/forms/hackathon-2027/src/InterestAnswers.tsx
+msgid "{{count}} person"
+msgid_plural "{{count}} person"
+msgstr[0] "{{count}} person"
+msgstr[1] "{{count}} people"
+
+#: material/forms/hackathon-2027/src/InterestAnswers.tsx
+#: material/forms/setup-survey/src/SurveyAnswers.tsx
+msgid "Download CSV"
+msgstr "Download CSV"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid "Your answer could not be sent. Try again in a moment."
+msgstr "Your answer could not be sent. Try again in a moment."
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid "Thank you, we have your answer"
+msgstr "Thank you, we have your answer"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid ""
+"We will write to {{email}} when there is more information and when sign-up "
+"opens."
+msgstr ""
+"We will write to {{email}} when there is more information and when sign-up "
+"opens."
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid "Change your answer"
+msgstr "Change your answer"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+#: material/forms/hackathon-2027/src/interest.ts
+msgid "Name"
+msgstr "Name"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+#: material/forms/hackathon-2027/src/interest.ts
+msgid "Email"
+msgstr "Email"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid "Do you have access to an AI coding agent?"
+msgstr "Do you have access to an AI coding agent?"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid ""
+"A tool that writes and runs code from your instructions. Not everyone on a "
+"team needs one."
+msgstr ""
+"A tool that writes and runs code from your instructions. Not everyone on a "
+"team needs one."
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid "What are you most interested in working on?"
+msgstr "What are you most interested in working on?"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid "A sentence or two is enough. Leave it empty if you do not know yet."
+msgstr "A sentence or two is enough. Leave it empty if you do not know yet."
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "I am interested"
+msgstr "I am interested"
+
+#: material/forms/hackathon-2027/src/InterestForm.tsx
+msgid ""
+"Your answers are saved on the server of this site and read only by the Chap "
+"team. We use your email address only to write to you about the hackathon."
+msgstr ""
+"Your answers are saved on the server of this site and read only by the Chap "
+"team. We use your email address only to write to you about the hackathon."
+
+#: material/forms/hackathon-2027/src/interest.ts
+msgid "Write your name."
+msgstr "Write your name."
+
+#: material/forms/hackathon-2027/src/interest.ts
+msgid "Write an email address we can reach you at."
+msgstr "Write an email address we can reach you at."
+
+#: material/forms/hackathon-2027/src/interest.ts
+msgid "Has a coding agent"
+msgstr "Has a coding agent"
+
+#: material/forms/hackathon-2027/src/interest.ts
+msgid "Most interested in"
+msgstr "Most interested in"
+
+#: material/forms/hackathon-2027/src/interest.ts
+#: material/forms/setup-survey/src/survey.ts
+msgid "Sent"
+msgstr "Sent"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Chap hackathon, 2 and 3 February 2027"
+msgstr "Chap hackathon, 2 and 3 February 2027"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Hackathon"
+msgstr "Hackathon"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"Two days of building apps and functionality around Chap, in teams, with AI "
+"coding agents. This page says what we know so far. Some things are not "
+"decided yet."
+msgstr ""
+"Two days of building apps and functionality around Chap, in teams, with AI "
+"coding agents. This page says what we know so far. Some things are not "
+"decided yet."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "When"
+msgstr "When"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Tuesday 2 and Wednesday 3 February 2027."
+msgstr "Tuesday 2 and Wednesday 3 February 2027."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Where"
+msgstr "Where"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"Online. Those who are in Oslo can take part in person, but we do not expect "
+"anyone to travel to Oslo for this."
+msgstr ""
+"Online. Those who are in Oslo can take part in person, but we do not expect "
+"anyone to travel to Oslo for this."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Who"
+msgstr "Who"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"Open to anyone who works with Chap or wants to: country teams, HISP groups, "
+"implementers, developers and researchers."
+msgstr ""
+"Open to anyone who works with Chap or wants to: country teams, HISP groups, "
+"implementers, developers and researchers."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Sign-up"
+msgstr "Sign-up"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"Not open yet. <link>Tell us that you are interested</link>, and we will "
+"write to you when it opens."
+msgstr ""
+"Not open yet. <link>Tell us that you are interested</link>, and we will "
+"write to you when it opens."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "What you can work on"
+msgstr "What you can work on"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"The hackathon is about Chap and the Chap components library (<link>Chap "
+"blocks</link>): building apps or functionality around Chap, for example a "
+"dashboard or a prototype for your own use."
+msgstr ""
+"The hackathon is about Chap and the Chap components library (<link>Chap "
+"blocks</link>): building apps or functionality around Chap, for example a "
+"dashboard or a prototype for your own use."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"It will probably also be open to work on data and other things related to "
+"the Open Geo Service, for those who want that."
+msgstr ""
+"It will probably also be open to work on data and other things related to "
+"the Open Geo Service, for those who want that."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "How it will work"
+msgstr "How it will work"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "This is the plan so far. Details may change."
+msgstr "This is the plan so far. Details may change."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>Teams.</strong> You work in a team. You can sign up as a team or "
+"alone, and we help those who sign up alone to find a team."
+msgstr ""
+"<strong>Teams.</strong> You work in a team. You can sign up as a team or "
+"alone, and we help those who sign up alone to find a team."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>AI coding agents.</strong> Each team needs access to one AI coding "
+"agent. Not everyone on the team needs one. We cannot pay for licences."
+msgstr ""
+"<strong>AI coding agents.</strong> Each team needs access to one AI coding "
+"agent. Not everyone on the team needs one. We cannot pay for licences."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>Servers.</strong> We set up Chap and DHIS2 with demo data for the "
+"teams, so you can build without installing everything yourself."
+msgstr ""
+"<strong>Servers.</strong> We set up Chap and DHIS2 with demo data for the "
+"teams, so you can build without installing everything yourself."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>Demo data only.</strong> No real country data goes into the coding "
+"agents."
+msgstr ""
+"<strong>Demo data only.</strong> No real country data goes into the coding "
+"agents."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>Setup before the first day.</strong> Everyone goes through a setup "
+"guide beforehand, so the two days go to building and not to installing. We "
+"send the guide in good time."
+msgstr ""
+"<strong>Setup before the first day.</strong> Everyone goes through a setup "
+"guide beforehand, so the two days go to building and not to installing. We "
+"send the guide in good time."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>Presentations and a winner.</strong> On the second day each team "
+"presents what it has built, and one winner is chosen."
+msgstr ""
+"<strong>Presentations and a winner.</strong> On the second day each team "
+"presents what it has built, and one winner is chosen."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Schedule"
+msgstr "Schedule"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Times are Central European Time (CET), the time in Oslo."
+msgstr "Times are Central European Time (CET), the time in Oslo."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>Tuesday 2 February.</strong> We start at 10:00 with about an hour "
+"of introduction and forming teams. Then the teams build."
+msgstr ""
+"<strong>Tuesday 2 February.</strong> We start at 10:00 with about an hour "
+"of introduction and forming teams. Then the teams build."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"<strong>Wednesday 3 February.</strong> The teams build until the "
+"presentations start at 13:00. We finish around 15:00."
+msgstr ""
+"<strong>Wednesday 3 February.</strong> The teams build until the "
+"presentations start at 13:00. We finish around 15:00."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "We do not expect anyone to work in the evening."
+msgstr "We do not expect anyone to work in the evening."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Not decided yet"
+msgstr "Not decided yet"
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "When sign-up opens, and how many teams there is room for."
+msgstr "When sign-up opens, and how many teams there is room for."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "How the winner is chosen."
+msgstr "How the winner is chosen."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "How much of the Open Geo Service will be part of it."
+msgstr "How much of the Open Geo Service will be part of it."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "We update this page when we know more."
+msgstr "We update this page when we know more."
+
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid ""
+"This is not a sign-up, and it does not commit you to anything. It tells us "
+"how many are interested, and lets us write to you when there is more "
+"information."
+msgstr ""
+"This is not a sign-up, and it does not commit you to anything. It tells us "
+"how many are interested, and lets us write to you when there is more "
+"information."
+
 #: material/forms/setup-survey/src/SurveyAnswers.tsx
 msgid "{{count}} answer, {{rows}} DHIS2 instances"
 msgid_plural "{{count}} answer, {{rows}} DHIS2 instances"
 msgstr[0] "{{count}} answer, {{rows}} DHIS2 instances"
 msgstr[1] "{{count}} answers, {{rows}} DHIS2 instances"
-
-#: material/forms/setup-survey/src/SurveyAnswers.tsx
-msgid "Download CSV"
-msgstr "Download CSV"
 
 #: material/forms/setup-survey/src/SurveyForm.tsx
 msgid ""
@@ -30456,7 +30770,3 @@ msgstr "Org units at that level"
 #: material/forms/setup-survey/src/survey.ts
 msgid "Main user and background"
 msgstr "Main user and background"
-
-#: material/forms/setup-survey/src/survey.ts
-msgid "Sent"
-msgstr "Sent"
