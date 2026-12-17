@@ -31,7 +31,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Your feedback')} title={i18n.t('The webinar series so far')} />
-                    <LivePoll question={FORMAT_QUESTION} />
+                    <div className="feedback-poll"><LivePoll question={FORMAT_QUESTION} /></div>
                 </>
             ),
         },
@@ -41,7 +41,7 @@ export const presentation: Presentation = {
             content: () => (
                 <>
                     <Heading kicker={i18n.t('Your feedback')} title={i18n.t('Topics for the webinars in January')} />
-                    <LivePoll question={TOPICS_QUESTION} />
+                    <div className="feedback-poll"><LivePoll question={TOPICS_QUESTION} /></div>
                 </>
             ),
         },

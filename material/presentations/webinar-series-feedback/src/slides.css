@@ -5,3 +5,26 @@
     font-weight: 600;
     overflow-wrap: anywhere;
 }
+
+/* The two questions are short, so the bars get less of the width and the QR code is large enough to scan from a
+   shared screen. */
+.feedback-poll .live:not(.live-exported) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+}
+.feedback-poll .live-join {
+    justify-self: center;
+    width: 100%;
+    max-width: 400px;
+}
+.feedback-poll .qr-code {
+    max-width: 340px;
+}
+.feedback-poll .live-join-text {
+    font-size: 17px;
+}
+@media (max-width: 900px) {
+    .feedback-poll .live:not(.live-exported) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
