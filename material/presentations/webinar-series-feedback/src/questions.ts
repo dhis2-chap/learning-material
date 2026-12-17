@@ -37,6 +37,7 @@ export const TOPICS_QUESTION: LiveQuestion = {
         { label: N_('More about model evaluation') },
         { label: N_('Getting Chap into routine use') },
         { label: N_('Contributing to the ecosystem of tools and apps') },
+        { label: N_('Monitoring models over time') },
     ],
     comment: {
         id: 'wsf-topics-comment',
