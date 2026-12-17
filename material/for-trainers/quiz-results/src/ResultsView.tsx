@@ -12,6 +12,7 @@ import { FEEDBACK_QUESTIONS as GUIDED_SETUP_FEEDBACK } from '@learning-material/
 import { ProgressTable } from './ProgressTable';
 import { BACKTEST_QUESTIONS as SESSION_5_INTRO_QUIZ, WHEN_QUESTION as SESSION_5_INTRO_WHEN } from '@learning-material/session-5-intro/questions';
 import { OPEN_QUESTIONS as SESSION_5_COMMENTS, RESULT_QUESTIONS as SESSION_5_POLLS } from '@learning-material/session-5/questions';
+import { OPEN_QUESTIONS as SERIES_FEEDBACK_COMMENTS, RESULT_QUESTIONS as SERIES_FEEDBACK_POLLS } from '@learning-material/webinar-series-feedback/questions';
 
 /**
  * Presentations whose answers are saved: practice sets, and live sessions (their sessions are the LIVE-… codes).
@@ -69,6 +70,8 @@ const PRACTICES: { slug: string; title: string; questions: QuizQuestion[]; open:
         open: GUIDED_SETUP_FEEDBACK.filter(item => !item.options),
     },
     { slug: 'session-5-intro', title: N_('Session 5 · Introduction, live'), questions: [...SESSION_5_INTRO_QUIZ, SESSION_5_INTRO_WHEN], open: [] },
+    // Each topic of the January question is a question of its own here: picked or not.
+    { slug: 'webinar-series-feedback', title: N_('Webinar series · Feedback, live'), questions: SERIES_FEEDBACK_POLLS, open: SERIES_FEEDBACK_COMMENTS },
 ];
 
 /** What /quiz-api/results returns (server/quiz-api/app.ts, `Results`). */

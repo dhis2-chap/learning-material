@@ -14,7 +14,7 @@ Read first: `packages/deck/src/Live.tsx` (the blocks), `server/quiz-api/README.m
 
 ## The three kinds
 
-All use one type, `LiveQuestion` (`{ id, question, options?, help? }`); a `QuizQuestion` is one too.
+All use one type, `LiveQuestion` (`{ id, question, options?, help?, multiple?, comment? }`); a `QuizQuestion` is one too.
 
 | Kind | How to write it | On the screen |
 | --- | --- | --- |
@@ -24,6 +24,16 @@ All use one type, `LiveQuestion` (`{ id, question, options?, help? }`); a `QuizQ
 
 In a poll, people can change their pick or send a new text; each person's latest answer counts. Texts are at most
 280 characters. In a quiz the first answer counts and cannot be changed.
+
+A poll can take two more things (example: `material/presentations/webinar-series-feedback/src/questions.ts`):
+
+- `comment: { id, question, help? }`: a short text people can add to their pick ("Yes or no, and why"). The phone
+  shows a text box under the options, the slide shows the texts under the bars. It is saved under its own `id`, so on
+  the results page it goes in `open`.
+- `multiple: true`: people pick as many options as they like, then tap Send. Each option is saved as a pick of its
+  own (1 picked, 0 not) under `liveOptionId(id, index)`, and a bar is the share of people who picked it. On the
+  results page each option is a question of its own with the options "Not picked" and "Picked". Add new options at
+  the end: an option is saved under its number.
 
 ## The leaderboard
 

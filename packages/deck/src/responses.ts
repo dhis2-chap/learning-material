@@ -344,6 +344,21 @@ const postAnswer = async (path: 'answers' | 'answers/once', body: AnswerSubmissi
     }
 };
 
+/**
+ * The id an option of a `multiple` live poll is saved under. Each option is a pick of its own, 1 when picked and 0
+ * when not, so the service's "latest pick a person" still counts it right when someone changes their mind.
+ */
+export const liveOptionId = (question: string, index: number) => `${question}-${index + 1}`;
+
+/**
+ * What a phone sends for a `multiple` poll: the first time a pick for every option, so each option hears from
+ * everyone who answered; after that only the options that changed since `previous`.
+ */
+export const optionPicks = (question: string, labels: string[], picked: number[], previous?: number[]) =>
+    labels
+        .map((label, index) => ({ question: liveOptionId(question, index), choice: picked.includes(index) ? 1 : 0, label }))
+        .filter((_, index) => !previous || previous.includes(index) !== picked.includes(index));
+
 export const sendAnswer = async (body: AnswerSubmission) => (await postAnswer('answers', body)) === 'saved';
 export const sendTaskAnswer = (body: AnswerSubmission) => postAnswer('answers/once', body);
 

@@ -8,7 +8,9 @@ import {
     fetchLive,
     JOINED_QUESTION,
     joinUrl,
+    liveOptionId,
     openLiveQuestion,
+    optionPicks,
     resetPresenterCode,
     revealLiveQuestion,
     selfPacedCodeFromUrl,
@@ -31,6 +33,16 @@ export interface LiveQuestion {
     id: string;
     question: string;
     options?: { label: string; correct?: boolean; explanation?: string }[];
+    /**
+     * A poll where people pick as many options as they like and then send. Each option is saved as a pick of its own,
+     * 1 when picked and 0 when not, under `liveOptionId(id, index)`. Not for a quiz.
+     */
+    multiple?: boolean;
+    /**
+     * A short text people can add to their pick, e.g. to say why. Shown under the options on phones, and the texts
+     * under the bars on the presenter's screen. Saved under its own `id`, like an open question.
+     */
+    comment?: { id: string; question: string; help?: string };
     /** Shown under the question on phones, e.g. "One or two words". */
     help?: string;
 }
@@ -107,27 +119,33 @@ const JoinPanel = ({ presentation, large }: { presentation: string; large?: bool
     );
 };
 
-/** Polls the totals every two seconds while the slide is shown and the tab is visible. */
-const useLiveResult = (presentation: string, code: string, question: string) => {
-    const [result, setResult] = useState<LiveResult | null>(null);
+/**
+ * Polls the totals every two seconds while the slide is shown and the tab is visible, by question id. A slide asks
+ * for more than one id when its question has a `comment` or is `multiple` (one id an option).
+ */
+const useLiveResults = (presentation: string, code: string, questions: string[]) => {
+    const [results, setResults] = useState<Record<string, LiveResult>>({});
     const [offline, setOffline] = useState(false);
+    const key = questions.join(' ');
     useEffect(() => {
         let stopped = false;
+        const ids = key.split(' ');
         const load = async () => {
             if (document.visibilityState === 'hidden') return;
-            const next = await fetchLive(presentation, code, question);
+            const next = await Promise.all(ids.map(id => fetchLive(presentation, code, id)));
             if (stopped) return;
-            setOffline(next === null);
-            if (next) setResult(next);
+            setOffline(next.some(item => item === null));
+            setResults(previous => ({ ...previous, ...Object.fromEntries(ids.flatMap((id, index) => (next[index] ? [[id, next[index]]] : []))) }));
         };
+        setResults({});
         void load();
         const timer = window.setInterval(load, 2000);
         return () => {
             stopped = true;
             window.clearInterval(timer);
         };
-    }, [presentation, code, question]);
-    return { result, offline };
+    }, [presentation, code, key]);
+    return { results, offline };
 };
 
 /** The top of the leaderboard as a list: place, made-up name, score. */
@@ -238,7 +256,9 @@ const ExportedPoll = ({ question, figure }: { question: LiveQuestion; figure?: R
                     </ol>
                 )}
                 <p className="live-status">
-                    {options.length > 0 || !question.help
+                    {question.comment
+                        ? i18n.t('Answered on phones in the live session: {{help}}', { help: i18n.t(question.comment.question) })
+                        : options.length > 0 || !question.help
                         ? i18n.t('Answered on phones in the live session.')
                         : i18n.t('Answered on phones in the live session: {{help}}', { help: i18n.t(question.help) })}
                 </p>
@@ -253,7 +273,14 @@ const SelfPacedPoll = ({ question, code }: { question: LiveQuestion; code: strin
     const { sent, send } = useSendAnswer(presentation, code);
     return (
         <div className="live-self-paced">
-            <PhoneQuestion question={question} sent={sent[question.id]} revealed={false} onSend={send(question)} />
+            <PhoneQuestion
+                question={question}
+                sent={sent[question.id]}
+                sentComment={question.comment && sent[question.comment.id]}
+                revealed={false}
+                onSend={send(question)}
+                onSendComment={question.comment && send(question.comment)}
+            />
         </div>
     );
 };
@@ -261,7 +288,12 @@ const SelfPacedPoll = ({ question, code }: { question: LiveQuestion; code: strin
 const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: ReactNode }) => {
     const presentation = usePresentationSlug() ?? '';
     const code = usePresenterCode(presentation);
-    const { result, offline } = useLiveResult(presentation, code, question.id);
+    const options = question.options ?? [];
+    const comment = question.comment;
+    // A `multiple` poll has one id an option; any other question has its own.
+    const optionIds = question.multiple ? options.map((_, index) => liveOptionId(question.id, index)) : [];
+    const { results, offline } = useLiveResults(presentation, code, [...(question.multiple ? optionIds : [question.id]), ...(comment ? [comment.id] : [])]);
+    const result = results[question.id];
     const [revealed, setRevealed] = useState(false);
     const [board, setBoard] = useState<Leaderboard | null>(null);
     const toggleAnswer = () => {
@@ -276,20 +308,27 @@ const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: 
     useEffect(() => {
         if (presentation) openLiveQuestion(presentation, question.id);
     }, [presentation, code, question.id]);
-    const options = question.options ?? [];
     const isQuiz = options.some(option => option.correct);
-    const total = result?.picks.reduce((sum, pick) => sum + pick.count, 0) ?? 0;
+    // Everyone who sends a `multiple` poll sends every option, so each option has heard from the same people.
+    const people = question.multiple ? Math.max(0, ...optionIds.map(id => results[id]?.participants ?? 0)) : (result?.participants ?? 0);
+    const countFor = (index: number) =>
+        question.multiple
+            ? (results[optionIds[index]]?.picks.find(pick => pick.choice === 1)?.count ?? 0)
+            : (result?.picks.find(pick => pick.choice === index)?.count ?? 0);
+    // What a bar is a share of: the picks, or with `multiple` the people, since each can pick several.
+    const total = question.multiple ? people : (result?.picks.reduce((sum, pick) => sum + pick.count, 0) ?? 0);
     const right = options.find(option => option.correct);
+    const texts = results[comment?.id ?? question.id];
 
     return (
         <div className="live">
             <div className="live-main">
                 <p className="quiz-question">{i18n.t(question.question)}</p>
                 {figure && <div className="live-figure">{figure}</div>}
-                {options.length > 0 ? (
+                {options.length > 0 && (
                     <ol className="live-bars">
                         {options.map((option, index) => {
-                            const count = result?.picks.find(pick => pick.choice === index)?.count ?? 0;
+                            const count = countFor(index);
                             const share = total ? count / total : 0;
                             const state = revealed ? (option.correct ? 'right' : 'wrong') : '';
                             // In a quiz, what the room picked stays hidden until the answer is shown, so nobody follows the majority.
@@ -304,17 +343,19 @@ const PresenterPoll = ({ question, figure }: { question: LiveQuestion; figure?: 
                             );
                         })}
                     </ol>
-                ) : (
-                    <ul className="live-texts" aria-live="polite">
-                        {(result?.texts ?? []).slice(0, 30).map(item => (
+                )}
+                {comment && <p className="live-comment-question">{i18n.t(comment.question)}</p>}
+                {(comment || options.length === 0) && (
+                    <ul className={`live-texts ${comment ? 'live-texts-comments' : ''}`} aria-live="polite">
+                        {(texts?.texts ?? []).slice(0, 30).map(item => (
                             <li key={`${item.receivedAt}-${item.text}`}>{item.text}</li>
                         ))}
-                        {result && result.texts.length === 0 && <li className="live-empty">{i18n.t('Answers appear here as people send them.')}</li>}
+                        {texts && texts.texts.length === 0 && <li className="live-empty">{i18n.t('Answers appear here as people send them.')}</li>}
                     </ul>
                 )}
                 <div className="live-status">
                     <span className={`live-dot ${offline ? 'offline' : ''}`} aria-hidden="true" />
-                    <span>{offline ? i18n.t('Cannot reach the answers service.') : peopleText(result?.participants ?? 0)}</span>
+                    <span>{offline ? i18n.t('Cannot reach the answers service.') : peopleText(people)}</span>
                     {isQuiz && (
                         <button type="button" className="button" onClick={toggleAnswer}>
                             {revealed ? i18n.t('Hide the answer') : i18n.t('Show the answer')}
@@ -387,9 +428,13 @@ const JoinedCount = () => {
 
 interface Sent {
     choice?: number;
+    /** The options picked in a `multiple` poll. */
+    choices?: number[];
     text?: string;
     attempts: number;
 }
+
+type Answer = Pick<Sent, 'choice' | 'choices' | 'text'>;
 
 const sentKey = (presentation: string, code: string) => `chap-learning:live-answers:${presentation}:${code}`;
 const readSent = (key: string): Record<string, Sent> => {
@@ -404,25 +449,27 @@ const readSent = (key: string): Record<string, Sent> => {
 const useSendAnswer = (presentation: string, code: string) => {
     const key = sentKey(presentation, code);
     const [sent, setSent] = useState(() => readSent(key));
-    const send = (question: LiveQuestion) => async (answer: { choice?: number; text?: string }) => {
-        const attempts = (sent[question.id]?.attempts ?? 0) + 1;
+    const send = (question: Pick<LiveQuestion, 'id' | 'options'>) => async (answer: Answer) => {
+        const previous = sent[question.id];
+        const attempts = (previous?.attempts ?? 0) + 1;
+        const to = { presentation, session: code, attempt: attempts };
         const option = answer.choice === undefined ? undefined : question.options?.[answer.choice];
-        const ok = await sendAnswer({
-            presentation,
-            session: code,
-            question: question.id,
-            attempt: attempts,
-            ...answer,
-            ...(option ? { label: option.label, correct: Boolean(option.correct) } : {}),
-        });
+        const ok = answer.choices
+            ? (await Promise.all(
+                optionPicks(question.id, (question.options ?? []).map(item => item.label), answer.choices, previous?.choices).map(pick => sendAnswer({ ...to, ...pick })),
+            )).every(Boolean)
+            : await sendAnswer({ ...to, question: question.id, ...answer, ...(option ? { label: option.label, correct: Boolean(option.correct) } : {}) });
         if (ok) {
-            const next = { ...sent, [question.id]: { ...answer, attempts } };
-            setSent(next);
-            try {
-                window.localStorage.setItem(key, JSON.stringify(next));
-            } catch {
-                // Private windows may refuse storage; the answer was sent.
-            }
+            // From the latest state: a pick and its comment can be sent right after each other.
+            setSent(latest => {
+                const next = { ...latest, [question.id]: { ...answer, attempts } };
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(next));
+                } catch {
+                    // Private windows may refuse storage; the answer was sent.
+                }
+                return next;
+            });
         }
         return ok;
     };
@@ -435,6 +482,8 @@ const PhoneQuestion = ({
     revealed,
     points,
     onSend,
+    sentComment,
+    onSendComment,
 }: {
     question: LiveQuestion;
     sent?: Sent;
@@ -442,14 +491,36 @@ const PhoneQuestion = ({
     revealed: boolean;
     /** This phone's points for the question, once the service has counted them. */
     points?: number;
-    onSend: (answer: { choice?: number; text?: string }) => Promise<boolean>;
+    onSend: (answer: Answer) => Promise<boolean>;
+    /** What this phone sent as the question's `comment`, and how to send it. */
+    sentComment?: Sent;
+    onSendComment?: (answer: Answer) => Promise<boolean>;
 }) => {
     const [text, setText] = useState(sent?.text ?? '');
+    const [commentText, setCommentText] = useState(sentComment?.text ?? '');
+    const [picked, setPicked] = useState<number[]>(sent?.choices ?? []);
     const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle');
-    const send = async (answer: { choice?: number; text?: string }) => {
+    const send = async (answer: Answer) => {
         setState('sending');
         setState((await onSend(answer)) ? 'idle' : 'failed');
     };
+    const comment = onSendComment ? question.comment : undefined;
+    const newComment = commentText.trim() !== '' && commentText.trim() !== sentComment?.text;
+    const newPicks = sent?.choices ? picked.length !== sent.choices.length || picked.some(index => !sent.choices!.includes(index)) : picked.length > 0;
+    /** A `multiple` poll sends the picks and the comment together; elsewhere the comment has its own button. */
+    const sendForm = async (picks: boolean) => {
+        setState('sending');
+        const picksSent = !picks || !newPicks || (await onSend({ choices: picked }));
+        const commentSent = !newComment || !onSendComment || (await onSendComment({ text: commentText.trim() }));
+        setState(picksSent && commentSent ? 'idle' : 'failed');
+    };
+    const commentField = comment && (
+        <label className="phone-comment">
+            <span>{i18n.t(comment.question)}</span>
+            {comment.help && <span className="field-help">{i18n.t(comment.help)}</span>}
+            <textarea value={commentText} onChange={event => setCommentText(event.target.value)} rows={3} maxLength={280} />
+        </label>
+    );
     const options = question.options ?? [];
     const isQuiz = options.some(option => option.correct);
     const shown = isQuiz && revealed;
@@ -460,22 +531,64 @@ const PhoneQuestion = ({
         <section className="phone-question">
             <p className="quiz-question">{i18n.t(question.question)}</p>
             {question.help && <p className="field-help">{i18n.t(question.help)}</p>}
-            {options.length > 0 ? (
-                <div className="quiz-options">
-                    {options.map((option, index) => (
-                        <button
-                            key={option.label}
-                            type="button"
-                            className={`quiz-option ${sent?.choice === index ? 'picked' : ''} ${shown ? (option.correct ? 'right' : sent?.choice === index ? 'wrong' : '') : ''}`}
-                            aria-pressed={sent?.choice === index}
-                            disabled={state === 'sending' || locked}
-                            onClick={() => void send({ choice: index })}
+            {options.length > 0 && question.multiple ? (
+                <form
+                    onSubmit={event => {
+                        event.preventDefault();
+                        void sendForm(true);
+                    }}
+                >
+                    <div className="quiz-options">
+                        {options.map((option, index) => (
+                            <button
+                                key={option.label}
+                                type="button"
+                                className={`quiz-option ${picked.includes(index) ? 'picked' : ''}`}
+                                aria-pressed={picked.includes(index)}
+                                disabled={state === 'sending'}
+                                onClick={() => setPicked(picked.includes(index) ? picked.filter(item => item !== index) : [...picked, index])}
+                            >
+                                <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
+                                {i18n.t(option.label)}
+                            </button>
+                        ))}
+                    </div>
+                    {commentField}
+                    <button type="submit" className="button button-primary" disabled={(!newPicks && !newComment) || state === 'sending'}>
+                        {sent || sentComment ? i18n.t('Send the new answer') : i18n.t('Send')}
+                    </button>
+                </form>
+            ) : options.length > 0 ? (
+                <>
+                    <div className="quiz-options">
+                        {options.map((option, index) => (
+                            <button
+                                key={option.label}
+                                type="button"
+                                className={`quiz-option ${sent?.choice === index ? 'picked' : ''} ${shown ? (option.correct ? 'right' : sent?.choice === index ? 'wrong' : '') : ''}`}
+                                aria-pressed={sent?.choice === index}
+                                disabled={state === 'sending' || locked}
+                                onClick={() => void send({ choice: index })}
+                            >
+                                <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
+                                {i18n.t(option.label)}
+                            </button>
+                        ))}
+                    </div>
+                    {comment && (
+                        <form
+                            onSubmit={event => {
+                                event.preventDefault();
+                                void sendForm(false);
+                            }}
                         >
-                            <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
-                            {i18n.t(option.label)}
-                        </button>
-                    ))}
-                </div>
+                            {commentField}
+                            <button type="submit" className="button button-primary" disabled={!newComment || state === 'sending'}>
+                                {sentComment ? i18n.t('Send the new answer') : i18n.t('Send')}
+                            </button>
+                        </form>
+                    )}
+                </>
             ) : (
                 <form
                     onSubmit={event => {
@@ -502,7 +615,7 @@ const PhoneQuestion = ({
                                   ? i18n.t('Right: {{points}} points.', { points })
                                   : i18n.t('Right.')
                               : i18n.t('Not right this time.')
-                        : sent
+                        : sent || sentComment
                           ? isQuiz
                               ? i18n.t('Sent. Your first answer counts.')
                               : options.length
@@ -573,7 +686,9 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
         lastLive.current = current.question;
         if (previous === current.question) return;
         const showing = viewing ?? previous;
-        setViewing(showing && !sent[showing] && showing !== current.question ? showing : null);
+        const comment = all.find(item => item.id === showing)?.comment;
+        const answered = showing && (sent[showing] || (comment && sent[comment.id]));
+        setViewing(showing && !answered && showing !== current.question ? showing : null);
     }, [current.question, viewing, sent]);
 
     useEffect(() => {
@@ -633,9 +748,11 @@ export const LiveRespond = ({ presentation, code }: { presentation: Presentation
                         key={question.id}
                         question={question}
                         sent={sent[question.id]}
+                        sentComment={question.comment && sent[question.comment.id]}
                         revealed={current.revealed.includes(question.id)}
                         points={me?.you?.questions[question.id]}
                         onSend={send(question)}
+                        onSendComment={question.comment && send(question.comment)}
                     />
                 ) : (
                     <section className="phone-question phone-waiting" aria-live="polite">

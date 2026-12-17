@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, newLiveCode, randomId, sendTaskAnswer, slideFeedbackId } from '../responses';
+import { cleanSessionCode, isLiveCode, joinUrl, liveCodeFromUrl, liveOptionId, newLiveCode, optionPicks, randomId, sendTaskAnswer, slideFeedbackId } from '../responses';
 
 describe('ungraded answers', () => {
     it('sends an unscored pick and only confirms a receipt from the answers service', async () => {
@@ -61,6 +61,31 @@ describe('live codes', () => {
         const location = { origin: 'https://example.org', pathname: '/session-1/' };
         expect(joinUrl('LIVE-ABC234', location)).toBe('https://example.org/session-1/?live=LIVE-ABC234');
         expect(joinUrl('LIVE-ABC234', location, 'pt_BR')).toBe('https://example.org/session-1/?live=LIVE-ABC234&lang=pt_BR');
+    });
+});
+
+describe('a poll where people pick several options', () => {
+    const labels = ['Signals', 'Practice', 'Evaluation'];
+
+    it('saves each option under an id of its own that the answers service accepts', () => {
+        expect(liveOptionId('wsf-topics', 0)).toBe('wsf-topics-1');
+        expect(liveOptionId('wsf-topics', 2)).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    });
+
+    it('sends every option the first time, picked or not, so each option hears from everyone who answered', () => {
+        expect(optionPicks('q', labels, [1])).toEqual([
+            { question: 'q-1', choice: 0, label: 'Signals' },
+            { question: 'q-2', choice: 1, label: 'Practice' },
+            { question: 'q-3', choice: 0, label: 'Evaluation' },
+        ]);
+    });
+
+    it('then sends only what changed: a new pick as 1, a pick taken back as 0', () => {
+        expect(optionPicks('q', labels, [0, 2], [0, 1])).toEqual([
+            { question: 'q-2', choice: 0, label: 'Practice' },
+            { question: 'q-3', choice: 1, label: 'Evaluation' },
+        ]);
+        expect(optionPicks('q', labels, [1], [1])).toEqual([]);
     });
 });
 

@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-16T10:20:40.754Z\n"
+"POT-Creation-Date: 2026-12-17T09:47:13.879Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -269,12 +269,12 @@ msgstr[0] "{{count}} answer"
 msgstr[1] "{{count}} answers"
 
 #: packages/deck/src/Live.tsx
-msgid "Answered on phones in the live session."
-msgstr "Answered on phones in the live session."
-
-#: packages/deck/src/Live.tsx
 msgid "Answered on phones in the live session: {{help}}"
 msgstr "Answered on phones in the live session: {{help}}"
+
+#: packages/deck/src/Live.tsx
+msgid "Answered on phones in the live session."
+msgstr "Answered on phones in the live session."
 
 #: packages/deck/src/Live.tsx
 msgid "Answers appear here as people send them."
@@ -3239,6 +3239,7 @@ msgstr "The four steps"
 #: material/presentations/session-4/src/slides.tsx
 #: material/presentations/session-5/src/slides.tsx
 #: material/presentations/session-5-intro/src/slides.tsx
+#: material/presentations/webinar-series-feedback/src/slides.tsx
 msgid "Your feedback"
 msgstr "Your feedback"
 
@@ -15867,6 +15868,148 @@ msgstr ""
 "Open until 15 December. About 45 minutes, plus waiting while Chap runs your "
 "evaluation. You can skip the workbook’s recap and backtest parameters: we "
 "just did them."
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid ""
+"How have the format of the webinars and the way we present them worked for "
+"you so far?"
+msgstr ""
+"How have the format of the webinars and the way we present them worked for "
+"you so far?"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Well. Keep it as it is"
+msgstr "Well. Keep it as it is"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Mostly well. A few things could be better"
+msgstr "Mostly well. A few things could be better"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Partly. Several things should change"
+msgstr "Partly. Several things should change"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Not well. It does not work for me"
+msgstr "Not well. It does not work for me"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "What has worked, and what should we change?"
+msgstr "What has worked, and what should we change?"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Optional. A few words is enough."
+msgstr "Optional. A few words is enough."
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "What would you like us to cover in the webinars in January?"
+msgstr "What would you like us to cover in the webinars in January?"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Pick as many as you like."
+msgstr "Pick as many as you like."
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Methodology for signals and outbreaks"
+msgstr "Methodology for signals and outbreaks"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "More hands-on practice in the Modeling App"
+msgstr "More hands-on practice in the Modeling App"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "More about model evaluation"
+msgstr "More about model evaluation"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Getting Chap into routine use"
+msgstr "Getting Chap into routine use"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Contributing to the ecosystem of tools and apps"
+msgstr "Contributing to the ecosystem of tools and apps"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Anything else you would like us to cover?"
+msgstr "Anything else you would like us to cover?"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Optional."
+msgstr "Optional."
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Not picked"
+msgstr "Not picked"
+
+#: material/presentations/webinar-series-feedback/src/questions.ts
+msgid "Picked"
+msgstr "Picked"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid "Feedback on the webinar series and plans for early 2027"
+msgstr "Feedback on the webinar series and plans for early 2027"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid "Webinar series · Feedback"
+msgstr "Webinar series · Feedback"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid ""
+"<strong>Online.</strong> Open to anyone who works with Chap or the Open Geo "
+"Service, or wants to."
+msgstr ""
+"<strong>Online.</strong> Open to anyone who works with Chap or the Open Geo "
+"Service, or wants to."
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid ""
+"<strong>In teams.</strong> Each team needs access to one AI coding agent. "
+"We set up servers with demo data."
+msgstr ""
+"<strong>In teams.</strong> Each team needs access to one AI coding agent. "
+"We set up servers with demo data."
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid ""
+"<strong>Sign-up is not open yet.</strong> Tell us on the hackathon page "
+"that you are interested."
+msgstr ""
+"<strong>Sign-up is not open yet.</strong> Tell us on the hackathon page "
+"that you are interested."
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid "Feedback on the webinar series"
+msgstr "Feedback on the webinar series"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid "The webinar series so far"
+msgstr "The webinar series so far"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid "Topics for the webinars in January"
+msgstr "Topics for the webinars in January"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "Climate hackathon, 2 and 3 February 2027"
+msgstr "Climate hackathon, 2 and 3 February 2027"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid "Coming up"
+msgstr "Coming up"
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+msgid ""
+"Two days of building apps and tools around Chap and the Open Geo Service, "
+"together with the Climate team."
+msgstr ""
+"Two days of building apps and tools around Chap and the Open Geo Service, "
+"together with the Climate team."
+
+#: material/presentations/webinar-series-feedback/src/slides.tsx
+#: material/forms/hackathon-2027/src/slides.tsx
+msgid "This is the plan so far. Details may change."
+msgstr "This is the plan so far. Details may change."
 
 #: material/metrics/crps/src/slides.tsx
 msgid "Close and sharp"
@@ -29203,6 +29346,10 @@ msgid "Session 5 · Introduction, live"
 msgstr "Session 5 · Introduction, live"
 
 #: material/for-trainers/quiz-results/src/ResultsView.tsx
+msgid "Webinar series · Feedback, live"
+msgstr "Webinar series · Feedback, live"
+
+#: material/for-trainers/quiz-results/src/ResultsView.tsx
 msgid "Results key"
 msgstr "Results key"
 
@@ -30259,10 +30406,6 @@ msgid "Sent"
 msgstr "Sent"
 
 #: material/forms/hackathon-2027/src/slides.tsx
-msgid "Climate hackathon, 2 and 3 February 2027"
-msgstr "Climate hackathon, 2 and 3 February 2027"
-
-#: material/forms/hackathon-2027/src/slides.tsx
 msgid "Hackathon"
 msgstr "Hackathon"
 
@@ -30373,10 +30516,6 @@ msgstr ""
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid "How it will work"
 msgstr "How it will work"
-
-#: material/forms/hackathon-2027/src/slides.tsx
-msgid "This is the plan so far. Details may change."
-msgstr "This is the plan so far. Details may change."
 
 #: material/forms/hackathon-2027/src/slides.tsx
 msgid ""

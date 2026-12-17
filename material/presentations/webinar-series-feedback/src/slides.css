@@ -1,0 +1,7 @@
+/* The hackathon page's short link under the points, in line with their text, read from a shared screen. */
+.slide p.hackathon-link {
+    margin: 32px 0 8px 34px;
+    font-size: 28px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}

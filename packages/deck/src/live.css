@@ -78,6 +78,16 @@
     max-width: 100%;
     overflow-wrap: anywhere;
 }
+/* The texts of a question's `comment`, under its bars. */
+.live-comment-question {
+    margin: 22px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+.live-texts-comments {
+    margin-top: 10px;
+    max-height: 24vh;
+}
 .live-texts .live-empty {
     border-style: dashed;
     color: var(--muted);
@@ -371,6 +381,16 @@
 }
 .phone-question .button {
     min-height: 44px;
+}
+.phone-comment {
+    display: grid;
+    gap: 6px;
+    margin-top: 14px;
+    font-weight: 600;
+}
+.phone-comment .field-help,
+.phone-question .phone-comment textarea {
+    font-weight: 400;
 }
 .phone-question textarea {
     width: 100%;
