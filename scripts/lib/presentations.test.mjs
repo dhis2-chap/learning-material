@@ -88,6 +88,26 @@ describe('presentation metadata', () => {
         expect(check(valid('new', { 'custom-data': ' ' }))).toHaveLength(1);
     });
 
+    it('keeps research notes in the research collection, pinned to their code and data', () => {
+        const rule = {
+            ...vocabulary, data: { ...vocabulary.data, research: 'Research results' }, kind: { ...vocabulary.kind, 'research-note': 'Research note' },
+            'research-status': { early: 'Early result' }, 'before-chap-data': [],
+        };
+        const check = item => checkMetadata([{ presentations: [item] }], rule);
+        const research = { status: 'early', version: 2, date: '2026-12-19', code: `https://github.com/dhis2-chap/validation-evaluation/tree/${'a'.repeat(40)}`, data: 'https://chap-sandbox.dhis2.org/research-data/note/v2/' };
+        const note = (extra = {}) => valid('note', { path: 'research/note', collection: 'research', kind: 'research-note', data: 'research', research, ...extra });
+        expect(check(note())).toEqual([]);
+        expect(check(note({ kind: 'slides' }))).toEqual([expect.stringContaining('a research note is in material/research/')]);
+        expect(check(valid('elsewhere', { data: 'research', research }))).toEqual([expect.stringContaining('a research note is in material/research/')]);
+        expect(check(note({ research: undefined }))).toEqual([expect.stringContaining('needs a research block')]);
+        expect(check(note({ research: { ...research, code: 'https://github.com/dhis2-chap/validation-evaluation/tree/main' } }))).toEqual([expect.stringContaining('the code at one commit')]);
+        expect(check(note({ research: { ...research, data: 'https://chap-sandbox.dhis2.org/research-data/note/v1/' } }))).toEqual([expect.stringContaining('research-data/note/v2/')]);
+        expect(check(note({ research: { ...research, status: 'final', version: 0, date: 'today', data: 'https://chap-sandbox.dhis2.org/research-data/note/v0/' } }))).toEqual([
+            expect.stringContaining('research.status'), expect.stringContaining('research.version'), expect.stringContaining('research.date'),
+        ]);
+        expect(check(note({ synthetic: true }))).toEqual([expect.stringContaining('made-up SYNTHETIC_* data')]);
+    });
+
     it('finds a DataSourceProvider with no fallback, which shows the made-up dataset', () => {
         expect(providerWithoutFallback('wrap: deck => <DataSourceProvider>{deck}</DataSourceProvider>')).toBe(true);
         expect(providerWithoutFallback('<DataSourceProvider fallback={chap.data.dataset}>{deck}</DataSourceProvider>')).toBe(false);

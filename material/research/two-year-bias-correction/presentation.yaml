@@ -1,0 +1,24 @@
+# Who this is for and how it is run. Values for audience, level, delivery and data come from
+# material/vocabulary.yaml; the site filters on them. `topics` names the topics (material/topics/) this is about.
+# A series lists its material itself, in material/series/<slug>/series.md.
+title: "How well will the selected model do next year?"
+label: "Research note"
+kind: research-note
+summary: "Two years of backtests minus chap's selection-bias estimate, against picking on one year and scoring on the next, on real data from Laos, Vietnam and Thailand, with pools of up to 56 models."
+audience: [data-scientist]
+level: advanced
+duration: 20 # minutes
+delivery: [live, self-paced]
+data: research
+# What these results come from: the study's code at one commit, and its data, published for this version of the note.
+# A new version of the results is a new version here, with its own data folder.
+research:
+  status: early
+  version: 1
+  date: "2026-12-19"
+  code: https://github.com/dhis2-chap/validation-evaluation/tree/fefc1443af6ad22fc4ec087daa8435bf63fae5ed
+  data: https://chap-sandbox.dhis2.org/research-data/two-year-bias-correction/v1/
+builds-on: [selection-bias-bbc-cv]
+tags: [evaluation, selection-bias, backtest, model-selection]
+topics: []
+port: 5341

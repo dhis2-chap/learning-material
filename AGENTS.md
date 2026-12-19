@@ -12,6 +12,7 @@ level filters. It is mainly where the team finds material; everything on it is p
 | `material/vocabulary.yaml` | The allowed audiences, levels, kinds (slides, practice, guide, tool), delivery modes and data sources. Add a value here before using it |
 | `material/<collection>/collection.yaml` | A collection's title, description and `order` on the site |
 | `material/<collection>/<slug>/` | One presentation: `presentation.yaml` (who it is for, level, duration, `kind`, `topics`, ...), `src/slides.tsx` (the content), `src/main.tsx`, `src/chap-data.ts` and `src/data/chap.json` (what it takes from Chap) |
+| `material/research/<slug>/` | One research note: early results of the team's research, laid out as a short paper. `kind: research-note`, `data: research`, and a `research` block in `presentation.yaml` that pins the code commit and the data version it shows; see "Research notes" |
 | `material/topics/<slug>/` | One topic, a hub for one thing the team works on: `topic.yaml` (summary, status, links to Jira epics, slides, documents, code), `topic.md` (a short text: what it is, where we are, how to contribute) and `assets/` (images for the text). Served at `/topics/<slug>/`, links first, with the presentations whose `topics` name it |
 | `material/series/<slug>/` | One series, material taken together (a webinar series, a workshop): `series.yaml` (title, summary, `when`, links) and `series.md`, the page, written by hand: a heading per session with its date, a few lines, what to do first, `{{material <slug>, <slug>}}` where its cards go, and `{{recording <url>, <title>}}` for a recording kept elsewhere. Served at `/series/<slug>/` |
 | `packages/deck` | The common look: `Deck`, slide blocks (`TitleSlide`, `SectionSlide`, `Heading`, `Cards`, `Goals`, `Takeaways`, `Quiz`, `LivePoll`, `LiveJoin`, `LiveJoinedCount`, `LiveLeaderboard`, ...), `theme.css`, `takeSlides` and `reuseSlides`, `createSharedState`, and the export to PDF and PowerPoint (`Export.tsx`, `exporting.ts`, `?export`) |
@@ -55,7 +56,8 @@ level filters. It is mainly where the team finds material; everything on it is p
   or `SYNTHETIC_*`, so it shows the snapshot of the presentation it is in. A view (no title, no slide text) used by
   more than one presentation goes into `packages/teaching`.
 - Data in new material comes from an actual Chap Core server, fetched with the generated client and saved per
-  presentation, never made up; see "Chap data" below. It is either the shared dataset (`CHAP_REQUESTS` from
+  presentation, never made up; see "Chap data" below. Research notes are the one exception: they show the results of a
+  published study, pinned to its code and data (see "Research notes"). It is either the shared dataset (`CHAP_REQUESTS` from
   `packages/data`), the presentation's own requests, or both, and always saved in the presentation's own
   `src/data/chap.json`, so a later change to the shared data or the server never changes material already made.
   Synthetic, invented or outside data only when the user explicitly asks for it and clears it: then add
@@ -104,6 +106,29 @@ level filters. It is mainly where the team finds material; everything on it is p
   (`LICENSE-CC-BY-4.0`), and the code is GPL-3.0 (`LICENSE`), including the code that draws the slides. Only put in
   material that can be shared under CC BY 4.0. Say where a screenshot of other software or data from another source
   comes from; it keeps its own terms.
+
+## Research notes
+
+`material/research/` holds research notes: early results of the team's research, shown as they come, for the team
+and anyone following the work. A note is not a lesson. It reads like a short paper: the question, findings in brief
+(with numbers and intervals), the method, one slide per result, threats to validity, next steps, data and code, and
+versions. It says on its title slide that it is an early result, not peer reviewed. Readers comment under each slide.
+
+- **Its numbers come from the study, not from Chap.** The study's own repository exports what the slides draw into
+  `src/data/results.json`; the slides only draw it, never recompute it, and every number in the text is read from it.
+  Keep the export small (under about 100 KB).
+- **It is pinned.** `presentation.yaml` has `kind: research-note`, `data: research` and a `research` block: `status`
+  (from `research-status` in the vocabulary), `version`, `date`, `code` (the study's repository at the commit the
+  results came from, a GitHub tree url with the full hash) and `data`
+  (`https://chap-sandbox.dhis2.org/research-data/<slug>/v<version>/`). `pnpm check` enforces all of it, and that
+  nothing outside `material/research/` says `data: research`.
+- **New results are a new version.** Bump `version`, add a row to the note's versions slide, export again from the new
+  commit and publish the data under the new version's folder. Older data folders stay, so an old link keeps working.
+- **Its data is public and stays.** The data behind a version (the study's inputs to its figures, small enough to
+  download) is attached to a GitHub release of the study's repository and copied to the host, at
+  `/mnt/data/www/research-data/<slug>/v<version>/`, by someone with SSH access (as for static files in the
+  chap-sandbox README). Only data that may be public, and code that is public.
+- A note can reuse the method slides of other presentations with `takeSlides`, like any presentation.
 
 ## Chap data
 
