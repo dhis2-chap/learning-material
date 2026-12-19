@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-17T10:51:58.182Z\n"
+"POT-Creation-Date: 2026-12-19T14:20:30.054Z\n"
 
 #: packages/deck/src/Deck.tsx
 msgid "Language"
@@ -8298,16 +8298,19 @@ msgstr ""
 
 #: material/presentations/session-2/src/slides/modelPool.tsx
 #: material/presentations/session-2/src/slides/validationResults.data.ts
+#: material/research/two-year-bias-correction/src/results.ts
 msgid "Laos"
 msgstr "Laos"
 
 #: material/presentations/session-2/src/slides/modelPool.tsx
 #: material/presentations/session-2/src/slides/validationResults.data.ts
+#: material/research/two-year-bias-correction/src/results.ts
 msgid "Vietnam"
 msgstr "Vietnam"
 
 #: material/presentations/session-2/src/slides/modelPool.tsx
 #: material/presentations/session-2/src/slides/validationResults.data.ts
+#: material/research/two-year-bias-correction/src/results.ts
 msgid "Thailand"
 msgstr "Thailand"
 
@@ -8542,6 +8545,7 @@ msgstr ""
 "next year"
 
 #: material/presentations/session-2/src/slides/modelPool.tsx
+#: material/research/two-year-bias-correction/src/charts.tsx
 msgid "Next year"
 msgstr "Next year"
 
@@ -8757,6 +8761,7 @@ msgid "What the experiments showed, in words."
 msgstr "What the experiments showed, in words."
 
 #: material/presentations/session-2/src/slides/nextSteps.tsx
+#: material/research/two-year-bias-correction/src/slides.tsx
 msgid "Next steps"
 msgstr "Next steps"
 
@@ -29454,6 +29459,7 @@ msgid "Practice results and feedback"
 msgstr "Practice results and feedback"
 
 #: material/for-trainers/quiz-results/src/slides.tsx
+#: material/research/two-year-bias-correction/src/slides.tsx
 msgid "Results"
 msgstr "Results"
 
@@ -30909,3 +30915,653 @@ msgstr "Org units at that level"
 #: material/forms/setup-survey/src/survey.ts
 msgid "Main user and background"
 msgstr "Main user and background"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Next year: the truth"
+msgstr "Next year: the truth"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "pick the best, read its score"
+msgstr "pick the best, read its score"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "the same score, minus chap-core’s estimate of the selection bias"
+msgstr "the same score, minus chap-core’s estimate of the selection bias"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "pick the best"
+msgstr "pick the best"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "read its score"
+msgstr "read its score"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "The truth"
+msgstr "The truth"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "the two-year pick’s score"
+msgstr "the two-year pick’s score"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Year −2"
+msgstr "Year −2"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Year −1"
+msgstr "Year −1"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Country"
+msgstr "Country"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Model pool"
+msgstr "Model pool"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Estimate"
+msgstr "Estimate"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "RMSE {{rmse}}, bias {{bias}}"
+msgstr "RMSE {{rmse}}, bias {{bias}}"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "The next-year skill of the selected model and its estimate, by cutoff month"
+msgstr "The next-year skill of the selected model and its estimate, by cutoff month"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "RMSE of each estimate of next-year skill, by model pool"
+msgstr "RMSE of each estimate of next-year skill, by model pool"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "corrected − holdout"
+msgstr "corrected − holdout"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "models in the pool"
+msgstr "models in the pool"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "RMSE of next-year skill"
+msgstr "RMSE of next-year skill"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Optimism and chap-core’s estimate of it"
+msgstr "Optimism and chap-core’s estimate of it"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Optimism"
+msgstr "Optimism"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "chap-core’s estimate"
+msgstr "chap-core’s estimate"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Drift: next year is harder for every model"
+msgstr "Drift: next year is harder for every model"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Selection: the pick was lucky"
+msgstr "Selection: the pick was lucky"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "chap-core’s estimate of the selection bias"
+msgstr "chap-core’s estimate of the selection bias"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid ""
+"The optimism of the two-year score split into drift and selection, with "
+"chap-core’s estimate, by country"
+msgstr ""
+"The optimism of the two-year score split into drift and selection, with "
+"chap-core’s estimate, by country"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Dropout"
+msgstr "Dropout"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Peak learning rate"
+msgstr "Peak learning rate"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "({{low}} to {{high}})"
+msgstr "({{low}} to {{high}})"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Best grid configuration"
+msgstr "Best grid configuration"
+
+#: material/research/two-year-bias-correction/src/charts.tsx
+msgid "Best of the 7 models"
+msgstr "Best of the 7 models"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "All three"
+msgstr "All three"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "7 models"
+msgstr "7 models"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "All models"
+msgstr "All models"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "Deep AR grid"
+msgstr "Deep AR grid"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "7 models + grid"
+msgstr "7 models + grid"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "All models + grid"
+msgstr "All models + grid"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "Two years, corrected"
+msgstr "Two years, corrected"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "Pick on year −2, score on year −1"
+msgstr "Pick on year −2, score on year −1"
+
+#: material/research/two-year-bias-correction/src/results.ts
+msgid "Two years, uncorrected"
+msgstr "Two years, uncorrected"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "How well will the selected model do next year?"
+msgstr "How well will the selected model do next year?"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Research note"
+msgstr "Research note"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Question and method"
+msgstr "Question and method"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Limits, data and code"
+msgstr "Limits, data and code"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Research note · Early result, not peer reviewed · Version {{version}}, "
+"{{date}}"
+msgstr ""
+"Research note · Early result, not peer reviewed · Version {{version}}, "
+"{{date}}"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"A country team picks the best of several forecast models on two years of "
+"backtests. We compare three ways to estimate how the picked model will do "
+"the year after, on real data from Laos, Vietnam and Thailand. The results "
+"may change; comments are welcome under each slide."
+msgstr ""
+"A country team picks the best of several forecast models on two years of "
+"backtests. We compare three ways to estimate how the picked model will do "
+"the year after, on real data from Laos, Vietnam and Thailand. The results "
+"may change; comments are welcome under each slide."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Findings in brief"
+msgstr "Findings in brief"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>Two years with chap-core’s correction beat a one-year "
+"holdout.</strong> Pooled over the three countries and in every pool of "
+"candidate models, the two-year score minus chap-core’s selection-bias "
+"estimate predicted the next-year skill of the selected model better: RMSE "
+"{{range}} lower than picking on year −2 and scoring on year −1, over "
+"{{windows}} overlapping windows."
+msgstr ""
+"<strong>Two years with chap-core’s correction beat a one-year "
+"holdout.</strong> Pooled over the three countries and in every pool of "
+"candidate models, the two-year score minus chap-core’s selection-bias "
+"estimate predicted the next-year skill of the selected model better: RMSE "
+"{{range}} lower than picking on year −2 and scoring on year −1, over "
+"{{windows}} overlapping windows."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>The correction mattered once there were many similar "
+"candidates.</strong> With a grid of {{grid}} configurations of one model in "
+"the pool, it beat the uncorrected two-year score in every pool ({{range}} "
+"in RMSE). In random pools of up to 20 models it won in {{low}} to {{high}} "
+"of them; the larger pools, where it always won, all include the grid, so "
+"pool size and the grid cannot be told apart."
+msgstr ""
+"<strong>The correction mattered once there were many similar "
+"candidates.</strong> With a grid of {{grid}} configurations of one model in "
+"the pool, it beat the uncorrected two-year score in every pool ({{range}} "
+"in RMSE). In random pools of up to 20 models it won in {{low}} to {{high}} "
+"of them; the larger pools, where it always won, all include the grid, so "
+"pool size and the grid cannot be told apart."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>chap-core’s estimate is smaller than the optimism we see, mostly "
+"because of drift.</strong> In Laos and Vietnam the next year was often "
+"harder for every model, which a resampling of past split points cannot see. "
+"In Thailand, where there was little drift, the estimate matched the "
+"selection part ({{low}} to {{high}} of it)."
+msgstr ""
+"<strong>chap-core’s estimate is smaller than the optimism we see, mostly "
+"because of drift.</strong> In Laos and Vietnam the next year was often "
+"harder for every model, which a resampling of past split points cannot see. "
+"In Thailand, where there was little drift, the estimate matched the "
+"selection part ({{low}} to {{high}} of it)."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>Vietnam went the other way:</strong> there the one-year holdout was "
+"the better estimate in every pool ({{range}} in RMSE for the corrected "
+"one), though the intervals include no difference."
+msgstr ""
+"<strong>Vietnam went the other way:</strong> there the one-year holdout was "
+"the better estimate in every pool ({{range}} in RMSE for the corrected "
+"one), though the intervals include no difference."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "The question"
+msgstr "The question"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"A country team has monthly backtests of several candidate models: each "
+"model retrained every month and forecasting the next month. They go on to "
+"use the model with the best score over the last two years."
+msgstr ""
+"A country team has monthly backtests of several candidate models: each "
+"model retrained every month and forecasting the next month. They go on to "
+"use the model with the best score over the last two years."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"How good will it be next year? Its two-year score is "
+"<strong>optimistic</strong>: the model was picked because that score was "
+"good, partly by luck. This is selection bias."
+msgstr ""
+"How good will it be next year? Its two-year score is "
+"<strong>optimistic</strong>: the model was picked because that score was "
+"good, partly by luck. This is selection bias."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"chap-core estimates the selection bias from the backtests themselves, with "
+"a block bootstrap over the split points after BBC-CV. Is the corrected "
+"score a better guide than the simpler protocol of picking on one year and "
+"scoring on the next?"
+msgstr ""
+"chap-core estimates the selection bias from the backtests themselves, with "
+"a block bootstrap over the split points after BBC-CV. Is the corrected "
+"score a better guide than the simpler protocol of picking on one year and "
+"scoring on the next?"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Three estimates of next-year skill"
+msgstr "Three estimates of next-year skill"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Data, models and how we score an estimate"
+msgstr "Data, models and how we score an estimate"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>Data:</strong> monthly dengue cases by province, from OpenDengue "
+"through dhis2/climate-health-data: Laos ({{laos}} provinces) and Vietnam "
+"({{vietnam}}), 1998–2010, and Thailand ({{thailand}}), 1993–2022."
+msgstr ""
+"<strong>Data:</strong> monthly dengue cases by province, from OpenDengue "
+"through dhis2/climate-health-data: Laos ({{laos}} provinces) and Vietnam "
+"({{vietnam}}), 1998–2010, and Thailand ({{thailand}}), 1993–2022."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>Models:</strong> pools of {{low}} to {{high}} models, each "
+"retrained every month on the last 60 months; Chap’s own backtests train "
+"once on an expanding window by default. One pool is a grid of {{grid}} "
+"configurations of deep_auto_regressive from the Chap Model Marketplace."
+msgstr ""
+"<strong>Models:</strong> pools of {{low}} to {{high}} models, each "
+"retrained every month on the last 60 months; Chap’s own backtests train "
+"once on an expanding window by default. One pool is a grid of {{grid}} "
+"configurations of deep_auto_regressive from the Chap Model Marketplace."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>Score:</strong> skill against seasonal shift persistence (SSP), "
+"trained the same way: 1 − CRPS / SSP’s CRPS, with CRPS on log(1 + cases), "
+"one month ahead. Higher is better; 0 is as good as SSP."
+msgstr ""
+"<strong>Score:</strong> skill against seasonal shift persistence (SSP), "
+"trained the same way: 1 − CRPS / SSP’s CRPS, with CRPS on log(1 + cases), "
+"one month ahead. Higher is better; 0 is as good as SSP."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"<strong>Windows:</strong> we move the end of the two years month by month, "
+"from {{first}}: {{laos}} windows in Laos, {{vietnam}} in Vietnam and "
+"{{thailand}} in Thailand (to {{last}}). In each, the truth is the selected "
+"model’s skill over the next {{truth}} months, and an estimate’s error is "
+"the estimate minus the truth."
+msgstr ""
+"<strong>Windows:</strong> we move the end of the two years month by month, "
+"from {{first}}: {{laos}} windows in Laos, {{vietnam}} in Vietnam and "
+"{{thailand}} in Thailand (to {{last}}). In each, the truth is the selected "
+"model’s skill over the next {{truth}} months, and an estimate’s error is "
+"the estimate minus the truth."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "An estimate and the truth, window by window"
+msgstr "An estimate and the truth, window by window"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Pooled over three countries, two years beat one year"
+msgstr "Pooled over three countries, two years beat one year"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "The correction helps once there are many candidates"
+msgstr "The correction helps once there are many candidates"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Where the optimism comes from"
+msgstr "Where the optimism comes from"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Vietnam goes the other way"
+msgstr "Vietnam goes the other way"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "The deep AR grid"
+msgstr "The deep AR grid"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Threats to validity"
+msgstr "Threats to validity"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Data and code"
+msgstr "Data and code"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Versions"
+msgstr "Versions"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"In Vietnam the holdout had the lowest RMSE in every pool, and every "
+"estimate was <strong>optimistic</strong>, the holdout too: its bias was "
+"{{range}}, though it involves no selection on the year it scores."
+msgstr ""
+"In Vietnam the holdout had the lowest RMSE in every pool, and every "
+"estimate was <strong>optimistic</strong>, the holdout too: its bias was "
+"{{range}}, though it involves no selection on the year it scores."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"So the next year was harder than the two before it, for every model: drift "
+"was {{range}} in skill, most of the optimism."
+msgstr ""
+"So the next year was harder than the two before it, for every model: drift "
+"was {{range}} in skill, most of the optimism."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Drift favours the most pessimistic estimate. The holdout scores the year −2 "
+"pick, which is usually worse than the two-year pick, so it is the most "
+"pessimistic of the three."
+msgstr ""
+"Drift favours the most pessimistic estimate. The holdout scores the year −2 "
+"pick, which is usually worse than the two-year pick, so it is the most "
+"pessimistic of the three."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"With {{windows}} overlapping windows, about {{years}} distinct next years, "
+"the intervals for Vietnam include no difference."
+msgstr ""
+"With {{windows}} overlapping windows, about {{years}} distinct next years, "
+"the intervals for Vietnam include no difference."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Three countries, and the windows overlap: each spans three years and the "
+"next one starts a month later. Laos and Vietnam have about {{years}} "
+"distinct next years each, so per-country intervals are rough."
+msgstr ""
+"Three countries, and the windows overlap: each spans three years and the "
+"next one starts a month later. Laos and Vietnam have about {{years}} "
+"distinct next years each, so per-country intervals are rough."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"One horizon (one month ahead), one score (CRPS on log cases) and one "
+"baseline. Longer horizons and other scores may differ."
+msgstr ""
+"One horizon (one month ahead), one score (CRPS on log cases) and one "
+"baseline. Longer horizons and other scores may differ."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"The split into drift and selection assumes the selected model drifts like "
+"the average model of its pool. A model that is good in calm years may drift "
+"more."
+msgstr ""
+"The split into drift and selection assumes the selected model drifts like "
+"the average model of its pool. A model that is good in calm years may drift "
+"more."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"The pools are not a sample of anything: the grid is one model family, and "
+"the other pools are the models we happened to have."
+msgstr ""
+"The pools are not a sample of anything: the grid is one model family, and "
+"the other pools are the models we happened to have."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"The backtests ran in the Chap version each model needed (2.1 or 2.6), and "
+"one model, timestral_malaria, is not published, so the 7-model pool cannot "
+"be rerun from the data up by others."
+msgstr ""
+"The backtests ran in the Chap version each model needed (2.1 or 2.6), and "
+"one model, timestral_malaria, is not published, so the 7-model pool cannot "
+"be rerun from the data up by others."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Estimate drift from the backtests, for example from how the models’ skill "
+"moved between earlier years, and see whether correcting for it helps where "
+"chap-core’s estimate cannot."
+msgstr ""
+"Estimate drift from the backtests, for example from how the models’ skill "
+"moved between earlier years, and see whether correcting for it helps where "
+"chap-core’s estimate cannot."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Repeat on more countries and for forecasts two and three months ahead."
+msgstr "Repeat on more countries and for forecasts two and three months ahead."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Compare the protocols on the other decision: does the selected model beat "
+"the baseline next year?"
+msgstr ""
+"Compare the protocols on the other decision: does the selected model beat "
+"the baseline next year?"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Decide whether the Modeling App should show the corrected score next to the "
+"backtest score."
+msgstr ""
+"Decide whether the Modeling App should show the corrected score next to the "
+"backtest score."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "What do we estimate, and how do we know whether an estimate is good?"
+msgstr "What do we estimate, and how do we know whether an estimate is good?"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"The model used next year is always the best over the two years together. "
+"The estimates differ in how they guess its skill next year."
+msgstr ""
+"The model used next year is always the best over the two years together. "
+"The estimates differ in how they guess its skill next year."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"The next three slides, from the method note on BBC-CV, show the bootstrap "
+"on made-up scores in points. Here the scores are skill against SSP, and "
+"chap-core draws 2,000 times."
+msgstr ""
+"The next three slides, from the method note on BBC-CV, show the bootstrap "
+"on made-up scores in points. Here the scores are skill against SSP, and "
+"chap-core draws 2,000 times."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Which estimate came closest, and why?"
+msgstr "Which estimate came closest, and why?"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Each point is one window: the selected model’s skill over the next 12 "
+"months, and what an estimate said before. RMSE summarises the gaps."
+msgstr ""
+"Each point is one window: the selected model’s skill over the next 12 "
+"months, and what an estimate said before. RMSE summarises the gaps."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"RMSE of each estimate of next-year skill; lower is better. On the right, "
+"corrected minus holdout."
+msgstr ""
+"RMSE of each estimate of next-year skill; lower is better. On the right, "
+"corrected minus holdout."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Over all three countries the corrected estimate was better by {{range}}, "
+"with 90% block-bootstrap intervals below zero in every pool. One year of "
+"scores is too noisy, even though the holdout is nearly unbiased."
+msgstr ""
+"Over all three countries the corrected estimate was better by {{range}}, "
+"with 90% block-bootstrap intervals below zero in every pool. One year of "
+"scores is too noisy, even though the holdout is nearly unbiased."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Random pools of 2 to 50 models, 20 of each size. Pools of 30 and 50 include "
+"the grid."
+msgstr ""
+"Random pools of 2 to 50 models, 20 of each size. Pools of 30 and 50 include "
+"the grid."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"With up to 20 models the correction beat the uncorrected score in {{low}} "
+"to {{high}} of random pools; with 30 and 50, in {{large}}. The optimism "
+"grows with the pool, and chap-core’s estimate grows with it but stays below."
+msgstr ""
+"With up to 20 models the correction beat the uncorrected score in {{low}} "
+"to {{high}} of random pools; with 30 and 50, in {{large}}. The optimism "
+"grows with the pool, and chap-core’s estimate grows with it but stays below."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Drift is the average model’s two-year minus next-year skill; selection is "
+"the rest of the optimism. chap-core’s estimate targets selection only."
+msgstr ""
+"Drift is the average model’s two-year minus next-year skill; selection is "
+"the rest of the optimism. chap-core’s estimate targets selection only."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Skill against SSP of the {{n}} configurations, by dropout and peak learning "
+"rate: the mean over context length and size, with the lowest and highest."
+msgstr ""
+"Skill against SSP of the {{n}} configurations, by dropout and peak learning "
+"rate: the mean over context length and size, with the lowest and highest."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Dropout matters most. The grid adds many near-identical candidates with "
+"noisy scores, which makes the two-year pick more optimistic."
+msgstr ""
+"Dropout matters most. The grid adds many near-identical candidates with "
+"noisy scores, which makes the two-year pick more optimistic."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "What could make these results wrong, and how can you check them?"
+msgstr "What could make these results wrong, and how can you check them?"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Every number can be recomputed from the published backtest scores. The "
+"backtests themselves can be rerun from the data, except for "
+"timestral_malaria."
+msgstr ""
+"Every number can be recomputed from the published backtest scores. The "
+"backtests themselves can be rerun from the data, except for "
+"timestral_malaria."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"Code, at the commit these results come from: "
+"<link>dhis2-chap/validation-evaluation</link>"
+msgstr ""
+"Code, at the commit these results come from: "
+"<link>dhis2-chap/validation-evaluation</link>"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Data: <link>the BenchmarkMetrics files and per-window results</link>"
+msgstr "Data: <link>the BenchmarkMetrics files and per-window results</link>"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"The selection-bias estimate in chap-core: <link>pull request 939</link>, "
+"merged"
+msgstr ""
+"The selection-bias estimate in chap-core: <link>pull request 939</link>, "
+"merged"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"BenchmarkMetrics in chap-core: <link>pull request 1018</link>, open; the "
+"code is pinned to its commit"
+msgstr ""
+"BenchmarkMetrics in chap-core: <link>pull request 1018</link>, open; the "
+"code is pinned to its commit"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Input data: <link>dhis2/climate-health-data</link>"
+msgstr "Input data: <link>dhis2/climate-health-data</link>"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Exported by {{script}} at commit {{commit}}."
+msgstr "Exported by {{script}} at commit {{commit}}."
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid "Version {{version}}"
+msgstr "Version {{version}}"
+
+#: material/research/two-year-bias-correction/src/slides.tsx
+msgid ""
+"First version: {{pools}} model pools including the deep AR grid, and the "
+"split into drift and selection."
+msgstr ""
+"First version: {{pools}} model pools including the deep AR grid, and the "
+"split into drift and selection."

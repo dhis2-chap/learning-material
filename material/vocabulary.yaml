@@ -19,6 +19,7 @@ kind:
   extra: Extra material
   guide: Guide
   tool: Tool
+  research-note: Research note
 
 level:
   intro: Introductory
@@ -33,6 +34,14 @@ data:
   synthetic: Synthetic data
   chap: Chap Core data
   either: Synthetic or Chap Core data
+  # Only for research notes (material/research/): results of the team's research, published with the note.
+  research: Research results
+
+# How far a research note's results have come (its research.status).
+research-status:
+  early: Early result, not peer reviewed
+  revised: Revised after feedback
+  superseded: Superseded by a newer note
 
 # Topics (material/topics/<slug>/topic.yaml) use these. A topic's status says how actively the team works on it.
 topic-status:

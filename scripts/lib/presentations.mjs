@@ -12,6 +12,12 @@ const JIRA_KEY = /^[A-Z][A-Z0-9]+-[0-9]+$/;
 export const TOPICS = 'topics';
 /** The folder under material/ that holds series, and the site path they are served at. Not a collection. */
 export const SERIES = 'series';
+/** The collection of research notes, the only one whose material is `kind: research-note` with `data: research`. */
+export const RESEARCH = 'research';
+/** Where a research note's data is published, one folder per note and version: `<RESEARCH_DATA><slug>/v<version>/`. */
+export const RESEARCH_DATA = 'https://chap-sandbox.dhis2.org/research-data/';
+const PINNED_CODE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/tree\/[0-9a-f]{40}(\/.*)?$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * Presentations are grouped in collections: `material/<collection>/<slug>/`. A collection folder holds
@@ -198,6 +204,34 @@ function checkTextLinks(at, text, vocabulary, copyTo) {
 }
 
 /**
+ * A research note shows early results of the team's research, from data and code published with it, not from Chap.
+ * It lives in the research collection, is `kind: research-note` and says `data: research`, and nothing else does.
+ * Its `research` block pins what it shows: a `status` from vocabulary.yaml, a whole `version`, a `date`, the `code` at
+ * one commit (a GitHub tree url with the full hash) and the `data` it was made from, published at
+ * `RESEARCH_DATA<slug>/v<version>/`. A new version of the results is a new version of the note, so a link to an old
+ * one keeps showing what it showed.
+ */
+function checkResearch(at, item, vocabulary) {
+    const inCollection = item.collection === RESEARCH;
+    const note = item.kind === 'research-note';
+    const research = item.data === 'research';
+    if (!inCollection && !note && !research) return [];
+    if (!(inCollection && note && research)) {
+        return [`${at}: a research note is in material/${RESEARCH}/, with kind: research-note and data: research, and nothing else is`];
+    }
+    const meta = item.research;
+    if (!meta || typeof meta !== 'object') return [`${at}: a research note needs a research block: status, version, date, code, data`];
+    const problems = [];
+    if (!(meta.status in (vocabulary['research-status'] ?? {}))) problems.push(`${at}: research.status "${meta.status}" is not in vocabulary.yaml`);
+    if (!Number.isInteger(meta.version) || meta.version < 1) problems.push(`${at}: research.version is a whole number from 1`);
+    if (!DATE.test(String(meta.date ?? ''))) problems.push(`${at}: research.date is a date, e.g. 2026-12-19`);
+    if (!PINNED_CODE.test(meta.code ?? '')) problems.push(`${at}: research.code is the code at one commit: https://github.com/<owner>/<repo>/tree/<full commit hash>`);
+    const data = `${RESEARCH_DATA}${item.slug}/v${meta.version}/`;
+    if (meta.data !== data) problems.push(`${at}: research.data is where this version's data is published: ${data}`);
+    return problems;
+}
+
+/**
  * New material takes its data from Chap: `src/chap-data.ts` (the shared CHAP_REQUESTS from packages/data, its own
  * requests, or both) and its own snapshot of them in `src/data/chap.json`, saved from a Chap server. It does not use
  * the made-up `SYNTHETIC_*` data. Material that does needs `custom-data` in presentation.yaml: what data, why, and who
@@ -209,6 +243,10 @@ function checkCustomData(at, item, vocabulary) {
     if (!Array.isArray(before) || before.includes(item.slug)) return [];
     const custom = typeof item['custom-data'] === 'string' && item['custom-data'].trim();
     if (custom) return [];
+    // A research note's data is its research.data, checked by checkResearch; it still may not use the made-up data.
+    if (item.data === 'research') {
+        return item.synthetic ? [`${at}: uses the made-up SYNTHETIC_* data. A research note shows its own results; add custom-data: "<what data, why, who cleared it>" if it must`] : [];
+    }
     const why = !item.chapData ? 'has no src/chap-data.ts'
         : !item.chapSaved ? 'has no Chap snapshot in src/data/chap.json (run pnpm snapshot <collection>/<slug>)'
         : item.data === 'synthetic' ? 'says data: synthetic'
@@ -276,6 +314,7 @@ export function checkMetadata(collections, vocabulary, topics = [], series = [])
         if (Array.isArray(item.series) ? item.series.length : item.series !== undefined) {
             problems.push(`${at}: remove series. A series lists its material in material/${SERIES}/<slug>/series.md, with a line {{material ${item.slug}}}`);
         }
+        problems.push(...checkResearch(at, item, vocabulary));
         problems.push(...checkCustomData(at, item, vocabulary));
         for (const name of item.undeclared ?? []) problems.push(`${item.path}/package.json: src imports ${name} but does not list it. Add "${name}": "workspace:*" to dependencies and run pnpm install`);
     }

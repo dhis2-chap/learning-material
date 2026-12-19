@@ -1,0 +1,182 @@
+/* The research note's charts. Estimators: corrected blue (--accent), holdout orange (--observed), uncorrected green;
+   each also has its own marker, so colour is never the only cue. */
+.note-chart {
+    --corrected: var(--accent);
+    --holdout: var(--observed);
+    --naive: #00876c;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.note-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.note-svg .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.note-svg .zero {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+}
+.note-svg .axis {
+    fill: var(--muted);
+    font-size: 17px;
+}
+.note-svg .label {
+    fill: var(--text);
+    font-size: 20px;
+}
+.note-svg .value,
+.note-svg .bar-value {
+    fill: var(--text);
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+.note-svg .panel-title {
+    fill: var(--ink);
+    font-size: 19px;
+    font-weight: 600;
+}
+.note-svg .span {
+    stroke: var(--line);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+.mark {
+    stroke: white;
+    stroke-width: 2;
+}
+.mark-corrected { fill: var(--corrected, #0d47a1); }
+.mark-holdout { fill: var(--holdout, #f68000); }
+.mark-naive { fill: var(--naive, #00876c); }
+.line-truth {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+}
+.line-estimate {
+    fill: none;
+    stroke-width: 2;
+}
+.line-corrected { stroke: var(--corrected); }
+.line-holdout { stroke: var(--holdout); }
+.line-naive { stroke: var(--naive); stroke-dasharray: 6 4; }
+.bar-drift { fill: #8fa3b5; }
+.bar-selection { fill: var(--ink); }
+.bar-estimate { fill: var(--accent); }
+.note-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    color: var(--text);
+    font-size: 18px;
+}
+.note-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.note-legend-item svg {
+    --corrected: var(--accent);
+    --holdout: var(--observed);
+    --naive: #00876c;
+}
+.note-stat {
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+.note-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* What each estimate uses: three year columns, one row per estimate. */
+.estimates {
+    display: grid;
+    grid-template-columns: 300px repeat(3, 1fr);
+    gap: 10px 6px;
+    align-items: center;
+    font-size: 19px;
+}
+.estimates-year {
+    text-align: center;
+    font-weight: 600;
+    color: var(--ink);
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--line);
+}
+.estimates-next {
+    color: var(--good);
+    border-bottom-color: var(--good);
+}
+.estimates-row {
+    display: contents;
+}
+.estimates-hidden > * {
+    visibility: hidden;
+}
+.estimates-label {
+    grid-column: 1;
+    color: var(--text);
+    font-weight: 600;
+}
+.estimates-span {
+    padding: 10px 12px;
+    border-radius: 6px;
+    text-align: center;
+    color: white;
+}
+.estimates-naive { background: #00876c; }
+.estimates-corrected { background: var(--accent); }
+.estimates-holdout { background: var(--observed); color: #3a1d00; }
+.estimates-truth { background: var(--good-soft); color: var(--good); border: 2px solid var(--good); }
+
+/* The grid table. */
+.note-table {
+    border-collapse: collapse;
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+}
+.note-table th,
+.note-table td {
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+.note-table th {
+    color: var(--muted);
+    font-weight: 600;
+}
+.note-table td.off {
+    color: var(--bad);
+}
+.note-table .range {
+    color: var(--muted);
+    font-size: 16px;
+}
+.note-table-rule td {
+    border-top: 2px solid var(--ink);
+}
+
+/* The source line under a result, and code to run. */
+.note-source {
+    color: var(--muted);
+    font-size: 16px;
+}
+.note-source a {
+    color: var(--muted);
+}
+.note-code {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--soft);
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
